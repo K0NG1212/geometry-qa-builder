@@ -451,6 +451,67 @@
       "independent_checker": "checkers/migrated.py:coordination_shell"
     },
     {
+      "id": "polyhedron_angle",
+      "name": "配位多面体键角",
+      "ability": "perception",
+      "status": "pilot",
+      "priority": 1,
+      "concept": "无限周期晶体中，以指定原子为中心、其第一配位层的配体原子（含周期像，≤ 1.2 × 最短中心–配体距离）构成的配位多面体里，最小或最大的配体–中心–配体键角。答案离 60°/70.53°/90°/109.47°/120°/180° 都 ≥ 1°（对称性能单独决定的角不出）。",
+      "domains": [
+        "materials",
+        "physics"
+      ],
+      "output": "choice+numeric",
+      "output_forms": [
+        "choice",
+        "numeric"
+      ],
+      "inputs": "常规晶胞全部原子分数坐标表（六参数表头，立方晶胞也一样）；中心原子的元素与分数坐标、配体元素。",
+      "physical_conditions": "周期边界；完全占位。",
+      "input_scale": "晶胞边长",
+      "reasoning_scale": "中心到多面体顶点的最大间距",
+      "scale_cells": [
+        "0.1-1"
+      ],
+      "scale_limits": "只读完全占位的 CIF；按 CIF 全部对称操作展开（task_families/cell.py）；不提氢；超过 600 个原子的晶胞不提。",
+      "source_basis": "COD",
+      "answer_method": "笛卡尔晶格矢量下取周期像（范围按倒格矢长度覆盖 2.5 × d₁），d₁ 为最短距离，顶点为 ≤ 1.2 · d₁ 的配体原子，在全部顶点对上取 ∠u–c–v 的最小值（smallest）或最大值（largest）；晶胞参数按表头印出的精度。拒绝：配体不是第一配位层、(1.15, 1.30) · d₁ 内有配体原子、CN 不在 3–12、答案离对称特殊角 < 1°、离取整边界 < 1e-6°。规格见 templates/family-specs/polyhedron_angle.md。",
+      "distractor_mechanisms": [
+        "regular_polyhedron_angle",
+        "no_periodic_images",
+        "fractional_as_cartesian",
+        "shortest_bonds_only",
+        "overextended_polyhedron",
+        "incomplete_pair_search",
+        "two_shortest_bonds",
+        "any_species_polyhedron",
+        "vertex_on_ligand",
+        "not_centred",
+        "supplement"
+      ],
+      "four_choice_validation": "四个角度选项（0.1°），恰好一项在正确值 ±0.05° 内，其余与正确值相差 > 0.5°、彼此相差 > 0.3°；答案位次按批内目标（strict_rank）。",
+      "engine_families": [
+        "polyhedron_angle"
+      ],
+      "legacy_families": [],
+      "legacy_qa": [],
+      "code": [
+        "task_families/polyhedra.py",
+        "checkers/polyhedra.py",
+        "enumerators.py"
+      ],
+      "tests": [
+        "tests/test_polyhedra.py"
+      ],
+      "builder_modules": "无（族引擎新族，2026-11-11）。",
+      "principle": "含周期映像的近邻搜索 + 顶点对夹角。",
+      "validation": "独立检查器 checkers/polyhedra.py 由另一个模型只按规格写成（不读生成器）：度规张量算距离与夹角、自己展开 CIF、复核全部前提条件。",
+      "limits": "理想晶胞坐标；多面体按几何阈值划定，不按键价；不含热振动与无序。",
+      "gap": "答案位置：逐题可达 A 98、B 348、C 385、D 52（第一配位层、全部 COD 晶体），平衡后约 200 道上限，够每格 50；批量生产须走剪枝与稳定。物理领域只有约 12 个晶体出得了题（探针 v06：物理 36、材料 87、化学 15），物理格要靠补物理晶体。部分占位与无序结构不支持。",
+      "template_review": "2026-11-11 用户 L1 通过 3 道样题（MoS₂ 9009148 最大 S–Mo–S 135.1°、Cr₂O₃ 9008084 最小 O–Cr–O 81.4°、瓦兹利石 9015274 最大 O–Mg–O 175.9°），并定只问第一配位层。",
+      "independent_checker": "checkers/polyhedra.py:polyhedron_angle"
+    },
+    {
       "id": "assembly_size",
       "name": "大型组装体尺寸（最大间距 / 回转半径）",
       "ability": "perception",

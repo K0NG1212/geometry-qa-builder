@@ -296,8 +296,23 @@ def diffraction_design(root, c):
                    target_2theta=round(angle + shift, 1), candidates=cands)
 
 
+def polyhedron_angle(root, c):
+    """One proposal per symmetry-distinct centre site and partner element (task_families/polyhedra.environments); the
+    family rejects ambiguous boundaries, CN outside 3-12 and undistorted polyhedra. Each environment is asked twice,
+    for the smallest and the largest angle: the misreadings of one fall mostly above the answer, of the other mostly
+    below, and strict_rank keeps the batch's answer positions balanced."""
+    if c.get('source_kind') == 'xyz_cell':
+        return
+    from task_families.polyhedra import environments
+    for centre, partner, row in environments(root, c['asset']):
+        for ask, tag in (('smallest', 'MIN'), ('largest', 'MAX')):
+            _, spec = crystal_base(c, 'polyhedron_angle', 'PANG-%s-%s-%d-%s' % (centre, partner, row, tag))
+            yield dict(spec, centre=centre, partner=partner, centre_row=row, ask=ask, strict_rank=True)
+
+
 CRYSTAL_ENUMERATORS = dict(coordination_shell=coordination_shell, first_diffraction_peak=first_diffraction_peak,
-                           kinematic_extinction=kinematic_extinction, diffraction_design=diffraction_design)
+                           kinematic_extinction=kinematic_extinction, diffraction_design=diffraction_design,
+                           polyhedron_angle=polyhedron_angle)
 
 
 # ------------------------------------------------------------------ small molecules (QM7-X, SAMPL9)
@@ -767,7 +782,9 @@ def signature(spec):
         sig['atoms'] = sorted(rows) if len(rows) == 2 else [min(rows[0], rows[2]), rows[1], max(rows[0], rows[2])]
     for k in ('centre', 'partner'):
         if spec.get(k):
-            sig[k] = spec[k].get('element')
+            sig[k] = spec[k].get('element') if isinstance(spec[k], dict) else spec[k]
+    if spec.get('centre_row'):                 # polyhedron_angle: symmetry-distinct sites of one element are different questions
+        sig['centre_row'] = spec['centre_row']
     if spec.get('pairs'):
         sig['pairs'] = sorted(sorted(p) for p in spec['pairs'])
     return json.dumps(sig, sort_keys=True)

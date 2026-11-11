@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import enumerators  # noqa: E402
+NO_PUBLISH = False            # --no-publish: keep a development probe out of docs/data/enumeration-capacity.json
 import review_system as rs  # noqa: E402
 import family_engine  # noqa: E402
 import verify_all  # noqa: E402
@@ -182,7 +183,7 @@ def summarize(out, proposals, picked, report, check, per_structure, seed, date):
                    families=family_accounting(proposals, rows), rank_fallbacks=rank_fallbacks(keys),
                    note='Capacity probe only: nothing is admitted to the catalog. Estimates scale the acceptance rate of the sample to all '
                         'proposals of the same family and structure.')
-    for path in (out / 'capacity.json', ROOT / 'docs/data/enumeration-capacity.json'):
+    for path in (out / 'capacity.json',) + (() if NO_PUBLISH else (ROOT / 'docs/data/enumeration-capacity.json',)):
         path.write_text(json.dumps(summary, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     return summary, check
 
@@ -195,7 +196,11 @@ if __name__ == '__main__':
     p.add_argument('--seed', default='geobench-enum-v1')
     p.add_argument('--families')
     p.add_argument('--date')
+    p.add_argument('--no-publish', action='store_true',
+                   help='write the summary only into --out, not docs/data/enumeration-capacity.json (probing a family in '
+                        'development while another session owns the published capacity file)')
     a = p.parse_args()
+    NO_PUBLISH = a.no_publish
     if a.summarize:
         summary, check = summarize_existing(a.out, a.date)
     else:
