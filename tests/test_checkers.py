@@ -14,6 +14,13 @@ PACKETS = {p['id']: p for p in verify_all.rehydrate(copy.deepcopy(WORKBENCH['stu
 KEYS = {k['id']: k for k in WORKBENCH['teacher_answers']}
 
 
+# The paper-parameter-model families (superlattice, opal, moire, quantum dot, vortex, cholesteric) were taken out of the
+# bank on 2026-11-11 (RUNBOOK principle 9; templates/pruned-instances.json retire-2026-11-11-paper-parameter-models), so
+# their packets are no longer in the published workbench. Their checkers stay in the repository; the tests that read
+# those packets are skipped, not deleted, so they come back if a family is ever restored.
+RETIRED = '题包已随论文参数模型族于 2026-11-11 下线，不再发布（RUNBOOK 原则 9）'
+
+
 def pair(id):
     return copy.deepcopy(PACKETS[id]), copy.deepcopy(KEYS[id])
 
@@ -265,6 +272,7 @@ class SuperlatticeTests(unittest.TestCase):
         self.assertAlmostEqual(lat['g'][0], 2 * math.pi * math.sqrt(3) / a, places=9)     # (111)
         self.assertAlmostEqual(lat['g'][1], 4 * math.pi / a, places=9)                    # (200); (100) is absent
 
+    @unittest.skip(RETIRED)
     def test_parameters_and_files_are_enforced(self):
         p, k = pair('FA-SL-QSTAR-X')
         p['question'] = p['question'].replace('first (lowest-q)', 'second distinct')
@@ -283,6 +291,7 @@ class SuperlatticeTests(unittest.TestCase):
 
 
 class OpalTests(unittest.TestCase):
+    @unittest.skip(RETIRED)
     def test_hand_computed_bragg_snell(self):
         # Silica opal of the Sensors 2023 parameter table: D = 266 nm, n_eff = 1.35, 30 degrees -> ~545 nm (paper: ~547 nm).
         d111 = 266 * math.sqrt(2) / math.sqrt(3)
@@ -291,6 +300,7 @@ class OpalTests(unittest.TestCase):
         self.assertEqual(checkers.check(p, k)['status'], 'pass')
         self.assertEqual(k['numeric_answer']['value'], '544.7')
 
+    @unittest.skip(RETIRED)
     def test_optical_conditions_are_enforced(self):
         p, k = pair('FA-OP-PEAK-S3')
         p['question'] = p['question'].replace('medium of refractive index 1.00', 'medium of refractive index 1.33')
@@ -322,6 +332,7 @@ class MoireTests(unittest.TestCase):
         self.assertAlmostEqual(period, lam, places=9)
         self.assertAlmostEqual(area, math.sqrt(3) / 2 * lam ** 2, places=6)
 
+    @unittest.skip(RETIRED)
     def test_conditions_are_enforced(self):
         p, k = pair('FA-MO-TWIST-D1')
         p['question'] = p['question'].replace('lattice constant is 0.246 nm', 'lattice constant is 0.142 nm')
@@ -362,6 +373,7 @@ class EvidenceFamilyTests(unittest.TestCase):
         p['options'][0]['value'] = p['options'][0]['value'].replace('(WP6-', '(WP6-X')
         self.assertTrue(fails(p, k))
 
+    @unittest.skip(RETIRED)
     def test_quantum_dot_curve_is_read_from_question(self):
         p, k = pair('FA-QD-PEAK-C')
         self.assertEqual(checkers.check(p, k)['status'], 'pass')
@@ -405,6 +417,7 @@ class DesignGapTests(unittest.TestCase):
 
 
 class ModelConditionTests(unittest.TestCase):
+    @unittest.skip(RETIRED)
     def test_paper_parameter_questions_must_state_the_model_conditions(self):
         for iid in ('FA-SL-QSTAR-X', 'FA-SL-DES-GOLD', 'FA-OP-PEAK-S3', 'FA-OP-DES-820', 'FA-MO-NFULL-M1', 'FA-MO-DES-FULL', 'FA-QD-EPS-E'):
             p, k = pair(iid)
@@ -416,6 +429,7 @@ class ModelConditionTests(unittest.TestCase):
 
 
 class MesoscaleTests(unittest.TestCase):
+    @unittest.skip(RETIRED)
     def test_vortex_lattice_flux_quantum(self):
         # Triangular lattice: B = 2 Phi0 / (sqrt(3) a^2); 855 nm (BSCCO, Schaefermeier et al.) gives about 3.27 mT (paper: ~3.26 mT).
         a = 855e-9
@@ -426,6 +440,7 @@ class MesoscaleTests(unittest.TestCase):
         p['question'] = p['question'].replace('B = 18.87 mT', 'B = 37.74 mT')
         self.assertTrue(fails(p, k))
 
+    @unittest.skip(RETIRED)
     def test_cholesteric_handedness_and_conditions(self):
         p, k = pair('FA-CH-HAND-S5011')
         self.assertEqual(checkers.check(p, k)['status'], 'pass')
