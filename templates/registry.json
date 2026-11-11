@@ -512,6 +512,62 @@
       "independent_checker": "checkers/polyhedra.py:polyhedron_angle"
     },
     {
+      "id": "polyhedron_type",
+      "name": "配位多面体类型",
+      "ability": "perception",
+      "status": "blocked",
+      "priority": 2,
+      "concept": "无限周期晶体中，指定中心的第一配位层多面体（与 polyhedron_angle 同一定义）最接近哪种理想多面体（每个 CN 三个参考形状），按 Pinsky & Avnir 的连续形状度量判。",
+      "domains": [
+        "materials",
+        "physics"
+      ],
+      "output": "choice",
+      "output_forms": [
+        "choice"
+      ],
+      "inputs": "常规晶胞全部原子分数坐标表（六参数表头）；中心原子的元素与分数坐标、配体元素。",
+      "physical_conditions": "周期边界；完全占位。",
+      "input_scale": "晶胞边长",
+      "reasoning_scale": "中心到多面体顶点的最大间距",
+      "scale_cells": [
+        "0.1-1"
+      ],
+      "scale_limits": "只读完全占位的 CIF；CN 4–6；不提氢；超过 600 个原子的晶胞不提。",
+      "source_basis": "COD",
+      "answer_method": "多面体同 polyhedron_angle；顶点（不含中心）平移到质心，与同 CN 的三个参考形状逐一算连续形状度量（全部顶点对应 × Kabsch 真转动 × 最优缩放），取最小；要求最小 ≤ 5.0、次小 ≥ 最小 + 3.0。规格见 templates/family-specs/polyhedron_type.md（未批）。",
+      "distractor_mechanisms": [
+        "default_shape_for_cn",
+        "shortest_bonds_only",
+        "no_periodic_images",
+        "missed_one_image_vertex",
+        "one_extra_vertex",
+        "second_best_shape",
+        "other_same_cn"
+      ],
+      "four_choice_validation": "四个不同的形状名，恰好一个是同 CN 形状度量最小者。",
+      "engine_families": [
+        "polyhedron_type"
+      ],
+      "legacy_families": [],
+      "legacy_qa": [],
+      "code": [
+        "task_families/shapes.py",
+        "checkers/shapes.py",
+        "enumerators.py"
+      ],
+      "tests": [
+        "tests/test_shapes.py"
+      ],
+      "builder_modules": "无（族引擎新族，2026-11-11 夜间）。",
+      "principle": "连续形状度量（Pinsky & Avnir 1998；Alvarez et al. 2005）。",
+      "validation": "独立检查器 checkers/shapes.py 由另一个模型（sonnet）只按规格写成：Horn 四元数法求最优转动，与生成器的 SVD 不同；扫描 41/41 一致。",
+      "limits": "九个参考形状；多面体按几何阈值；理想晶胞坐标。",
+      "gap": "停在探针：2026-11-11 夜间扫描只收 41 道（材料 17、物理 17 → 每结构 4 道封顶后 10、化学 7），每格不到 20，按用户的停止条件停下，未列入 CRYSTAL_ENUMERATORS。瓶颈是第一配位层 CN 4–6 的环境只有约 115 个（CN 1–3 有 623 个）。待定：按 SHAPE 程序的做法把中心原子算进形状度量，即可支持 CN 3（平面三角形 / 三角锥 / T 形，再加 191 个环境，其中物理 43）。",
+      "template_review": "规格未批、L1 未做（2026-11-11 夜间，用户在睡觉）。",
+      "independent_checker": "checkers/shapes.py:polyhedron_type"
+    },
+    {
       "id": "epitaxy_match",
       "name": "外延衬底匹配",
       "ability": "design",

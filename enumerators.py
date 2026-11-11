@@ -391,11 +391,22 @@ def epitaxy_match(root, c):
     for plane, candidates in epitaxy.candidate_sets(root, c, pool):
         _, spec = crystal_base(c, 'epitaxy_match', 'EPI-%d%d%d' % tuple(plane))
         yield dict(spec, plane=list(plane), candidates=candidates)
+def polyhedron_type(root, c):
+    """Same environments as polyhedron_angle (first coordination shell, symmetry-distinct centres); the family keeps
+    CN 4-6 and only unambiguous shapes (spec templates/family-specs/polyhedron_type.md)."""
+    if c.get('source_kind') == 'xyz_cell':
+        return
+    from task_families.polyhedra import environments
+    for centre, partner, row in environments(root, c['asset']):
+        _, spec = crystal_base(c, 'polyhedron_type', 'PTYPE-%s-%s-%d' % (centre, partner, row))
+        yield dict(spec, centre=centre, partner=partner, centre_row=row)
 
 
 CRYSTAL_ENUMERATORS = dict(coordination_shell=coordination_shell, first_diffraction_peak=first_diffraction_peak,
                            kinematic_extinction=kinematic_extinction, diffraction_design=diffraction_design,
                            polyhedron_angle=polyhedron_angle, epitaxy_match=epitaxy_match)
+# polyhedron_type (F5) is defined above but not listed: its probe (2026-11-11 night) gave under 20 questions per cell, the
+# user's stop condition, so it stays out of batch selection until the spec question (central atom, CN 3) is decided.
 
 
 # ------------------------------------------------------------------ small molecules (QM7-X, SAMPL9)
