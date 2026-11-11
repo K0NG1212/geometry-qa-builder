@@ -1,0 +1,38 @@
+{
+  "kind": "handoff_whitelist",
+  "version": "1.0.0",
+  "date": "2026-11-11",
+  "applies_to": "结构线的弱模型（Codex / Kimi）。由 tools/check_handoff.py 的第 ① 条读取；族线（Claude 写族）不受它约束。",
+  "source": "HANDOFF_2026-11-11.md 第 2 节的白名单，按 9edb9a4（871 → 988）与 fd658d5（1001 → 946）两次真实扩题提交实际写过的文件补全：第 2 节只列了入口文件，没列流水线第 8–10 步必然生成的 docs/data、docs/assets、reviews。",
+  "rules_note": "按顺序匹配，第一条命中的算数；没有命中的路径一律不许动。pattern 里 * 不跨目录，** 跨目录。tests/、task_families/、checkers/、enumerators.py、tools/、所有 .md（PROJECT_STATUS.md 除外）、docs/*.html|js|css 都不在名单里，弱模型不许碰。",
+  "modes": {
+    "free": "可以新增、可以改；不许删除",
+    "new_only": "只许新增文件；已有的一字不许改（历史记录和已发布的附件）",
+    "deny": "明确禁止，即使它看起来像别的规则的一部分",
+    "append_only_lists": "JSON 里列出的几个数组只许在末尾追加，已有条目一字不改",
+    "json_keys": "JSON 里只有列出的几个顶层键可以变，其余不许动",
+    "prepend_only": "只许在第一个二级标题之前插入新段，原有各段逐字保留"
+  },
+  "rules": [
+    {"pattern": "templates/structures.json", "mode": "append_only_lists", "lists": ["structures", "crystals", "molecules", "assemblies"],
+     "why": "结构登记表只追加，已有条目不改"},
+    {"pattern": "templates/subdomain-draft.json", "mode": "json_keys", "keys": ["assignment"],
+     "why": "子领域归属只经 tools/assign_a1_subdomains.py，树本身是用户和导师定的"},
+    {"pattern": "templates/batch-selection-rule.json", "mode": "deny",
+     "why": "选题规则是用户定的，只有 Claude 改"},
+    {"pattern": "templates/a1-download-plan.json", "mode": "free",
+     "why": "当前一轮的下载清单，plan_a1.py 每次覆盖"},
+    {"pattern": "templates/a1-download-plan-*.json", "mode": "new_only",
+     "why": "历史下载清单是记录"},
+    {"pattern": "templates/batch-selection-*.json", "mode": "new_only",
+     "why": "历史批次记录；新一批用 --batch 另起一个文件"},
+    {"pattern": "templates/family-manifest.json", "mode": "free", "why": "实例清单，只经 select_batch.py / prune_manifest.py 改"},
+    {"pattern": "templates/admission-map.json", "mode": "free", "why": "入库表，只经 extend_admission_map.py 改"},
+    {"pattern": "templates/pruned-instances.json", "mode": "free", "why": "剪枝记录，只经 prune_manifest.py / stabilize_manifest.py 改"},
+    {"pattern": "docs/assets/**/sources*.json", "mode": "free", "why": "来源记录，fetch_a1.py 等会追加"},
+    {"pattern": "docs/assets/**", "mode": "new_only", "why": "新结构附件和新实例附件；已发布的附件重跑后必须逐字节不变，所以不该出现在改动里"},
+    {"pattern": "docs/data/*", "mode": "free", "why": "生成物，只有题目侧写"},
+    {"pattern": "reviews/*", "mode": "free", "why": "审核台账，由 tools/review.py 生成"},
+    {"pattern": "PROJECT_STATUS.md", "mode": "prepend_only", "why": "在顶部新开一段，不许改前面任何一段"}
+  ]
+}
