@@ -1,678 +1,502 @@
 {
  "kind": "batch_plan",
- "rule_version": "0.1.0",
+ "rule_version": "0.2.0",
  "status": "provisional",
- "status_note": "暂定规则（2026-10-06 用户同意暂用），待导师确认；改动只改本文件并重跑 tools/batch_plan.py。",
+ "status_note": "2026-11-11 用户确认（每格 200、合计 2400、论文题约 20%），待导师确认；改动只改本文件并重跑 tools/batch_plan.py。",
  "enumeration_run": "enum-v35 + enum-v39 targeted",
  "summary": {
-  "target": 1230,
-  "max_selectable": 708,
-  "max_balanced": 697,
-  "cells_meeting_rule": 2,
-  "paper_parameter_share_of_selectable": 0.0,
-  "max_paper_parameter_share": 0.25
+  "target": 2400,
+  "held": 946,
+  "reachable_each_cell": 1168,
+  "reachable_joint": 1165,
+  "cells_full": 1,
+  "cells_reachable": 0,
+  "cells_short": 11,
+  "cells_below_floor": 9,
+  "gap_to_target": 1454,
+  "unreachable": 1232,
+  "paper_questions": 58,
+  "paper_share": 0.061,
+  "paper_share_target": 0.2,
+  "paper_questions_at_target": 480,
+  "pixels": {
+   "meaningful": 79,
+   "at_floor": 25,
+   "below_floor": 32,
+   "empty": 22
+  }
  },
  "cells": [
   {
-   "cell": "quantum 0.1-1",
-   "tier": "A",
-   "target": 100,
-   "max_selectable": 100,
-   "max_balanced": 100,
-   "families": 8,
-   "families_by_ability": {
-    "perception": 3,
-    "inference": 3,
-    "design": 2
-   },
-   "sources": 27,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 75,
-    "inference": 31,
-    "design": 29
-   },
+   "cell": "physics perception",
+   "domain": "physics",
+   "ability": "perception",
+   "target": 200,
+   "floor": 100,
+   "held": 9,
+   "held_families": 1,
+   "held_substantial_families": 0,
+   "reachable": 27,
+   "reachable_joint": 27,
+   "gap_to_target": 191,
+   "unreachable": 173,
+   "families_in_pool": 1,
+   "sources_in_pool": 10,
    "pool": {
-    "admitted": 135,
-    "enumerated": 381
+    "held": 9,
+    "enumerated": 22
    },
    "family_flow": {
-    "named_bond_distance": 25,
-    "named_bond_angle": 25,
-    "rotational_line": 25,
-    "isotopologue_design": 21,
-    "conformer_target_selection": 4
+    "coordination_shell": 27
    },
-   "meets_rule": true,
-   "gaps": []
+   "over_family_cap": {},
+   "status": "short",
+   "gaps": [
+    "现有 9 道，低于单格报告下限 100",
+    "现有结构与枚举器最多到 27 / 200，差 173",
+    "做满后有分量的族（≥ 20 道）1 个，需 ≥ 4"
+   ]
   },
   {
-   "cell": "chemistry 0.1-1",
-   "tier": "A",
-   "target": 100,
-   "max_selectable": 100,
-   "max_balanced": 100,
-   "families": 17,
-   "families_by_ability": {
-    "perception": 6,
-    "inference": 7,
-    "design": 4
-   },
-   "sources": 61,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 88,
-    "inference": 40,
-    "design": 41
-   },
+   "cell": "physics inference",
+   "domain": "physics",
+   "ability": "inference",
+   "target": 200,
+   "floor": 100,
+   "held": 87,
+   "held_families": 5,
+   "held_substantial_families": 1,
+   "reachable": 126,
+   "reachable_joint": 126,
+   "gap_to_target": 113,
+   "unreachable": 74,
+   "families_in_pool": 5,
+   "sources_in_pool": 58,
    "pool": {
-    "admitted": 174,
-    "enumerated": 1263
+    "held": 87,
+    "enumerated": 103
    },
    "family_flow": {
-    "rotational_line": 25,
-    "isotopologue_design": 25,
-    "named_bond_distance": 25,
+    "rotational_line": 58,
+    "first_diffraction_peak": 44,
+    "kinematic_extinction": 11,
+    "evidence_elimination": 7,
+    "evidence_quantity": 6
+   },
+   "over_family_cap": {
+    "rotational_line": 58
+   },
+   "status": "short",
+   "gaps": [
+    "现有 87 道，低于单格报告下限 100",
+    "现有结构与枚举器最多到 126 / 200，差 74",
+    "做满后有分量的族（≥ 20 道）2 个，需 ≥ 4"
+   ]
+  },
+  {
+   "cell": "physics design",
+   "domain": "physics",
+   "ability": "design",
+   "target": 200,
+   "floor": 100,
+   "held": 60,
+   "held_families": 1,
+   "held_substantial_families": 1,
+   "reachable": 76,
+   "reachable_joint": 73,
+   "gap_to_target": 140,
+   "unreachable": 124,
+   "families_in_pool": 2,
+   "sources_in_pool": 37,
+   "pool": {
+    "held": 60,
+    "enumerated": 583
+   },
+   "family_flow": {
+    "isotopologue_design": 60,
+    "diffraction_design": 16
+   },
+   "over_family_cap": {
+    "isotopologue_design": 60
+   },
+   "status": "short",
+   "gaps": [
+    "现有 60 道，低于单格报告下限 100",
+    "现有结构与枚举器最多到 76 / 200，差 124",
+    "做满后有分量的族（≥ 20 道）1 个，需 ≥ 4"
+   ]
+  },
+  {
+   "cell": "chemistry perception",
+   "domain": "chemistry",
+   "ability": "perception",
+   "target": 200,
+   "floor": 100,
+   "held": 200,
+   "held_families": 8,
+   "held_substantial_families": 3,
+   "reachable": 200,
+   "reachable_joint": 200,
+   "gap_to_target": 0,
+   "unreachable": 0,
+   "families_in_pool": 8,
+   "sources_in_pool": 62,
+   "pool": {
+    "held": 200,
+    "enumerated": 1242
+   },
+   "family_flow": {
+    "named_bond_angle": 60,
+    "extent_choice_v2": 54,
+    "named_bond_distance": 53,
     "stereo_relationship": 14,
-    "stereo_property_inference": 4,
-    "stereo_design_selection": 3,
+    "coordination_shell": 11,
+    "assembly_extent": 3,
     "hbond_geometry": 3,
-    "hbond_criteria": 1
+    "assembly_rg": 2
    },
-   "meets_rule": true,
-   "gaps": []
+   "over_family_cap": {
+    "extent_choice_v2": 54,
+    "named_bond_angle": 60,
+    "named_bond_distance": 53
+   },
+   "status": "full",
+   "gaps": [
+    "做满后有分量的族（≥ 20 道）3 个，需 ≥ 4"
+   ]
   },
   {
-   "cell": "chemistry 1-10",
-   "tier": "A",
-   "target": 100,
-   "max_selectable": 71,
-   "max_balanced": 71,
-   "families": 7,
-   "families_by_ability": {
-    "perception": 1,
-    "inference": 3,
-    "design": 3
-   },
-   "sources": 23,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 18,
-    "inference": 25,
-    "design": 34
-   },
+   "cell": "chemistry inference",
+   "domain": "chemistry",
+   "ability": "inference",
+   "target": 200,
+   "floor": 100,
+   "held": 42,
+   "held_families": 11,
+   "held_substantial_families": 0,
+   "reachable": 76,
+   "reachable_joint": 76,
+   "gap_to_target": 158,
+   "unreachable": 124,
+   "families_in_pool": 12,
+   "sources_in_pool": 25,
    "pool": {
-    "admitted": 54,
-    "enumerated": 163
+    "held": 42,
+    "enumerated": 72
    },
    "family_flow": {
-    "rotational_line": 21,
-    "isotopologue_design": 16,
-    "scattering_q_design": 16,
-    "extent_choice_v2": 12,
+    "first_diffraction_peak": 28,
+    "fret_efficiency": 12,
+    "kinematic_extinction": 8,
+    "force_path_derivative": 5,
+    "evidence_quantity": 4,
+    "stereo_property_inference": 4,
     "binding_evidence_choice": 3,
+    "evidence_elimination": 3,
+    "reaction_mechanism_choice": 3,
+    "debye_intensity": 2,
+    "guinier_intensity": 2,
+    "hbond_criteria": 2
+   },
+   "over_family_cap": {},
+   "status": "short",
+   "gaps": [
+    "现有 42 道，低于单格报告下限 100",
+    "现有结构与枚举器最多到 76 / 200，差 124",
+    "做满后有分量的族（≥ 20 道）1 个，需 ≥ 4"
+   ]
+  },
+  {
+   "cell": "chemistry design",
+   "domain": "chemistry",
+   "ability": "design",
+   "target": 200,
+   "floor": 100,
+   "held": 34,
+   "held_families": 6,
+   "held_substantial_families": 0,
+   "reachable": 43,
+   "reachable_joint": 43,
+   "gap_to_target": 166,
+   "unreachable": 157,
+   "families_in_pool": 8,
+   "sources_in_pool": 22,
+   "pool": {
+    "held": 34,
+    "enumerated": 11
+   },
+   "family_flow": {
+    "scattering_q_design": 12,
+    "design_choice": 11,
+    "fret_design": 6,
+    "conformer_target_selection": 4,
+    "diffraction_design": 3,
+    "stereo_design_selection": 3,
     "binding_design_choice": 2,
-    "first_diffraction_peak": 1
+    "reaction_geometry_target": 2
    },
-   "meets_rule": false,
+   "over_family_cap": {},
+   "status": "short",
    "gaps": [
-    "最多只能选 71 / 100 道",
-    "感知 族 1 个，需 ≥ 2",
-    "感知 最多 18 道，需 ≥ 23"
+    "现有 34 道，低于单格报告下限 100",
+    "现有结构与枚举器最多到 43 / 200，差 157",
+    "做满后有分量的族（≥ 20 道）0 个，需 ≥ 4"
    ]
   },
   {
-   "cell": "materials 0.1-1",
-   "tier": "A",
-   "target": 100,
-   "max_selectable": 100,
-   "max_balanced": 96,
-   "families": 7,
-   "families_by_ability": {
-    "perception": 1,
-    "inference": 4,
-    "design": 2
-   },
-   "sources": 65,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 25,
-    "inference": 52,
-    "design": 28
-   },
+   "cell": "materials perception",
+   "domain": "materials",
+   "ability": "perception",
+   "target": 200,
+   "floor": 100,
+   "held": 43,
+   "held_families": 2,
+   "held_substantial_families": 1,
+   "reachable": 53,
+   "reachable_joint": 53,
+   "gap_to_target": 157,
+   "unreachable": 147,
+   "families_in_pool": 2,
+   "sources_in_pool": 46,
    "pool": {
-    "admitted": 179,
-    "enumerated": 565
+    "held": 43,
+    "enumerated": 223
    },
    "family_flow": {
-    "kinematic_extinction": 25,
-    "coordination_shell": 25,
-    "first_diffraction_peak": 25,
-    "diffraction_design": 25
-   },
-   "meets_rule": false,
-   "gaps": [
-    "感知 族 1 个，需 ≥ 2"
-   ]
-  },
-  {
-   "cell": "materials 1-10",
-   "tier": "A",
-   "target": 100,
-   "max_selectable": 83,
-   "max_balanced": 76,
-   "families": 5,
-   "families_by_ability": {
-    "perception": 2,
-    "inference": 2,
-    "design": 1
-   },
-   "sources": 43,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 8,
-    "inference": 50,
-    "design": 25
-   },
-   "pool": {
-    "admitted": 63,
-    "enumerated": 94
-   },
-   "family_flow": {
-    "kinematic_extinction": 25,
-    "first_diffraction_peak": 25,
-    "diffraction_design": 25,
-    "coordination_shell": 5,
+    "coordination_shell": 50,
     "extent_choice_v2": 3
    },
-   "meets_rule": false,
+   "over_family_cap": {},
+   "status": "short",
    "gaps": [
-    "最多只能选 83 / 100 道",
-    "题型族 5 个，需 ≥ 6",
-    "感知 最多 8 道，需 ≥ 23",
-    "设计 族 1 个，需 ≥ 2"
+    "现有 43 道，低于单格报告下限 100",
+    "现有结构与枚举器最多到 53 / 200，差 147",
+    "做满后有分量的族（≥ 20 道）1 个，需 ≥ 4"
    ]
   },
   {
-   "cell": "biology 0.1-1",
-   "tier": "A",
-   "target": 100,
-   "max_selectable": 80,
-   "max_balanced": 80,
-   "families": 6,
-   "families_by_ability": {
-    "perception": 2,
-    "inference": 2,
-    "design": 2
-   },
-   "sources": 28,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 28,
-    "inference": 26,
-    "design": 26
-   },
+   "cell": "materials inference",
+   "domain": "materials",
+   "ability": "inference",
+   "target": 200,
+   "floor": 100,
+   "held": 92,
+   "held_families": 4,
+   "held_substantial_families": 2,
+   "reachable": 93,
+   "reachable_joint": 93,
+   "gap_to_target": 108,
+   "unreachable": 107,
+   "families_in_pool": 4,
+   "sources_in_pool": 48,
    "pool": {
-    "admitted": 184,
-    "enumerated": 8510
+    "held": 92,
+    "enumerated": 130
    },
    "family_flow": {
-    "backbone_torsion": 25,
-    "secondary_structure": 25,
-    "disulfide_design": 25,
-    "named_bond_distance": 3,
+    "first_diffraction_peak": 50,
+    "kinematic_extinction": 41,
     "evidence_elimination": 1,
+    "evidence_quantity": 1
+   },
+   "over_family_cap": {},
+   "status": "short",
+   "gaps": [
+    "现有 92 道，低于单格报告下限 100",
+    "现有结构与枚举器最多到 93 / 200，差 107",
+    "做满后有分量的族（≥ 20 道）2 个，需 ≥ 4"
+   ]
+  },
+  {
+   "cell": "materials design",
+   "domain": "materials",
+   "ability": "design",
+   "target": 200,
+   "floor": 100,
+   "held": 63,
+   "held_families": 2,
+   "held_substantial_families": 1,
+   "reachable": 63,
+   "reachable_joint": 63,
+   "gap_to_target": 137,
+   "unreachable": 137,
+   "families_in_pool": 2,
+   "sources_in_pool": 26,
+   "pool": {
+    "held": 63,
+    "enumerated": 147
+   },
+   "family_flow": {
+    "diffraction_design": 60,
+    "design_choice": 3
+   },
+   "over_family_cap": {
+    "diffraction_design": 60
+   },
+   "status": "short",
+   "gaps": [
+    "现有 63 道，低于单格报告下限 100",
+    "现有结构与枚举器最多到 63 / 200，差 137",
+    "做满后有分量的族（≥ 20 道）1 个，需 ≥ 4"
+   ]
+  },
+  {
+   "cell": "biology perception",
+   "domain": "biology",
+   "ability": "perception",
+   "target": 200,
+   "floor": 100,
+   "held": 96,
+   "held_families": 5,
+   "held_substantial_families": 1,
+   "reachable": 99,
+   "reachable_joint": 99,
+   "gap_to_target": 104,
+   "unreachable": 101,
+   "families_in_pool": 5,
+   "sources_in_pool": 36,
+   "pool": {
+    "held": 96,
+    "enumerated": 6094
+   },
+   "family_flow": {
+    "backbone_torsion": 60,
+    "assembly_extent": 19,
+    "assembly_rg": 14,
+    "extent_choice_v2": 3,
+    "named_bond_distance": 3
+   },
+   "over_family_cap": {
+    "backbone_torsion": 60
+   },
+   "status": "short",
+   "gaps": [
+    "现有 96 道，低于单格报告下限 100",
+    "现有结构与枚举器最多到 99 / 200，差 101",
+    "做满后有分量的族（≥ 20 道）1 个，需 ≥ 4"
+   ]
+  },
+  {
+   "cell": "biology inference",
+   "domain": "biology",
+   "ability": "inference",
+   "target": 200,
+   "floor": 100,
+   "held": 104,
+   "held_families": 7,
+   "held_substantial_families": 1,
+   "reachable": 153,
+   "reachable_joint": 153,
+   "gap_to_target": 96,
+   "unreachable": 47,
+   "families_in_pool": 7,
+   "sources_in_pool": 47,
+   "pool": {
+    "held": 104,
+    "enumerated": 273202
+   },
+   "family_flow": {
+    "secondary_structure": 59,
+    "fret_efficiency": 50,
+    "guinier_intensity": 17,
+    "capsid_architecture": 16,
+    "debye_intensity": 6,
+    "evidence_elimination": 4,
+    "evidence_quantity": 1
+   },
+   "over_family_cap": {
+    "secondary_structure": 59
+   },
+   "status": "short",
+   "gaps": [
+    "现有结构与枚举器最多到 153 / 200，差 47",
+    "做满后有分量的族（≥ 20 道）2 个，需 ≥ 4"
+   ]
+  },
+  {
+   "cell": "biology design",
+   "domain": "biology",
+   "ability": "design",
+   "target": 200,
+   "floor": 100,
+   "held": 116,
+   "held_families": 4,
+   "held_substantial_families": 2,
+   "reachable": 159,
+   "reachable_joint": 159,
+   "gap_to_target": 84,
+   "unreachable": 41,
+   "families_in_pool": 4,
+   "sources_in_pool": 39,
+   "pool": {
+    "held": 116,
+    "enumerated": 54262
+   },
+   "family_flow": {
+    "disulfide_design": 60,
+    "fret_design": 50,
+    "scattering_q_design": 48,
     "design_choice": 1
    },
-   "meets_rule": false,
+   "over_family_cap": {
+    "disulfide_design": 60
+   },
+   "status": "short",
    "gaps": [
-    "最多只能选 80 / 100 道"
-   ]
-  },
-  {
-   "cell": "biology 1-10",
-   "tier": "A",
-   "target": 100,
-   "max_selectable": 62,
-   "max_balanced": 62,
-   "families": 6,
-   "families_by_ability": {
-    "perception": 1,
-    "inference": 4,
-    "design": 1
-   },
-   "sources": 38,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 3,
-    "inference": 34,
-    "design": 25
-   },
-   "pool": {
-    "admitted": 27,
-    "enumerated": 325007
-   },
-   "family_flow": {
-    "fret_efficiency": 25,
-    "fret_design": 25,
-    "guinier_intensity": 5,
-    "extent_choice_v2": 3,
-    "evidence_elimination": 3,
-    "evidence_quantity": 1
-   },
-   "meets_rule": false,
-   "gaps": [
-    "最多只能选 62 / 100 道",
-    "感知 族 1 个，需 ≥ 2",
-    "感知 最多 3 道，需 ≥ 23",
-    "设计 族 1 个，需 ≥ 2"
-   ]
-  },
-  {
-   "cell": "biology 10-100",
-   "tier": "A",
-   "target": 100,
-   "max_selectable": 68,
-   "max_balanced": 68,
-   "families": 6,
-   "families_by_ability": {
-    "perception": 2,
-    "inference": 3,
-    "design": 1
-   },
-   "sources": 9,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 18,
-    "inference": 29,
-    "design": 25
-   },
-   "pool": {
-    "admitted": 67,
-    "enumerated": 7
-   },
-   "family_flow": {
-    "scattering_q_design": 23,
-    "guinier_intensity": 12,
-    "capsid_architecture": 12,
-    "assembly_extent": 9,
-    "assembly_rg": 9,
-    "debye_intensity": 3
-   },
-   "meets_rule": false,
-   "gaps": [
-    "最多只能选 68 / 100 道",
-    "感知 最多 18 道，需 ≥ 23",
-    "设计 族 1 个，需 ≥ 2",
-    "来源 9 个，需 ≥ 15"
-   ]
-  },
-  {
-   "cell": "quantum 1-10",
-   "tier": "B",
-   "target": 60,
-   "max_selectable": 5,
-   "max_balanced": 5,
-   "families": 1,
-   "families_by_ability": {
-    "perception": 1,
-    "inference": 0,
-    "design": 0
-   },
-   "sources": 5,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 5,
-    "inference": 0,
-    "design": 0
-   },
-   "pool": {
-    "admitted": 5,
-    "enumerated": 0
-   },
-   "family_flow": {
-    "extent_choice_v2": 5
-   },
-   "meets_rule": false,
-   "gaps": [
-    "最多只能选 5 / 60 道",
-    "题型族 1 个，需 ≥ 4",
-    "感知 最多 5 道，需 ≥ 13",
-    "推断 族 0 个，需 ≥ 1",
-    "推断 最多 0 道，需 ≥ 13",
-    "设计 族 0 个，需 ≥ 1",
-    "设计 最多 0 道，需 ≥ 13",
-    "来源 5 个，需 ≥ 8"
-   ]
-  },
-  {
-   "cell": "chemistry 10-100",
-   "tier": "B",
-   "target": 60,
-   "max_selectable": 8,
-   "max_balanced": 8,
-   "families": 5,
-   "families_by_ability": {
-    "perception": 2,
-    "inference": 2,
-    "design": 1
-   },
-   "sources": 1,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 6,
-    "inference": 6,
-    "design": 4
-   },
-   "pool": {
-    "admitted": 16,
-    "enumerated": 5
-   },
-   "family_flow": {
-    "assembly_extent": 3,
-    "assembly_rg": 3,
-    "guinier_intensity": 2
-   },
-   "meets_rule": false,
-   "gaps": [
-    "最多只能选 8 / 60 道",
-    "感知 最多 6 道，需 ≥ 13",
-    "推断 最多 6 道，需 ≥ 13",
-    "设计 最多 4 道，需 ≥ 13",
-    "来源 1 个，需 ≥ 8"
-   ]
-  },
-  {
-   "cell": "biology 100-1000",
-   "tier": "B",
-   "target": 60,
-   "max_selectable": 16,
-   "max_balanced": 16,
-   "families": 5,
-   "families_by_ability": {
-    "perception": 2,
-    "inference": 2,
-    "design": 1
-   },
-   "sources": 2,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 16,
-    "inference": 5,
-    "design": 8
-   },
-   "pool": {
-    "admitted": 27,
-    "enumerated": 85
-   },
-   "family_flow": {
-    "assembly_extent": 8,
-    "assembly_rg": 8
-   },
-   "meets_rule": false,
-   "gaps": [
-    "最多只能选 16 / 60 道",
-    "推断 最多 5 道，需 ≥ 13",
-    "设计 最多 8 道，需 ≥ 13",
-    "来源 2 个，需 ≥ 8"
-   ]
-  },
-  {
-   "cell": "quantum 10-100",
-   "tier": "C",
-   "target": 50,
-   "max_selectable": 7,
-   "max_balanced": 7,
-   "families": 2,
-   "families_by_ability": {
-    "perception": 0,
-    "inference": 2,
-    "design": 0
-   },
-   "sources": 7,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 0,
-    "inference": 7,
-    "design": 0
-   },
-   "pool": {
-    "admitted": 7,
-    "enumerated": 0
-   },
-   "family_flow": {
-    "evidence_elimination": 5,
-    "evidence_quantity": 2
-   },
-   "meets_rule": false,
-   "gaps": [
-    "最多只能选 7 / 50 道",
-    "题型族 2 个，需 ≥ 6",
-    "感知 族 0 个，需 ≥ 2",
-    "感知 最多 0 道，需 ≥ 11",
-    "推断 最多 7 道，需 ≥ 11",
-    "设计 族 0 个，需 ≥ 2",
-    "设计 最多 0 道，需 ≥ 11",
-    "论文参数体系 0 个，需 ≥ 2"
-   ]
-  },
-  {
-   "cell": "quantum 100-1000",
-   "tier": "C",
-   "target": 50,
-   "max_selectable": 4,
-   "max_balanced": 4,
-   "families": 2,
-   "families_by_ability": {
-    "perception": 0,
-    "inference": 2,
-    "design": 0
-   },
-   "sources": 4,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 0,
-    "inference": 4,
-    "design": 0
-   },
-   "pool": {
-    "admitted": 4,
-    "enumerated": 0
-   },
-   "family_flow": {
-    "evidence_quantity": 2,
-    "evidence_elimination": 2
-   },
-   "meets_rule": false,
-   "gaps": [
-    "最多只能选 4 / 50 道",
-    "题型族 2 个，需 ≥ 6",
-    "感知 族 0 个，需 ≥ 2",
-    "感知 最多 0 道，需 ≥ 11",
-    "推断 最多 4 道，需 ≥ 11",
-    "设计 族 0 个，需 ≥ 2",
-    "设计 最多 0 道，需 ≥ 11",
-    "来源 4 个，需 ≥ 5",
-    "论文参数体系 0 个，需 ≥ 2"
-   ]
-  },
-  {
-   "cell": "chemistry 100-1000",
-   "tier": "C",
-   "target": 50,
-   "max_selectable": 3,
-   "max_balanced": 3,
-   "families": 2,
-   "families_by_ability": {
-    "perception": 0,
-    "inference": 2,
-    "design": 0
-   },
-   "sources": 3,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 0,
-    "inference": 3,
-    "design": 0
-   },
-   "pool": {
-    "admitted": 3,
-    "enumerated": 0
-   },
-   "family_flow": {
-    "evidence_quantity": 2,
-    "evidence_elimination": 1
-   },
-   "meets_rule": false,
-   "gaps": [
-    "最多只能选 3 / 50 道",
-    "题型族 2 个，需 ≥ 6",
-    "感知 族 0 个，需 ≥ 2",
-    "感知 最多 0 道，需 ≥ 11",
-    "推断 最多 3 道，需 ≥ 11",
-    "设计 族 0 个，需 ≥ 2",
-    "设计 最多 0 道，需 ≥ 11",
-    "来源 3 个，需 ≥ 5",
-    "论文参数体系 0 个，需 ≥ 2"
-   ]
-  },
-  {
-   "cell": "materials 10-100",
-   "tier": "C",
-   "target": 50,
-   "max_selectable": 0,
-   "max_balanced": 0,
-   "families": 0,
-   "families_by_ability": {
-    "perception": 0,
-    "inference": 0,
-    "design": 0
-   },
-   "sources": 0,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 0,
-    "inference": 0,
-    "design": 0
-   },
-   "pool": {
-    "admitted": 0,
-    "enumerated": 0
-   },
-   "family_flow": {},
-   "meets_rule": false,
-   "gaps": [
-    "最多只能选 0 / 50 道",
-    "题型族 0 个，需 ≥ 6",
-    "感知 族 0 个，需 ≥ 2",
-    "感知 最多 0 道，需 ≥ 11",
-    "推断 族 0 个，需 ≥ 2",
-    "推断 最多 0 道，需 ≥ 11",
-    "设计 族 0 个，需 ≥ 2",
-    "设计 最多 0 道，需 ≥ 11",
-    "来源 0 个，需 ≥ 5",
-    "论文参数体系 0 个，需 ≥ 2"
-   ]
-  },
-  {
-   "cell": "materials 100-1000",
-   "tier": "C",
-   "target": 50,
-   "max_selectable": 1,
-   "max_balanced": 1,
-   "families": 1,
-   "families_by_ability": {
-    "perception": 0,
-    "inference": 1,
-    "design": 0
-   },
-   "sources": 1,
-   "paper_systems": [],
-   "ability_max": {
-    "perception": 0,
-    "inference": 1,
-    "design": 0
-   },
-   "pool": {
-    "admitted": 1,
-    "enumerated": 0
-   },
-   "family_flow": {
-    "evidence_quantity": 1
-   },
-   "meets_rule": false,
-   "gaps": [
-    "最多只能选 1 / 50 道",
-    "题型族 1 个，需 ≥ 6",
-    "感知 族 0 个，需 ≥ 2",
-    "感知 最多 0 道，需 ≥ 11",
-    "推断 族 1 个，需 ≥ 2",
-    "推断 最多 1 道，需 ≥ 11",
-    "设计 族 0 个，需 ≥ 2",
-    "设计 最多 0 道，需 ≥ 11",
-    "来源 1 个，需 ≥ 5",
-    "论文参数体系 0 个，需 ≥ 2"
+    "现有结构与枚举器最多到 159 / 200，差 41",
+    "做满后有分量的族（≥ 20 道）3 个，需 ≥ 4"
    ]
   }
  ],
  "rule": {
-  "tiers": {
-   "A": {
-    "label": "实测结构充足",
-    "target": 100,
-    "min_families": 6,
-    "min_families_per_ability": 2,
-    "min_sources": 15,
-    "max_per_family": 25,
-    "max_per_source": 8,
-    "max_per_family_source": 4
-   },
-   "B": {
-    "label": "实测结构有限",
-    "target": 60,
-    "min_families": 4,
-    "min_families_per_ability": 1,
-    "min_sources": 8,
-    "max_per_family": 20,
-    "max_per_source": 8,
-    "max_per_family_source": 4
-   },
-   "C": {
-    "label": "依赖论文参数",
-    "target": 50,
-    "min_families": 6,
-    "min_families_per_ability": 2,
-    "min_sources": 5,
-    "min_systems": 2,
-    "max_per_family": 15,
-    "max_per_source": 10,
-    "max_per_family_source": 4
-   }
+  "target_total": 2400,
+  "cell_axes": {
+   "domains": [
+    "physics",
+    "chemistry",
+    "materials",
+    "biology"
+   ],
+   "abilities": [
+    "perception",
+    "inference",
+    "design"
+   ]
   },
-  "ability_share": {
-   "target": 0.3333,
-   "tolerance": 0.1
+  "cell": {
+   "target": 200,
+   "floor": 100,
+   "max_family_share": 0.25,
+   "substantial_family_share": 0.1,
+   "min_substantial_families": 4
   },
   "global": {
-   "max_paper_parameter_share": 0.25,
-   "max_experimental_evidence_share": 0.05,
-   "max_per_source": 8,
-   "max_per_family": 60,
+   "max_per_source": 15,
+   "max_per_family_source": 4,
+   "paper_share_target": 0.2,
+   "pixel_floor": 10,
    "answer_positions": "A/B/C/D 各约 25%，正式选题时按位置等量挑选",
    "near_duplicates": "同一来源 × 同一族内，问的对象必须不同、答案数值要拉开"
   },
+  "admission": [
+   "答案所依据的坐标或参数必须来自实测数据库、公开数据集或论文原文，不收由本项目生成坐标的题（RUNBOOK 原则 9）。",
+   "不收「题干给出公式、代入即得」的纯计算题（第 4 次组会）。",
+   "新题型族先出 3 道样题、过人工 L1，再批量出题。"
+  ],
   "rationale": [
-   "按格子的数据来源分三档：实测结构充足的格子每格 100 道；结构有限的 60 道；依赖论文参数的 50 道。总量约 1,230 道，用多样性换数量。",
-   "多样性上限同时生效、最后相加，不是相乘：每个“来源 × 题型族”组合、每个题型族、每个来源各有上限。",
-   "每格 100 道时正确率 95% 置信区间约 ±10%；每类能力约 33 道，约 ±17%，只作趋势参考。"
+   "报告格子是 4 个领域 × 3 类能力 = 12 格，每格目标 200 道、合计 2400；单格正确率的 95% 置信区间约 ±7 个百分点，够比较模型。",
+   "领域按子领域树（templates/subdomain-draft.json）的四个一级领域划分，能力按题型族登记的能力（感知 / 推断 / 设计）。",
+   "每格低于 100 道的不报单格结论，只并入领域或能力的合计。",
+   "子领域 × 尺度的像素只用来报告覆盖：有意义的像素每个至少约 10 道，出不了的标 N/A 并写原因，不为了填满而造题。尺度不追求均衡。",
+   "多样性上限同时生效：同一来源 × 同一族、同一来源、同一格内的同一族各有上限。一格里一个族最多占 25%，所以每格至少要 4 个族才能做满。",
+   "论文题（证据卡由论文原文支撑的题）全库约 20%，单独报告，不按格子摊派。",
+   "规则只约束新增：上限收紧前已经超额的族与来源保留现有题、不再增加，不为了达标删题。"
   ],
   "pending_advisor": [
-   "总量约 1,230 道还是坚持 1,600 道",
-   "A / B / C 三档 100 / 60 / 50 是否合适",
-   "论文参数题占比上限 25%",
-   "同一来源最多 8 道、同一题型族最多 25 道的严格程度",
-   "测量条件设计（12 道）与证据型题（8 道）是否计入"
+   "每格 200、合计 2400 道是否足够（导师此前提过 3000 道左右）",
+   "论文题约 20%（导师此前提过 20–25%）",
+   "一格内单族不超过 25%、同一来源不超过 15 道的严格程度"
   ]
  },
- "note": "Pools combine admitted family questions and enumeration estimates; the maximum is computed under the per-cell caps only (the global per-source and per-family caps are applied at actual selection)."
+ "note": "Pools combine active questions and enumeration estimates (which overlap); caps only bind new questions. reachable is each cell on its own; reachable_joint shares structures across cells."
 }

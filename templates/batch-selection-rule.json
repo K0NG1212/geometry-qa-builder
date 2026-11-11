@@ -1,41 +1,47 @@
 {
   "kind": "batch_selection_rule",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "date": "2026-11-11",
   "status": "provisional",
-  "status_note": "暂定规则（2026-10-06 用户同意暂用），待导师确认；改动只改本文件并重跑 tools/batch_plan.py。",
+  "status_note": "2026-11-11 用户确认（每格 200、合计 2400、论文题约 20%），待导师确认；改动只改本文件并重跑 tools/batch_plan.py。",
+  "supersedes": "0.1.0（2026-10-06）：按 16 个「领域 × 尺度」格子分 A/B/C 三档、目标合计 1230。尺度不再均衡，能力改为直接作为格子维度。",
   "rationale": [
-    "按格子的数据来源分三档：实测结构充足的格子每格 100 道；结构有限的 60 道；依赖论文参数的 50 道。总量约 1,230 道，用多样性换数量。",
-    "多样性上限同时生效、最后相加，不是相乘：每个“来源 × 题型族”组合、每个题型族、每个来源各有上限。",
-    "每格 100 道时正确率 95% 置信区间约 ±10%；每类能力约 33 道，约 ±17%，只作趋势参考。"
+    "报告格子是 4 个领域 × 3 类能力 = 12 格，每格目标 200 道、合计 2400；单格正确率的 95% 置信区间约 ±7 个百分点，够比较模型。",
+    "领域按子领域树（templates/subdomain-draft.json）的四个一级领域划分，能力按题型族登记的能力（感知 / 推断 / 设计）。",
+    "每格低于 100 道的不报单格结论，只并入领域或能力的合计。",
+    "子领域 × 尺度的像素只用来报告覆盖：有意义的像素每个至少约 10 道，出不了的标 N/A 并写原因，不为了填满而造题。尺度不追求均衡。",
+    "多样性上限同时生效：同一来源 × 同一族、同一来源、同一格内的同一族各有上限。一格里一个族最多占 25%，所以每格至少要 4 个族才能做满。",
+    "论文题（证据卡由论文原文支撑的题）全库约 20%，单独报告，不按格子摊派。",
+    "规则只约束新增：上限收紧前已经超额的族与来源保留现有题、不再增加，不为了达标删题。"
   ],
-  "tiers": {
-    "A": {"label": "实测结构充足", "target": 100, "min_families": 6, "min_families_per_ability": 2, "min_sources": 15,
-          "max_per_family": 25, "max_per_source": 8, "max_per_family_source": 4},
-    "B": {"label": "实测结构有限", "target": 60, "min_families": 4, "min_families_per_ability": 1, "min_sources": 8,
-          "max_per_family": 20, "max_per_source": 8, "max_per_family_source": 4},
-    "C": {"label": "依赖论文参数", "target": 50, "min_families": 6, "min_families_per_ability": 2, "min_sources": 5,
-          "min_systems": 2, "max_per_family": 15, "max_per_source": 10, "max_per_family_source": 4}
+  "target_total": 2400,
+  "cell_axes": {
+    "domains": ["physics", "chemistry", "materials", "biology"],
+    "abilities": ["perception", "inference", "design"]
   },
-  "cells": {
-    "quantum 0.1-1": "A", "chemistry 0.1-1": "A", "chemistry 1-10": "A", "materials 0.1-1": "A", "materials 1-10": "A",
-    "biology 0.1-1": "A", "biology 1-10": "A", "biology 10-100": "A",
-    "quantum 1-10": "B", "chemistry 10-100": "B", "biology 100-1000": "B",
-    "quantum 10-100": "C", "quantum 100-1000": "C", "chemistry 100-1000": "C", "materials 10-100": "C", "materials 100-1000": "C"
+  "cell": {
+    "target": 200,
+    "floor": 100,
+    "max_family_share": 0.25,
+    "substantial_family_share": 0.10,
+    "min_substantial_families": 4
   },
-  "ability_share": {"target": 0.3333, "tolerance": 0.10},
   "global": {
-    "max_paper_parameter_share": 0.25,
-    "max_experimental_evidence_share": 0.05,
-    "max_per_source": 8,
-    "max_per_family": 60,
+    "max_per_source": 15,
+    "max_per_family_source": 4,
+    "paper_share_target": 0.20,
+    "pixel_floor": 10,
     "answer_positions": "A/B/C/D 各约 25%，正式选题时按位置等量挑选",
     "near_duplicates": "同一来源 × 同一族内，问的对象必须不同、答案数值要拉开"
   },
+  "admission": [
+    "答案所依据的坐标或参数必须来自实测数据库、公开数据集或论文原文，不收由本项目生成坐标的题（RUNBOOK 原则 9）。",
+    "不收「题干给出公式、代入即得」的纯计算题（第 4 次组会）。",
+    "新题型族先出 3 道样题、过人工 L1，再批量出题。"
+  ],
   "pending_advisor": [
-    "总量约 1,230 道还是坚持 1,600 道",
-    "A / B / C 三档 100 / 60 / 50 是否合适",
-    "论文参数题占比上限 25%",
-    "同一来源最多 8 道、同一题型族最多 25 道的严格程度",
-    "测量条件设计（12 道）与证据型题（8 道）是否计入"
+    "每格 200、合计 2400 道是否足够（导师此前提过 3000 道左右）",
+    "论文题约 20%（导师此前提过 20–25%）",
+    "一格内单族不超过 25%、同一来源不超过 15 道的严格程度"
   ]
 }

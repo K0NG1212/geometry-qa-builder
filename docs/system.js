@@ -50,41 +50,40 @@
  }
 
  function batchView(p){
-  const s=p.summary,t=p.rule.tiers,DN={quantum:'量子',chemistry:'化学',materials:'材料',biology:'生物'};
-  $('bp-note').textContent=`${p.status_note}三档目标、多样性下限与上限写在 templates/batch-selection-rule.json；差距由 tools/batch_plan.py 计算：已入库的题加上枚举器估计容量（${p.enumeration_run}），按“题型族 × 来源”配对，在全部上限下用最大流求最多可选的题数。上限同时生效、最后相加，不是相乘。`;
-  $('bp-stats').innerHTML=[[s.target,'目标题量（16 格合计）'],[s.max_selectable,'现有数据在上限下最多可选'],[s.max_balanced,'同时满足三类能力比例'],[s.cells_meeting_rule+' / 16','完全满足规则的格子']].map(([n,l])=>`<div><strong>${esc(n)}</strong><span>${esc(l)}</span></div>`).join('');
-  const cells=Object.fromEntries(p.cells.map(c=>[c.cell,c])),bins=['0.1-1','1-10','10-100','100-1000'];
-  let html='<span></span>'+bins.map(b=>`<span class="h">${esc(b.replace('-','–'))} nm</span>`).join('');
-  for(const d of ['quantum','chemistry','materials','biology']){
+  const s=p.summary,r=p.rule,rc=r.cell,g=r.global;
+  const DN={physics:'物理',chemistry:'化学',materials:'材料',biology:'生物'},AN={perception:'感知',inference:'推断',design:'设计'};
+  const ST={full:'已满',reachable:'可补满',short:'补不满'};
+  $('bp-note').textContent=`${p.status_note}规则写在 templates/batch-selection-rule.json（v${p.rule_version}）；差距由 tools/batch_plan.py 计算：现有题加上枚举器估计容量（${p.enumeration_run}），按“题型族 × 来源”配对，在全部上限下用最大流求每格最多能到多少。已有的题固定不动，上限只约束新增。`;
+  $('bp-stats').innerHTML=[[s.target,`目标题量（${r.cell_axes.domains.length*r.cell_axes.abilities.length} 格 × ${rc.target}）`],[s.held,'现有'],[s.reachable_joint,'现有结构与枚举器最多到'],[`${s.cells_full} / ${s.cells_full+s.cells_reachable+s.cells_short}`,'已满的格子']].map(([n,l])=>`<div><strong>${esc(n)}</strong><span>${esc(l)}</span></div>`).join('');
+  const cells=Object.fromEntries(p.cells.map(c=>[c.cell,c])),abs=r.cell_axes.abilities;
+  let html='<span></span>'+abs.map(a=>`<span class="h">${AN[a]}</span>`).join('');
+  for(const d of r.cell_axes.domains){
    html+=`<span class="h" style="align-self:center">${DN[d]}</span>`;
-   for(const b of bins){const c=cells[d+' '+b];
-    html+=`<button class="bp-cell" data-bp="${esc(c.cell)}" aria-pressed="false"><b>${c.max_selectable}</b> / ${c.target}<span class="bp-tier ${c.tier}">${c.tier}</span>
-     <div class="bp-bar"><i style="width:${Math.round(100*c.max_selectable/c.target)}%"></i></div><div class="bp-bar"><i class="bal" style="width:${Math.round(100*c.max_balanced/c.target)}%"></i></div>
-     <span style="color:var(--muted)">族 ${c.families} · 来源 ${c.sources} · 缺口 ${c.gaps.length}</span></button>`}
+   for(const a of abs){const c=cells[d+' '+a];
+    html+=`<button class="bp-cell" data-bp="${esc(c.cell)}" aria-pressed="false"><b>${c.held}</b> / ${c.target}<span class="bp-tier ${c.status}">${ST[c.status]}</span>
+     <div class="bp-bar"><i style="width:${Math.min(100,Math.round(100*c.held/c.target))}%"></i></div><div class="bp-bar"><i class="bal" style="width:${Math.min(100,Math.round(100*c.reachable/c.target))}%"></i></div>
+     <span style="color:var(--muted)">最多到 ${c.reachable} · 族 ${c.families_in_pool} · 来源 ${c.sources_in_pool}</span></button>`}
   }
   $('bp-grid').innerHTML=html;
   const show=name=>{const c=cells[name];document.querySelectorAll('[data-bp]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.bp===name)));
    const fam=Object.entries(c.family_flow).map(([f,n])=>`${esc(f)} ${n}`).join('、');
-   $('bp-detail').innerHTML=`<div class="limit" style="background:#fff;border-left-color:var(--green)"><h3>${esc(DN[c.cell.split(' ')[0]])} ${esc(c.cell.split(' ')[1].replace('-','–'))} nm <span class="tag">${esc(c.tier)} 档 · ${esc(t[c.tier].label)} · 目标 ${c.target}</span></h3>
-    <dl class="kv"><dt>最多可选</dt><dd>${c.max_selectable}（满足能力比例 ${c.max_balanced}）</dd>
-    <dt>题型族</dt><dd>${c.families} 个（感知 ${c.families_by_ability.perception}、推断 ${c.families_by_ability.inference}、设计 ${c.families_by_ability.design}）</dd>
-    <dt>各能力最多</dt><dd>感知 ${c.ability_max.perception}、推断 ${c.ability_max.inference}、设计 ${c.ability_max.design}</dd>
-    <dt>来源</dt><dd>${c.sources} 个${c.paper_systems.length?'；论文参数体系 '+c.paper_systems.length+' 个':''}</dd>
-    <dt>候选池</dt><dd>已入库 ${c.pool.admitted} 道 + 枚举估计 ${c.pool.enumerated} 道</dd>
-    <dt>最大选择中各族</dt><dd style="font-size:12.5px">${fam||'—'}</dd>
-    <dt>缺口</dt><dd>${c.gaps.length?'<ul style="margin:0;padding-left:18px">'+c.gaps.map(g=>`<li>${esc(g)}</li>`).join('')+'</ul>':'满足规则'}</dd></dl></div>`};
+   const over=Object.entries(c.over_family_cap).map(([f,n])=>`${esc(f)} ${n}`).join('、');
+   $('bp-detail').innerHTML=`<div class="limit" style="background:#fff;border-left-color:var(--green)"><h3>${DN[c.domain]} · ${AN[c.ability]} <span class="tag">${ST[c.status]} · 目标 ${c.target} · 下限 ${c.floor}</span></h3>
+    <dl class="kv"><dt>现有</dt><dd>${c.held} 道，${c.held_families} 个族（有分量的 ${c.held_substantial_families} 个）</dd>
+    <dt>最多能到</dt><dd>${c.reachable}（这一格单独算）；十二格一起算 ${c.reachable_joint}</dd>
+    <dt>候选池</dt><dd>${c.families_in_pool} 个族、${c.sources_in_pool} 个来源；枚举估计 ${c.pool.enumerated} 道</dd>
+    <dt>做满时各族</dt><dd style="font-size:12.5px">${fam||'—'}</dd>
+    ${over?`<dt>已超单族上限</dt><dd style="font-size:12.5px">${over}（保留，不再增加）</dd>`:''}
+    <dt>缺口</dt><dd>${c.gaps.length?'<ul style="margin:0;padding-left:18px">'+c.gaps.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'满足规则'}</dd></dl></div>`};
   document.querySelectorAll('[data-bp]').forEach(x=>x.addEventListener('click',()=>show(x.dataset.bp)));
-  show('biology 1-10');
-  const row=(label,f)=>`<tr><th>${esc(label)}</th>${['A','B','C'].map(k=>`<td>${esc(f(t[k]))}</td>`).join('')}</tr>`;
-  $('bp-tiers').innerHTML=`<thead><tr><th></th>${['A','B','C'].map(k=>`<th>${k} 档：${esc(t[k].label)}</th>`).join('')}</tr></thead><tbody>`+
-   row('每格目标',x=>x.target+' 道')+row('题型族',x=>`≥ ${x.min_families}，每类能力 ≥ ${x.min_families_per_ability}`+(x.min_systems?`；≥ ${x.min_systems} 个论文参数体系`:''))+
-   row('来源（结构或论文）',x=>'≥ '+x.min_sources)+row('一个题型族最多',x=>x.max_per_family+' 道')+row('一个来源最多',x=>x.max_per_source+' 道')+
-   row('同一来源 × 同一族最多',x=>x.max_per_family_source+' 道')+'</tbody>';
-  const g=p.rule.global;
-  $('bp-global').innerHTML=[`三类能力各约 1/3（±${Math.round(p.rule.ability_share.tolerance*100)}%）`,`论文参数模型题 ≤ ${Math.round(g.max_paper_parameter_share*100)}%（现可选题中占 ${(s.paper_parameter_share_of_selectable*100).toFixed(1)}%）`,
-   `实验证据型题 ≤ ${Math.round(g.max_experimental_evidence_share*100)}%`,`全库：一个来源 ≤ ${g.max_per_source} 道，一个题型族 ≤ ${g.max_per_family} 道`,'答案位置：'+g.answer_positions,'近重复：'+g.near_duplicates]
-   .map(x=>`<li>${esc(x)}</li>`).join('');
-  $('bp-pending').innerHTML=p.rule.pending_advisor.map(x=>`<li>${esc(x)}</li>`).join('');
+  show((p.cells.find(c=>c.status==='short')||p.cells[0]).cell);
+  const rows=[['报告格子',`${r.cell_axes.domains.map(d=>DN[d]).join(' / ')} × ${abs.map(a=>AN[a]).join(' / ')}`],['每格目标',`${rc.target} 道（低于 ${rc.floor} 道不报单格结论）`],
+   ['一格里一个族最多',`${Math.round(rc.max_family_share*100)}%（${Math.round(rc.target*rc.max_family_share)} 道）`],['有分量的族',`≥ ${Math.round(rc.substantial_family_share*100)}%（${Math.round(rc.target*rc.substantial_family_share)} 道），每格 ≥ ${rc.min_substantial_families} 个`],
+   ['一个来源最多',g.max_per_source+' 道'],['同一来源 × 同一族最多',g.max_per_family_source+' 道'],['论文题',`约 ${Math.round(g.paper_share_target*100)}%（${s.paper_questions_at_target} 道），现有 ${s.paper_questions} 道（${(s.paper_share*100).toFixed(1)}%）`],
+   ['子领域 × 尺度像素',`只报覆盖，每个约 ${g.pixel_floor} 道；有意义的 ${s.pixels.meaningful} 个中达到的 ${s.pixels.at_floor}、不足的 ${s.pixels.below_floor}、空的 ${s.pixels.empty}`]];
+  $('bp-tiers').innerHTML='<tbody>'+rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')+'</tbody>';
+  $('bp-global').innerHTML=[...r.admission.map(x=>'入库：'+x),'答案位置：'+g.answer_positions,'近重复：'+g.near_duplicates].map(x=>`<li>${esc(x)}</li>`).join('');
+  $('bp-pending').innerHTML=r.pending_advisor.map(x=>`<li>${esc(x)}</li>`).join('');
  }
  const batchLoaded=fetch('data/batch-plan.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(batchView).catch(e=>{$('bp-note').textContent='未能加载 data/batch-plan.json';console.error(e)});
  const systemLoaded=fetch('data/system.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{

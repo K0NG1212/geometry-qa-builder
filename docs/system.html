@@ -14,9 +14,9 @@
 .repro li{margin:10px 0;font-size:14px}.repro code{display:block;margin-top:4px}
 .scroll{overflow-x:auto}
 .bp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.bp-stats div{background:#f4f6ef;border:1px solid var(--line);border-radius:4px;padding:12px 14px}.bp-stats strong{display:block;font-size:26px;font-weight:500}.bp-stats span{font-size:12px;color:var(--muted)}
-.bp-grid{display:grid;grid-template-columns:90px repeat(4,1fr);gap:6px;margin:14px 0}.bp-grid .h{font-size:12px;color:var(--muted);align-self:end}.bp-cell{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:#fff;font-size:12px;cursor:pointer;text-align:left;color:var(--ink);font-family:inherit}.bp-cell[aria-pressed=true]{outline:2px solid var(--green)}.bp-cell b{font-size:16px;font-weight:600}.bp-tier{display:inline-block;font:11px monospace;padding:0 6px;border-radius:8px;background:#edf2e7;margin-left:4px}.bp-tier.B{background:#f3ead8}.bp-tier.C{background:#f1e2e2}.bp-bar{height:5px;background:#e8ece2;border-radius:3px;margin:5px 0 3px;overflow:hidden}.bp-bar i{display:block;height:100%;background:var(--green)}.bp-bar i.bal{background:#b39a64}
+.bp-grid{display:grid;grid-template-columns:90px repeat(3,1fr);gap:6px;margin:14px 0}.bp-grid .h{font-size:12px;color:var(--muted);align-self:end}.bp-cell{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:#fff;font-size:12px;cursor:pointer;text-align:left;color:var(--ink);font-family:inherit}.bp-cell[aria-pressed=true]{outline:2px solid var(--green)}.bp-cell b{font-size:16px;font-weight:600}.bp-tier{display:inline-block;font:11px monospace;padding:0 6px;border-radius:8px;background:#edf2e7;margin-left:4px}.bp-tier.reachable{background:#f3ead8}.bp-tier.short{background:#f1e2e2}.bp-bar{height:5px;background:#e8ece2;border-radius:3px;margin:5px 0 3px;overflow:hidden}.bp-bar i{display:block;height:100%;background:var(--green)}.bp-bar i.bal{background:#b39a64}
 .bp-rule{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.bp-rule th,.bp-rule td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}.bp-rule th{font-size:12px;color:var(--muted);font-weight:600}
-@media(max-width:900px){.bp-stats{grid-template-columns:1fr 1fr}.bp-grid{grid-template-columns:60px repeat(4,minmax(0,1fr));font-size:11px}.bp-cell{padding:6px}}
+@media(max-width:900px){.bp-stats{grid-template-columns:1fr 1fr}.bp-grid{grid-template-columns:44px repeat(3,minmax(0,1fr));font-size:11px}.bp-cell{padding:6px}}
 @media(max-width:900px){.principles{grid-template-columns:1fr 1fr}.stages{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr}}
 @media(max-width:560px){.principles,.stages{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
 .section-nav{display:flex;flex-wrap:wrap;gap:22px;padding:14px 0;margin-bottom:8px;border-bottom:1px solid var(--line);font-size:12px}.section-nav a{color:var(--muted)}.section-nav a:hover{color:var(--ink);text-decoration:underline}.rv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.rv-grid article{padding:18px;background:var(--paper);border:1px solid var(--line)}.rv-grid strong{display:block;font-size:28px}
@@ -47,7 +47,7 @@
 
 <section class="flow-overview" id="batch"><p class="eyebrow">BATCH PRODUCTION · PROVISIONAL RULE</p><h2>批量选题规则与差距（暂定）</h2><p id="bp-note">读取中…</p>
 <div class="bp-stats" id="bp-stats"></div>
-<h3 style="font-size:15px;margin:18px 0 0">每格：能选多少、还差什么</h3><p class="footnote">每格显示“在全部上限下最多能选 / 目标”；绿色条为最多可选，金色条为同时满足能力比例时的可选。点击格子查看缺口。</p>
+<h3 style="font-size:15px;margin:18px 0 0">每格（领域 × 能力）：现有多少、最多能到多少</h3><p class="footnote">每格显示“现有 / 目标”；绿色条为现有，金色条为现有结构与枚举器在全部上限下最多能到的数。点击格子查看缺口。</p>
 <div class="bp-grid" id="bp-grid"></div><div id="bp-detail"></div>
 <h3 style="font-size:15px;margin:22px 0 0">规则</h3><div class="scroll"><table class="bp-rule" id="bp-tiers"></table></div><ul id="bp-global" style="font-size:13.5px"></ul>
 <div class="flow-notice"><b>待导师确认</b><ul id="bp-pending" style="margin:6px 0 0;padding-left:18px"></ul></div></section>

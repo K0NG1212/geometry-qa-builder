@@ -17,6 +17,10 @@ What the three ceilings are:
                = about 223 papers of hand-made cards.
 
     python tools/export_scale_plan.py
+
+Since 2026-11-11 the selection rule is v0.2 (12 cells x 200 = 2400, tools/batch_plan.py). This table stays the
+argument the 11-04 meeting saw, so it keeps the v0.1 caps it was about (RULE_AT_MEETING) instead of reading fields
+that v0.2 dropped; only the bank, the enumeration and the "current rule" row follow the data.
 """
 import json
 import re
@@ -28,6 +32,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import enumerators  # noqa: E402
 TARGET = 3000
+# templates/batch-selection-rule.json v0.1.0 global caps, the ones the 11-04 meeting table argued about.
+RULE_AT_MEETING = dict(version='0.1.0', max_per_source=8, max_per_family=60, max_paper_parameter_share=0.25)
 MEETING = ROOT / 'MEETING_2026-11-04.md'
 BEGIN, END = '<!-- scale-plan:begin -->', '<!-- scale-plan:end -->'
 # Sources whose questions come from a database or a published dataset; the rest are paper-driven, and the
@@ -45,7 +51,6 @@ def build():
     workbench = read('docs/data/family-workbench.json')
     capacity = read('docs/data/enumeration-capacity.json')
     plan = read('docs/data/batch-plan.json')
-    selection_rule = read('templates/batch-selection-rule.json')
     progress = read('docs/data/prototype-progress.json')
     packets = {p['id']: p for p in workbench['student_packets']}
     questions = [q for q in catalog['questions']
@@ -58,7 +63,7 @@ def build():
     caps = []
     # The actual global source cap is eight. Keep fifteen as a clearly hypothetical
     # comparison with the former rule so the meeting table still shows its effect.
-    for cap in (selection_rule['global']['max_per_source'], 15):
+    for cap in (RULE_AT_MEETING['max_per_source'], 15):
         total = sum(min(cap, v) for v in per_structure.values())
         yield_each = total / len(per_structure)
         caps.append(dict(max_per_source=cap, questions=total, structures=len(per_structure),
@@ -79,9 +84,9 @@ def build():
     paper_questions = [q for q in questions if q['paper'] not in DATABASES]
     papers = {q['paper'] for q in paper_questions}
     per_paper = len(paper_questions) / len(papers)
-    paper_share = selection_rule['global']['max_paper_parameter_share']
+    paper_share = RULE_AT_MEETING['max_paper_parameter_share']
 
-    family_cap = selection_rule['global']['max_per_family']
+    family_cap = RULE_AT_MEETING['max_per_family']
     return dict(
         kind='scale_plan', date=date.today().isoformat(), target=TARGET,
         bank=dict(run=workbench['run'], questions=len(questions), families=len(families),
@@ -110,9 +115,10 @@ def build():
                     papers_at_rule_cap=round(TARGET * paper_share / per_paper)),
         selection_rule=dict(file='docs/data/batch-plan.json', version=plan['rule_version'],
                             status=plan['status'], target=plan['summary']['target'],
-                            max_selectable=plan['summary']['max_selectable'],
-                            note='选题规则现在的目标是 %d 道，不是 %d 道：R1 要按新目标重写'
-                                 % (plan['summary']['target'], TARGET)),
+                            max_selectable=plan['summary']['reachable_joint'],
+                            note='选题规则 v0.2（2026-11-11）定为 12 格 × 200 = %d 道，不再追 %d 道；'
+                                 '现有结构与枚举器在新上限下最多到 %d 道'
+                                 % (plan['summary']['target'], TARGET, plan['summary']['reachable_joint'])),
         levers=[
             dict(id='R1', what='改每族 60 道的全局上限',
                  why='不改，上限就是 %d 道，%d 道没有余量（等于每族 %s 道）'

@@ -45,7 +45,8 @@ class ArithmeticTests(unittest.TestCase):
 
     def test_the_family_ceiling_leaves_the_target_no_slack(self):
         cap = PLAN['family_cap']
-        self.assertEqual(cap['max_per_family'], BATCH['rule']['global']['max_per_family'])
+        # The meeting table argues about the v0.1 cap; rule v0.2 (2026-11-11) replaced it with 25% of a cell.
+        self.assertEqual(cap['max_per_family'], scale.RULE_AT_MEETING['max_per_family'])
         self.assertEqual(cap['ceiling'], cap['max_per_family'] * cap['families'])
         self.assertEqual(cap['implemented_enumerator_ceiling'],
                          cap['max_per_family'] * cap['implemented_enumerator_families'])
