@@ -568,6 +568,61 @@
       "independent_checker": "checkers/shapes.py:polyhedron_type"
     },
     {
+      "id": "cleavage_plane",
+      "name": "解理面（断键模型）",
+      "ability": "inference",
+      "status": "pilot",
+      "priority": 2,
+      "concept": "四组晶面 (h k l) 里，按断键模型（键为第一配位层元素且 ≤ 1.2 × 最短距离，切口不过原子，比每单位面积切断的键数）哪组最容易解理。",
+      "domains": [
+        "materials",
+        "physics"
+      ],
+      "output": "choice",
+      "output_forms": [
+        "choice"
+      ],
+      "inputs": "常规晶胞全部原子分数坐标表（六参数表头）；四个晶面族 (h k l)。",
+      "physical_conditions": "理想体相晶格；断键模型（不计键强、极性、表面重构）。",
+      "input_scale": "晶胞边长",
+      "reasoning_scale": "答案晶面的面间距 d",
+      "scale_cells": [
+        "0.1-1"
+      ],
+      "scale_limits": "只读完全占位的 CIF；晶胞 ≤ 80 个原子；只取无机晶体；|h|,|k|,|l| ≤ 2。",
+      "source_basis": "COD",
+      "answer_method": "键：一端的第一层元素且 ≤ 1.2 × 该端最短距离；层位 u = h·x + k·y + l·z，切口取相邻层位之间（含跨周期的那段），每根键从低端数一次跨过的切口数；代价 = 最少切断数 / (V/d_hkl)；答案为代价最低且领先其余选项 ≥ 15% 的面。规格见 templates/family-specs/cleavage_plane.md（未批）。",
+      "distractor_mechanisms": [
+        "largest_d_spacing",
+        "count_not_per_area",
+        "no_periodic_images",
+        "densest_atomic_layer",
+        "runner_up",
+        "higher_cost"
+      ],
+      "four_choice_validation": "四个互不相同的 ±(h k l)，恰好一个代价最低且领先 ≥ 15%；至少一个错误选项由登记误读选出。",
+      "engine_families": [
+        "cleavage_plane"
+      ],
+      "legacy_families": [],
+      "legacy_qa": [],
+      "code": [
+        "task_families/cleavage.py",
+        "checkers/cleavage.py",
+        "enumerators.py"
+      ],
+      "tests": [
+        "tests/test_cleavage.py"
+      ],
+      "builder_modules": "无（族引擎新族，2026-11-11 夜间）。",
+      "principle": "断键模型（Gilman 1960；Galanakis et al. 2002）。",
+      "validation": "独立检查器 checkers/cleavage.py 由另一个模型（sonnet）只按规格写成：度规张量、自己的近邻搜索、逐间隙显式计数；扫描 81/81 一致。核对教科书解理：岩盐 / MgO {100}、萤石 {111}、金刚石 / Si {111}、MoS₂ 基面。",
+      "limits": "极性晶体（闪锌矿 {110}、ZnO m 面）与 bcc 金属（{100}）的真实解理面与模型不同；题面写明「按断键模型预测」。",
+      "gap": "实际起作用的误读只有两种（面间距最大、单层最密）；规格与 L1 待批。",
+      "template_review": "规格未批、L1 未做（2026-11-11 夜间，用户在睡觉）。",
+      "independent_checker": "checkers/cleavage.py:cleavage_plane"
+    },
+    {
       "id": "epitaxy_match",
       "name": "外延衬底匹配",
       "ability": "design",

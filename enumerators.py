@@ -402,9 +402,27 @@ def polyhedron_type(root, c):
         yield dict(spec, centre=centre, partner=partner, centre_row=row)
 
 
+def cleavage_plane(root, c):
+    """Up to three option sets per crystal (task_families/cleavage.option_sets): the v-th cheapest cost level is the
+    answer, the distractors are dearer by at least 15%. Inorganic cells of at most 80 atoms only."""
+    from task_families import cleavage
+    from task_families.cell import read_cif
+    from task_families.polyhedra import load
+    if c.get('source_kind') == 'xyz_cell':
+        return
+    atoms = read_cif(ROOT / 'docs' / c['asset'])[1]
+    if len(atoms) > cleavage.MAX_ATOMS or cleavage.has_hydrogen(ROOT / 'docs' / c['asset'], atoms):
+        return
+    cell, rows, _, _ = load(dict(asset=c['asset'], name=c['name']), root)
+    for v, candidates in cleavage.option_sets(cell, rows):
+        _, spec = crystal_base(c, 'cleavage_plane', 'CLV-%d' % v)
+        yield dict(spec, candidates=candidates)
+
+
 CRYSTAL_ENUMERATORS = dict(coordination_shell=coordination_shell, first_diffraction_peak=first_diffraction_peak,
                            kinematic_extinction=kinematic_extinction, diffraction_design=diffraction_design,
-                           polyhedron_angle=polyhedron_angle, epitaxy_match=epitaxy_match)
+                           polyhedron_angle=polyhedron_angle, epitaxy_match=epitaxy_match,
+                           cleavage_plane=cleavage_plane)
 # polyhedron_type (F5) is defined above but not listed: its probe (2026-11-11 night) gave under 20 questions per cell, the
 # user's stop condition, so it stays out of batch selection until the spec question (central atom, CN 3) is decided.
 

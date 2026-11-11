@@ -272,6 +272,8 @@ from . import reaction_path as _reaction_path
 from . import thin_paper as _thin_paper
 from . import polyhedra as _polyhedra
 from . import epitaxy as _epitaxy, shapes as _shapes
+from . import shapes as _shapes
+from . import cleavage as _cleavage
 
 CHECKERS = {
     'stereo_relationship': _stereo.stereo_relationship,
@@ -299,4 +301,5 @@ CHECKERS = {
     **_polyhedra.CHECKERS,
     **_epitaxy.CHECKERS,
     **_shapes.CHECKERS,
+    **_cleavage.CHECKERS,
 }
