@@ -174,7 +174,9 @@ def main():
         fetch_large_assemblies(plan, args.dry_run, download_date,
                                plan_label=plan_label, include_small=args.include_small)
         return
-    where = WHERE[args.kind]
+    where = dict(WHERE[args.kind])
+    # 记录文件按批次日期分文件：默认日期 2026-11-07 与旧行为完全一致（同名文件）。
+    where['record'] = where['record'].with_name('sources-a1-%s.json' % download_date)
     plan = json.loads(plan_path.read_text(encoding='utf-8'))
     data = registry()
     known = {str(item.get('cod') or item.get('pdb') or '').upper() for item in data[where['section']]}
@@ -239,9 +241,9 @@ def main():
         where['record'].write_bytes((json.dumps(OrderedDict(
             kind='a1_downloads', batch='A1', downloaded=download_date, database=args.kind, license=where['licence'],
             license_statement=license_note.statement(where['statement']),
-            note='按 templates/a1-download-plan.json 点名下载（docs/data/subdomain-map.json 的空像素）。'
-                 '原始下载在 inputs/%s（不进 Git），发布副本逐字节相同，两处哈希相同。' % args.kind,
-            plan='templates/a1-download-plan.json', files=files), ensure_ascii=False, indent=1) + '\n').encode('utf-8'))
+            note='按 %s 点名下载（docs/data/subdomain-map.json 的空像素）。'
+                 '原始下载在 inputs/%s（不进 Git），发布副本逐字节相同，两处哈希相同。' % (plan_label, args.kind),
+            plan=plan_label, files=files), ensure_ascii=False, indent=1) + '\n').encode('utf-8'))
     print('\n新增 %d 个，跳过 %d 个' % (len(added), len(skipped)))
     for ident, why in skipped:
         print('  跳过 %-8s %s' % (ident, why))

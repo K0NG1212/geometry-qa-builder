@@ -1,4 +1,9 @@
-"""Assign validated 2026-11-07 A1 source IDs to the draft taxonomy's scientific leaves."""
+"""Assign validated 2026-11-07 A1 source IDs to the draft taxonomy's scientific leaves.
+
+python tools/assign_a1_subdomains.py                     # 2026-11-07 批（行为不变，仍要求 75 个）
+python tools/assign_a1_subdomains.py --plan templates/a1-download-plan-s4-2026-11-11.json
+"""
+import argparse
 import json
 from pathlib import Path
 
@@ -22,10 +27,22 @@ EXCEPTIONS = {
     '6QZI': 'B4a', '3C02': 'B4a',
     # Halide perovskite instead of a binary semiconductor.
     '4127358': 'M3b',
+    # RUVB 两个条目在 11-07 批之后经人工并区改归 B8f（fd658d5 合入 Codex 工作区），
+    # 沿用 EXCEPTIONS 机制让工具与现行 taxonomy 一致，重跑保持幂等。
+    '1IN7': 'B8f', '1IN6': 'B8f',
 }
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--plan', action='append', default=[],
+                        help='追加的本轮 A1 计划文件（可多次），只登记其中仍通过验证（在注册表里）的条目')
+    args = parser.parse_args()
+    extra_plans = []
+    for p in args.plan:
+        path = Path(p)
+        path = path if path.is_absolute() else ROOT / path
+        extra_plans.append(path.resolve())
     taxonomy = json.loads(TAXONOMY.read_text(encoding='utf-8'))
     registry = json.loads((ROOT / 'templates/structures.json').read_text(encoding='utf-8'))
     valid = {
@@ -34,7 +51,14 @@ def main():
     }
     leaves = {leaf['id'] for domain in taxonomy['domains'] for one in domain['l1'] for leaf in one['leaves']}
     assigned = {'cod': {}, 'pdb': {}}
-    for path in PLANS:
+    # 11-07 批仍要求恰好 75 个（两个默认计划）；追加计划按其中通过验证的条目数上调期望值。
+    expected = 75
+    for path in extra_plans:
+        plan = json.loads(path.read_text(encoding='utf-8'))
+        for target in plan['targets']:
+            if target['database'] in assigned:
+                expected += sum(1 for e in target['entries'] if e['id'].upper() in valid[target['database']])
+    for path in list(PLANS) + extra_plans:
         plan = json.loads(path.read_text(encoding='utf-8'))
         for target in plan['targets']:
             kind = target['database']
@@ -51,8 +75,9 @@ def main():
                 previous = assigned[kind].setdefault(ident, chosen)
                 if previous != chosen:
                     raise ValueError('Conflicting A1 assignments for ' + ident)
-    if sum(map(len, assigned.values())) != 75:
-        raise ValueError('Expected the 75 validated source IDs; got %d' % sum(map(len, assigned.values())))
+    if sum(map(len, assigned.values())) != expected:
+        raise ValueError('Expected %d validated source IDs; got %d' %
+                         (expected, sum(map(len, assigned.values()))))
     for kind, rows in assigned.items():
         for ident, leaf in rows.items():
             old = taxonomy['assignment'][kind].get(ident)

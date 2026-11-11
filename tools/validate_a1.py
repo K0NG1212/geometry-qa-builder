@@ -6,7 +6,7 @@ newly registered A1 structure with the same reader the enumerators use, removes 
 templates/structures.json and from docs/assets, and records every rejection with its reason in the A1 sources file,
 so the count in the plan and the count in the registry never drift apart silently.
 
-python tools/validate_a1.py [--dry-run]
+python tools/validate_a1.py [--dry-run] [--date YYYY-MM-DD]
 """
 import argparse
 import hashlib
@@ -119,13 +119,18 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--register-assemblies', action='store_true',
                         help='validate and register the reduced multi-chain subset in the A1 assembly plan')
+    parser.add_argument('--date', default='2026-11-07',
+                        help='A1 批次日期：读 docs/assets/<db>/sources-a1-<date>.json'
+                             '（默认 2026-11-07，与旧行为一致）')
     args = parser.parse_args()
+    records = {'cod': ROOT / ('docs/assets/materials/sources-a1-%s.json' % args.date),
+               'pdb': ROOT / ('docs/assets/bio/sources-a1-%s.json' % args.date)}
     data = json.loads(REGISTRY.read_text(encoding='utf-8'), object_pairs_hook=OrderedDict)
     rejected = {'cod': OrderedDict(), 'pdb': OrderedDict()}
     kept = {'cod': 0, 'pdb': 0}
 
     for kind, section, key in (('cod', 'crystals', 'cod'), ('pdb', 'structures', 'pdb')):
-        record_path = RECORDS[kind]
+        record_path = records[kind]
         if not record_path.exists():
             continue
         record = json.loads(record_path.read_text(encoding='utf-8'), object_pairs_hook=OrderedDict)

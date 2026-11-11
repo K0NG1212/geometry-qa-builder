@@ -1,0 +1,389 @@
+{
+ "kind": "a1_download_plan",
+ "version": "0.1.0",
+ "date": "2026-11-11",
+ "status": "provisional",
+ "note": "S4 批（HANDOFF_2026-11-11 第 4 节）：为物理域补约 20 个晶体，偏重层状（过渡金属二硫族化物、Bi2Se3/Bi2Te3/Sb2Te3 族），其次超导体（铜氧化物、铁基、A15、单质）与磁性氧化物/卤化物。所有编号来自 2026-11-11 对 crystallography.net/cod/result 检索接口（formula= 与 text=）的实际查询结果，缓存在 inputs/a1-query-cache，无任何凭记忆写入的编号；与 templates/structures.json 已有 91 个晶体不重复（WS2/MoSe2/MoTe2/TaS2 的同成分条目为不同多晶型）。部分占据与未知元素由 tools/validate_a1.py 当场丢弃。",
+ "totals": {
+  "cod": 27,
+  "pdb": 0,
+  "paper": 0
+ },
+ "pixels_meaningful": 79,
+ "pixels_empty": 20,
+ "targets": [
+  {
+   "pixel": "P3 1-10",
+   "subdomain": "二维材料与莫尔物理（P3a 单层晶格）",
+   "database": "cod",
+   "wanted": 12,
+   "why": "二维材料 1-10 nm 只有 3 道题；层状 TMD 与 Bi2Se3/Bi2Te3/Sb2Te3 的 c 轴周期与层间距是现成的几何量，也是 HANDOFF F3（层间距 layer_gap）/ F4（插层客体选择 intercalation_choice）开工前必须备好的层状 CIF；多晶型成对（2H/3R、2H/单斜、2H/1T）顺便供 F7 同质多晶比较",
+   "families": [
+    "first_diffraction_peak",
+    "kinematic_extinction",
+    "named_bond_distance",
+    "coordination_shell"
+   ],
+   "questions_now": 3,
+   "enumerated_estimate": 4,
+   "entries": [
+    {
+     "id": "9012191",
+     "formula": "S2 W",
+     "cell_volume_A3": 106.108,
+     "a": "3.1532",
+     "b": "3.1532",
+     "c": "12.323",
+     "spacegroup": "P 63/m m c",
+     "name": "Tungstenite (2H-WS2)",
+     "url": "https://www.crystallography.net/cod/9012191.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "9012192",
+     "formula": "S2 W",
+     "cell_volume_A3": 159.695,
+     "a": "3.158",
+     "b": "3.158",
+     "c": "18.49",
+     "spacegroup": "R 3 m :H",
+     "name": "Tungstenite (3R-WS2)",
+     "url": "https://www.crystallography.net/cod/9012192.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "2310945",
+     "formula": "Mo Se2",
+     "cell_volume_A3": 120.777,
+     "a": "3.288",
+     "b": "3.288",
+     "c": "12.9",
+     "spacegroup": "P 63/m m c",
+     "name": "2H-MoSe2",
+     "url": "https://www.crystallography.net/cod/2310945.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "9009147",
+     "formula": "Mo Te2",
+     "cell_volume_A3": 149.789,
+     "a": "3.5182",
+     "b": "3.5182",
+     "c": "13.9736",
+     "spacegroup": "P 63/m m c",
+     "name": "2H-MoTe2",
+     "url": "https://www.crystallography.net/cod/9009147.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "2310356",
+     "formula": "Mo Te2",
+     "cell_volume_A3": 303.638,
+     "a": "6.33",
+     "b": "3.469",
+     "c": "13.86",
+     "spacegroup": "P 1 21/m 1",
+     "name": "单斜 MoTe2（与 2H 成多晶型对）",
+     "url": "https://www.crystallography.net/cod/2310356.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "2310355",
+     "formula": "Te2 W",
+     "cell_volume_A3": 309.004,
+     "a": "6.282",
+     "b": "3.496",
+     "c": "14.07",
+     "spacegroup": "P n m 21",
+     "name": "WTe2（Td 相）",
+     "url": "https://www.crystallography.net/cod/2310355.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1537865",
+     "formula": "S2 Ti",
+     "cell_volume_A3": 57.417,
+     "a": "3.412",
+     "b": "3.412",
+     "c": "5.695",
+     "spacegroup": "P -3 m 1",
+     "name": "Ti S2（1T，插层电池电极材料）",
+     "url": "https://www.crystallography.net/cod/1537865.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "9007815",
+     "formula": "S2 Ta",
+     "cell_volume_A3": 115.057,
+     "a": "3.314",
+     "b": "3.314",
+     "c": "12.097",
+     "spacegroup": "P 63/m m c",
+     "name": "2H-TaS2（电荷密度波体系）",
+     "url": "https://www.crystallography.net/cod/9007815.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1539310",
+     "formula": "Nb Se2",
+     "cell_volume_A3": 128.662,
+     "a": "3.442",
+     "b": "3.442",
+     "c": "12.54",
+     "spacegroup": "P 63/m m c",
+     "name": "2H-NbSe2（超导 Tc 7.3 K）",
+     "url": "https://www.crystallography.net/cod/1539310.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "9011965",
+     "formula": "Bi2 Se3",
+     "cell_volume_A3": 425.67,
+     "a": "4.143",
+     "b": "4.143",
+     "c": "28.636",
+     "spacegroup": "R -3 m :H",
+     "name": "Paraguanajuatite（五重层 Bi2Se3，拓扑绝缘体）",
+     "url": "https://www.crystallography.net/cod/9011965.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "9012064",
+     "formula": "Bi2 Te3",
+     "cell_volume_A3": 509.205,
+     "a": "4.395",
+     "b": "4.395",
+     "c": "30.44",
+     "spacegroup": "R -3 m :H",
+     "name": "Tellurobismuthite（Bi2Te3，拓扑绝缘体/热电）",
+     "url": "https://www.crystallography.net/cod/9012064.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "9007590",
+     "formula": "Sb2 Te3",
+     "cell_volume_A3": 479.586,
+     "a": "4.264",
+     "b": "4.264",
+     "c": "30.458",
+     "spacegroup": "R -3 m :H",
+     "name": "Tellurantimony（Sb2Te3）",
+     "url": "https://www.crystallography.net/cod/9007590.cif",
+     "license": "COD: public domain (CC0)"
+    }
+   ]
+  },
+  {
+   "pixel": "P1 1-10",
+   "subdomain": "超导（P1b 超导体晶体结构）",
+   "database": "cod",
+   "wanted": 6,
+   "why": "超导 1-10 nm 是空的；11-07 批的 YBCO/BSCCO 因部分占据/缺对称操作被验证丢弃，本轮换编号重挑铜氧化物，并补铁基 122/1111，覆盖配位壳层、首衍射峰、消光三类族",
+   "families": [
+    "first_diffraction_peak",
+    "kinematic_extinction",
+    "coordination_shell"
+   ],
+   "questions_now": 0,
+   "enumerated_estimate": 4,
+   "entries": [
+    {
+     "id": "1008541",
+     "formula": "Cu La2 O4",
+     "cell_volume_A3": 380.2,
+     "a": "5.35",
+     "b": "5.4",
+     "c": "13.157",
+     "spacegroup": "B m a b",
+     "name": "Dilanthanum copper oxide（La2CuO4，铜氧化物母相）",
+     "url": "https://www.crystallography.net/cod/1008541.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1001457",
+     "formula": "Ba2 Cu3 O7 Y",
+     "cell_volume_A3": 173.3,
+     "a": "3.8206",
+     "b": "3.8851",
+     "c": "11.6757",
+     "spacegroup": "P m m m",
+     "name": "Barium yttrium copper oxide (2/1/3/7)（YBCO，替换 11-07 被拒的 1526963）",
+     "url": "https://www.crystallography.net/cod/1001457.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1000285",
+     "formula": "Bi2 Ca Cu2 O8 Sr2",
+     "cell_volume_A3": 896.8,
+     "a": "5.4054",
+     "b": "5.4016",
+     "c": "30.7152",
+     "spacegroup": "A m a a",
+     "name": "Dibismuth distrontium calcium dicopper oxide（Bi-2212，替换 11-07 被拒的 2101436；若再被部分占据挡住则以 2101437 递补）",
+     "url": "https://www.crystallography.net/cod/1000285.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "2101437",
+     "formula": "Bi2 Ca Cu2 O8 Sr2",
+     "cell_volume_A3": 904.8,
+     "a": "5.4112",
+     "b": "30.873",
+     "c": "5.416",
+     "spacegroup": "C c c 2",
+     "name": "Bi-2212（C c c 2 设置，1000285 的递补）",
+     "url": "https://www.crystallography.net/cod/2101437.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "4123005",
+     "formula": "As2 Ba Fe2",
+     "cell_volume_A3": 204.3,
+     "a": "3.961",
+     "b": "3.961",
+     "c": "13.02",
+     "spacegroup": "I 4/m m m",
+     "name": "Barium Iron Arsenide（BaFe2As2，铁基 122）",
+     "url": "https://www.crystallography.net/cod/4123005.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "9016374",
+     "formula": "As2 Fe2 Sr",
+     "cell_volume_A3": 190.413,
+     "a": "3.9243",
+     "b": "3.9243",
+     "c": "12.3644",
+     "spacegroup": "I 4/m m m",
+     "name": "SrFe2As2（铁基 122）",
+     "url": "https://www.crystallography.net/cod/9016374.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "4107570",
+     "formula": "As Fe La O",
+     "cell_volume_A3": 142.336,
+     "a": "4.03533",
+     "b": "4.03533",
+     "c": "8.7409",
+     "spacegroup": "P 4/n m m :2",
+     "name": "LaFeAsO（铁基 1111，首个铁基超导体）",
+     "url": "https://www.crystallography.net/cod/4107570.cif",
+     "license": "COD: public domain (CC0)"
+    }
+   ]
+  },
+  {
+   "pixel": "P2 0.1-1",
+   "subdomain": "磁性（P2a 磁结构）",
+   "database": "cod",
+   "wanted": 7,
+   "why": "磁性 0.1-1 nm 只有 3 道题；磁性氧化物的晶胞与配位壳层是最直接的几何量，补赤铁矿/CoO/锰酸盐/铁酸盐/石榴石与唯一查到的范德华磁体 CrBr3（CrI3、MPX3 在 COD 检索不到，已在进度文件记录）",
+   "families": [
+    "coordination_shell",
+    "first_diffraction_peak",
+    "kinematic_extinction"
+   ],
+   "questions_now": 3,
+   "enumerated_estimate": 23,
+   "entries": [
+    {
+     "id": "9000139",
+     "formula": "Fe2 O3",
+     "cell_volume_A3": 302.722,
+     "a": "5.038",
+     "b": "5.038",
+     "c": "13.772",
+     "spacegroup": "R -3 c :H",
+     "name": "Hematite（赤铁矿，反铁磁）",
+     "url": "https://www.crystallography.net/cod/9000139.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "9008618",
+     "formula": "Co O",
+     "cell_volume_A3": 77.674,
+     "a": "4.2667",
+     "b": "4.2667",
+     "c": "4.2667",
+     "spacegroup": "F m -3 m",
+     "name": "CoO（反铁磁）",
+     "url": "https://www.crystallography.net/cod/9008618.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1006142",
+     "formula": "La Mn O3",
+     "cell_volume_A3": 246.0,
+     "a": "5.552",
+     "b": "5.7269",
+     "c": "7.7365",
+     "spacegroup": "P b n m",
+     "name": "Lanthanum manganate(III)（LaMnO3，A 型反铁磁）",
+     "url": "https://www.crystallography.net/cod/1006142.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1001090",
+     "formula": "Bi Fe O3",
+     "cell_volume_A3": 374.9,
+     "a": "5.5876",
+     "b": "5.5876",
+     "c": "13.867",
+     "spacegroup": "R 3 c :H",
+     "name": "Bismuth iron(III) oxide（BiFeO3，多铁）",
+     "url": "https://www.crystallography.net/cod/1001090.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1008628",
+     "formula": "Fe5 O12 Y3",
+     "cell_volume_A3": 1895.6,
+     "a": "12.376",
+     "b": "12.376",
+     "c": "12.376",
+     "spacegroup": "I a -3 d",
+     "name": "Triyttrium pentairon(III) oxide（YIG 石榴石，铁磁绝缘体）",
+     "url": "https://www.crystallography.net/cod/1008628.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "9014001",
+     "formula": "Ba Fe12 O19",
+     "cell_volume_A3": 712.493,
+     "a": "5.9291",
+     "b": "5.9281",
+     "c": "23.407",
+     "spacegroup": "P 63/m m c",
+     "name": "Barioferrite（M 型钡铁氧体，永磁；若被部分占据挡住则以 9008137 递补）",
+     "url": "https://www.crystallography.net/cod/9014001.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "9008137",
+     "formula": "Ba Fe12 O19",
+     "cell_volume_A3": 697.556,
+     "a": "5.893",
+     "b": "5.893",
+     "c": "23.194",
+     "spacegroup": "P 63/m m c",
+     "name": "Barioferrite（9008137，9014001 的递补）",
+     "url": "https://www.crystallography.net/cod/9008137.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1010151",
+     "formula": "Br3 Cr",
+     "cell_volume_A3": 617.7,
+     "a": "6.26",
+     "b": "6.26",
+     "c": "18.2",
+     "spacegroup": "P 3",
+     "name": "Chromium bromide（CrBr3，层状范德华铁磁体）",
+     "url": "https://www.crystallography.net/cod/1010151.cif",
+     "license": "COD: public domain (CC0)"
+    }
+   ]
+  }
+ ]
+}
