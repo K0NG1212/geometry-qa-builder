@@ -13,6 +13,8 @@ Structures come from templates/structures.json (assets already committed with so
 This module lives outside task_families/ on purpose: it writes manifests (which every run snapshots
 and hashes) and does not change how any question is built.
 """
+import hashlib
+import heapq
 import itertools
 import json
 import math
@@ -28,6 +30,13 @@ ROOT = Path(__file__).resolve().parent
 R0_CHOICES = (2.0, 2.5, 3.0, 4.0, 5.0, 6.0)            # nm; stated in the question as a model parameter
 TARGETS = (0.25, 0.5, 0.75)                             # FRET design targets
 MIN_SPACING = 3                                         # residues apart for any pair
+# Per-structure caps for the two pair families (2026-11-11). Both enumerate residue pairs: since the 11-07 large proteins a
+# structure has up to 160958 CA pairs in 1-10 nm, and fret_design rescanned every pair for each candidate (about 22 h over
+# 66 structures). Selection rule v0.2 takes at most 4 instances per structure and family, so each structure keeps a
+# deterministic subset (kit.digest order) of what the uncapped enumerator proposed, every kept spec field-for-field the
+# old one (same id, distractors and signature), in the old order. A structure with fewer candidates keeps all of them.
+FRET_EFFICIENCY_CAP = 120                               # per structure; any pair reaches all four answer ranks (stated R0)
+FRET_DESIGN_CAP = 12                                    # per structure and target, i.e. up to 36 per structure
 SCOPE = {
     'backbone_torsion': '只含残基 %d–%d 的 ATOM 记录；无替代构象；按 IUPAC 符号约定。',
     'secondary_structure': '只含残基 %d–%d 的 ATOM 记录；参考构象中心为教科书典型值；条目的 HELIX/SHEET 记录作为审核证据，不给考生。',
@@ -131,12 +140,20 @@ def secondary_structure(root, s):
 
 # ------------------------------------------------------------------ pair families
 def fret_efficiency(root, s):
+    """Every pair with stated R0 values on both sides of r; at most FRET_EFFICIENCY_CAP per structure (kit.digest order),
+    yielded in pair order."""
     residues, numbers = residues_of(root, s)
     atom = 'CA' if s['kind'] == 'protein' else "C1'"
+    rows = []
     for i, j, r in pairs_by_atom(residues, numbers, atom):
         fits = [x for x in R0_CHOICES if 0.6 <= r / x <= 1.6]
         # Stated R0 values on both sides of r, so the family can reach every answer rank (see scattering.build_fret).
         if r >= 1.0 and any(x < r for x in fits) and any(x > r for x in fits):   # reasoning scale = r: 1-10 nm cell
+            rows.append((i, j, fits))
+    keep = set(heapq.nsmallest(FRET_EFFICIENCY_CAP, range(len(rows)),
+                               key=lambda k: kit.digest('fret_efficiency-cap', s['pdb'], rows[k][0], rows[k][1])))
+    for k, (i, j, fits) in enumerate(rows):
+        if k in keep:
             yield dict(base(s, 'fret_efficiency', 'FRET-%d-%d' % (i, j), SCOPE['fret_efficiency']),
                        donor=[i, atom], acceptor=[j, atom], R0_choices=fits, path_atom=atom)
 
@@ -188,24 +205,58 @@ def disulfide_design(root, s):
 
 
 def fret_design(root, s):
-    """For each target, each pair whose efficiency is within 0.03 of the target, plus three pairs clearly farther away."""
+    """For each target, pairs whose efficiency is within 0.03 of the target, each with the three pairs clearly farther away
+    that come first in kit.digest(pdb, target, pair, other) order. At most FRET_DESIGN_CAP pairs per target (kit.digest
+    order), yielded in target and pair order; each one is exactly what the uncapped enumerator proposed for that pair."""
     residues, numbers = residues_of(root, s)
     atom = 'CA' if s['kind'] == 'protein' else 'P'
     pairs = [(i, j, r) for i, j, r in pairs_by_atom(residues, numbers, atom) if 1.0 <= r < 10]
+    labels = [str((a, b)).encode('utf-8') for a, b, _ in pairs]     # str(p) as kit.digest renders it
+    curves = {}                                                     # r0 -> efficiency of every pair (computed once)
+
+    def distractors(i, j, r0, t, d):
+        """far[:3] of the uncapped enumerator (or None if fewer than 3), without sorting every pair: kit.digest of all
+        pairs, then the first three far ones in digest order. Sorting all pairs and then filtering gives the same
+        order as filtering and then sorting, so the picks are identical."""
+        if r0 not in curves:
+            curves[r0] = [efficiency(q, r0) for _, _, q in pairs]
+        e, cut = curves[r0], max(1.5 * d, d + 0.05) + 0.02
+        prefix = ('%s|%s|%s|' % (s['pdb'], t, (i, j))).encode('utf-8')
+        sha = hashlib.sha256
+        digests = [sha(prefix + x).digest() for x in labels]
+        for n in (16, len(pairs)):
+            order = heapq.nsmallest(n, range(len(pairs)), key=digests.__getitem__)
+            far = [k for k in order if pairs[k][0] not in (i, j) and pairs[k][1] not in (i, j) and abs(e[k] - t) >= cut][:3]
+            if len(far) == 3:
+                return [list(pairs[k][:2]) for k in far]
+        return None
+
+    stated = [[efficiency(r, x) for x in R0_CHOICES if 0.6 <= r / x <= 1.6] for _, _, r in pairs]
     for t in TARGETS:
-        for i, j, r in pairs:
-            r0 = pick_r0(r, s['pdb'], str(t), str(i), str(j))
-            if not r0 or abs(efficiency(r, r0) - t) > 0.03:
+        near = []
+        for k, (i, j, r) in enumerate(pairs):
+            # pick_r0 hashes; skip pairs no stated R0 could bring within 0.03 of the target (same outcome, much cheaper).
+            if not any(abs(e - t) <= 0.03 for e in stated[k]):
                 continue
-            d = abs(efficiency(r, r0) - t)
-            far = [(a, b) for a, b, q in pairs if {a, b}.isdisjoint({i, j}) and abs(efficiency(q, r0) - t) >= max(1.5 * d, d + 0.05) + 0.02]
-            far.sort(key=lambda p: kit.digest(s['pdb'], str(t), str((i, j)), str(p)))
-            if len(far) >= 3:
-                spec = dict(base(s, 'fret_design', 'FD-%02d-%d-%d' % (round(t * 100), i, j), SCOPE['fret_design']),
-                            atom=atom, r0_nm=r0, target=t, pairs=[[i, j]] + [list(p) for p in far[:3]])
-                if s['kind'] == 'nucleic':
-                    spec['nucleic'] = True
-                yield spec
+            r0 = pick_r0(r, s['pdb'], str(t), str(i), str(j))
+            if r0 and abs(efficiency(r, r0) - t) <= 0.03:
+                near.append((k, r0))
+        near.sort(key=lambda x: kit.digest('fret_design-cap', s['pdb'], t, pairs[x[0]][0], pairs[x[0]][1]))
+        kept = []
+        for k, r0 in near:
+            i, j, r = pairs[k]
+            picks = distractors(i, j, r0, t, abs(efficiency(r, r0) - t))
+            if picks:
+                kept.append((k, r0, picks))
+                if len(kept) == FRET_DESIGN_CAP:
+                    break
+        for k, r0, picks in sorted(kept):
+            i, j, _ = pairs[k]
+            spec = dict(base(s, 'fret_design', 'FD-%02d-%d-%d' % (round(t * 100), i, j), SCOPE['fret_design']),
+                        atom=atom, r0_nm=r0, target=t, pairs=[[i, j]] + picks)
+            if s['kind'] == 'nucleic':
+                spec['nucleic'] = True
+            yield spec
 
 
 # ------------------------------------------------------------------ crystal families (COD CIFs)
