@@ -419,6 +419,30 @@ def cleavage_plane(root, c):
         yield dict(spec, candidates=candidates)
 
 
+def substitution_site(root, c):
+    """Every symmetry-distinct cation site whose first shell is O, one question per charge with four tabulated ions
+    (task_families/substitution.candidate_sets). Inorganic cells only."""
+    from task_families import substitution
+    from task_families.cell import read_cif
+    from task_families.cleavage import has_hydrogen
+    from task_families.polyhedra import environments, load
+    if c.get('source_kind') == 'xyz_cell':
+        return
+    if has_hydrogen(ROOT / 'docs' / c['asset'], read_cif(ROOT / 'docs' / c['asset'])[1]):
+        return
+    cell, rows, _, _ = load(dict(asset=c['asset'], name=c['name']), root)
+    for centre, partner, row in environments(root, c['asset']):
+        if partner != 'O' or centre == 'O':
+            continue
+        try:
+            sets = substitution.candidate_sets(cell, rows, row - 1)
+        except ValueError:
+            continue
+        for q, ions in sets:
+            _, spec = crystal_base(c, 'substitution_site', 'SUB-%s-%d-Q%d' % (centre, row, q))
+            yield dict(spec, centre=centre, centre_row=row, candidates=ions)
+
+
 CRYSTAL_ENUMERATORS = dict(coordination_shell=coordination_shell, first_diffraction_peak=first_diffraction_peak,
                            kinematic_extinction=kinematic_extinction, diffraction_design=diffraction_design,
                            polyhedron_angle=polyhedron_angle, epitaxy_match=epitaxy_match,

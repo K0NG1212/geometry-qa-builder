@@ -623,6 +623,61 @@
       "independent_checker": "checkers/cleavage.py:cleavage_plane"
     },
     {
+      "id": "substitution_site",
+      "name": "取代位点的离子选择",
+      "ability": "design",
+      "status": "pilot",
+      "priority": 2,
+      "concept": "现有氧化物里一个阳离子位点；四个同价候选掺杂离子里，哪个的预期键长（Shannon 半径按位点配位数 + 1.40 Å）与位点实测平均 M–O 距离最接近（Goldschmidt 尺寸规则）。不生成掺杂后的结构（原则 9）。",
+      "domains": [
+        "materials",
+        "physics"
+      ],
+      "output": "choice",
+      "output_forms": [
+        "choice"
+      ],
+      "inputs": "常规晶胞全部原子分数坐标表（六参数表头）；位点元素与分数坐标；四个候选离子的 Shannon 半径（题面给出）。",
+      "physical_conditions": "理想体相晶格；只比尺寸。",
+      "input_scale": "晶胞边长",
+      "reasoning_scale": "位点多面体的直径",
+      "scale_cells": [
+        "0.1-1"
+      ],
+      "scale_limits": "只取无机晶体；位点第一配位层全为 O；CN ∈ {4, 6, 8, 12}；超过 600 个原子的晶胞不提。",
+      "source_basis": "COD；Shannon (1976) 有效离子半径",
+      "answer_method": "多面体同 polyhedron_angle（只看 O）；CN = 顶点数，observed = 平均 M–O；misfit = |r(CN) + 1.40 − observed| / observed，取最小；要求最小 ≤ 0.10、次小 ≥ 最小 + 0.02、至少一个错误选项由登记误读选出。规格见 templates/family-specs/substitution_site.md（未批）。",
+      "distractor_mechanisms": [
+        "cn6_radius_always",
+        "shortest_bond_not_mean",
+        "no_periodic_images",
+        "forgot_anion_radius",
+        "runner_up",
+        "larger_misfit"
+      ],
+      "four_choice_validation": "四个同价、互不相同的离子，恰好一个 misfit 最小且领先 ≥ 2 个百分点。",
+      "engine_families": [
+        "substitution_site"
+      ],
+      "legacy_families": [],
+      "legacy_qa": [],
+      "code": [
+        "task_families/substitution.py",
+        "checkers/substitution.py",
+        "enumerators.py"
+      ],
+      "tests": [
+        "tests/test_substitution.py"
+      ],
+      "builder_modules": "无（族引擎新族，2026-11-11 夜间）。",
+      "principle": "Goldschmidt 尺寸规则；Shannon 有效离子半径随配位数变化。",
+      "validation": "独立检查器 checkers/substitution.py 由另一个模型（sonnet）只按规格写成，自带半径表并逐值核对题面。",
+      "limits": "只比尺寸，不比价态、电负性与晶体场；O²⁻ 固定 1.40 Å。",
+      "gap": "答案偏向 Ni²⁺（扫描 109 道里 35 道）；登记误读里真正常起作用的只有「忘了加 O²⁻ 半径」（可信度低），其余错误选项多为 misfit 稍大的同价离子。物理领域只有 5 个结构出题（封顶后 14 道）。",
+      "template_review": "规格未批、L1 未做（2026-11-11 夜间，用户在睡觉）。",
+      "independent_checker": "checkers/substitution.py:substitution_site"
+    },
+    {
       "id": "epitaxy_match",
       "name": "外延衬底匹配",
       "ability": "design",
