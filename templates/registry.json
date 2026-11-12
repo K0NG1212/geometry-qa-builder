@@ -850,6 +850,65 @@
       "independent_checker": "checkers/epitaxy.py:epitaxy_match"
     },
     {
+      "id": "network_dimensionality",
+      "name": "成键网络维度",
+      "ability": "perception",
+      "status": "pilot",
+      "priority": 2,
+      "concept": "给出一个晶体常规晶胞的全部原子和写死在题面里的成键判据（Cordero 共价半径之和 × 1.2，含周期像；含非金属的晶体里两个金属原子不成键），判断成键网络是 0 维（分子、团簇）、1 维（链）、2 维（层）还是 3 维（骨架）。三种变体：全部键；只看指定元素之间的键（硅酸盐聚合度、[BX₆] 连接、FeAs 层）；计入氢键（分子晶体的氢键网络）。",
+      "domains": [
+        "materials",
+        "physics",
+        "chemistry"
+      ],
+      "output": "choice",
+      "output_forms": [
+        "choice"
+      ],
+      "inputs": "一张常规晶胞全部原子分数坐标表（六参数表头）；题面给出表中元素的共价半径、成键判据与变体条件。",
+      "physical_conditions": "理想晶胞坐标；几何成键判据。",
+      "input_scale": "晶胞边长",
+      "reasoning_scale": "晶胞最长边（判断分量是否连回自己的周期像）",
+      "scale_cells": [
+        "0.1-1",
+        "1-10"
+      ],
+      "scale_limits": "只读完全占位的 CIF；晶胞 ≤ 600 个原子；元素须在 Cordero 半径表里；两个整胞 XYZ 的 MOF 不用。",
+      "source_basis": "COD；Cordero et al. (2008) 共价半径",
+      "answer_method": "带周期像建键图（边带晶胞平移 t），求连通分量，每个分量的闭合平移矢量的秩即维度。拒绝：分量维度不一、判据上限 ±0.03 Å（氢键 ±0.03 Å、±1°）时答案改变、限定子网或计入氢键的答案与全部键相同。去重：组成、原子数、变体、答案都相同的只留 COD 号最小的。规格见 templates/family-specs/network_dimensionality.md。",
+      "distractor_mechanisms": [
+        "restriction_ignored",
+        "hydrogen_bonds_ignored",
+        "hydrogen_bonds_as_bonds",
+        "metal_ligand_bonds_missed",
+        "single_cell",
+        "boundary_crossing",
+        "loose_cutoff",
+        "tight_cutoff"
+      ],
+      "four_choice_validation": "四个选项固定为 0、1、2、3 维，恰好一个是按题面判据算出的维度；至少一个错误选项由可信度 ≥ 2 的登记误读给出；答案位置按批内目标。",
+      "engine_families": [
+        "network_dimensionality"
+      ],
+      "legacy_families": [],
+      "legacy_qa": [],
+      "code": [
+        "task_families/network.py",
+        "checkers/network.py",
+        "enumerators.py"
+      ],
+      "tests": [
+        "tests/test_network.py"
+      ],
+      "builder_modules": "无（族引擎新族，2026-11-12）。",
+      "principle": "周期图的连通分量与平移闭合矢量的秩（Larsen et al. 2019 的秩判定法）；Cordero et al. (2008) 共价半径。",
+      "validation": "独立检查器 checkers/network.py 由另一个模型（sonnet）只按规格写成（度规张量、自己的周期图遍历与有理数秩）。探针 probe-network_dimensionality-v01：126/126 一致。",
+      "limits": "键按共价半径 × 1.2 的几何判据判定，不按键价、电子密度或能量；离子接触也算键（NaCl 是 3 维）；不计 CIF 未给出的 H 原子；换判据可得不同维度。",
+      "gap": "材料的全部键题以 3 维为主（无机骨架）；0、1、2 维主要来自限定子网与计入氢键两种变体。探针 126 道：材料 44、物理 45、化学 37；错误选项约一半是补位（四个维度固定）。",
+      "template_review": "用户 2026-11-12 要求实现；L1 未做。",
+      "independent_checker": "checkers/network.py:network_dimensionality"
+    },
+    {
       "id": "assembly_size",
       "name": "大型组装体尺寸（最大间距 / 回转半径）",
       "ability": "perception",
