@@ -118,7 +118,12 @@ def same_cell(params, rows, path):
     printed = {k: float(('%.5f' if k in ('a', 'b', 'c') else '%.3f') % src_params[k]) for k in params}
     need(all(abs(params[k] - printed[k]) < 1e-9 for k in params), 'Cell parameters differ from the CIF')
     need(len(rows) == len(src_atoms), 'Table has %d atoms, the expanded CIF %d' % (len(rows), len(src_atoms)))
+    # One to one (L2 review 2026-11-12, Codex): every CIF atom is matched by exactly one table row, so a duplicated row
+    # cannot stand in for a missing atom while the row count still agrees.
+    unused = list(range(len(src_atoms)))
     for e, f in rows:
-        need(any(e == s and all(min(abs(x - y) % 1, 1 - abs(x - y) % 1) < MATCH_TOL for x, y in zip(f, g)) for s, g in src_atoms),
-             'Table atom %s %s not in the expanded CIF' % (e, f))
+        hit = next((i for i in unused if e == src_atoms[i][0] and
+                    all(min(abs(x - y) % 1, 1 - abs(x - y) % 1) < MATCH_TOL for x, y in zip(f, src_atoms[i][1]))), None)
+        need(hit is not None, 'Table atom %s %s not in the expanded CIF, or matches a CIF atom already matched' % (e, f))
+        unused.remove(hit)
     return len(src_atoms)

@@ -35,6 +35,14 @@ class SameCellTests(unittest.TestCase):
             with self.assertRaises(CheckError):
                 cells.same_cell(bad, self.rows, CIF)
 
+    def test_a_duplicated_row_cannot_replace_a_missing_atom(self):
+        # L2 review 2026-11-12 (Codex): the row count and "every row is somewhere in the CIF" both hold, yet one atom
+        # is missing; the match must be one to one.
+        rows = list(self.rows)
+        rows[1] = rows[0]
+        with self.assertRaises(CheckError):
+            cells.same_cell(printed(self.src), rows, CIF)
+
 
 if __name__ == '__main__':
     unittest.main()
