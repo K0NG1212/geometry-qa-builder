@@ -493,11 +493,23 @@ def intercalation_choice(root, c):
             yield dict(spec, guest=guest, candidates=hosts)
 
 
+def polymorph_comparison(root, c):
+    """This crystal as table 1 of every polymorph pair that task_families/polymorph.plan keeps (one representative per
+    composition and space group, extended solids, the spec 7 cap per composition); density ratio and coordination
+    change are separate questions."""
+    from task_families import polymorph
+    for other, ask, centre in polymorph.plan(root, load_crystals(root)).get(c['cod'], []):
+        tag = 'POLY-%s-%s' % (other['cod'], 'DENS' if ask == 'density_ratio' else 'CN-' + centre)
+        _, spec = crystal_base(c, 'polymorph_comparison', tag)
+        yield dict(spec, other=other, ask=ask, **({'centre': centre} if centre else {}))
+
+
 CRYSTAL_ENUMERATORS = dict(coordination_shell=coordination_shell, first_diffraction_peak=first_diffraction_peak,
                            kinematic_extinction=kinematic_extinction, diffraction_design=diffraction_design,
                            polyhedron_angle=polyhedron_angle, epitaxy_match=epitaxy_match,
                            cleavage_plane=cleavage_plane, substitution_site=substitution_site,
-                           layer_gap=layer_gap, intercalation_choice=intercalation_choice)
+                           layer_gap=layer_gap, intercalation_choice=intercalation_choice,
+                           polymorph_comparison=polymorph_comparison)
 # polyhedron_type (F5) is defined above but not listed: its probe (2026-11-11 night) gave under 20 questions per cell, the
 # user's stop condition, so it stays out of batch selection until the spec question (central atom, CN 3) is decided.
 
@@ -972,6 +984,8 @@ def signature(spec):
             sig[k] = spec[k].get('element') if isinstance(spec[k], dict) else spec[k]
     if spec.get('guest'):                      # intercalation_choice: one host set, different guests
         sig['guest'] = spec['guest']
+    if spec.get('other'):                      # polymorph_comparison: one table-1 crystal, different partners
+        sig['other'] = spec['other']['cod']
     if spec.get('plane'):                      # epitaxy_match: one film, different planes are different questions
         sig['plane'] = spec['plane']
     if spec.get('centre_row'):                 # polyhedron_angle: symmetry-distinct sites of one element are different questions

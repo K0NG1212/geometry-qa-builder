@@ -277,6 +277,7 @@ from . import cleavage as _cleavage
 from . import substitution as _substitution
 from . import layers as _layers
 from . import intercalation as _intercalation
+from . import polymorph as _polymorph
 
 CHECKERS = {
     'stereo_relationship': _stereo.stereo_relationship,
@@ -308,4 +309,5 @@ CHECKERS = {
     **_substitution.CHECKERS,
     **_layers.CHECKERS,
     **_intercalation.CHECKERS,
+    **_polymorph.CHECKERS,
 }
