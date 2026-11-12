@@ -421,26 +421,47 @@ def cleavage_plane(root, c):
         yield dict(spec, candidates=candidates)
 
 
-def substitution_site(root, c):
-    """Every symmetry-distinct cation site whose first shell is O, one question per charge with four tabulated ions
-    (task_families/substitution.candidate_sets). Inorganic cells only."""
+_SUBSTITUTION_PLAN = {}
+
+
+def substitution_plan(root):
+    """All substitution_site questions of the structure set, with the answer-share cap applied across the family
+    (task_families/substitution.plan: one ion answers at most 25%; user, 2026-11-12). Computed once per root."""
+    key = str(root)
+    if key in _SUBSTITUTION_PLAN:
+        return _SUBSTITUTION_PLAN[key]
     from task_families import substitution
     from task_families.cell import read_cif
     from task_families.cleavage import has_hydrogen
     from task_families.polyhedra import environments, load
-    if c.get('source_kind') == 'xyz_cell':
-        return
-    if has_hydrogen(ROOT / 'docs' / c['asset'], read_cif(ROOT / 'docs' / c['asset'])[1]):
-        return
-    cell, rows, _, _ = load(dict(asset=c['asset'], name=c['name']), root)
-    for centre, partner, row in environments(root, c['asset']):
-        if partner != 'O' or centre == 'O':
+    entries = []
+    for c in load_crystals(root):
+        if c.get('source_kind') == 'xyz_cell':
             continue
-        try:
-            sets = substitution.candidate_sets(cell, rows, row - 1)
-        except ValueError:
+        if has_hydrogen(ROOT / 'docs' / c['asset'], read_cif(ROOT / 'docs' / c['asset'])[1]):
             continue
-        for q, ions in sets:
+        cell, rows, _, _ = load(dict(asset=c['asset'], name=c['name']), root)
+        for centre, partner, row in environments(root, c['asset']):
+            if partner != 'O' or centre == 'O':
+                continue
+            try:
+                s = substitution.site(cell, rows, row - 1)
+            except ValueError:
+                continue
+            for q in (1, 2, 3, 4):
+                four = substitution.ion_set(s, centre, q)
+                if four:
+                    entries.append(((c['cod'], centre, row, q), s, centre, q, four))
+    entries.sort(key=lambda e: (e[0][0], e[0][2], e[0][3]))
+    _SUBSTITUTION_PLAN[key] = substitution.plan(entries)
+    return _SUBSTITUTION_PLAN[key]
+
+
+def substitution_site(root, c):
+    """Every symmetry-distinct cation site whose first shell is O, one question per charge with four tabulated ions;
+    the family-wide answer-share cap is applied by substitution_plan. Inorganic cells only."""
+    for (cod, centre, row, q), ions in sorted(substitution_plan(root).items()):
+        if cod == c['cod']:
             _, spec = crystal_base(c, 'substitution_site', 'SUB-%s-%d-Q%d' % (centre, row, q))
             yield dict(spec, centre=centre, centre_row=row, candidates=ions)
 
@@ -448,7 +469,7 @@ def substitution_site(root, c):
 CRYSTAL_ENUMERATORS = dict(coordination_shell=coordination_shell, first_diffraction_peak=first_diffraction_peak,
                            kinematic_extinction=kinematic_extinction, diffraction_design=diffraction_design,
                            polyhedron_angle=polyhedron_angle, epitaxy_match=epitaxy_match,
-                           cleavage_plane=cleavage_plane)
+                           cleavage_plane=cleavage_plane, substitution_site=substitution_site)
 # polyhedron_type (F5) is defined above but not listed: its probe (2026-11-11 night) gave under 20 questions per cell, the
 # user's stop condition, so it stays out of batch selection until the spec question (central atom, CN 3) is decided.
 

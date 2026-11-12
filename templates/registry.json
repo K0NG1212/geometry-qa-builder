@@ -673,8 +673,8 @@
       "principle": "Goldschmidt 尺寸规则；Shannon 有效离子半径随配位数变化。",
       "validation": "独立检查器 checkers/substitution.py 由另一个模型（sonnet）只按规格写成，自带半径表并逐值核对题面。",
       "limits": "只比尺寸，不比价态、电负性与晶体场；O²⁻ 固定 1.40 Å。",
-      "gap": "答案偏向 Ni²⁺（扫描 109 道里 35 道）；登记误读里真正常起作用的只有「忘了加 O²⁻ 半径」（可信度低），其余错误选项多为 misfit 稍大的同价离子。物理领域只有 5 个结构出题（封顶后 14 道）。",
-      "template_review": "规格未批、L1 未做（2026-11-11 夜间，用户在睡觉）。",
+      "gap": "答案离子上限 25%（enumerators.substitution_plan + task_families/substitution.plan，确定性；用户 2026-11-12）：改前 Ni²⁺ 36/103，改后 31/124。登记误读里常起作用的主要是「忘了加 O²⁻ 半径」（可信度低）。探针 D:\\GeoBench-families-scratch\\probe-substitution_site-v02（rebase 到 cb923f2，含 S4）：124 道、检查器 124/124、位置各 31；材料 57（17 个结构，封顶后 48）、物理 67（11 个结构，封顶后 34）。",
+      "template_review": "方向已批（2026-11-12：给定位点选离子；候选不含位点本身元素；答案离子 ≤ 25%；O²⁻ 固定 1.40 Å）；L1 未做。",
       "independent_checker": "checkers/substitution.py:substitution_site"
     },
     {

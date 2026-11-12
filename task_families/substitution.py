@@ -108,39 +108,81 @@ def winners(sc):
     return out
 
 
-def candidate_sets(cell, rows, centre):
-    """[(charge, [four ions])] for one site: the best ion, then misreading winners, then runners-up by misfit.
+def ion_set(s, host, q, exclude=()):
+    """Four ions of charge q for site s (best first, then misreading winners, then runners-up), or None.
 
     The site's own element is never a candidate: a dopant is foreign by definition, and the size rule is only good to
     a few percent -- at rutile's Ti site Ge4+ (1.93 A expected) fits the observed 1.959 A better than Ti4+ (2.005 A),
-    which a question would present as an absurdity (found by the independent checker, 2026-11-11)."""
+    which a question would present as an absurdity (found by the independent checker, 2026-11-11). `exclude` removes
+    ions from the offer (the answer-share cap of plan())."""
+    ions = [ion for ion, v in IONS.items()
+            if v['charge'] == q and s['cn'] in v['radii'] and v['element'] != host and ion not in exclude]
+    if len(ions) < 4:
+        return None
+    sc = scores(s, ions)
+    order = sorted(range(len(ions)), key=lambda i: (sc[i]['misfit'], ions[i]))
+    best = order[0]
+    if sc[best]['misfit'] > MAX_MISFIT:
+        return None
+    # Distractors only from ions at least MIN_GAP worse than the answer: same-charge ions often have near-equal radii
+    # (Mg 0.72, Zn 0.74, Co 0.745 at CN 6), and the first scan lost 112 of 158 proposals to the margin.
+    pool = [i for i in order[1:] if sc[i]['misfit'] - sc[best]['misfit'] >= MIN_GAP]
+    if len(pool) < 3:
+        return None
+    chosen = [best]
+    for rule, _, _ in MISREADINGS:
+        pick = min([best] + pool, key=lambda i: (sc[i][rule], ions[i]))
+        if pick not in chosen and not math.isinf(sc[pick][rule]) and len(chosen) < 4:
+            chosen.append(pick)
+    for i in pool:
+        if len(chosen) == 4:
+            break
+        if i not in chosen:
+            chosen.append(i)
+    four = [ions[i] for i in chosen]
+    wins = winners(scores(s, four))
+    if not any(k != 0 for k in wins):                  # build() needs one wrong option picked by a misreading
+        return None
+    return four
+
+
+def candidate_sets(cell, rows, centre, exclude=()):
+    """[(charge, [four ions])] for one site, one per charge that yields a valid set."""
     s = site(cell, rows, centre)
     host = rows[centre][0]
     out = []
     for q in (1, 2, 3, 4):
-        ions = [ion for ion, v in IONS.items() if v['charge'] == q and s['cn'] in v['radii'] and v['element'] != host]
-        if len(ions) < 4:
-            continue
-        sc = scores(s, ions)
-        order = sorted(range(len(ions)), key=lambda i: (sc[i]['misfit'], ions[i]))
-        best = order[0]
-        # Distractors only from ions at least MIN_GAP worse than the answer: same-charge ions often have near-equal radii
-        # (Mg 0.72, Zn 0.74, Co 0.745 at CN 6), and the first scan lost 112 of 158 proposals to the margin.
-        pool = [i for i in order[1:] if sc[i]['misfit'] - sc[best]['misfit'] >= MIN_GAP]
-        if len(pool) < 3:
-            continue
-        chosen = [best]
-        for rule, _, _ in MISREADINGS:
-            pick = min([best] + pool, key=lambda i: (sc[i][rule], ions[i]))
-            if pick not in chosen and not math.isinf(sc[pick][rule]) and len(chosen) < 4:
-                chosen.append(pick)
-        for i in pool:
-            if len(chosen) == 4:
-                break
-            if i not in chosen:
-                chosen.append(i)
-        out.append((q, [ions[i] for i in chosen]))
+        four = ion_set(s, host, q, exclude)
+        if four:
+            out.append((q, four))
     return out
+
+
+ANSWER_SHARE = 0.25          # one ion is the answer of at most this share of the family (user, 2026-11-12)
+
+
+def plan(entries):
+    """Apply the answer-share cap. entries: [(key, site, host, q, four)] in a deterministic order; returns {key: four}.
+
+    Walk the entries in order; when an entry's answer has reached the cap, offer the same site and charge again without
+    the ions already at the cap (the next-best ion becomes the answer if the set is still valid), else drop the entry.
+    The cap is floor(share x total); if dropping entries pushes an ion over the share of the smaller total, lower the
+    cap by one and walk again. Deterministic: no randomness, ties by the entry order."""
+    cap = int(ANSWER_SHARE * len(entries))
+    while cap > 0:
+        counts, out = {}, {}
+        for key, s, host, q, four in entries:
+            full = {ion for ion, n in counts.items() if n >= cap}
+            if four[0] in full:
+                four = ion_set(s, host, q, exclude=full)
+                if not four or four[0] in full:
+                    continue
+            counts[four[0]] = counts.get(four[0], 0) + 1
+            out[key] = four
+        if out and max(counts.values()) <= ANSWER_SHARE * len(out):
+            return out
+        cap -= 1
+    return {}
 
 
 def build(spec, root, seed):

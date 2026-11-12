@@ -34,6 +34,15 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(substitution.IONS['La\u00b3\u207a']['radii'][12], '1.36')
 
 
+class AnswerShareTests(unittest.TestCase):
+    def test_no_ion_answers_more_than_a_quarter_of_the_family(self):
+        plan = enumerators.substitution_plan(ROOT)                     # user, 2026-11-12 (was Ni2+ 36 of 103)
+        answers = [four[0] for four in plan.values()]
+        top = max(answers.count(a) for a in set(answers))
+        self.assertLessEqual(top, substitution.ANSWER_SHARE * len(answers))
+        self.assertGreater(len(answers), 100)
+
+
 class GeneratorAndCheckerTests(unittest.TestCase):
     def test_questions_on_three_crystals_pass_the_checker(self):
         built = 0
