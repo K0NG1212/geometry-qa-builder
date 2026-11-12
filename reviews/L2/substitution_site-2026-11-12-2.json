@@ -1,0 +1,38 @@
+{
+ "level": "L2",
+ "unit": "substitution_site",
+ "decision": "approved",
+ "notes": "第四轮（审查包含检查器全部模块闭包）。第三轮 Codex 指出 cells.same_cell 不是一一匹配，f610dfb 修好后复审，两家都 approved。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "43c5439eb0674dee7d5dfdeaf28496f9f2839cb0cf7052e9c9f64319998026f7",
+    "output": "{\n \"level\": \"L2\",\n \"unit\": \"substitution_site\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_independent\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"整个 checker/ 重新审过：substitution.py 主检查器、polyhedra.py、common.py 与我在 v3 轮逐字节核对过的版本完全相同；唯一改动是 cells.py 的 same_cell 改为一一匹配，其余解析与度量逻辑未动。配位数、观测键长、misfit 仍全部由题表自行重算。\"\n  },\n  \"Q2_coverage\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"v3 轮确认的规格覆盖继续有效（其余文件未变，含候选不含位点本元素检查）；上一轮指出的 same_cell 一对多漏洞已修复，我用合成 P1 CIF 验证（_work-kin/test_samecell_v4.py）：重复行顶替缺失原子在 v3 下被接受、在 v4 下被拒，合法表与乱序表仍通过，缺/多原子照常拒绝。\"\n  },\n  \"Q3_loopholes\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"修复不引入新洞：贪心一对一匹配失败即抛 CheckError，无回退；其余部分同已批准的 v3，无静默路径。\"\n  },\n  \"Q4_trace\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"我实跑了 v4 checker 核心（_work-kin/run_v4_checkers.py，溯源用补丁替身）：EN-COD1001090-SUB-Fe-7-Q3 重算 Fe 位点 CN6、观测 2.0277 Å，Ga³⁺ misfit 最小（0.0038）→ 选项 C；EN-COD2300112-SUB-Zn-3-Q4 重算 Zr⁴⁺ misfit 最小（0.0062）→ 选项 A，均与键值及我第一轮独立脚本一致。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1001090-SUB-Fe-7-Q3\",\n   \"computed\": \"checker recomputed CN6, observed 2.0277 Å, Ga3+ smallest misfit 0.0038 -> C\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD2300112-SUB-Zn-3-Q4\",\n   \"computed\": \"checker recomputed Zr4+ smallest misfit 0.0062 -> A\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "e0e0a688121b06778d31292962f939372a11d34e541adb387c06f0481f584720",
+    "output": "{\r\n  \"level\": \"L2\",\r\n  \"unit\": \"substitution_site\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_independent\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"整体 checker/ 从题面和输入表独立解析并复算，所需几何算法及共享 cells/common 模块均在包内；关键接受前提、来源核验和答案键一致性都有检查。\"\r\n    },\r\n    \"Q2_coverage\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"整体 checker/ 从题面和输入表独立解析并复算，所需几何算法及共享 cells/common 模块均在包内；关键接受前提、来源核验和答案键一致性都有检查。\"\r\n    },\r\n    \"Q3_loopholes\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"整体 checker/ 从题面和输入表独立解析并复算，所需几何算法及共享 cells/common 模块均在包内；关键接受前提、来源核验和答案键一致性都有检查。\"\r\n    },\r\n    \"Q4_trace\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"整体 checker/ 从题面和输入表独立解析并复算，所需几何算法及共享 cells/common 模块均在包内；关键接受前提、来源核验和答案键一致性都有检查。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1001090-SUB-Fe-7-Q3\",\r\n      \"computed\": \"Fe–O 周期第一壳层 CN=6、均距 2.0277 Å；Ga³⁺ 的误差约 0.004，为最小，答案 C。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD2300112-SUB-Zn-3-Q4\",\r\n      \"computed\": \"Zn–O 周期第一壳层 CN=4、均距 1.9777 Å；Zr⁴⁺ 的误差约 0.006，为最小，答案 A。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "checkers/cells.py": "32f8883449688764b630f784426bc067c5b23b09e54bbd1d4b6693e0f06fe285",
+  "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+  "checkers/polyhedra.py": "11877b86ca7a99b0197a70b6a442467ad1cdbe91b57cb9f7119664a4538a176d",
+  "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042"
+ },
+ "seq": 2
+}

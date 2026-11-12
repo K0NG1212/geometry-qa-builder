@@ -1,0 +1,40 @@
+{
+ "level": "L1",
+ "unit": "epitaxy_match",
+ "decision": "approved",
+ "notes": "F2 补审（11-11 用户口头 L1 通过，未留记录）；样题来自 main 上新跑的 --no-publish 探针（英文中性晶体名）。两家都 approved。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "4d5b1d13133ddc52d3cb98f7dd1ddbd0e76104008009425a5de9e7bfd5c81f97",
+    "output": "{\n \"level\": \"L1\",\n \"unit\": \"epitaxy_match\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_science\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"面内网格失配（最短两条面内平移边长 + 网格角 ≤2° 相容判据）是外延衬底筛选的标准几何判据；带心平移必须从原子坐标推出这一点在题面中明确定义并反复强调（如 NaCl (001) 真实周期 a/√2）。不计超胞、热膨胀、界面化学、表面重构等简化已写进规格第 8 节局限并在 registry 声明，题面规则自洽，不会使键值对真正的专家而言是错的——答案由题面定义的度量决定。\"\n  },\n  \"Q2_value\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"要答出本题必须：从原子坐标枚举出全部带心平移（表头的 a、b、c 看不出来），求面内平移子格并做二维约化得到表面网格，再按定义比较五个网格；题面和结构名里没有可以代入公式的任何数字（失配、网格都不在题面里），凭记忆无法报出具体哪个候选最好。\"\n  },\n  \"Q3_distractors\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"我逐一复算了四个样例里每个错误选项所声称的误读失配值，全部精确吻合：样例1 C=比体相 a（0.07%）、D=拿 d 当面内周期（0.27%），样例2 A=比 d（0.12%）、B=比体相 a（0.61%），样例3 A=比 d（0.44%）、B=比体相 a（0.77%）、D=只比边长不管角（6.18%），样例4 A=比 d（0.01%）、B=比体相 a（1.32%）、D=只比边长（2.53%）。每个选项都对应真实可犯的读错方式，没有可以被一眼排除的选项。\"\n  },\n  \"Q4_answer\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"我独立实现了完整流程（_work-kin/epi.py：枚举带心平移→面内平移子格→高斯约化→按题面公式算失配）并重算全部四个样例：样例1 薄膜网格 5.4489/12.2849 Å 77.4°，A=WS2(111) 3.54% 最小（键 A，次优 B=5.34%）；样例2 C=Sr2RuO4(011) 3.8867/6.9409 Å 73.7°、2.06% 最小（键 C，次优 D=3.61%）；样例3 C=PbI2(011) 4.5900/8.1876 Å 73.7°、6.74% 最小（键 C）；样例4 C=Andalusite(011) 7.7600/9.6604 Å 90°、5.30% 最小（键 C）。网格边长、角度、失配百分比与参考给出的值逐一吻合，键值唯一。\"\n  },\n  \"Q5_leak\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"题面是固定模板，只给薄膜名称、晶面指数和五个附件名；选项给出候选衬底名称、COD 号和晶面——这些都是定义题目所必需的，不含任何失配数值或答案暗示。结构名暴露化学式也不能直接推出哪个候选网格匹配最好（必须实际展开带心平移），无泄漏、无歧义。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1001457-EPI-111\",\n   \"computed\": \"film mesh 5.4489/12.2849 A 77.4deg; A(WS2 111) 3.54% < B 5.34%, others incompatible -> A\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD4123005-EPI-101\",\n   \"computed\": \"film mesh 3.9610/7.0870 A 73.8deg; C(Sr2RuO4 011) 2.06% < D 3.61%, others incompatible -> C\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9008863-EPI-101\",\n   \"computed\": \"film mesh 4.3000/8.2323 A 74.9deg; C(PbI2 011) 6.74% smallest -> C\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9014297-EPI-011\",\n   \"computed\": \"film mesh 7.6430/10.2014 A 90deg; C(Andalusite 011) 5.30% smallest -> C\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "da7478d1c3136292aa7ce8f97b0ffca1f57eb300e3d83b57d31124b7f932065f",
+    "output": "{\r\n  \"level\": \"L1\",\r\n  \"unit\": \"epitaxy_match\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_science\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"以晶体真实平移格在指定面内生成二维网格，再比较缩短网格长度和夹角，是面内晶格匹配的标准几何判据。题面明确定义一对一网格、角差阈值与不考虑超胞，局限表述恰当。\"\r\n    },\r\n    \"Q2_value\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"需要从五张结构表识别带心平移、推导指定面的面内平移格并约化；表头晶胞常数本身不能给出真实面网格。\"\r\n    },\r\n    \"Q3_distractors\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"NaCl 外延题的三个干扰值分别对应正确规则次优、直接比较体相 a、以 d 间距代面内周期，都是可解释的误读；BaFe₂As₂ 外延题的 d_spacing_match、bulk_lattice_parameter 和 runner_up 也有具体依据。无明显一眼可排除项。\"\r\n    },\r\n    \"Q4_answer\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"我用附件表和完整 L2 网格算法重算四题。YBa₂Cu₃O₇ (111)→WS₂ (111) 的网格 5.4615/12.7200 Å、77.60°，失配 3.5419% 最小；BaFe₂As₂ (101)→Sr₂RuO₄ (011) 失配 2.0603% 最小，均与键一致。\"\r\n    },\r\n    \"Q5_leak\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"材料和面指数是计算所需输入，没有直接泄漏最佳候选；题面明示真平移周期、角度相容性及禁用超胞，匹配定义明确。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1001457-EPI-111\",\r\n      \"computed\": \"薄膜 (111) 网格长度 5.4615/12.7200 Å、角 77.60°；四个候选中 Table 4 WS₂ (111) 失配 3.5419% 最小，答案 A。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD4123005-EPI-101\",\r\n      \"computed\": \"BaFe₂As₂ (101) 对四个候选计算后 Table 2 Sr₂RuO₄ (011) 失配 2.0603% 最小，答案 C。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9008863-EPI-101\",\r\n      \"computed\": \"最优 Table 2 PbI₂ (011)，失配 6.7442%，答案 C。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9014297-EPI-011\",\r\n      \"computed\": \"最优 Table 2 Andalusite (011)，失配 5.3031%，答案 C。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "registry_row": "1a6528bcae551ecddc0ab1f497a67f807167e295f2572fc31a32f2c73d127566",
+  "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+  "task_families/epitaxy.py": "03b6c3b94e84d582dc2ad2ee47430ec1d7a1e47ed44ca15464f94a9dd680e62e",
+  "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+  "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+  "task_families/polyhedra.py": "7cb8a8b635cad76abab11c66b4f2b6008fd3b7c66f404b7284c55914553d8013"
+ },
+ "seq": 1
+}

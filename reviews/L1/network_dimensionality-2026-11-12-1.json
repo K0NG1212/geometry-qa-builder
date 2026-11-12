@@ -1,0 +1,41 @@
+{
+ "level": "L1",
+ "unit": "network_dimensionality",
+ "decision": "approved",
+ "notes": "F9。审查包由 families-f9 166abd6/bc2cc20 的探针 v01 生成；rebase 后生成器模块闭包逐字节未变。两家都 approved。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "d9097ea3012f5b9052a011c83c2ccfceadae059672d872e489003e1b214d7999",
+    "output": "{\n \"level\": \"L1\",\n \"unit\": \"network_dimensionality\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_science\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"判据（Cordero 2008 共价半径 + 1.2 倍容差、有非金属时不计金属-金属键）与 Ashton et al. 2017 筛二维材料、Larsen et al. 2019 的几何判据同源，题面半径值与 Cordero 表逐一相符（B 0.84、Mg 1.41、O 0.66、Sr 1.95、Ti 1.60、Ga 1.22、N 0.71、As 1.19、Fe 1.52）。维度定义（连通分量的键平移闭合矢量在 Q 上的秩）是键合子网络维度的标准拓扑做法，硅酸盐按 SiO4 聚合度分岛/链/层/架、FeAs 层、氢键网络维度都是晶体化学的标准描述。离子接触按同一几何判据算键（NaCl 算 3 维）是题面明写并列入第 8 节局限的简化，不构成错误。\"\n  },\n  \"Q2_value\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"作答必须做三件非平凡的事：带周期像建键（晶胞把网络切在边界上）、追连通分量、对每个分量沿边走记下周期像平移并求闭合矢量的秩。判据虽写在题面，但键的枚举、分量追踪和秩运算都要对附件的坐标表真算；MgB2 的 B 子网若漏周期像或漏斜向 B–B 键就得不到层状（2 维）结论。无任何可背诵或直接代入的数值。\"\n  },\n  \"Q3_distractors\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"错误选项即其余三个维度，且登记误读的赢家可复核：EN-COD1000026 的 D（single_cell：只看表内同一晶胞必得 0）与 A（restriction_ignored：我用全部键重算得 3 维，与参考一致）；EN-COD9016374 的 C（restriction_ignored 同为 3 维，已验证）；EN-COD1574067 和 EN-COD7234259 的 B（metal_ligand_bonds_missed：去掉金属-非金属键后金属-金属键在有非金属时被禁、O–O 又超容差，确实剩 0 维）。其余为规格第 6 节明示不可避免的补位（四个维度固定）。无一可一眼排除。\"\n  },\n  \"Q4_answer\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"独立脚本（_work-kin/ndim.py，键判据、分量、Q 上精确秩）重算全部四个样例，维度与键逐一吻合且各分量维度一致：EN-COD1000026-NDIM-SUB-B（MgB2 只看 B）：B–B 蜂窝层，闭合矢量秩 2 → 选项 C；EN-COD1574067-NDIM-ALL（SrTiO3）：全键连通，秩 3 → 选项 D；EN-COD7234259-NDIM-ALL（GaN 纤锌矿）：四面体网络，秩 3 → 选项 A；EN-COD9016374-NDIM-SUB-As-Sr（SrFe2As2 只看 As、Sr）：两个分量（各 3 原子）秩均为 2 → 选项 A。四个键值均正确且唯一。\"\n  },\n  \"Q5_leak\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"题面只给结构名、半径表和判据文本，不含维度结论；选项固定为四个维度短语，无排序或格式泄密。结构名（B2 Mg、strontium titanate、SrFe2As2）不泄露维度；EN-COD7234259 的 COD 记录名含『Thick Layer』，若误读会导向 2 维而正确答案是 3 维，属误导而非泄题。变体限定（只看 B / 只看 As and Sr）是题目的一部分，必须明说，不构成泄密。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1000026-NDIM-SUB-B\",\n   \"computed\": \"Own script: B-only subnetwork of MgB2, 6 bonds, one component (2 B atoms), translation-closure rank over Q = 2 (honeycomb layers) -> option C; all-bonds misreading gives 3 (verified)\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD1574067-NDIM-ALL\",\n   \"computed\": \"Own script: SrTiO3 all-bonds, 36 bonds, one component (5 atoms), rank = 3 -> option D; metal-ligand-bonds-missed leaves no bonds (0) as the reference states\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD7234259-NDIM-ALL\",\n   \"computed\": \"Own script: wurtzite GaN all-bonds, 16 bonds, one component (4 atoms), rank = 3 -> option A\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9016374-NDIM-SUB-As-Sr\",\n   \"computed\": \"Own script: As+Sr subnetwork of SrFe2As2, 32 bonds, two components of 3 atoms each, both rank = 2 -> option A; all-bonds misreading gives 3 (verified)\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "b0835d6ff543055943b0823db2a7e19a0f7aa5463a742b9011a423f4ce7f0fc0",
+    "output": "{\r\n  \"level\": \"L1\",\r\n  \"unit\": \"network_dimensionality\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_science\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"周期图中连回周期像的平移闭合向量秩，是晶体网络维度的标准拓扑定义。题面把共价半径阈值统一用于配位与离子接触，是明确限定的操作模型；需按此模型理解，规格也说明了它不等同于键价或能量判定。\"\r\n    },\r\n    \"Q2_value\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"需要从附件坐标结合晶胞度量搜索周期像键、求连通分量并计算闭合平移向量的秩；题面没有提供网络维数。\"\r\n    },\r\n    \"Q3_distractors\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"EN-COD1000026-NDIM-SUB-B 的 3 维可由忽略元素限定得到，0 维对应只看单胞内键；EN-COD1574067-NDIM-ALL 的 0 维对应漏掉金属—配体键。其他维度虽为补位项，但因答案维度和可信误读项已明确，均不是一眼可排除的无关数值。\"\r\n    },\r\n    \"Q4_answer\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"我独立从附件坐标和题面半径重建周期键图并求闭合平移秩。EN-COD1000026-NDIM-SUB-B 限定 B–B 键后秩为 2，答案 C；EN-COD1574067-NDIM-ALL 全部键后秩为 3，答案 D；另外两题结果也与键一致。\"\r\n    },\r\n    \"Q5_leak\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"结构名称和组成没有直接给出维数，四个选项固定涵盖 0–3 维。限定元素题明确列出子网元素，题面无明显答案泄漏或措辞歧义。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1000026-NDIM-SUB-B\",\r\n      \"computed\": \"从附件晶胞参数与 B 坐标枚举周期像，按 1.2×(0.84+0.84)=2.016 Å 建 B–B 键；B 子网闭合平移秩为 2（层），对应选项 C。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD1574067-NDIM-ALL\",\r\n      \"computed\": \"按附件立方晶胞和题面半径重建周期键；Ti–O、Sr–O 等键形成连通骨架，闭合平移向量秩为 3，对应选项 D。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD7234259-NDIM-ALL\",\r\n      \"computed\": \"枚举 Ga–N 周期键并对周期图闭环求秩，得到 3，对应选项 A。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9016374-NDIM-SUB-As-Sr\",\r\n      \"computed\": \"按题面限定 As–Sr 子网重建周期边，两个含键分量的闭合平移秩均为 2，对应选项 A。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "registry_row": "6c01da862e5ea2fdaf0c7c3d351f1535ebf371d6555423c30ac228cec57e6bf0",
+  "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+  "task_families/epitaxy.py": "03b6c3b94e84d582dc2ad2ee47430ec1d7a1e47ed44ca15464f94a9dd680e62e",
+  "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+  "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+  "task_families/network.py": "fb90b1527f5633d284477fbc8631ab045d02215e9c50816398aacee4874b8fe2",
+  "task_families/polyhedra.py": "7cb8a8b635cad76abab11c66b4f2b6008fd3b7c66f404b7284c55914553d8013"
+ },
+ "seq": 1
+}

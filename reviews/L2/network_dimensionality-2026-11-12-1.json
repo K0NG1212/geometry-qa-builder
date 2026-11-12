@@ -1,0 +1,37 @@
+{
+ "level": "L2",
+ "unit": "network_dimensionality",
+ "decision": "approved",
+ "notes": "F9。检查器改回调用共用 cells.same_cell（含一一匹配）。两家都 approved。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "28e309abb04e72f340b894459c11fd01d5800572b7f3c584b1229061b19fa5b1",
+    "output": "{\n \"level\": \"L2\",\n \"unit\": \"network_dimensionality\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_independent\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"检查器只从题面（模板正则解析结构名、半径句、变体句）和附件晶胞表出发：用度量张量 Cholesky 做全周期像邻居搜索（搜索范围由最宽松阈值和 cmax/spacing 严格推出），共价掩码按 4.1 半径表与金属-金属规则计算，氢键从存储的 H...A 向量用点积算 D-H...A 角，维度用 BFS 胞偏移 + 闭合矢量的 Fraction 精确有理秩。半径表硬编码并与题面半径句逐项核对（题面值必须与 4.1 表一致）。不导入、不信任生成器中间值；same_cell 反向溯源源 CIF（一对一修复版）。\"\n  },\n  \"Q2_coverage\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"规格第 5 节逐条对照都有强制：≤600 原子、元素都在半径表内、题面半径句与 4.1 一致、至少一条键、所有分量维度相同、三档容差（strict/nominal/loose，含氢键变体的 2.47/121° 与 2.53/119°）下答案一致、变体答案必须不同于全部键答案（且全部键答案自身也须稳健）、氢键变体要求表中有 H 且名义设置至少一条氢键、限定子网要求 S 非空且子网内至少一条键；选项强制为 0/1/2/3 四个固定字符串（唯一性结构性成立），键标签必须指向重算维度。逐条无遗漏。\"\n  },\n  \"Q3_loopholes\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"need() 一律抛 CheckError；邻居搜索范围是严格数学界，不存在漏像；自键 t=0 被排除、原子间距 <0.1 Å 判重叠直接失败；BFS 偏移闭合矢量用精确有理数秩，无浮点回退；变体解析强制三种合法文本之一且元素表排序唯一。我实跑了 6 项负向变异（错键标签、破坏选项固定字符串、交换选项值、篡改题面半径值、破坏模板措辞、设置 numeric_answer），全部被拒（其中一次初测的两次「通过」经查明是我的变异串在题面中不存在、属空操作，重做后被拒）。\"\n  },\n  \"Q4_trace\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"我把 checker 包化后实跑了核心（_work-kin/run_ndim_checker.py；溯源用补丁替身，其代码已单独通读）：EN-COD1000026-NDIM-SUB-B 三档均 2 维 → D；EN-COD4100395-NDIM-ALL 三档均 3 维 → C；EN-COD7234259-NDIM-ALL 三档均 3 维 → A；EN-COD9016374-NDIM-SUB-As-Sr 三档均 2 维 → C。四样例全部到达键值，与我在 network_dimensionality-L1 轮用独立脚本（ndim.py）重算的结果一致。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1000026-NDIM-SUB-B\",\n   \"computed\": \"checker: strict/loose/nominal all 2 (layers) -> D; agrees with my L1-round independent recomputation\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD4100395-NDIM-ALL\",\n   \"computed\": \"checker: all settings 3 (framework) -> C; agrees with my independent recomputation\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "bae2b05eb64a10c1762f4bd3e827b88c17926e3e92d42cadd782aa28445f91f5",
+    "output": "{\r\n  \"level\": \"L2\",\r\n  \"unit\": \"network_dimensionality\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_independent\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"network.py 从题面、结构表和键重算；共享 cells.py 独立解析 CIF 对称展开并逐一匹配表格原子，common.py 只提供验证、解析与误差函数，没有导入生成器中间值。\"\r\n    },\r\n    \"Q2_coverage\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"检查器验证半径、元素子集及氢键变体格式，重算名义/严格/宽松网络维数，要求各连通分量维度一致且答案稳健；变体还须与全键答案不同，氢键题要求实际存在氢键，键至少存在，答案键和四个唯一维度选项也须匹配。\"\r\n    },\r\n    \"Q3_loopholes\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"未发现会吞掉失败的回退路径；邻居搜索范围由度规逆矩阵和最宽阈值导出，原子周期像键双向入图，维度通过分量闭合平移向量的精确有理秩求得。CIF 表匹配使用一一对应，重复行不能替代缺失原子。\"\r\n    },\r\n    \"Q4_trace\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"运行独立 checker 路径复算样本：EN-COD1000026-NDIM-SUB-B 的 B 子网严格/名义/宽松秩均为 2，答案 D；EN-COD4100395-NDIM-ALL 三种阈值下均为 3，答案 C。其余两个样本也分别稳定为 3 和 2，均匹配键。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1000026-NDIM-SUB-B\",\r\n      \"computed\": \"B 子网三种 cutoff 下的每分量维数均为 2（infinite layers），重算答案 D。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD4100395-NDIM-ALL\",\r\n      \"computed\": \"全键网络严格、名义、宽松设置下均为 3（three-dimensional framework），重算答案 C。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD7234259-NDIM-ALL\",\r\n      \"computed\": \"Ga–N 周期网络三种设置下均为三维骨架，重算答案 A。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9016374-NDIM-SUB-As-Sr\",\r\n      \"computed\": \"As–Sr 子网三种设置下均为二维层，重算答案 C。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "checkers/cells.py": "32f8883449688764b630f784426bc067c5b23b09e54bbd1d4b6693e0f06fe285",
+  "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+  "checkers/network.py": "69e86963f665791cf3b078257ad813582e0f190e3965879fbf10ea9c1f909d8a"
+ },
+ "seq": 1
+}

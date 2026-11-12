@@ -1,0 +1,37 @@
+{
+ "level": "L2",
+ "unit": "epitaxy_match",
+ "decision": "approved",
+ "notes": "F2 补审，审查包含 same_cell 一一匹配修复后的 cells.py。两家都 approved。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "acf0a1d7427fe7c6794087e3e54c4fc6e0bd72be61131850d966c55aa0662481",
+    "output": "{\n \"level\": \"L2\",\n \"unit\": \"epitaxy_match\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_independent\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"检查器完全独立重算：带心平移从最少原子数元素的位点差候选、经全原子映射测试（容差 1e-3、模 1）并验证成群、按 1/m 吸附且互异；平移格用整数 Hermite 约化取基；面内格通过单模列变换（扩展欧几里得）读出整数核的两维基；Lagrange-Gauss 约化用度量张量求边长和角；CIF 自行展开溯源（cells.cif_cell 解析对称操作）。不导入、不信任任何生成器中间值。方法用精确格代数而非暴力枚举，更稳。\"\n  },\n  \"Q2_coverage\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"规格第 5 节每条都有强制：最优失配 ≤10%（MAX_MISMATCH）、与次优差 ≥1.0 个百分点（MIN_MARGIN，保证唯一正确选项）、五张表按 gcd 约化组成互异（五种不同化合物）、每胞 ≤80 原子、网格角差不得贴在 2°±0.01° 内（检查器用更严的 ±0.001°）；另外模板逐字匹配且强制 U+2013/下标/−/≤/° 特殊字符、表头六参数格式与原子数、坐标 [0,1)、输入名 {id}-film/-substrate-N、选项恰覆盖 Table 2–5 且名称与表头一致、五个 CIF 一一对应五张表、约化网格角必须在 60–90°。逐条对照无遗漏。\"\n  },\n  \"Q3_loopholes\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"need() 一律抛 CheckError；Gauss 约化有 1e-4 次迭代上限，不终止即报错而非死循环或静默取当前值；带心平移不成群、吸附后重合、格指数与平移群阶数不符都判失败；same_cell 一对一（与本批 v4 修复版逐字节相同）；网格角贴近 2° 不可判区间直接失败。我实跑了 6 项负向变异（错键标签、选项重复指表、重复输入、篡改薄膜晶面、破坏模板特殊字符、篡改选项晶面），全部被拒。\"\n  },\n  \"Q4_trace\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"我把 checker 包化后实跑核心（_work-kin/run_epi_checker.py；五个溯源 CIF 用补丁替身并构造一一匹配，其余全部真实执行）：四样例重算失配 3.5419%、2.0603%、6.7442%、5.3031%，全部到达键值 A、C、C、C，数值与我的独立实现（epi.py）在小数点后 4 位完全一致；报告还给出 margin（1.80pp、1.55pp、次优不相容、38.46pp），均满足 ≥1.0pp。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1001457-EPI-111\",\n   \"computed\": \"checker recomputed mismatch 3.5419% for Table 4 (2H-WS2, (1 1 1)) -> A, margin 1.80pp\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD4123005-EPI-101\",\n   \"computed\": \"checker recomputed mismatch 2.0603% for Table 2 (Sr2RuO4, (0 1 1)) -> C, margin 1.55pp\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "fa9e5c6eaf9749a7c518d95296f07b60d317e3ced0303fe1245dc3df67b96056",
+    "output": "{\r\n  \"level\": \"L2\",\r\n  \"unit\": \"epitaxy_match\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_independent\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"整体 checker/（含 cells.py/common.py）从表格重建带心平移、面内格和失配，不依赖生成器中间值；与规格的独立前提检查及答案核对相符。\"\r\n    },\r\n    \"Q2_coverage\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"整体 checker/（含 cells.py/common.py）从表格重建带心平移、面内格和失配，不依赖生成器中间值；与规格的独立前提检查及答案核对相符。\"\r\n    },\r\n    \"Q3_loopholes\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"整体 checker/（含 cells.py/common.py）从表格重建带心平移、面内格和失配，不依赖生成器中间值；与规格的独立前提检查及答案核对相符。\"\r\n    },\r\n    \"Q4_trace\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"整体 checker/（含 cells.py/common.py）从表格重建带心平移、面内格和失配，不依赖生成器中间值；与规格的独立前提检查及答案核对相符。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1001457-EPI-111\",\r\n      \"computed\": \"候选网格角和长度逐一比较后 Table 4 WS₂ (111) 失配 3.5419% 最小，键 A。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD4123005-EPI-101\",\r\n      \"computed\": \"Table 2 Sr₂RuO₄ (011) 失配 2.0603% 最小，次优差距满足 1 个百分点要求，键 C。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "checkers/cells.py": "32f8883449688764b630f784426bc067c5b23b09e54bbd1d4b6693e0f06fe285",
+  "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+  "checkers/epitaxy.py": "b4b38457efb405a119a00aa1628ccc68f8e49ba4fd70bffefde475e93fef212b"
+ },
+ "seq": 1
+}

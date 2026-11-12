@@ -1,0 +1,38 @@
+{
+ "level": "L2",
+ "unit": "layer_gap",
+ "decision": "approved",
+ "notes": "第四轮（审查包含检查器全部模块闭包）。第三轮 Codex 指出 cells.same_cell 不是一一匹配，f610dfb 修好后复审，两家都 approved。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "2f02740f1d8eff3fa2b1407366d7195648058a0cd84e76fd024756decf88c8e5",
+    "output": "{\n \"level\": \"L2\",\n \"unit\": \"layer_gap\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_independent\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"整个 checker/ 重新审过：除 cells.py 外所有文件与我在 v3 轮逐字节核对过的版本完全相同（common.py、cleavage.py 同 v3；layers.py 主检查器同 v3）。cells.py 本轮的改动只在 same_cell：匹配改为一对一（每个 CIF 原子至多被一个表行使用），其余解析、度量张量、对称操作展开逻辑未动。所有几何量仍从题表自行重算，不依赖生成器。\"\n  },\n  \"Q2_coverage\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"v3 轮确认的规格覆盖继续有效（其余文件未变）。上一轮指出的 cells.same_cell 一对多漏洞现已修复：表行按顺序在 unused CIF 原子中取第一个匹配并移除，重复行无法再顶替缺失原子；配合表/CIF 原子数相等检查，等价于要求双射。我用合成 P1 CIF 做了正负测试（脚本 _work-kin/test_samecell_v4.py）：合法表、乱序表都通过；重复行顶替缺失原子在 v3 代码下被接受、在 v4 下被拒；缺原子、多原子照常拒绝。\"\n  },\n  \"Q3_loopholes\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"修复本身不引入新洞：贪心一对一匹配在元素+分数坐标（周期距离 <2e-4）条件下对真实 CIF 是可靠的；匹配失败即抛 CheckError，无回退。其余部分与已批准的 v3 相同，无静默路径。\"\n  },\n  \"Q4_trace\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"我实跑了 v4 checker 核心（_work-kin/run_v4_checkers.py，溯源用补丁替身）：EN-COD2310356-LGAP-gap 重算 2.8070 Å → 2.81 唯一命中 A；EN-COD9011965-LGAP-interlayer_spacing 重算 9.5453 Å → 9.55 唯一命中 B，均与键值一致，数值与前三轮我独立脚本完全相同。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD2310356-LGAP-gap\",\n   \"computed\": \"checker recomputed 2.8070 Å -> 2.81, unique hit A\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9011965-LGAP-interlayer_spacing\",\n   \"computed\": \"checker recomputed 9.5453 Å -> 9.55, unique hit B\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "d7650b7d223a0f104abda53ff141a88fe2334e13851aa43a930603e77898f37b",
+    "output": "{\r\n  \"level\": \"L2\",\r\n  \"unit\": \"layer_gap\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_independent\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"整体 checker/ 从题面和输入表独立解析并复算，所需几何算法及共享 cells/common 模块均在包内；关键接受前提、来源核验和答案键一致性都有检查。\"\r\n    },\r\n    \"Q2_coverage\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"整体 checker/ 从题面和输入表独立解析并复算，所需几何算法及共享 cells/common 模块均在包内；关键接受前提、来源核验和答案键一致性都有检查。\"\r\n    },\r\n    \"Q3_loopholes\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"整体 checker/ 从题面和输入表独立解析并复算，所需几何算法及共享 cells/common 模块均在包内；关键接受前提、来源核验和答案键一致性都有检查。\"\r\n    },\r\n    \"Q4_trace\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"整体 checker/ 从题面和输入表独立解析并复算，所需几何算法及共享 cells/common 模块均在包内；关键接受前提、来源核验和答案键一致性都有检查。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD2310356-LGAP-gap\",\r\n      \"computed\": \"对 (0 0 1) 周期层位重建无键间隙，d=13.8276 Å、n=2；gap=2.8070 Å，取整 2.81，匹配 A。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9011965-LGAP-interlayer_spacing\",\r\n      \"computed\": \"周期含三层，d=28.6360 Å；d/n=9.5453 Å，ROUND_HALF_UP 得 9.55，匹配 B。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "checkers/cells.py": "32f8883449688764b630f784426bc067c5b23b09e54bbd1d4b6693e0f06fe285",
+  "checkers/cleavage.py": "8fd10289ed8e34d0ee2f24b5e8e914f35adb2d76023db3938074e0853bcbbfe4",
+  "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+  "checkers/layers.py": "e57cd390feb943980de267281a5f3846a331decb2fd82ca376b4e1719f5908bf"
+ },
+ "seq": 2
+}
