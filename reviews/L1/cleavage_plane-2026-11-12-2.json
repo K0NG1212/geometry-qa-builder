@@ -1,0 +1,40 @@
+{
+ "level": "L1",
+ "unit": "cleavage_plane",
+ "decision": "approved",
+ "notes": "按 b9dfa9c 的新锁定口径（生成器模块闭包）重新记录同一次审查：L1 只看规格与样题，不看代码；生成器闭包与注册表行自审查包（cd26145）以来未改（git diff cd26145 HEAD -- task_families templates/registry.json 为空）。审查原文与 2026-11-12-1 相同。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "d0cf4537457c27669e3bbe440b5fa36c8b5adf16b99158d5fd32a1e7a0ffa6b1",
+    "output": "{\n \"level\": \"L1\",\n \"unit\": \"cleavage_plane\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_science\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"断键模型（表面能正比于单位面积切断的键数，Gilman 1960；金属断键规则 Galanakis 2002）是解理与表面能的标准第一近似，矿物学上解释岩盐 {100}、萤石 {111}、金刚石 {111} 均正确。模型已知失效的两类（闪锌矿/纤锌矿型极性晶体、bcc 金属）已按结构判据整类排除（规格第 8 节），题面也写明『按断键模型预测』。键的纯几何定义（最短距离 + 第一层元素 + 1.2 倍判据）是题面明写的操作规则，四个样例（BiFeO3、Cr2O3、β-FeSe、2H-WS2）的配位化学都给出合理的键网络。\"\n  },\n  \"Q2_value\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"题面只给模型定义不给任何数；作答要对每个选项的晶面族建层位 u=h·x+k·y+l·z、找出全部键（含周期像）跨过各切口的位置、数每单位面积（V/d_hkl）的断键数再取最小。三维晶体（BiFeO3、Cr2O3）必须真数，层状晶体（FeSe、WS2）也要处理斜切口的面内面积修正，不能靠背结论。\"\n  },\n  \"Q3_distractors\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"每题至少一个登记误读赢家且数值可复核：EN-COD1001090 的 D(0 0 1) 是 largest_d_spacing 赢家（d=13.867 为四族最大）；EN-COD4329645 的 A(1 0 0) 同（d=3.779 最大）；EN-COD9008084 的 D(0 0 1) 同（13.599）；EN-COD9012191 的 C(1 1 0) 是 densest_atomic_layer 赢家（我核算单层原子密度 6/67.302=0.0891，与其余三族的 ≤2 原子/面 相比确为最大）。runner_up/higher_cost 补位合理，无任何一眼可排除的选项。\"\n  },\n  \"Q4_answer\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"用独立脚本（_work-kin/cleav.py）按规格第 4 节（键去重后每键只从低端数一次、切口取相邻层位区间、代价=N/A、A=V/d_hkl）重算四题，每族代价与参考逐一吻合：EN-COD1001090：(1 0 -2)=0.1270 最低（12/94.488）→A 对，B 0.1788、C 0.2065；EN-COD4329645：(1 0 2)=0.0566 最低（2/35.348）→C 对，B 0.0792、D 0.1358；EN-COD9008084：(1 0 -2)=0.1504 最低（12/79.798）→B 对，C 0.2054、A 0.2372；EN-COD9012191：(1 0 2)=0.0941 最低（4/42.502）→B 对，D 0.1151、A 0.1152。四题答案均 ≤0.85×其余各项，键值唯一正确。\"\n  },\n  \"Q5_leak\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"题面与附件不含任何代价数值；选项只有晶面指数。层状晶体的低指数面直觉（如基面好切）在样例中恰好是干扰项而非答案（两题 (0 0 1) 是 largest_d_spacing 干扰），说明没有可利用的泄题模式。晶体名不泄露断键计数。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1001090-CLV-0\",\n   \"computed\": \"BiFeO3 (R3c, 30 atoms, V=374.942): costs (1 0 -2)=0.1270 (12 bonds/94.488 A2), (1 1 0)=0.1788, (1 0 0)=0.2065, (0 0 1)=0.2219 bonds/A2; lowest is (1 0 -2) = option A\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD4329645-CLV-1\",\n   \"computed\": \"FeSe (P4/nmm, 4 atoms, V=78.703): costs (1 0 0)=0.0960, (1 0 1)=0.0792, (1 0 2)=0.0566 (2 bonds/35.348 A2), (1 1 0)=0.1358; lowest is (1 0 2) = option C\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9008084-CLV-0\",\n   \"computed\": \"Cr2O3 (R-3c, 30 atoms): costs (1 0 0)=0.2372, (1 0 -2)=0.1504 (12 bonds/79.798 A2), (1 1 0)=0.2054, (0 0 1)=0.2815; lowest is (1 0 -2) = option B\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9012191-CLV-1\",\n   \"computed\": \"2H-WS2 (6 atoms, V=106.108): costs (1 1 2)=0.1152, (1 0 2)=0.0941 (4 bonds/42.502 A2), (1 1 0)=0.1189, (2 1 2)=0.1151; lowest is (1 0 2) = option B\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "4592c346bdcb3029fdc4574a11242f0516f3ceeca74e91daed42cbf7d3a041ea",
+    "output": "{\r\n  \"level\": \"L1\",\r\n  \"unit\": \"cleavage_plane\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_science\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q2_value\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q3_distractors\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q4_answer\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q5_leak\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1001090-CLV-0\",\r\n      \"computed\": \"键表给出的最低代价为 12/94.488 = 0.1270 键/Å²，选项 A (1 0 -2)；其它选项代价均更高。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD4329645-CLV-1\",\r\n      \"computed\": \"最低代价为 2/35.348 = 0.0566 键/Å²，选项 C (1 0 2)；低于其余选项。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "registry_row": "34a4c7081e4d708be1ae49232296cb9bfa407c57b5f50499af115bb2e9a63205",
+  "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+  "task_families/cleavage.py": "e16ce6ce1571dd6d619446f35d9a0b7d61cf4cbf5182a0dab643c612dc88fe1b",
+  "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+  "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+  "task_families/polyhedra.py": "7cb8a8b635cad76abab11c66b4f2b6008fd3b7c66f404b7284c55914553d8013"
+ },
+ "seq": 2
+}

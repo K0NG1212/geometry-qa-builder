@@ -1,0 +1,40 @@
+{
+ "level": "L1",
+ "unit": "substitution_site",
+ "decision": "approved",
+ "notes": "按 b9dfa9c 的新锁定口径（生成器模块闭包）重新记录同一次审查：L1 只看规格与样题，不看代码；生成器闭包与注册表行自审查包（cd26145）以来未改（git diff cd26145 HEAD -- task_families templates/registry.json 为空）。审查原文与 2026-11-12-1 相同。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "563fb94c68ab72ee4a6adf67968a66268def7c0af6266efd6dbc4e233195d49c",
+    "output": "{\n \"level\": \"L1\",\n \"unit\": \"substitution_site\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_science\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"模型是标准的 Shannon 有效离子半径尺寸匹配（Goldschmidt 第一规则：半径差 <15% 易取代），半径表数值与 Shannon (1976) 一致（如 Fe³⁺ 高自旋 CN6 0.645、Eu³⁺ 0.947、Zr⁴⁺ CN4 0.59、Ga³⁺ 0.62）。misfit=|(r+r_O)−observed|/observed 定义正确；O²⁻ 固定 1.40 Å、只比尺寸不比价态/电负性均写入第 9 节局限。第 6 节关于金红石 Ti 位点『最配的不是 Ti⁺⁴』的判例（Ge⁴⁺ 更贴近）也说明设计者清楚该规则的精度边界，并把位点本元素排除出候选。配位多面体按 1.2×最短键截断是固体化学常用操作判据。\"\n  },\n  \"Q2_value\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"半径印在题面（设计如此，第 1 节原则 9），但位点的配位数 CN 与实测平均键长必须从附件的分数坐标取周期像后自己数出来——作答要定位与题面坐标重合的位点原子、对全部 O 周期像求最短距离、取 ≤1.2 d₁ 的顶点计数并平均，再按 CN 选对半径列。ZnO 样例若漏掉周期像会把 CN=4 错成 2（配位数和平均值全变），证实这确是非平凡的结构感知。\"\n  },\n  \"Q3_distractors\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"登记误读的赢家数值均可复核：EN-COD1001090 的 A（La³⁺，forgot_anion_radius 赢家 0.491，我核得 |1.032−2.0277|/2.0277=0.491）、D（Al³⁺，shortest_bond_not_mean 赢家 0.003，用 d₁=1.9404 代平均得 0.0028）；EN-COD2300112 的 B（Ti⁴⁺，cn6_radius_always 赢家 0.014，CN6 0.605 算出 0.0138）；EN-COD9006318 的 B（La³⁺，forgot_anion 0.504 核得 0.504）。无一可一眼排除。\"\n  },\n  \"Q4_answer\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"独立脚本（_work-kin/subst.py）对四题重算，CN、实测平均键长、各候选 misfit 与参考全部吻合：EN-COD1001090-SUB-Fe-7-Q3 CN6、2.0277 Å，Ga³⁺ 0.0038 最小（键 C 对，次小 Al 0.0457）；EN-COD2300112-SUB-Zn-3-Q4 CN4、1.9777 Å，Zr⁴⁺ 0.0062 最小（键 A 对，次小 Ti 0.0797）；EN-COD9006318-SUB-Fe-11-Q3 CN6、2.0825 Å，Sc³⁺ 0.0300 最小（键 C 对，次小 Al 0.0708）；EN-COD9017412-SUB-Ca-39-Q3 CN6、2.3422 Å，Eu³⁺ 0.0021 最小（键 B 对，次小 La 0.0384）。四题最小 misfit 均 ≤0.10，与次小之差均 ≥0.02，键值唯一正确。\"\n  },\n  \"Q5_leak\": {\n   \"reason\": \"题面给定位点元素与分数坐标（必需信息，但配位数和键长未给）；四个候选离子的半径按规格写在题面里，选项只是离子符号。附件表头不含配位信息，结构名（BiFeO3、ZnO、Fe3O4、CaCO3）不泄露位点配位数或键长。无泄密或歧义。\",\n   \"verdict\": \"pass\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1001090-SUB-Fe-7-Q3\",\n   \"computed\": \"Fe site (0,0,0.2212) in BiFeO3: d1=1.9404 Å, CN=6, observed mean 2.0277 Å; misfits La 0.1994 / Sc 0.0578 / Ga 0.0038 / Al 0.0457 → smallest Ga³⁺ = option C\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD2300112-SUB-Zn-3-Q4\",\n   \"computed\": \"Zn site in wurtzite ZnO: d1=1.9736 Å, CN=4 (3 O at 1.9736 + 1 O at 1.9901), observed 1.9777 Å; misfits Zr 0.0062 / Ti 0.0797 / Ge 0.0949 / Si 0.1606 → smallest Zr⁴⁺ = option A\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9006318-SUB-Fe-11-Q3\",\n   \"computed\": \"Fe site in maghemite: CN=6, observed 2.0825 Å; misfits Y 0.1044 / La 0.1678 / Sc 0.0300 / Al 0.0708 → smallest Sc³⁺ = option C\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9017412-SUB-Ca-39-Q3\",\n   \"computed\": \"Ca site in vaterite: d1=2.2738 Å, CN=6, observed 2.3422 Å; misfits Fe 0.1269 / Eu 0.0021 / Sc 0.0842 / La 0.0384 → smallest Eu³⁺ = option B\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "1eecf05b36ee9482718a0132ba28038c0ba974474dd32d3c01c4c1c5a4ddad06",
+    "output": "{\r\n  \"level\": \"L1\",\r\n  \"unit\": \"substitution_site\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_science\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q2_value\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q3_distractors\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q4_answer\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q5_leak\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1001090-SUB-Fe-7-Q3\",\r\n      \"computed\": \"周期 O 邻居给 CN=6、平均 Fe–O=2.0277 Å；Ga³⁺ 预期 2.020 Å，misfit≈0.004，选项 C。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD2300112-SUB-Zn-3-Q4\",\r\n      \"computed\": \"周期 O 邻居给 CN=4、平均 Zn–O=1.9777 Å；Zr⁴⁺ 预期 1.990 Å，misfit≈0.006，选项 A。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "registry_row": "eb9c56cbda474350d2df04988984f0eb61c148598ed0fa9653807206065a2513",
+  "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+  "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+  "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+  "task_families/polyhedra.py": "7cb8a8b635cad76abab11c66b4f2b6008fd3b7c66f404b7284c55914553d8013",
+  "task_families/substitution.py": "843240bcc01640046d8196ab473dd82d5618a5eafba477abc801f7cf297279cb"
+ },
+ "seq": 2
+}

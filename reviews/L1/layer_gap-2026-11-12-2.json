@@ -1,0 +1,41 @@
+{
+ "level": "L1",
+ "unit": "layer_gap",
+ "decision": "approved",
+ "notes": "按 b9dfa9c 的新锁定口径（生成器模块闭包）重新记录同一次审查：L1 只看规格与样题，不看代码；生成器闭包与注册表行自审查包（cd26145）以来未改（git diff cd26145 HEAD -- task_families templates/registry.json 为空）。审查原文与 2026-11-12-1 相同。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "d71c6af7a731b075da0fe9c658d78a799c86d939a7647e52bc0cb57d1188c2c7",
+    "output": "{\n \"level\": \"L1\",\n \"unit\": \"layer_gap\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_science\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"层的操作化定义（几何键定义 + 无键切面 + 沿 (h k l) 法向的层位 u=h·x+k·y+l·z，周期 1 对应该常规晶胞的面间距 d_hkl）是晶体学标准做法；范德华间隙=相邻层最外原子面间距、层厚=层内最外原子面间距、层间距=d/n 均与二维材料文献口径一致（MoS2 层间距约 6.15 Å 量级吻合）。用常规晶胞的倒易度量张量求 d_hkl（含单斜 1T'-MoTe2 的 c·sin(beta) 情形）是正确的。纯几何键定义（1.2 倍最短距离判据）是题面自定并逐字写明的操作规则，不构成事实错误。\"\n  },\n  \"Q2_value\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"题面只给键/层/间隙定义和堆叠面，不给每晶胞几层、哪些原子同层；作答必须从分数坐标算出键网络（含周期边界）、认出层位、找无键区间，再沿法向量距。四个样例均需此过程，无任何数值可直接代公式。\"\n  },\n  \"Q3_distractors\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"每题四个干扰项都对应规格第 6 节列出的真实误读：lattice_parameter（取晶胞边长）、gap_thickness_swap（间隙/层厚互换）、half_gap/half_thickness（取半量）、centre_plane_spacing、two_layer_repeat、thickness_as_spacing、ignore_layers_per_cell。如 EN-COD9012191 的 A=1.51（半间隙 3.0191/2）、C=3.14（报层厚）、D=12.32（晶胞 c）都是学生会犯的错误；数值互相接近（3.02 vs 3.14 差 0.12），没有任何一眼可排除的选项。\"\n  },\n  \"Q4_answer\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"我用独立脚本（_work-kin/lgap.py）按题面键定义和 u=h·x+k·y+l·z 层位法对全部四个样例重算：WSe2 层厚 3.3411 Å→3.34（键 C 对）；Bi2Se3 层间距 9.5453 Å→9.55（键 B 对，d=28.6360、每周期 3 层、间隙 2.5791）；2H-WS2 间隙 3.0191 Å→3.02（键 B 对）；1T'-MoTe2 间隙 2.8070 Å→2.81（键 A 对，单斜 d=13.8276=13.86·sin(93.917°)）。四题键值均正确且唯一（其余选项距真值 >0.10 Å）。\"\n  },\n  \"Q5_leak\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"题面不含任何数值答案线索；结构名（WSe2、2H-WS2、Bi2Se3、1T'-MoTe2）只给化学身份，不给层数、层位或间隙数值，专家仍需从坐标算出答案。命名如 Tungstenite/Paraguanajuatite 甚至不含组成信息。选项本身也无排序或格式上的泄密。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD9012193-LGAP-layer_thickness\",\n   \"computed\": \"Own script from cell table: bonds W-Se only; d(001)=12.9600 Å, 2 layers/cell, gap 3.1389 Å, layer thickness 3.3411 Å → rounds 3.34 = option C\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9011965-LGAP-interlayer_spacing\",\n   \"computed\": \"d(001)=28.6360 Å, 3 bond-free gaps of 2.5791 Å, quintuple-layer thickness 6.9662 Å, interlayer spacing = 28.6360/3 = 9.5453 Å → rounds 9.55 = option B\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9012191-LGAP-gap\",\n   \"computed\": \"d(001)=12.3230 Å, 2 layers/cell, bond-free gap 3.0191 Å, layer thickness 3.1424 Å → gap rounds 3.02 = option B\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD2310356-LGAP-gap\",\n   \"computed\": \"Monoclinic beta=93.917°, d(001)=c·sin(beta)=13.8276 Å, 2 layers/cell, gap 2.8070 Å, layer thickness 4.1040 Å → gap rounds 2.81 = option A\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "1f464a4aec160b7a498b107c102b6872de3cf7a7d0821778e8dfad25907d1490",
+    "output": "{\r\n  \"level\": \"L1\",\r\n  \"unit\": \"layer_gap\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_science\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q2_value\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q3_distractors\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q4_answer\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q5_leak\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD2310356-LGAP-gap\",\r\n      \"computed\": \"参考键将 gap 报为附件周期层间外侧原子面间距，四舍五入至 0.01 Å；对应唯一正确选项。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9012191-LGAP-gap\",\r\n      \"computed\": \"参考键报告层间隙由无键间隙两侧最外层原子面确定，取附件结构周期像计算并按 0.01 Å 取整。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "registry_row": "99e0c0995afd861695c7faf303548ee854a4bd13e3040c8ec4b70bcd5fac81eb",
+  "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+  "task_families/cleavage.py": "e16ce6ce1571dd6d619446f35d9a0b7d61cf4cbf5182a0dab643c612dc88fe1b",
+  "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+  "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+  "task_families/layers.py": "69d887656803adf44efdabb1e1ba342f61dff48364a6f3e8f7a7f073091ec8dd",
+  "task_families/polyhedra.py": "7cb8a8b635cad76abab11c66b4f2b6008fd3b7c66f404b7284c55914553d8013"
+ },
+ "seq": 2
+}

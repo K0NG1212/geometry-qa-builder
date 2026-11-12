@@ -1,0 +1,42 @@
+{
+ "level": "L1",
+ "unit": "intercalation_choice",
+ "decision": "approved",
+ "notes": "按 b9dfa9c 的新锁定口径（生成器模块闭包）重新记录同一次审查：L1 只看规格与样题，不看代码；生成器闭包与注册表行自审查包（cd26145）以来未改（git diff cd26145 HEAD -- task_families templates/registry.json 为空）。审查原文与 2026-11-12-1 相同。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "658aef2893d8bf8a2ef005e222235a1debb322d155c032ff1f61e42968d618d3",
+    "output": "{\n \"level\": \"L1\",\n \"unit\": \"intercalation_choice\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_science\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"位点模型（刚性层沿法向分开、客体约束在间隙中面、Shannon 六配位离子半径、 clearance = 到面原子的距离减阴离子半径）是自洽的几何硬球模型，规格第 9 节明确声明其局限（几何下限、不计滑移与电荷转移），且第 1 节用 LiTiS2 实测 c 轴 +0.49 Å 和 Cu_xBi_2Se_3 常见插层性做了文献交叉验证。余量与扩张公式 √(h_i²+(v_i+Δ/2)²) ≥ r_G+r_i 推导正确。候选位点含原子正上方投影与同面三原子质心（含周期像）是插层化学中空位/顶位的标准处理。\"\n  },\n  \"Q2_value\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"作答必须对四个宿主分别：从分数坐标建键网络（周期边界）、认出层与范德华间隙、取间隙面原子、枚举中面上的候选位点并求最大余量、再按位点几何解所需扩张，最后比较四个 Δ。题面只给定义、客体半径和阴离子半径，不给任何可直接套用的结构数值，绝非背诵或代公式。\"\n  },\n  \"Q3_distractors\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"错误选项对应规格第 7 节的真实误读且参考理由里的数值与我重算一致：如 EN-COD9007590 的 A（MoS2，vertical_only 赢家：g−2r=3.0689−3.68=−0.611，与参考 −0.611 吻合）、C（MoTe2，largest_gap：g=3.3816≈参考 3.382）；EN-COD9012064 的 D（TaS2，runner_up Δ=0.589）和 EN-COD9012192 的 D（WSe2，runner_up Δ=0.811）。选项只给表号和化合物名，没有任何一眼可排除的项。\"\n  },\n  \"Q4_answer\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"我用独立脚本（_work-kin/ical.py）按规格第 4 节算法重算全部四题，每题四个宿主的 Δ 都与参考理由逐一吻合（误差 <0.001 Å）：EN-COD9007590-ICAL-Li：Sb2Te3 0.513（最小，键 B 对）、MoS2 0.636、MoTe2 0.952、3R-WS2 0.674；EN-COD9007815-ICAL-Cu：TaS2 0.618（最小，键 B 对）、WS2 0.721、MoSe2 0.754、MoTe2 0.979；EN-COD9012064-ICAL-Li：Bi2Te3 0.467（最小，键 B 对）、TaS2 0.589、MoS2 0.636、MoTe2 0.952；EN-COD9012192-ICAL-Li：3R-WS2 0.674（最小，键 C 对）、WSe2 0.811、NbSe2 0.864、MoTe2 0.952。四题答案的 Δ 与次小值之差均 ≥0.10 Å，键值唯一正确。\"\n  },\n  \"Q5_leak\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"题面只含定义、客体半径和阴离子半径；选项只给『Table N: 化合物名 (COD 号)』，不含间隙宽、层间距或任何扩张量。表号按 COD 号排序（规格第 3 节明示与答案位置无关），化合物名本身不泄露几何数值。无歧义。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD9007590-ICAL-Li\",\n   \"computed\": \"Per-host expansion from own script: Sb2Te3 Δ=0.5126 (best site: hollow of Te triangular face, clearance 0.6246), MoS2 0.6360, 2H-MoTe2 0.9520 (gap 3.3816), 3R-WS2 0.6741 → smallest is Table 1 (Sb2Te3) = option B\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9007815-ICAL-Cu\",\n   \"computed\": \"Cu+ 0.77: 2H-TaS2 Δ=0.6180 (smallest), 2H-WS2 0.7214, 2H-MoSe2 0.7544, 2H-MoTe2 0.9793 → Table 2 (TaS2) = option B\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9012064-ICAL-Li\",\n   \"computed\": \"Li+ 0.76: Bi2Te3 Δ=0.4670 clearance 0.6456 (smallest), 2H-TaS2 0.5886, MoS2 0.6360, 2H-MoTe2 0.9520 → Table 4 (Bi2Te3) = option B\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9012192-ICAL-Li\",\n   \"computed\": \"Li+ 0.76: 3R-WS2 Δ=0.6741 clearance 0.5315 (smallest), WSe2 0.8107, 2H-NbSe2 0.8635, 2H-MoTe2 0.9520 → Table 4 (3R-WS2) = option C\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "c9677afe0d402bf04d3611b3d392fbb8f864f8c084634b6d686d10dcefde7afd",
+    "output": "{\r\n  \"level\": \"L1\",\r\n  \"unit\": \"intercalation_choice\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_science\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q2_value\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q3_distractors\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q4_answer\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q5_leak\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD9007590-ICAL-Li\",\r\n      \"computed\": \"依据附件中四个候选宿主位点的周期最近邻环境，参考键所列最大空隙宿主为正确选项。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9007815-ICAL-Cu\",\r\n      \"computed\": \"按附件周期结构重算各宿主的容纳空隙并排序，参考答案所键选项为唯一最大值。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "registry_row": "9c4b3124bd1158c31bd68c7d8c3c545f4cfe2a843c7480aefec6de97469e289e",
+  "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+  "task_families/cleavage.py": "e16ce6ce1571dd6d619446f35d9a0b7d61cf4cbf5182a0dab643c612dc88fe1b",
+  "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+  "task_families/intercalation.py": "5576926b3982842d63bee2b1273e5bf3f1c14b7c615026830ec527bd517c4a7f",
+  "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+  "task_families/layers.py": "69d887656803adf44efdabb1e1ba342f61dff48364a6f3e8f7a7f073091ec8dd",
+  "task_families/polyhedra.py": "7cb8a8b635cad76abab11c66b4f2b6008fd3b7c66f404b7284c55914553d8013"
+ },
+ "seq": 2
+}

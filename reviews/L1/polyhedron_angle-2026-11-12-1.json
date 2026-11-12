@@ -1,0 +1,39 @@
+{
+ "level": "L1",
+ "unit": "polyhedron_angle",
+ "decision": "approved",
+ "notes": "F1 补审（11-11 用户口头 L1 通过，未留记录）。审查包 D:/GeoBench-review/packets/polyhedron_angle-L1，样题来自 main b9dfa9c 上新跑的 --no-publish 探针。两家都 approved。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "e12068b1904c54d5dc7a7466eaff22b4b615425b1225d948c230538a43cdd734",
+    "output": "{\n \"level\": \"L1\",\n \"unit\": \"polyhedron_angle\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_science\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"配位多面体顶点取距离不超过 1.2 倍最短键长的原子（含周期像）、再求顶点对中心-配体-中心键角的最小/最大值，是晶体化学中的标准几何量，定义在题面里完整给出，无事实错误。Mn2(CO)10 这类分子晶体也出题，但规格明确允许（任意晶体均可），且按周期晶体处理照样自洽。\"\n  },\n  \"Q2_value\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"必须从附件晶胞表重建度量张量、展开周期像、筛 1.2*d1 内的顶点并枚举所有顶点对才能作答；题面只给中心原子的分数坐标和化学名，没有任何可以直接代入的数字。结构名给出化学式/COD 号也不足以凭记忆报出畸变后的键角到 0.1°。\"\n  },\n  \"Q3_distractors\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"所有干扰项都对应真实可犯的误读且我逐一复算核实：Ba-O 样例 B=124.6 恰为只用单胞内 4 个 O 的最大角、C=167.3 恰为最短两根键夹角、A=90.0 出现在不减中心坐标的误读角度集合中；Mn-C 样例 A=53.9 恰为分数坐标当直角坐标的最小角、B=63.7 恰为把 3.257 Å 那组也算入（6 顶点）的最小角、D=91.3 恰为漏周期像（3 顶点）的最小角；Li-Fe 样例 A=56.6 恰为不区分配体元素（8 顶点任意原子）的最小角、D=109.5 为正四面体标准角。没有可以被一眼排除的选项。\"\n  },\n  \"Q4_answer\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"我独立重算了全部四个样例（脚本在 _work-kin/pang.py）：Ba-O MAX 得 d1=2.7413、CN=10、最大角 178.57°→178.6=D；Mn-C MIN 得 d1=1.8223、CN=5、最小角 87.23°→87.2=C；C-C MIN 得 d1=1.4003、CN=3、最小角 117.82°→117.8=A；Li-Fe MIN 得 d1=2.4262、CN=4、最小角 66.77°→66.8=B。与参考键值完全一致；每个错误选项值都与上述某种误读精确吻合，键值唯一。\"\n  },\n  \"Q5_leak\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"题面文本遵循固定模板，只给出中心原子坐标、化学名和 COD 号；选项是无标注的数值，结构名不含角度信息，附件名也不暗示答案。中心原子坐标必须用来定位，但距答案（具体角度值）没有任何泄漏路径。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1001457-PANG-Ba-O-1-MAX\",\n   \"computed\": \"d1=2.7413, CN=10, largest angle 178.57° -> 178.6; band (1.15,1.30)*d1 empty\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD2103865-PANG-Mn-C-41-MIN\",\n   \"computed\": \"d1=1.8223, CN=5, smallest angle 87.23° -> 87.2; band empty\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD7243051-PANG-C-C-25-MIN\",\n   \"computed\": \"d1=1.4003, CN=3, smallest angle 117.82° -> 117.8; band empty\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9008326-PANG-Li-Fe-5-MIN\",\n   \"computed\": \"d1=2.4262, CN=4, smallest angle 66.77° -> 66.8; band empty\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "ed3a5866f5fad56b0afb980a13d5e7bd21a0985806f0d3826f8e6eb7535de281",
+    "output": "{\r\n  \"level\": \"L1\",\r\n  \"unit\": \"polyhedron_angle\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_science\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"以中心到指定配体的 1.2×最近距离定多面体，再求顶点对的中心夹角，是明确且常用的局部几何定义。规格把它限定为理想结构的几何量，不把它误称为键价或能量。\"\r\n    },\r\n    \"Q2_value\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"需要定位中心原子、按周期像构造配位顶点并在全部顶点对中求最小或最大角；仅凭题面和结构名称无法推出畸变后的数值。\"\r\n    },\r\n    \"Q3_distractors\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"错误值来自列出的真实误读，例如 Ba–O 最大角题的只用单胞顶点和只比最短两键，以及 Mn–C 最小角题的分数坐标当笛卡尔坐标、扩张多面体。选项均与正确值分开，没有明显可一眼排除的格式项。\"\r\n    },\r\n    \"Q4_answer\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"我用附件晶胞度量枚举周期像、以最短配体距离乘 1.2 选顶点，并遍历全部顶点对。Ba–O 样本的 10 个顶点最大角为 178.5734°→178.6°（D）；Mn–C 样本的 5 个顶点最小角为 87.2336°→87.2°（C），均与答案一致。\"\r\n    },\r\n    \"Q5_leak\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"结构名只标识材料，未直接给出待求角。Ba/YBCO 最大角题和分子 Mn₂(CO)₁₀ 题均明确中心、配体和周期规则，问法无实质歧义。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1001457-PANG-Ba-O-1-MAX\",\r\n      \"computed\": \"周期 O 邻居 d₁=2.7413318 Å，按 1.2 截止得到 10 个顶点；最大 O–Ba–O 角 178.57336°，取整 178.6°，选 D。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD2103865-PANG-Mn-C-41-MIN\",\r\n      \"computed\": \"周期 C 邻居 d₁=1.8223083 Å，按 1.2 截止得到 5 个顶点；最小 C–Mn–C 角 87.23359°，取整 87.2°，选 C。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD7243051-PANG-C-C-25-MIN\",\r\n      \"computed\": \"周期 C 顶点共 3 个，最小 C–C–C 角 117.81825°，取整 117.8°，选 A。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9008326-PANG-Li-Fe-5-MIN\",\r\n      \"computed\": \"周期 Fe 顶点共 4 个，最小 Fe–Li–Fe 角 66.76876°，取整 66.8°，选 B。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "registry_row": "3f5e824033f5174eabae7a14d03adc95cb6c55f863137cea5b0d55c92ccd1056",
+  "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+  "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+  "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+  "task_families/polyhedra.py": "7cb8a8b635cad76abab11c66b4f2b6008fd3b7c66f404b7284c55914553d8013"
+ },
+ "seq": 1
+}
