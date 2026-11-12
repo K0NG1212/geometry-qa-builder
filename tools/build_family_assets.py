@@ -12,6 +12,11 @@ python tools/build_family_assets.py --hdf5 PATH/7000.hdf5 --xz PATH/7000.xz --st
 conformer-pool asset but holding a single conformer: those molecules are registered in templates/structures.json
 for the bond-geometry and isotopologue families only. A pool for the conformer-design family goes to --conformers
 instead; no enumerator reads optgeom/, so a molecule placed there proposes no conformer-design instance.
+
+QM7-X's own list of duplicated equilibrium structures (DupMols.dat, committed as
+templates/qm7x-duplicate-structures.json) is a hard gate: such a structure never enters a conformer pool or a
+stereoisomer group. Where the mode names one structure (--force, --molecules) there is nothing to drop, so the
+run stops instead. tests/test_qm7x_duplicates.py re-checks every committed asset.
 """
 import argparse
 import hashlib
@@ -24,6 +29,17 @@ OUT = ROOT / 'docs/assets/families'
 SYMBOL = {1: 'H', 6: 'C', 7: 'N', 8: 'O', 16: 'S', 17: 'Cl'}
 SOURCE = dict(dataset='QM7-X', doi="https://www.nature.com/articles/s41597-021-00812-2",
               record="https://zenodo.org/records/4288677", license='CC BY 4.0', file='8000.xz / 8000.hdf5')
+DUPLICATES = ROOT / 'templates/qm7x-duplicate-structures.json'
+DUPLICATE_REASON = ('QM7-X DupMols.dat lists this optimized structure as a duplicate of another one in the '
+                    'dataset; see templates/qm7x-duplicate-structures.json.')
+
+
+def duplicate_structures():
+    """QM7-X's own DupMols.dat, as committed. A listed structure is the same equilibrium geometry as another
+    one under a different label, so it must not become a candidate in a conformer pool or a stereoisomer group:
+    the families de-duplicate by comparing distances atom index by atom index, which does not see a twin that
+    differs by a relabelling or a reflection (7063 i1-c5 / i1-c6 are 0.65 A apart by that measure)."""
+    return set(json.loads(DUPLICATES.read_text(encoding='utf-8'))['structures'])
 
 
 def source_of(args):
@@ -58,14 +74,28 @@ def check_published(qa_prefix, data, displaced_suffix='B'):
     return qa_prefix
 
 
+def keep(opts, duplicates, mol, kind):
+    """Drop the structures DupMols.dat lists, and say which. Raises if nothing is left to build from."""
+    dropped = [k for k in opts if k in duplicates]
+    rest = [k for k in opts if k not in duplicates]
+    if dropped:
+        print('%s %s: leaving out %s (QM7-X DupMols.dat)' % (kind, mol, ', '.join(dropped)))
+    if not rest:
+        raise SystemExit('Every optimized structure of %s is listed in DupMols.dat' % mol)
+    return rest, dropped
+
+
 def main(args):
     import h5py
     source = source_of(args)
+    duplicates = duplicate_structures()
     f = h5py.File(args.hdf5, 'r')
     published = {'7001': 'QNP001', '7002': 'QNI001', '7035': 'QNI002', '7040': 'QNI003'}
     for token in args.force or []:
         mol, _, dn = token.partition(':')
         dn = dn or 'd1'
+        if 'Geom-m%s-i1-c1-opt' % mol in duplicates:
+            raise SystemExit('Geom-m%s-i1-c1-opt is listed in DupMols.dat; it cannot be a force-path reference' % mol)
         ref, disp = f[mol]['Geom-m%s-i1-c1-opt' % mol], f[mol]['Geom-m%s-i1-c1-%s' % (mol, dn)]
         data = dict(source=source, molecule=mol,
                     reference_id='Geom-m%s-i1-c1-opt' % mol, displaced_id='Geom-m%s-i1-c1-%s' % (mol, dn),
@@ -78,11 +108,14 @@ def main(args):
         data['matches_published_qa'] = check_published(published.get(mol, 'none'), data, dn if mol == '7040' else 'B')
         write(OUT / 'force-path' / ('QM7X-%s-c1-%s.json' % (mol, dn)), data)
     for mol in args.conformers or []:
-        opts = sorted(k for k in f[mol].keys() if k.endswith('-opt') and '-i1-' in k)
+        opts, dropped = keep(sorted(k for k in f[mol].keys() if k.endswith('-opt') and '-i1-' in k),
+                             duplicates, mol, 'conformer pool')
         first = f[mol][opts[0]]
         data = dict(source=source, molecule=mol, isomer='i1',
-                    level='PBE0+MBD single points at DFTB3+MBD-optimized geometries (QM7-X "opt" structures)',
-                    elements=[SYMBOL[int(z)] for z in first['atNUM'][:]], conformers=[])
+                    level='PBE0+MBD single points at DFTB3+MBD-optimized geometries (QM7-X "opt" structures)')
+        if dropped:
+            data['duplicates_excluded'] = dict(structures=dropped, reason=DUPLICATE_REASON)
+        data.update(elements=[SYMBOL[int(z)] for z in first['atNUM'][:]], conformers=[])
         for k in opts:
             g = f[mol][k]
             if [SYMBOL[int(z)] for z in g['atNUM'][:]] != data['elements']:
@@ -94,15 +127,18 @@ def main(args):
     for mol in args.stereo or []:
         # All stereoisomers (i1, i2, ...) with all optimized conformers: needed to tell
         # conformers, enantiomers and diastereomers apart and to supply property evidence.
-        opts = sorted(k for k in f[mol].keys() if k.endswith('-opt'))
+        opts, dropped = keep(sorted(k for k in f[mol].keys() if k.endswith('-opt')),
+                             duplicates, mol, 'stereoisomer group')
         first = f[mol][opts[0]]
         elements = [SYMBOL[int(z)] for z in first['atNUM'][:]]
         counts = {e: elements.count(e) for e in sorted(set(elements))}
         data = dict(source=source, molecule=mol,
                     formula=''.join('%s%d' % kv for kv in counts.items()),
                     level='PBE0+MBD single points at DFTB3+MBD-optimized geometries (QM7-X "opt" structures)',
-                    note='Isomer labels i1, i2, ... are QM7-X stereoisomers of one SMILES; atom order is shared within the molecule.',
-                    elements=elements, conformers=[])
+                    note='Isomer labels i1, i2, ... are QM7-X stereoisomers of one SMILES; atom order is shared within the molecule.')
+        if dropped:
+            data['duplicates_excluded'] = dict(structures=dropped, reason=DUPLICATE_REASON)
+        data.update(elements=elements, conformers=[])
         for k in opts:
             g = f[mol][k]
             if [SYMBOL[int(z)] for z in g['atNUM'][:]] != elements:
@@ -116,6 +152,9 @@ def main(args):
         # angle, isotopologue design). The first conformer of stereoisomer i1 in QM7-X key order, as the molecule
         # XYZ builder takes from a conformer pool; no conformer pool and no stereoisomer set is implied.
         opts = sorted(k for k in f[mol].keys() if k.endswith('-opt') and '-i1-' in k)
+        if opts[0] in duplicates:
+            raise SystemExit('%s is listed in DupMols.dat; it cannot be the registered geometry of %s'
+                             % (opts[0], mol))
         g = f[mol][opts[0]]
         elements = [SYMBOL[int(z)] for z in g['atNUM'][:]]
         data = dict(source=source, molecule=mol, isomer='i1',
