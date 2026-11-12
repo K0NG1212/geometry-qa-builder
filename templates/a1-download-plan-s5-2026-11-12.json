@@ -1,0 +1,353 @@
+{
+ "kind": "a1_download_plan",
+ "version": "0.1.0",
+ "date": "2026-11-12",
+ "status": "provisional",
+ "note": "S5 批（物理晶体，2026-11-12）：补 P2b 拓扑磁（现有 0）、P2c 阻挫晶格（0）、P3c 范德华堆垛（0），并加厚 P3a 层状、P1b 超导、P2a 磁结构。编号全部来自 crystallography.net/cod/result formula= 实际查询（缓存在 inputs/a1-query-cache），晶胞参数取自检索结果行。写计划前每个候选都下载 CIF 用 task_families.cell.read_cif 展开对称操作，按晶胞体积+Z+化学式算密度与文献密度比（>15% 不收），并拒绝部分占据、缺对称操作、无实验标记、已撤下（4124498/2107249/1539682）与已有编号。Cu2OSeO3、Fe3Sn2、CsV3Sb5、Dy2Ti2O7、Ho2Ti2O7、HgBa2CuO4 在 COD 检索不到（元素检索核实），不收。晶体名只用英文与化学式。",
+ "totals": {
+  "cod": 24,
+  "pdb": 0,
+  "paper": 0
+ },
+ "targets": [
+  {
+   "pixel": "P2 0.1-1",
+   "subdomain": "P2b 拓扑磁结构",
+   "database": "cod",
+   "wanted": 10,
+   "why": "P2b 拓扑磁结构",
+   "families": [
+    "coordination_shell",
+    "first_diffraction_peak",
+    "kinematic_extinction",
+    "diffraction_design",
+    "polyhedron_angle",
+    "epitaxy_match"
+   ],
+   "entries": [
+    {
+     "id": "9013970",
+     "formula": "Mn Si",
+     "cell_volume_A3": 94.563,
+     "a": "4.5559",
+     "b": "4.5559",
+     "c": "4.5559",
+     "spacegroup": "P 21 3",
+     "name": "MnSi (B20, skyrmion host)",
+     "url": "https://www.crystallography.net/cod/9013970.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1524803",
+     "formula": "Fe Ge",
+     "cell_volume_A3": 103.096,
+     "a": "4.689",
+     "b": "4.689",
+     "c": "4.689",
+     "spacegroup": "P 21 3",
+     "name": "FeGe (B20, skyrmion host)",
+     "url": "https://www.crystallography.net/cod/1524803.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1528948",
+     "formula": "Co3 S2 Sn2",
+     "cell_volume_A3": 326.299,
+     "a": "5.35739",
+     "b": "5.35739",
+     "c": "13.1274",
+     "spacegroup": "R -3 m :H",
+     "name": "Co3Sn2S2 (kagome metal, shandite)",
+     "url": "https://www.crystallography.net/cod/1528948.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1522909",
+     "formula": "Mn3 Sn",
+     "cell_volume_A3": 126.123,
+     "a": "5.67",
+     "b": "5.67",
+     "c": "4.53",
+     "spacegroup": "P 63/m m c",
+     "name": "Mn3Sn (kagome metal)",
+     "url": "https://www.crystallography.net/cod/1522909.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "4100395",
+     "formula": "Cl2 Cu3 H6 O6 Zn",
+     "cell_volume_A3": 567.58,
+     "a": "6.8342",
+     "b": "6.8342",
+     "c": "14.032",
+     "spacegroup": "R -3 m :H",
+     "name": "ZnCu3(OH)6Cl2 (herbertsmithite)",
+     "url": "https://www.crystallography.net/cod/4100395.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "9006662",
+     "formula": "Mn O",
+     "cell_volume_A3": 86.668,
+     "a": "4.4254",
+     "b": "4.4254",
+     "c": "4.4254",
+     "spacegroup": "F m -3 m",
+     "name": "MnO (rocksalt)",
+     "url": "https://www.crystallography.net/cod/9006662.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1530081",
+     "formula": "F2 Mn",
+     "cell_volume_A3": 77.754,
+     "a": "4.8509",
+     "b": "4.8509",
+     "c": "3.3043",
+     "spacegroup": "P 42/m n m",
+     "name": "MnF2",
+     "url": "https://www.crystallography.net/cod/1530081.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "9007536",
+     "formula": "F2 Fe",
+     "cell_volume_A3": 72.94,
+     "a": "4.6945",
+     "b": "4.6945",
+     "c": "3.3097",
+     "spacegroup": "P 42/m n m",
+     "name": "FeF2",
+     "url": "https://www.crystallography.net/cod/9007536.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1011148",
+     "formula": "Cu O",
+     "cell_volume_A3": 79.9,
+     "a": "4.653",
+     "b": "3.41",
+     "c": "5.108",
+     "spacegroup": "C 1 2/c 1",
+     "name": "CuO (tenorite)",
+     "url": "https://www.crystallography.net/cod/1011148.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "9000926",
+     "formula": "Fe3 O4",
+     "cell_volume_A3": 591.815,
+     "a": "8.3958",
+     "b": "8.3958",
+     "c": "8.3958",
+     "spacegroup": "F d -3 m :2",
+     "name": "magnetite Fe3O4 (spinel)",
+     "url": "https://www.crystallography.net/cod/9000926.cif",
+     "license": "COD: public domain (CC0)"
+    }
+   ]
+  },
+  {
+   "pixel": "P3 1-10",
+   "subdomain": "P3c 范德华异质结与堆垛",
+   "database": "cod",
+   "wanted": 9,
+   "why": "P3c 范德华异质结与堆垛",
+   "families": [
+    "coordination_shell",
+    "first_diffraction_peak",
+    "kinematic_extinction",
+    "diffraction_design",
+    "polyhedron_angle",
+    "epitaxy_match"
+   ],
+   "entries": [
+    {
+     "id": "9011577",
+     "formula": "C",
+     "cell_volume_A3": 35.286,
+     "a": "2.464",
+     "b": "2.464",
+     "c": "6.711",
+     "spacegroup": "P 63/m m c",
+     "name": "graphite (AB stacking)",
+     "url": "https://www.crystallography.net/cod/9011577.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1200018",
+     "formula": "C",
+     "cell_volume_A3": 17.5,
+     "a": "3.635",
+     "b": "3.635",
+     "c": "3.635",
+     "spacegroup": "R -3 m :R",
+     "name": "rhombohedral graphite (ABC stacking)",
+     "url": "https://www.crystallography.net/cod/1200018.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "9008997",
+     "formula": "B N",
+     "cell_volume_A3": 36.17,
+     "a": "2.50399",
+     "b": "2.50399",
+     "c": "6.6612",
+     "spacegroup": "P 63/m m c",
+     "name": "hexagonal boron nitride",
+     "url": "https://www.crystallography.net/cod/9008997.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1538299",
+     "formula": "P",
+     "cell_volume_A3": 153.107,
+     "a": "3.316",
+     "b": "10.52",
+     "c": "4.389",
+     "spacegroup": "C m c a",
+     "name": "black phosphorus",
+     "url": "https://www.crystallography.net/cod/1538299.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "2105478",
+     "formula": "Ga Se",
+     "cell_volume_A3": 193.146,
+     "a": "3.743",
+     "b": "3.743",
+     "c": "15.919",
+     "spacegroup": "P -6 m 2",
+     "name": "GaSe (epsilon polytype)",
+     "url": "https://www.crystallography.net/cod/2105478.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1534648",
+     "formula": "In Se",
+     "cell_volume_A3": 345.717,
+     "a": "4",
+     "b": "4",
+     "c": "24.95",
+     "spacegroup": "R 3 m :H",
+     "name": "InSe",
+     "url": "https://www.crystallography.net/cod/1534648.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1011330",
+     "formula": "S2 Sn",
+     "cell_volume_A3": 66.4,
+     "a": "3.62",
+     "b": "3.62",
+     "c": "5.85",
+     "spacegroup": "P -3 m 1",
+     "name": "SnS2 (berndtite)",
+     "url": "https://www.crystallography.net/cod/1011330.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1010062",
+     "formula": "I2 Pb",
+     "cell_volume_A3": 123.7,
+     "a": "4.59",
+     "b": "4.59",
+     "c": "6.78",
+     "spacegroup": "P -3 m 1",
+     "name": "PbI2",
+     "url": "https://www.crystallography.net/cod/1010062.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1537675",
+     "formula": "Se Sn",
+     "cell_volume_A3": 211.273,
+     "a": "11.37",
+     "b": "4.186",
+     "c": "4.439",
+     "spacegroup": "P n m a",
+     "name": "SnSe",
+     "url": "https://www.crystallography.net/cod/1537675.cif",
+     "license": "COD: public domain (CC0)"
+    }
+   ]
+  },
+  {
+   "pixel": "P1 1-10",
+   "subdomain": "P1b 超导体晶体结构",
+   "database": "cod",
+   "wanted": 5,
+   "why": "P1b 超导体晶体结构",
+   "families": [
+    "coordination_shell",
+    "first_diffraction_peak",
+    "kinematic_extinction",
+    "diffraction_design",
+    "polyhedron_angle",
+    "epitaxy_match"
+   ],
+   "entries": [
+    {
+     "id": "9008326",
+     "formula": "As Fe Li",
+     "cell_volume_A3": 90.525,
+     "a": "3.776",
+     "b": "3.776",
+     "c": "6.349",
+     "spacegroup": "P 4/n m m :1",
+     "name": "LiFeAs",
+     "url": "https://www.crystallography.net/cod/9008326.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1526905",
+     "formula": "O4 Ru Sr2",
+     "cell_volume_A3": 192.566,
+     "a": "3.8867",
+     "b": "3.8867",
+     "c": "12.7473",
+     "spacegroup": "I 4/m m m",
+     "name": "Sr2RuO4",
+     "url": "https://www.crystallography.net/cod/1526905.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1524640",
+     "formula": "Ce Co In5",
+     "cell_volume_A3": 159.616,
+     "a": "4.601",
+     "b": "4.601",
+     "c": "7.54",
+     "spacegroup": "P 4/m m m",
+     "name": "CeCoIn5",
+     "url": "https://www.crystallography.net/cod/1524640.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1537803",
+     "formula": "N Nb",
+     "cell_volume_A3": 83.74,
+     "a": "4.375",
+     "b": "4.375",
+     "c": "4.375",
+     "spacegroup": "F m -3 m",
+     "name": "NbN",
+     "url": "https://www.crystallography.net/cod/1537803.cif",
+     "license": "COD: public domain (CC0)"
+    },
+    {
+     "id": "1008541",
+     "formula": "Cu La2 O4",
+     "cell_volume_A3": 380.2,
+     "a": "5.352",
+     "b": "5.4",
+     "c": "13.157",
+     "spacegroup": "B m a b",
+     "name": "La2CuO4",
+     "url": "https://www.crystallography.net/cod/1008541.cif",
+     "license": "COD: public domain (CC0)"
+    }
+   ]
+  }
+ ]
+}
