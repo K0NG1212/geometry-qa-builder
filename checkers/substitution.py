@@ -119,6 +119,9 @@ def substitution_site(packet, key):
     at = [f for e, f in rows if e == el and all(abs(x - float(p)) <= 1e-4 for x, p in zip(f, printed))]
     need(len(at) == 1, '%d %s atoms at the stated site (need exactly 1)' % (len(at), el))
     centre = at[0]
+    host = [i for i in ions if ION.fullmatch(i).group(1) == el]
+    need(not host, 'Candidate %s is of the site element %s: a dopant must be foreign to the site (spec section 6)'
+         % (', '.join(host), el))
     oxy = [f for e, f in rows if e == 'O']
     need(oxy, 'No O atom in the table')
 
