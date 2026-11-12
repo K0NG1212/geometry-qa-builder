@@ -35,6 +35,7 @@ TEMPLATE = re.compile(
 LAYER_TOL, MAX_ATOMS, RANGE = 1e-6, 120, 2
 D_TIE, WIDTH_TOL, EDGE = 1e-4, 0.01, 1e-6
 FAR, APART = 0.10, 0.05
+MIN_THICKNESS = 0.5
 
 
 def _canon(hkl):
@@ -116,6 +117,9 @@ def layer_gap(packet, key):
 
     given = _structure(Ginv, rows, bonds, hkl)
     need(given['n'] >= 1, 'The given family (%d %d %d) has no bond-free gap' % hkl)
+    if ask == 'layer_thickness':                # section 5: only asked when the single-layer thickness is >= 0.5 A
+        need(min(given['layers']) >= MIN_THICKNESS, 'layer_thickness precondition violated (spec section 5): '
+             'single-layer thickness %.4f A is below %.1f A' % (min(given['layers']), MIN_THICKNESS))
     # section 5: the given family is the unique largest-d bond-free family
     rng = range(-RANGE, RANGE + 1)
     bond_free = {}
