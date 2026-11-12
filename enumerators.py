@@ -65,8 +65,21 @@ def load_structures(root):
     return json.loads((root / STRUCTURES).read_text(encoding='utf-8'))['structures']
 
 
+WITHDRAWN = 'templates/withdrawn-structures.json'
+
+
+def withdrawn_crystals(root):
+    path = root / WITHDRAWN
+    if not path.exists():
+        return set()
+    return {str(c['cod']) for c in json.loads(path.read_text(encoding='utf-8')).get('crystals', [])}
+
+
 def load_crystals(root):
-    return json.loads((root / STRUCTURES).read_text(encoding='utf-8')).get('crystals', [])
+    """Registered crystals, minus those withdrawn (templates/withdrawn-structures.json: not a physical bulk crystal)."""
+    skip = withdrawn_crystals(root)
+    return [c for c in json.loads((root / STRUCTURES).read_text(encoding='utf-8')).get('crystals', [])
+            if str(c['cod']) not in skip]
 
 
 def domain_of(spec):
@@ -361,11 +374,6 @@ def polyhedron_angle(root, c):
             yield dict(spec, centre=centre, partner=partner, centre_row=row, ask=ask, strict_rank=True)
 
 
-# Temporary (2026-11-12): three COD entries whose expanded cells are not a physical bulk crystal (densities 0.67-1.87
-# g/cm3: atoms missing or a surface model). Replaced by templates/withdrawn-structures.json once load_crystals reads it.
-EPITAXY_SKIP = ('1539682', '2107249', '4124498')
-
-
 def epitaxy_match(root, c):
     """Film = this crystal; one proposal per distinct plane mesh, with the four substrate candidates chosen by
     task_families/epitaxy.candidate_sets (true best + winners of the registered misreadings + runners-up). Cells over
@@ -373,7 +381,7 @@ def epitaxy_match(root, c):
     from task_families import epitaxy
     from task_families.cell import read_cif
     def small(x):              # inorganic only: a molecular crystal (any H) is no one's epitaxial substrate
-        if x.get('source_kind') == 'xyz_cell' or x['cod'] in EPITAXY_SKIP:
+        if x.get('source_kind') == 'xyz_cell':
             return False
         atoms = read_cif(ROOT / 'docs' / x['asset'])[1]
         return len(atoms) <= epitaxy.MAX_ATOMS and not epitaxy.has_hydrogen(ROOT / 'docs' / x['asset'], atoms)
