@@ -2,8 +2,9 @@
 
   python tools/build_molecule_assets.py      # -> docs/assets/families/molecules/ + sources.json
 
-QM7-X molecules already stored in docs/assets/families/{stereo,conformers}/*.json are written out as one XYZ per
-molecule: the first DFTB3+MBD-optimized conformer of stereoisomer i1, coordinates unchanged, atom order as in QM7-X.
+QM7-X molecules already stored in docs/assets/families/{stereo,conformers,optgeom}/*.json are written out as one XYZ
+per molecule: the first DFTB3+MBD-optimized conformer of stereoisomer i1, coordinates unchanged, atom order as in
+QM7-X. optgeom holds the molecules registered for these families alone, with no conformer pool or stereoisomer set.
 The force-path assets also supply optimized reference structures; identical references shared by displacement
 assets are exported once. The local SAMPL9 bCD guest PDB files are copied with their atom order and printed
 coordinates unchanged. Charge is checked against the measurement-table SMILES and PDB CONECT records.
@@ -128,7 +129,7 @@ def add_local_sources(sources, seen):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     sources, seen = {}, set()
-    for folder in ('stereo', 'conformers'):
+    for folder in ('stereo', 'conformers', 'optgeom'):
         for path in sorted((ROOT / 'docs/assets/families' / folder).glob('QM7X-*.json')):
             data = json.loads(path.read_text(encoding='utf-8'))
             mol = data['molecule']

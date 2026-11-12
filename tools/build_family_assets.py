@@ -1,12 +1,17 @@
-"""Extract small public inputs for task families from the local QM7-X file 8000.hdf5.
+"""Extract small public inputs for task families from a local QM7-X shard (8000.hdf5, 7000.hdf5, 5000.hdf5, ...).
 
 QM7-X (Hoja et al., Sci. Data 8, 43 (2021); Zenodo 10.5281/zenodo.4288677) is CC BY 4.0.
 The hdf5 file is not in Git; this script records what was taken so the committed
 JSON assets can be traced. Existing assets are never overwritten.
 
 python tools/build_family_assets.py --hdf5 PATH/8000.hdf5 --force 7001 7002 7035 7040:d2 --conformers 7050 7206 7049
+python tools/build_family_assets.py --hdf5 PATH/7000.hdf5 --xz PATH/7000.xz --stereo 6123 --molecules 6200
 
 --force takes MOL (displacement d1) or MOL:dN for another QM7-X displaced structure of conformer c1.
+--molecules writes one optimized geometry per molecule to docs/assets/families/optgeom/, in the same shape as a
+conformer-pool asset but holding a single conformer: those molecules are registered in templates/structures.json
+for the bond-geometry and isotopologue families only. A pool for the conformer-design family goes to --conformers
+instead; no enumerator reads optgeom/, so a molecule placed there proposes no conformer-design instance.
 """
 import argparse
 import hashlib
@@ -19,6 +24,19 @@ OUT = ROOT / 'docs/assets/families'
 SYMBOL = {1: 'H', 6: 'C', 7: 'N', 8: 'O', 16: 'S', 17: 'Cl'}
 SOURCE = dict(dataset='QM7-X', doi="https://www.nature.com/articles/s41597-021-00812-2",
               record="https://zenodo.org/records/4288677", license='CC BY 4.0', file='8000.xz / 8000.hdf5')
+
+
+def source_of(args):
+    """The shard an asset was taken from, named and hashed. Zenodo publishes an md5 per .xz file, so recording the
+    .xz md5 beside the hdf5 sha256 lets a reader check a download against the record without decompressing it.
+    Without --xz the record has only the hdf5 sha256, as before S7."""
+    name = Path(args.hdf5).name
+    digest = hashlib.sha256(Path(args.hdf5).read_bytes()).hexdigest()
+    if not args.xz:
+        return dict(SOURCE, hdf5_sha256=digest)       # the record shape of every asset built before S7, byte for byte
+    source = dict(SOURCE, file='%s / %s' % (name[:-5] + '.xz', name), hdf5_file=name, hdf5_sha256=digest)
+    source.update(xz_file=Path(args.xz).name, xz_md5=hashlib.md5(Path(args.xz).read_bytes()).hexdigest())
+    return source
 
 
 def write(path, data):
@@ -42,14 +60,14 @@ def check_published(qa_prefix, data, displaced_suffix='B'):
 
 def main(args):
     import h5py
-    digest = hashlib.sha256(Path(args.hdf5).read_bytes()).hexdigest()
+    source = source_of(args)
     f = h5py.File(args.hdf5, 'r')
     published = {'7001': 'QNP001', '7002': 'QNI001', '7035': 'QNI002', '7040': 'QNI003'}
     for token in args.force or []:
         mol, _, dn = token.partition(':')
         dn = dn or 'd1'
         ref, disp = f[mol]['Geom-m%s-i1-c1-opt' % mol], f[mol]['Geom-m%s-i1-c1-%s' % (mol, dn)]
-        data = dict(source=dict(SOURCE, hdf5_sha256=digest), molecule=mol,
+        data = dict(source=source, molecule=mol,
                     reference_id='Geom-m%s-i1-c1-opt' % mol, displaced_id='Geom-m%s-i1-c1-%s' % (mol, dn),
                     coordinate_unit='angstrom', force_unit='eV/angstrom', force_key='totFOR',
                     elements=[SYMBOL[int(z)] for z in ref['atNUM'][:]],
@@ -62,7 +80,7 @@ def main(args):
     for mol in args.conformers or []:
         opts = sorted(k for k in f[mol].keys() if k.endswith('-opt') and '-i1-' in k)
         first = f[mol][opts[0]]
-        data = dict(source=dict(SOURCE, hdf5_sha256=digest), molecule=mol, isomer='i1',
+        data = dict(source=source, molecule=mol, isomer='i1',
                     level='PBE0+MBD single points at DFTB3+MBD-optimized geometries (QM7-X "opt" structures)',
                     elements=[SYMBOL[int(z)] for z in first['atNUM'][:]], conformers=[])
         for k in opts:
@@ -80,7 +98,7 @@ def main(args):
         first = f[mol][opts[0]]
         elements = [SYMBOL[int(z)] for z in first['atNUM'][:]]
         counts = {e: elements.count(e) for e in sorted(set(elements))}
-        data = dict(source=dict(SOURCE, hdf5_sha256=digest), molecule=mol,
+        data = dict(source=source, molecule=mol,
                     formula=''.join('%s%d' % kv for kv in counts.items()),
                     level='PBE0+MBD single points at DFTB3+MBD-optimized geometries (QM7-X "opt" structures)',
                     note='Isomer labels i1, i2, ... are QM7-X stereoisomers of one SMILES; atom order is shared within the molecule.',
@@ -93,12 +111,29 @@ def main(args):
                                            e_pbe0_mbd_eV=float(g['ePBE0+MBD'][0]), dipole_eA=float(g['DIP'][0]),
                                            vdip_eA=[float(x) for x in g['vDIP'][:]]))
         write(OUT / 'stereo' / ('QM7X-%s.json' % mol), data)
+    for mol in args.molecules or []:
+        # One optimized geometry, for the families that only need the molecule itself (named bond distance and
+        # angle, isotopologue design). The first conformer of stereoisomer i1 in QM7-X key order, as the molecule
+        # XYZ builder takes from a conformer pool; no conformer pool and no stereoisomer set is implied.
+        opts = sorted(k for k in f[mol].keys() if k.endswith('-opt') and '-i1-' in k)
+        g = f[mol][opts[0]]
+        elements = [SYMBOL[int(z)] for z in g['atNUM'][:]]
+        data = dict(source=source, molecule=mol, isomer='i1',
+                    level='PBE0+MBD single points at DFTB3+MBD-optimized geometries (QM7-X "opt" structures)',
+                    note='One optimized geometry only; registered for the bond-geometry and isotopologue families.',
+                    elements=elements,
+                    conformers=[dict(id=opts[0], xyz=[[float(x) for x in r] for r in g['atXYZ'][:]],
+                                     e_pbe0_mbd_eV=float(g['ePBE0+MBD'][0]), dipole_eA=float(g['DIP'][0]),
+                                     vdip_eA=[float(x) for x in g['vDIP'][:]])])
+        write(OUT / 'optgeom' / ('QM7X-%s-%s.json' % (mol, opts[0].split('-', 2)[2])), data)
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--hdf5', required=True)
+    p.add_argument('--xz', help='the .xz the hdf5 was decompressed from, so its published md5 is recorded')
     p.add_argument('--force', nargs='*')
     p.add_argument('--conformers', nargs='*')
     p.add_argument('--stereo', nargs='*')
+    p.add_argument('--molecules', nargs='*')
     main(p.parse_args())
