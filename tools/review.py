@@ -8,7 +8,14 @@
   python tools/review.py l3-prompts --batch l3-001 [--out runs/review-l3-001]   # prompts for the sampled instances (local)
   python tools/review.py record-l3 --batch l3-001 --model-results model.jsonl [--human human.json] --date YYYY-MM-DD
 
-L1/L2 records need a named human reviewer and are bound to the current code/registry hashes. L3 results must
+  # agent panel (user decision 2026-11-12): build a packet outside the repository, give it to reviewers from other
+  # vendors, then record their raw JSON outputs
+  python tools/review.py agent-packet --level L1 --unit layer_gap --run <run dir> --out D:/GeoBench-review/packets/layer_gap-L1
+  python tools/review.py record-agent --level L1 --unit layer_gap --author-vendor anthropic --author-model claude-opus-5-5 \
+                                      --review moonshot:kimi-k2.8:review-kimi.json --review openai:gpt-6-luna:review-codex.json
+
+L1/L2 records need a named human reviewer or an agent panel (templates/review-agent-questions.json: two or more
+reviewers from two or more vendors, none from the author's) and are bound to the current code/registry hashes. L3 results must
 cover the four fixed questions (templates/review-l3-questions.json) and are stored under reviews/L3/<batch>/.
 Records are append-only: an existing file is never overwritten.
 """
@@ -143,6 +150,95 @@ def record(level, unit_id, reviewer, decision, notes, date, model_review=None, m
         text = Path(model_review).read_bytes()
         rec['model_reviews'] = [dict(model=model_id, output_sha256=rs.sha(text), output=text.decode('utf-8'))]
     rs.validate_record(rec)
+    return write_record(level, unit_id, date, rec)
+
+def agent_packet(level, unit_id, run, out, n=4):
+    """Everything a panel reviewer needs and nothing it must not see: the specification, the registry row, n samples
+    (student view, attached files, reference answer with the reason for every option) and, for L2, the checker source.
+    The generator is never copied. Samples are spread over structures first."""
+    registry, catalog, workbench, units = context()
+    if unit_id not in units or units[unit_id]['kind'] != 'family':
+        raise SystemExit('Unknown task family: ' + unit_id)
+    unit, questions = units[unit_id], rs.load_agent_questions()
+    run, out = Path(run), Path(out)
+    if out.exists() and any(out.iterdir()):
+        raise SystemExit('Packet folder is not empty: %s' % out)
+    students = {s['id']: s for s in json.loads((run / 'student-packets.json').read_text(encoding='utf-8')) if s['family'] == unit_id}
+    teachers = {t['id']: t for t in json.loads((run / 'private-answers.json').read_text(encoding='utf-8')) if t['family'] == unit_id}
+    ids = sorted(set(students) & set(teachers), key=lambda i: rs.sha(unit_id + i))
+    if not ids:
+        raise SystemExit('No %s instances in %s' % (unit_id, run))
+    picked, seen = [], set()
+    for iid in ids:
+        key = (students[iid]['inputs'] or [dict(text=iid)])[0]['text'].split('\n')[0]
+        if key not in seen and len(picked) < n:
+            picked.append(iid)
+            seen.add(key)
+    picked += [i for i in ids if i not in picked][:max(0, n - len(picked))]
+    (out / 'samples').mkdir(parents=True, exist_ok=True)
+    spec = ROOT / 'templates/family-specs' / (unit_id + '.md')
+    if spec.exists():
+        (out / 'specification.md').write_bytes(spec.read_bytes())
+    row = rs.registry_row(registry, unit_id)
+    (out / 'registry-row.json').write_text(json.dumps(row, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+    for iid in picked:
+        st, te = students[iid], teachers[iid]
+        d = out / 'samples' / safe(iid)
+        d.mkdir()
+        lines = ['# ' + iid, '', st['question'], '', 'Options:']
+        lines += ['- %s. %s %s' % (o['label'], o['value'], o.get('unit') or '') for o in st['options']]
+        lines += ['', 'Attached files: ' + ', '.join(i['name'] for i in st['inputs'])]
+        (d / 'question.md').write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
+        for i in st['inputs']:
+            (d / safe(i['name'])).write_text(i['text'], encoding='utf-8', newline='\n')
+        ref = dict(correct_label=te['correct_label'], numeric_answer=te.get('numeric_answer'),
+                   options=[dict(label=o['label'], value=o.get('value'), rule=o.get('rule'), reason=o.get('reason'))
+                            for o in te['option_audit']])
+        (d / 'reference-answer.json').write_text(json.dumps(ref, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+    if level == 'L2':
+        (out / 'checker').mkdir()
+        for rel in (unit['checker'], 'checkers/common.py'):
+            (out / 'checker' / Path(rel).name).write_bytes((ROOT / rel).read_bytes())
+    lv = questions['levels'][level]
+    body = [lv['role'], '',
+            'Packet contents: specification.md, registry-row.json, samples/<id>/ (question.md, the attached files, '
+            'reference-answer.json)' + (', checker/ (the checker source)' if level == 'L2' else '')
+            + '. The generator code is deliberately not included.', '',
+            'Answer every question below. Be concrete: name the sample, the option or the line you mean.', '']
+    body += ['%s. %s' % (q['id'], q['text']) for q in lv['questions']]
+    body += ['', 'Reply with one JSON object and nothing else, in this format '
+             '(decision is "approved" only if every verdict is "pass"):', '',
+             json.dumps(dict(questions['output_format'], level=level, unit=unit_id), ensure_ascii=False, indent=1), '',
+             'Save it in this folder as review-<your model name>.json.']
+    (out / 'prompt.md').write_text('\n'.join(body) + '\n', encoding='utf-8', newline='\n')
+    (out / 'packet.json').write_text(json.dumps(dict(level=level, unit=unit_id, run=str(run), samples=picked,
+                                                     prompt_sha256=questions['_sha256']), ensure_ascii=False, indent=1) + '\n',
+                                     encoding='utf-8', newline='\n')
+    return out
+
+
+def record_agent(level, unit_id, author_vendor, author_model, reviews, notes, date):
+    """Store an agent panel's verdict: each review is vendor:model:path to the reviewer's raw JSON output."""
+    registry, catalog, workbench, units = context()
+    if unit_id not in units:
+        raise SystemExit('Unknown review unit: ' + unit_id)
+    questions = rs.load_agent_questions()
+    panel = []
+    for item in reviews:
+        vendor, model, path = item.split(':', 2)
+        text = Path(path).read_bytes().decode('utf-8-sig')
+        panel.append(dict(vendor=vendor, model=model, decision=json.loads(text).get('decision'),
+                          output_sha256=rs.sha(text), output=text))
+    decision = 'approved' if all(m['decision'] == 'approved' for m in panel) else 'revise'
+    rec = dict(level=level, unit=unit_id, decision=decision, notes=notes or '', date=date,
+               reviewer=dict(kind='agent_panel', author=dict(vendor=author_vendor, model=author_model),
+                             prompt_sha256=questions['_sha256'], panel=panel),
+               bindings=rs.bindings(units[unit_id], registry)[level])
+    rs.validate_record(rec)
+    return write_record(level, unit_id, date, rec)
+
+
+def write_record(level, unit_id, date, rec):
     folder = rs.REVIEWS / level
     folder.mkdir(parents=True, exist_ok=True)
     n = 1
@@ -152,6 +248,7 @@ def record(level, unit_id, reviewer, decision, notes, date, model_review=None, m
     path = folder / ('%s-%s-%d.json' % (safe(unit_id), date, n))
     path.write_text(json.dumps(rec, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     return path
+
 
 
 def l3_prompts(batch, out, scope='selection'):
@@ -225,6 +322,20 @@ if __name__ == '__main__':
         if level == 'l2':
             r.add_argument('--model-review')
             r.add_argument('--model-id')
+    ap = sub.add_parser('agent-packet')
+    ap.add_argument('--level', required=True, choices=['L1', 'L2'])
+    ap.add_argument('--unit', required=True)
+    ap.add_argument('--run', required=True, help='run directory with student-packets.json and private-answers.json')
+    ap.add_argument('--out', required=True, help='packet folder outside the repository')
+    ap.add_argument('--samples', type=int, default=4)
+    ra = sub.add_parser('record-agent')
+    ra.add_argument('--level', required=True, choices=['L1', 'L2'])
+    ra.add_argument('--unit', required=True)
+    ra.add_argument('--author-vendor', required=True)
+    ra.add_argument('--author-model', required=True)
+    ra.add_argument('--review', action='append', required=True, help='vendor:model:path-to-raw-json (repeat)')
+    ra.add_argument('--notes', default='')
+    ra.add_argument('--date', default=datetime.date.today().isoformat())
     lp = sub.add_parser('l3-prompts')
     lp.add_argument('--batch', required=True)
     lp.add_argument('--out')
@@ -242,6 +353,10 @@ if __name__ == '__main__':
         if level == 'L2' and bool(a.model_review) != bool(a.model_id):
             raise SystemExit('--model-review and --model-id go together')
         print(record(level, a.unit, a.reviewer, a.decision, a.notes, a.date, getattr(a, 'model_review', None), getattr(a, 'model_id', None)))
+    elif a.cmd == 'agent-packet':
+        print(agent_packet(a.level, a.unit, a.run, a.out, a.samples))
+    elif a.cmd == 'record-agent':
+        print(record_agent(a.level, a.unit, a.author_vendor, a.author_model, a.review, a.notes, a.date))
     elif a.cmd == 'l3-prompts':
         print(l3_prompts(a.batch, a.out or ROOT / 'runs' / ('review-' + safe(a.batch)), 'all' if a.all else 'selection'), 'prompts written')
     else:

@@ -2,14 +2,16 @@
 
 Design (HANDOFF section 7b):
   L0  automatic verification of every instance (independent checkers; already in place)
-  L1  task-family review, once per family: a human reads the family card and two samples
-  L2  checker review, once per family: a human reads the independent checker (optionally with one model code review)
+  L1  task-family review, once per family: a panel of models from at least two vendors other than the author's reads
+      the specification and samples and answers fixed questions (templates/review-agent-questions.json); a human
+      record (the user arbitrating) is still accepted and overrides when it is newer
+  L2  checker review, once per family: the same kind of panel reads the independent checker against the specification
   L3  stratified spot check per batch: a lightweight model answers four fixed questions; every flag goes to a human,
       and a calibration sample of model passes also goes to a human
 Records live in reviews/ (append-only JSON). Each L1/L2 record is bound to SHA-256 hashes of the code and
 registry row it approved; when those change the record becomes stale and the family must be reviewed again.
-Nothing here calls a model or approves anything by itself: records are written only by tools/review.py with a
-named reviewer.
+Nothing here calls a model or approves anything by itself: records are written only by tools/review.py, from a
+named human's decision or from the saved raw outputs of an agent panel (user decision 2026-11-12).
 """
 import hashlib
 import json
@@ -20,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVIEWS = ROOT / 'reviews'
 QUESTIONS = ROOT / 'templates/review-l3-questions.json'
+AGENT_QUESTIONS = ROOT / 'templates/review-agent-questions.json'
 DECISIONS = {'L1': ('approved', 'revise'), 'L2': ('approved', 'revise')}
 VERDICTS = ('pass', 'flag')
 STAGES = ('L0', 'L1+L2', 'L3', 'formal')
@@ -108,11 +111,55 @@ def validate_record(rec):
     need(isinstance(rec.get('unit'), str) and rec['unit'], 'unit missing')
     need(rec.get('decision') in DECISIONS[rec['level']], 'decision must be approved or revise')
     reviewer = rec.get('reviewer') or {}
-    need(reviewer.get('kind') == 'human' and reviewer.get('name', '').strip(), 'L1/L2 decisions need a named human reviewer')
+    if reviewer.get('kind') == 'agent_panel':
+        validate_panel(rec)
+    else:
+        need(reviewer.get('kind') == 'human' and reviewer.get('name', '').strip(),
+             'L1/L2 decisions need a named human reviewer or an agent panel')
     need(isinstance(rec.get('bindings'), dict) and rec['bindings'], 'bindings missing')
     need(isinstance(rec.get('date'), str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', rec['date']), 'date must be YYYY-MM-DD')
     for m in rec.get('model_reviews', []):
         need(m.get('model') and m.get('output_sha256'), 'model review needs model id and output hash')
+    return rec
+
+
+def load_agent_questions():
+    raw = AGENT_QUESTIONS.read_bytes()
+    q = json.loads(raw.decode('utf-8'))
+    q['_sha256'] = sha(raw)
+    return q
+
+
+def validate_panel(rec, questions=None):
+    """An agent-panel L1 / L2 record: at least two reviewers from at least two vendors, none from the author's vendor,
+    each with its raw output stored verbatim (hash-checked) and answering exactly the fixed questions of the level;
+    the record is approved only if every reviewer approved."""
+    questions = questions or load_agent_questions()
+    rule = questions['panel']
+    reviewer = rec['reviewer']
+    need(reviewer.get('prompt_sha256') == questions['_sha256'], 'panel answered a different question set')
+    author = (reviewer.get('author') or {}).get('vendor', '').strip().lower()
+    need(author, 'panel record must name the author vendor')
+    panel = reviewer.get('panel') or []
+    need(len(panel) >= rule['min_reviewers'], 'panel needs at least %d reviewers' % rule['min_reviewers'])
+    vendors = [(m.get('vendor') or '').strip().lower() for m in panel]
+    need(all(vendors) and all((m.get('model') or '').strip() for m in panel), 'every panel member needs a vendor and a model id')
+    need(len(set(vendors)) >= rule['min_vendors'], 'panel needs at least %d vendors' % rule['min_vendors'])
+    need(author not in vendors, 'no panel member may come from the author vendor')
+    ids = sorted(q['id'] for q in questions['levels'][rec['level']]['questions'])
+    for m in panel:
+        need(m.get('output_sha256') == sha(m.get('output', '')), 'panel output does not match its hash: ' + m['model'])
+        try:
+            out = json.loads(m['output'])
+        except ValueError:
+            raise ValueError('panel output is not JSON: ' + m['model'])
+        need(out.get('level') == rec['level'] and out.get('unit') == rec['unit'], 'panel output is for another unit or level: ' + m['model'])
+        need(sorted(out.get('answers') or {}) == ids, 'panel output must answer exactly the fixed questions: ' + m['model'])
+        need(all((v or {}).get('verdict') in VERDICTS for v in out['answers'].values()), 'bad verdict in ' + m['model'])
+        derived = 'approved' if all(v['verdict'] == 'pass' for v in out['answers'].values()) else 'revise'
+        need(out.get('decision') == derived == m.get('decision'), 'panel decision must follow its verdicts: ' + m['model'])
+    overall = 'approved' if all(m['decision'] == 'approved' for m in panel) else 'revise'
+    need(rec['decision'] == overall, 'panel record decision must be approved only when every member approved')
     return rec
 
 

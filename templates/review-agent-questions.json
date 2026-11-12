@@ -1,0 +1,40 @@
+{
+ "kind": "review_agent_questions",
+ "version": "0.1.0",
+ "note": "L1 / L2 由多家模型交叉审查（用户 2026-11-12 决定，替代原来的人工审定）。审查者只拿到 tools/review.py agent-packet 生成的审查包（规格、样题与附件、参考答案、L2 另含检查器代码），拿不到生成器代码。每个审查者按下面的固定问题逐条回答，输出一个 JSON 对象（格式见 output_format）。改这个文件会让已有记录的 prompt_sha256 对不上，等于换了一套问题。",
+ "panel": {
+  "min_reviewers": 2,
+  "min_vendors": 2,
+  "author_vendor_excluded": true,
+  "rule": "全部审查者 approved 才记 approved；任何一个 revise 就记 revise。意见不一致时由用户仲裁，仲裁写成一条 kind=human 的记录。"
+ },
+ "levels": {
+  "L1": {
+   "role": "You are an independent domain reviewer for a geometry-reasoning benchmark. You did not write this task family. Judge it only from the files in this packet: the specification, the sample questions with their attached structure files, and the reference answers with the reason for every option.",
+   "questions": [
+    {"id": "Q1_science", "text": "Is the scientific model or definition the family relies on standard and correctly applied in its field? Name any factual error, or any simplification that would make the keyed answer wrong for a real expert."},
+    {"id": "Q2_value", "text": "Does answering require reasoning from the attached structure, rather than recall of a textbook fact or plugging numbers printed in the question into a formula?"},
+    {"id": "Q3_distractors", "text": "Does each wrong option correspond to a mistake a student or a model could plausibly make (the stated misreading)? List any option that can be dismissed at a glance."},
+    {"id": "Q4_answer", "text": "Recompute at least two samples yourself from the attached files. Is the keyed option correct and the only correct one? Report what you computed."},
+    {"id": "Q5_leak", "text": "Does any question text, structure name, or option give away the answer or leave the question ambiguous?"}
+   ]
+  },
+  "L2": {
+   "role": "You are an independent code reviewer for a geometry-reasoning benchmark. You did not write this checker. The checker must recompute every answer from the specification alone; it must not reuse the generator.",
+   "questions": [
+    {"id": "Q1_independent", "text": "Does the checker recompute the answer from the input files and the specification on its own, without importing or trusting the generator's intermediate values?"},
+    {"id": "Q2_coverage", "text": "Does it enforce every acceptance rule in the specification (a unique correct option, distractors different from the answer, the stated tolerances and exclusions)?"},
+    {"id": "Q3_loopholes", "text": "Is there any way a wrong or ambiguous question would still pass (tolerance too loose, checks only the format, silent fallbacks, swallowed exceptions)?"},
+    {"id": "Q4_trace", "text": "Trace the checker's logic on two samples by hand (or run it). Does it reach the keyed answer for the reasons the specification gives?"}
+   ]
+  }
+ },
+ "output_format": {
+  "level": "L1 or L2",
+  "unit": "the family id from the packet",
+  "model": "your exact model name and version",
+  "answers": {"<question id>": {"verdict": "pass or flag", "reason": "one to five sentences"}},
+  "sample_checks": [{"instance": "sample id", "computed": "what you computed", "agrees": true}],
+  "decision": "approved if every verdict is pass, otherwise revise"
+ }
+}

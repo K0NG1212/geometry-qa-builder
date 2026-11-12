@@ -33,9 +33,9 @@ def l3(instance, verdicts):
 
 
 class RecordTests(unittest.TestCase):
-    def test_l1_l2_need_a_named_human(self):
+    def test_l1_l2_need_a_named_human_or_an_agent_panel(self):
         rs.validate_record(rec())
-        for bad in (rec(reviewer=dict(kind='model', name='x')), rec(reviewer=dict(kind='human', name=' ')), rec(decision='ok'),
+        for bad in (rec(reviewer=dict(kind='model', name='x')), rec(reviewer=dict(kind='agent', name='x')), rec(reviewer=dict(kind='human', name=' ')), rec(decision='ok'),
                     rec(level='L3'), rec(bindings={}), rec(date='30/09/2026')):
             with self.assertRaises(ValueError):
                 rs.validate_record(bad)
@@ -77,6 +77,83 @@ class RecordTests(unittest.TestCase):
                 self.assertEqual(len(loaded['L1']), 2)
             finally:
                 rs.REVIEWS = old
+
+
+AGENT_Q = rs.load_agent_questions()
+
+
+def verdicts(level, flag=None):
+    return {q['id']: dict(verdict='flag' if q['id'] == flag else 'pass', reason='r')
+            for q in AGENT_Q['levels'][level]['questions']}
+
+
+def member(vendor, model, level='L1', unit='named_bond_angle', flag=None, **override):
+    out = dict(level=level, unit=unit, model=model, answers=verdicts(level, flag), sample_checks=[],
+               decision='revise' if flag else 'approved')
+    out.update(override)
+    text = json.dumps(out)
+    return dict(vendor=vendor, model=model, decision=out['decision'], output_sha256=rs.sha(text), output=text)
+
+
+def panel(*members, decision='approved', author='anthropic', level='L1', prompt=None):
+    return rec(level=level, decision=decision,
+               reviewer=dict(kind='agent_panel', author=dict(vendor=author, model='claude-opus-5-5'),
+                             prompt_sha256=prompt or AGENT_Q['_sha256'], panel=list(members)))
+
+
+class AgentPanelTests(unittest.TestCase):
+    """L1 / L2 by a cross-vendor model panel (user decision 2026-11-12) instead of a named human."""
+
+    def test_two_vendors_other_than_the_author_can_approve(self):
+        rs.validate_record(panel(member('moonshot', 'kimi-k2.8'), member('openai', 'gpt-6-luna')))
+        rs.validate_record(panel(member('moonshot', 'kimi-k2.8', level='L2'), member('openai', 'gpt-6-luna', level='L2'), level='L2'))
+
+    def test_one_flag_makes_the_panel_revise(self):
+        members = (member('moonshot', 'kimi-k2.8'), member('openai', 'gpt-6-luna', flag='Q3_distractors'))
+        rs.validate_record(panel(*members, decision='revise'))
+        with self.assertRaises(ValueError):
+            rs.validate_record(panel(*members, decision='approved'))
+
+    def test_the_panel_must_be_independent_of_the_author(self):
+        for bad in (panel(member('moonshot', 'kimi-k2.8')),                                        # one reviewer
+                    panel(member('openai', 'gpt-6-luna'), member('openai', 'gpt-6-sol')),           # one vendor
+                    panel(member('anthropic', 'claude-sonnet-5-5'), member('openai', 'gpt-6-luna')),  # author's vendor
+                    panel(member('moonshot', 'kimi-k2.8'), member('openai', 'gpt-6-luna'), author='')):
+            with self.assertRaises(ValueError):
+                rs.validate_record(bad)
+
+    def test_outputs_are_stored_verbatim_and_answer_the_fixed_questions(self):
+        tampered = member('openai', 'gpt-6-luna')
+        tampered['output'] = tampered['output'].replace('approved', 'approved ')
+        short = member('openai', 'gpt-6-luna', answers={'Q1_science': dict(verdict='pass', reason='r')})
+        other_unit = member('openai', 'gpt-6-luna', unit='layer_gap')
+        lying = member('openai', 'gpt-6-luna', flag='Q4_answer', decision='approved')
+        for bad in (tampered, short, other_unit, lying):
+            with self.assertRaises(ValueError):
+                rs.validate_record(panel(member('moonshot', 'kimi-k2.8'), bad))
+        with self.assertRaises(ValueError):                    # answered another version of the questions
+            rs.validate_record(panel(member('moonshot', 'kimi-k2.8'), member('openai', 'gpt-6-luna'), prompt='0' * 64))
+
+    def test_packet_has_spec_samples_and_answers_but_never_the_generator(self):
+        registry, catalog, workbench, units = tool.context()
+        family = next(u for u, v in units.items() if v['kind'] == 'family' and v['checker']
+                      and sum(t['family'] == u for t in workbench['teacher_answers']) >= 2)
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp) / 'run'
+            run.mkdir()
+            (run / 'student-packets.json').write_text(json.dumps(workbench['student_packets']), encoding='utf-8')
+            (run / 'private-answers.json').write_text(json.dumps(workbench['teacher_answers']), encoding='utf-8')
+            out = tool.agent_packet('L2', family, run, Path(tmp) / 'packet', n=2)
+            names = {x.relative_to(out).as_posix() for x in out.rglob('*') if x.is_file()}
+            self.assertIn('prompt.md', names)
+            self.assertIn('checker/' + Path(units[family]['checker']).name, names)
+            self.assertEqual(sum(n.endswith('reference-answer.json') for n in names), 2)
+            self.assertNotIn(Path(units[family]['generator']).name, {Path(n).name for n in names})
+            prompt = (out / 'prompt.md').read_text(encoding='utf-8')
+            for q in AGENT_Q['levels']['L2']['questions']:
+                self.assertIn(q['id'], prompt)
+            with self.assertRaises(SystemExit):                   # never written into a non-empty folder
+                tool.agent_packet('L2', family, run, out, n=2)
 
 
 class SamplingTests(unittest.TestCase):
