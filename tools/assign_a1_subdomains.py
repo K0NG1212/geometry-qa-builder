@@ -20,6 +20,11 @@ PIXEL_LEAF = {
     'M2 1-10': 'M2c', 'M3 1-10': 'M3a', 'M5 1-10': 'M5a',
     'M8 1-10': 'M8a', 'P5 1-10': 'P5c', 'C7 1-10': 'C7a',
     'B4 1-10': 'B4b', 'M6 10-100': 'M6a', 'P4 10-100': 'P4a',
+    # S2 生物（2026-11-11）：单链酶/调控/载体、成孔毒素、衣壳、核小体
+    'B1 0.1-1': 'B1a', 'B2 0.1-1': 'B2a', 'B3 0.1-1': 'B3a',
+    'B5 1-10': 'B5a', 'B6 10-100': 'B6a', 'B6 100-1000': 'B6a', 'B7 1-10': 'B7c',
+    # S3 化学（2026-11-11）：有机小分子、分子配合物、肽/蛋白-配体
+    'C1 0.1-1': 'C1a', 'C3 0.1-1': 'C3b', 'C7 0.1-1': 'C7b',
 }
 EXCEPTIONS = {
     # Ion channels and aquaporins rather than carrier transporters.
@@ -30,6 +35,21 @@ EXCEPTIONS = {
     # RUVB 两个条目在 11-07 批之后经人工并区改归 B8f（fd658d5 合入 Codex 工作区），
     # 沿用 EXCEPTIONS 机制让工具与现行 taxonomy 一致，重跑保持幂等。
     '1IN7': 'B8f', '1IN6': 'B8f',
+    # S2 生物批（2026-11-11，叶子超出像素默认叶时按对象归类）。
+    '1US0': 'B1b', '3W5H': 'B1b', '1IQC': 'B1b',          # 氧化还原酶
+    '1ZIN': 'B1c', '3ADK': 'B1c',                          # 转移酶（腺苷酸激酶）
+    '1EXR': 'B2b',                                          # 钙调蛋白：信号与调控
+    '2OV0': 'B3b', '7FEZ': 'B3b', '6S2M': 'B3b', '1TFD': 'B3b',
+    '9X0K': 'B3b', '1NF4': 'B3b',                           # 铁蛋白/ bacterioferritin：金属储存
+    '9FML': 'B5a',                                          # 成孔毒素七聚体
+    '6TMH': 'B8c', '2HLD': 'B8c',                          # ATP 合酶：能量转换
+    '6CGV': 'B6a',                                          # 人腺病毒：二十面体衣壳（计划里误放在 B8 像素，审查改）
+    '4V88': 'B8b',                                          # 80S 核糖体：翻译
+    '9B9Q': 'B8d', '7K5W': 'B8d',                          # encapsulin 纳米区室
+    '1EQZ': 'B7c', '2PYO': 'B7c', '1AOI': 'B7c',           # 核小体：染色质
+    # S3 化学批（2026-11-12）：套索肽是天然产物肽，不按像素默认叶 C7b；
+    # 茂金属走 C3c 叶子（像素 C3 0.1-1 的默认叶是 C3b）。
+    '5OQZ': 'C1d', '7033936': 'C3c',
 }
 
 
@@ -51,13 +71,24 @@ def main():
     }
     leaves = {leaf['id'] for domain in taxonomy['domains'] for one in domain['l1'] for leaf in one['leaves']}
     assigned = {'cod': {}, 'pdb': {}}
-    # 11-07 批仍要求恰好 75 个（两个默认计划）；追加计划按其中通过验证的条目数上调期望值。
-    expected = 75
+    # 两个默认计划（11-07 批）里通过验证的条目是 76 个：当时登记了 75 个，另有 1SX4（计划里 21 链，
+    # 11-07 没做）由 2026-11-11 的 S2 批登记为组装体。追加计划只把「默认计划里没有的」条目计入期望值，
+    # 所以单独跑默认计划与加 --plan 都对得上；否则 S2 计划里的 1SX4 会被数两遍。
+    expected = 76
+    counted = set()
+    for path in PLANS:
+        for target in json.loads(path.read_text(encoding='utf-8'))['targets']:
+            if target['database'] in assigned:
+                counted |= {(target['database'], e['id'].upper()) for e in target['entries']}
     for path in extra_plans:
         plan = json.loads(path.read_text(encoding='utf-8'))
         for target in plan['targets']:
             if target['database'] in assigned:
-                expected += sum(1 for e in target['entries'] if e['id'].upper() in valid[target['database']])
+                for e in target['entries']:
+                    key = (target['database'], e['id'].upper())
+                    if e['id'].upper() in valid[target['database']] and key not in counted:
+                        counted.add(key)
+                        expected += 1
     for path in list(PLANS) + extra_plans:
         plan = json.loads(path.read_text(encoding='utf-8'))
         for target in plan['targets']:
@@ -84,7 +115,8 @@ def main():
             if old and old != leaf:
                 raise ValueError('Existing assignment conflicts for %s: %s / %s' % (ident, old, leaf))
             taxonomy['assignment'][kind][ident] = leaf
-    TAXONOMY.write_text(json.dumps(taxonomy, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    # Windows 的 write_text 会把 '\n' 转 CRLF，整文件行尾被改；用字节写死 LF。
+    TAXONOMY.write_bytes((json.dumps(taxonomy, ensure_ascii=False, indent=1) + '\n').encode('utf-8'))
     print('Assigned %d COD and %d PDB source IDs' % (len(assigned['cod']), len(assigned['pdb'])))
 
 

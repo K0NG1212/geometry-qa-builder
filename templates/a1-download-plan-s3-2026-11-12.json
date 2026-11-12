@@ -1,0 +1,532 @@
+{
+ "kind": "a1_download_plan",
+ "version": "0.1.0",
+ "date": "2026-11-12",
+ "status": "provisional",
+ "note": "S3 化学批：COD 分子晶体（有机 C1a / 过渡金属配合物 C3b / 茂金属 C3c）+ 化学类 PDB（小蛋白与肽 C7b、天然产物肽 C1d）。只收实测结构；候选表 runs/tmp/s3_cod_candidates.json 与 runs/tmp/s3_pdb_candidates.json。",
+ "totals": {
+  "cod": 16,
+  "pdb": 15,
+  "paper": 0
+ },
+ "targets": [
+  {
+   "pixel": "C1 0.1-1",
+   "subdomain": "有机小分子",
+   "database": "cod",
+   "wanted": 7,
+   "why": "S3 COD：有机分子晶体（氨基酸/糖），0.1-1 nm 格",
+   "families": [
+    "coordination_shell",
+    "first_diffraction_peak",
+    "kinematic_extinction",
+    "diffraction_design",
+    "named_bond_distance",
+    "named_bond_angle"
+   ],
+   "questions_now": 0,
+   "enumerated_estimate": 0,
+   "entries": [
+    {
+     "id": "1556577",
+     "formula": "C2 H5 N O2",
+     "cell_volume_A3": 336.99,
+     "a": "5.223",
+     "b": "12.435",
+     "c": "5.563",
+     "spacegroup": "P 1 21/n 1",
+     "name": "glycine 甘氨酸",
+     "url": "https://www.crystallography.net/cod/1556577.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "甘氨酸晶体：最简氨基酸，C1a 叶有机小分子"
+    },
+    {
+     "id": "2011913",
+     "formula": "C3 H7 N O2",
+     "cell_volume_A3": 1384.3,
+     "a": "12.052",
+     "b": "8.009",
+     "c": "14.354",
+     "spacegroup": "P 1 21/c 1",
+     "name": "L-alanine L-丙氨酸",
+     "url": "https://www.crystallography.net/cod/2011913.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "L-丙氨酸晶体：手性氨基酸"
+    },
+    {
+     "id": "2019332",
+     "formula": "C3 H7 N O3",
+     "cell_volume_A3": 454.82,
+     "a": "10.7355",
+     "b": "9.1456",
+     "c": "4.8304",
+     "spacegroup": "P 1 21/a 1",
+     "name": "L-serine L-丝氨酸",
+     "url": "https://www.crystallography.net/cod/2019332.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "L-丝氨酸晶体：含羟基侧链氨基酸"
+    },
+    {
+     "id": "2226727",
+     "formula": "C9 H11 N O3",
+     "cell_volume_A3": 5076.4,
+     "a": "10.2601",
+     "b": "39.863",
+     "c": "12.412",
+     "spacegroup": "P 1 21/c 1",
+     "name": "L-tyrosine L-酪氨酸",
+     "url": "https://www.crystallography.net/cod/2226727.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "L-酪氨酸晶体：芳香侧链氨基酸"
+    },
+    {
+     "id": "2311621",
+     "formula": "C11 H12 N2 O2",
+     "cell_volume_A3": 4025.0,
+     "a": "11.43",
+     "b": "11.464",
+     "c": "35.606",
+     "spacegroup": "P 1",
+     "name": "L-tryptophan L-色氨酸",
+     "url": "https://www.crystallography.net/cod/2311621.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "L-色氨酸晶体：吲哚侧链氨基酸"
+    },
+    {
+     "id": "3000056",
+     "formula": "C6 H12 O6",
+     "cell_volume_A3": 1523.0,
+     "a": "23.432",
+     "b": "9.4425",
+     "c": "6.8835",
+     "spacegroup": "P 21 21 21",
+     "name": "alpha-D-glucose alpha-D-葡萄糖（验证弃，见 2312417）",
+     "url": "https://www.crystallography.net/cod/3000056.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "alpha-D-葡萄糖晶体：单糖，多羟基几何。验证时 CIF 有未知元素 '?' 被弃，改用 2312417。"
+    },
+    {
+     "id": "2312417",
+     "formula": "C6 H12 O6",
+     "cell_volume_A3": 1502.03,
+     "a": "6.61708",
+     "b": "12.0474",
+     "c": "18.88721",
+     "spacegroup": "P 1 21/n 1",
+     "name": "alpha-D-glucose alpha-D-葡萄糖（替代 3000056）",
+     "url": "https://www.crystallography.net/cod/2312417.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "葡萄糖 P21/n 晶型：替代被弃的 3000056"
+    },
+    {
+     "id": "1504389",
+     "formula": "C12 H22 O11",
+     "cell_volume_A3": 1470.6,
+     "a": "6.7999",
+     "b": "11.638",
+     "c": "18.583",
+     "spacegroup": "P 21 21 21",
+     "name": "sucrose 蔗糖",
+     "url": "https://www.crystallography.net/cod/1504389.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "蔗糖晶体：二糖，苷键几何"
+    }
+   ]
+  },
+  {
+   "pixel": "C3 0.1-1",
+   "subdomain": "过渡金属配合物",
+   "database": "cod",
+   "wanted": 7,
+   "why": "S3 COD：过渡金属配合物晶体，0.1-1 nm 格（配位几何/晶体衍射族）",
+   "families": [
+    "coordination_shell",
+    "first_diffraction_peak",
+    "kinematic_extinction",
+    "diffraction_design",
+    "named_bond_distance",
+    "named_bond_angle"
+   ],
+   "questions_now": 0,
+   "enumerated_estimate": 0,
+   "entries": [
+    {
+     "id": "4316509",
+     "formula": "C10 H14 Cu O4",
+     "cell_volume_A3": 547.0,
+     "a": "10.314",
+     "b": "4.6875",
+     "c": "11.323",
+     "spacegroup": "P 1 21/n 1",
+     "name": "Cu(acac)2 乙酰丙酮铜",
+     "url": "https://www.crystallography.net/cod/4316509.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "乙酰丙酮铜：CuO4 平面配位，Jahn-Teller 畸变"
+    },
+    {
+     "id": "1530610",
+     "formula": "Cl2 H6 N2 Pt",
+     "cell_volume_A3": 266.006,
+     "a": "8.07",
+     "b": "6.05",
+     "c": "5.46",
+     "spacegroup": "P 1 21/a 1",
+     "name": "cisplatin 顺铂",
+     "url": "https://www.crystallography.net/cod/1530610.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "顺铂：PtN2Cl2 平面四边形配位，经典抗肿瘤药"
+    },
+    {
+     "id": "7233775",
+     "formula": "C32 H16 Fe N8",
+     "cell_volume_A3": 1165.65,
+     "a": "14.6133",
+     "b": "4.78734",
+     "c": "17.2977",
+     "spacegroup": "P 1 21/n 1",
+     "name": "FePc 酞菁铁",
+     "url": "https://www.crystallography.net/cod/7233775.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "酞菁铁：FeN4 大环配位，平面分子"
+    },
+    {
+     "id": "2106540",
+     "formula": "Cl3 Co H18 N6",
+     "cell_volume_A3": 3113.3,
+     "a": "12.46",
+     "b": "21.3",
+     "c": "12.74",
+     "spacegroup": "C 1 2/m 1",
+     "name": "[Co(NH3)6]Cl3 六氨合钴(III)氯化物",
+     "url": "https://www.crystallography.net/cod/2106540.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "六氨合钴：CoN6 八面体配位经典例"
+    },
+    {
+     "id": "1529926",
+     "formula": "C6 Fe K3 N6",
+     "cell_volume_A3": 1169.78,
+     "a": "13.422",
+     "b": "10.399",
+     "c": "8.381",
+     "spacegroup": "P n c a",
+     "name": "K3[Fe(CN)6] 铁氰化钾",
+     "url": "https://www.crystallography.net/cod/1529926.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "铁氰化钾：FeC6 八面体氰根配位"
+    },
+    {
+     "id": "4344215",
+     "formula": "C10 Mn2 O10",
+     "cell_volume_A3": 1416.86,
+     "a": "14.135",
+     "b": "7.0999",
+     "c": "14.6277",
+     "spacegroup": "I 1 2/a 1",
+     "name": "Mn2(CO)10 十羰基二锰",
+     "url": "https://www.crystallography.net/cod/4344215.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "十羰基二锰：Mn-Mn 金属键 + Mn(CO)5 四方锥"
+    },
+    {
+     "id": "2103883",
+     "formula": "C32 H16 Cu N8",
+     "cell_volume_A3": 582.3,
+     "a": "12.886",
+     "b": "3.769",
+     "c": "12.061",
+     "spacegroup": "P -1",
+     "name": "CuPc 酞菁铜",
+     "url": "https://www.crystallography.net/cod/2103883.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "酞菁铜：CuN4 大环配位，与 FePc 对照"
+    }
+   ]
+  },
+  {
+   "pixel": "C3 0.1-1",
+   "subdomain": "茂金属",
+   "database": "cod",
+   "wanted": 2,
+   "why": "S3 COD：茂金属夹心结构，0.1-1 nm 格",
+   "families": [
+    "coordination_shell",
+    "first_diffraction_peak",
+    "kinematic_extinction",
+    "diffraction_design",
+    "named_bond_distance",
+    "named_bond_angle"
+   ],
+   "questions_now": 0,
+   "enumerated_estimate": 0,
+   "entries": [
+    {
+     "id": "7033931",
+     "formula": "C10 H10 Fe",
+     "cell_volume_A3": 407.3,
+     "a": "5.934",
+     "b": "7.607",
+     "c": "9.038",
+     "spacegroup": "P 1 21/n 1",
+     "name": "ferrocene 二茂铁（验证弃，见 2101933）",
+     "url": "https://www.crystallography.net/cod/7033931.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "二茂铁：夹心结构鼻祖。验证时部分占据不支持被弃，改用 P21/a 晶型 2101933。"
+    },
+    {
+     "id": "2101933",
+     "formula": "C10 H10 Fe",
+     "cell_volume_A3": 406.2,
+     "a": "10.53",
+     "b": "7.604",
+     "c": "5.921",
+     "spacegroup": "P 1 21/a 1",
+     "name": "ferrocene 二茂铁（验证弃，见 2101932）",
+     "url": "https://www.crystallography.net/cod/2101933.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "二茂铁 P21/a 晶型。验证时 CIF 缺对称操作被弃，改用 2101932。"
+    },
+    {
+     "id": "2101932",
+     "formula": "C10 H10 Fe",
+     "cell_volume_A3": 395.0,
+     "a": "10.443",
+     "b": "7.572",
+     "c": "5.824",
+     "spacegroup": "P 1 21/a 1",
+     "name": "ferrocene 二茂铁（验证弃，见 7033930）",
+     "url": "https://www.crystallography.net/cod/2101932.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "二茂铁 P21/a 低温晶型。验证时 CIF 缺对称操作被弃，改用 7033930。"
+    },
+    {
+     "id": "7033930",
+     "formula": "C10 H10 Fe",
+     "cell_volume_A3": 406.44,
+     "a": "5.9252",
+     "b": "7.6035",
+     "c": "9.0354",
+     "spacegroup": "P 1 21/n 1",
+     "name": "ferrocene 二茂铁（替代 2101932）",
+     "url": "https://www.crystallography.net/cod/7033930.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "二茂铁 P21/n 另一数据套：替代被弃的 2101932"
+    },
+    {
+     "id": "7033936",
+     "formula": "C10 H10 Ru",
+     "cell_volume_A3": 815.3,
+     "a": "7.1076",
+     "b": "8.9737",
+     "c": "12.782",
+     "spacegroup": "P n m a",
+     "name": "ruthenocene 二茂钌",
+     "url": "https://www.crystallography.net/cod/7033936.cif",
+     "license": "COD: public domain (CC0)",
+     "why": "二茂钌：与二茂铁对照的 4d 茂金属"
+    }
+   ]
+  },
+  {
+   "pixel": "C7 0.1-1",
+   "subdomain": "小蛋白与肽",
+   "database": "pdb",
+   "wanted": 14,
+   "why": "S3 化学 PDB：小蛋白/肽/蛋白-配体复合物，12–150 残基，X 射线 ≤2.5 Å，C7b 叶",
+   "families": [
+    "backbone_torsion",
+    "secondary_structure",
+    "disulfide_design",
+    "named_bond_distance",
+    "named_bond_angle"
+   ],
+   "questions_now": 0,
+   "enumerated_estimate": 0,
+   "entries": [
+    {
+     "id": "6M9B",
+     "title": "Wild-type streptavidin in complex with biotin solved by native SAD",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 1.548,
+     "chains": 4,
+     "url": "https://files.rcsb.org/download/6M9B.pdb",
+     "page": "https://www.rcsb.org/structure/6M9B",
+     "license": "wwPDB (CC0)",
+     "why": "链霉亲和素-生物素：经典蛋白-配体复合物，C7b 叶"
+    },
+    {
+     "id": "1SWD",
+     "title": "APO-CORE-STREPTAVIDIN IN COMPLEX WITH BIOTIN (TWO UNOCCUPIED BINDING SITES)",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 1.9,
+     "chains": 4,
+     "url": "https://files.rcsb.org/download/1SWD.pdb",
+     "page": "https://www.rcsb.org/structure/1SWD",
+     "license": "wwPDB (CC0)",
+     "why": "链霉亲和素 apo 态（两个空结合位点）：与 6M9B 对照"
+    },
+    {
+     "id": "1WBK",
+     "title": "HIV-1 protease in complex with asymmetric inhibitor, BEA568",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 2.0,
+     "chains": 2,
+     "url": "https://files.rcsb.org/download/1WBK.pdb",
+     "page": "https://www.rcsb.org/structure/1WBK",
+     "license": "wwPDB (CC0)",
+     "why": "HIV 蛋白酶-抑制剂：对称性二聚体 + 配体几何"
+    },
+    {
+     "id": "4RVX",
+     "title": "Crystal structure of multidrug-resistant clinical isolate A02 HIV-1 protease in complex with inhibitor darunavir",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 1.955,
+     "chains": 2,
+     "url": "https://files.rcsb.org/download/4RVX.pdb",
+     "page": "https://www.rcsb.org/structure/4RVX",
+     "license": "wwPDB (CC0)",
+     "why": "耐药 HIV 蛋白酶-darunavir：与 1WBK 对照"
+    },
+    {
+     "id": "1NAG",
+     "title": "CREVICE-FORMING MUTANTS IN THE RIGID CORE OF BOVINE PANCREATIC TRYPSIN INHIBITOR",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 1.9,
+     "chains": 1,
+     "url": "https://files.rcsb.org/download/1NAG.pdb",
+     "page": "https://www.rcsb.org/structure/1NAG",
+     "license": "wwPDB (CC0)",
+     "why": "BPTI 58 aa 含 3 对二硫键：disulfide_design 候选"
+    },
+    {
+     "id": "1ZNI",
+     "title": "INSULIN (ZINC)",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 1.498,
+     "chains": 2,
+     "url": "https://files.rcsb.org/download/1ZNI.pdb",
+     "page": "https://www.rcsb.org/structure/1ZNI",
+     "license": "wwPDB (CC0)",
+     "why": "胰岛素锌六聚体：3 对二硫键 + 锌配位"
+    },
+    {
+     "id": "7SMU",
+     "title": "Crystal Structure of Consomatin-Ro1",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 1.95,
+     "chains": 2,
+     "url": "https://files.rcsb.org/download/7SMU.pdb",
+     "page": "https://www.rcsb.org/structure/7SMU",
+     "license": "wwPDB (CC0)",
+     "why": "Consomatin（生长抑素家族）13 aa 3 对二硫键：小肽折叠"
+    },
+    {
+     "id": "4QF3",
+     "title": "Crystal structure of human BAZ2B PHD zinc finger in the free form",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 1.6,
+     "chains": 1,
+     "url": "https://files.rcsb.org/download/4QF3.pdb",
+     "page": "https://www.rcsb.org/structure/4QF3",
+     "license": "wwPDB (CC0)",
+     "why": "PHD 锌指游离态：Zn 配位几何 + 小蛋白"
+    },
+    {
+     "id": "6FHQ",
+     "title": "Crystal structure of human BAZ2B PHD zinc finger in complex with fragment 21",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 1.95,
+     "chains": 1,
+     "url": "https://files.rcsb.org/download/6FHQ.pdb",
+     "page": "https://www.rcsb.org/structure/6FHQ",
+     "license": "wwPDB (CC0)",
+     "why": "PHD 锌指-小分子片段：与 4QF3 游离态对照"
+    },
+    {
+     "id": "1FD4",
+     "title": "HUMAN BETA-DEFENSIN 2",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 1.7,
+     "chains": 1,
+     "url": "https://files.rcsb.org/download/1FD4.pdb",
+     "page": "https://www.rcsb.org/structure/1FD4",
+     "license": "wwPDB (CC0)",
+     "why": "人 beta-防御素 2：41 aa 三对二硫键β片层"
+    },
+    {
+     "id": "1DFN",
+     "title": "CRYSTAL STRUCTURE OF DEFENSIN HNP-3, AN AMPHIPHILIC DIMER",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 1.9,
+     "chains": 2,
+     "url": "https://files.rcsb.org/download/1DFN.pdb",
+     "page": "https://www.rcsb.org/structure/1DFN",
+     "license": "wwPDB (CC0)",
+     "why": "HNP-3 防御素二聚体：30 aa 6 对二硫键"
+    },
+    {
+     "id": "3E07",
+     "title": "Crystal structure of spatzle cystine knot",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 2.4,
+     "chains": 1,
+     "url": "https://files.rcsb.org/download/3E07.pdb",
+     "page": "https://www.rcsb.org/structure/3E07",
+     "license": "wwPDB (CC0)",
+     "why": "Spatzle 半胱氨酸结：114 aa 7 对二硫键生长因子折叠"
+    },
+    {
+     "id": "5CGO",
+     "title": "Structure of quasiracemic Ala-Magainin 2 with a beta amino acid substitution",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 1.5,
+     "chains": 2,
+     "url": "https://files.rcsb.org/download/5CGO.pdb",
+     "page": "https://www.rcsb.org/structure/5CGO",
+     "license": "wwPDB (CC0)",
+     "why": "Magainin 2 两亲螺旋 23 aa：膜活性肽构象"
+    },
+    {
+     "id": "6S6N",
+     "title": "Crystal structure of the Gorilla LL37(17-29) antimicrobial peptide",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 1.1,
+     "chains": 1,
+     "url": "https://files.rcsb.org/download/6S6N.pdb",
+     "page": "https://www.rcsb.org/structure/6S6N",
+     "license": "wwPDB (CC0)",
+     "why": "LL37 片段 13 aa 1.1 Å：极小肽高分辨"
+    }
+   ]
+  },
+  {
+   "pixel": "C1 0.1-1",
+   "subdomain": "天然产物分子",
+   "database": "pdb",
+   "wanted": 1,
+   "why": "S3 化学 PDB：核糖体合成天然产物肽，归 C1d 叶",
+   "families": [
+    "backbone_torsion",
+    "secondary_structure",
+    "disulfide_design",
+    "named_bond_distance",
+    "named_bond_angle"
+   ],
+   "questions_now": 0,
+   "enumerated_estimate": 0,
+   "entries": [
+    {
+     "id": "5OQZ",
+     "title": "Crystal structure of the lasso peptide rubrivinodin",
+     "method": "X-RAY DIFFRACTION",
+     "resolution_A": 0.806,
+     "chains": 1,
+     "url": "https://files.rcsb.org/download/5OQZ.pdb",
+     "page": "https://www.rcsb.org/structure/5OQZ",
+     "license": "wwPDB (CC0)",
+     "why": "套索肽 rubrivinodin 18 aa 0.806 Å：非天然构象的天然产物肽，C1d 叶"
+    }
+   ]
+  }
+ ]
+}

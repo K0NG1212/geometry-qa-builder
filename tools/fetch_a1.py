@@ -127,6 +127,9 @@ def fetch_large_assemblies(plan, dry_run, date, plan_label='templates/a1-downloa
                 planned_atoms=entry.get('atoms'), planned_pixel=target['pixel'],
                 planned_subdomain=target['subdomain'], why=target['why'],
                 disposition='raw_download_only; reduce the deposited model in tools/build_assembly_assets.py')
+            for k in ('capsid', 't_number', 'component', 'capsomer_form'):
+                if entry.get(k) is not None:
+                    files[ident][k] = entry[k]
             print('%-8s %9d compressed bytes  %s' % (ident, len(blob), path.relative_to(ROOT).as_posix()))
         except (OSError, ValueError, EOFError) as exc:
             failures[ident] = str(exc)

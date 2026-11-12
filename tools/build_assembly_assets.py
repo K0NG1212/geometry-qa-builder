@@ -239,7 +239,7 @@ def deposited_assets(files, sources):
 
 
 
-def a1_mmcif_deposited_assets(files, sources):
+def a1_mmcif_deposited_assets(files, sources, index=None):
     """A1 second pass: one representation per new PDB entry, selected by the actual positive-occupancy CA count.
 
     Do not apply assembly or crystal operators. Over 20,000 selected CA points use one CA centroid per deposited
@@ -249,11 +249,15 @@ def a1_mmcif_deposited_assets(files, sources):
     from collections import Counter
 
     index_path = RAW / 'a1-assemblies.json'
-    if not index_path.exists():
-        return
+    if index is None:
+        if not index_path.exists():
+            return None
+        index = json.loads(index_path.read_text(encoding='utf-8'))
     index = json.loads(index_path.read_text(encoding='utf-8'))
     registry = json.loads((ROOT / 'templates/structures.json').read_text(encoding='utf-8'))
     for pdb, record in sorted(index['files'].items()):
+        if record.get('capsid'):
+            continue        # plan-designated capsids are expanded by a1_capsid_assets instead
         # Future application must not add a second representation with the same EN-{PDB}-... id space.
         prior = [p for p in registry['assemblies'] if p['pdb'] == pdb]
         if prior and not all(p['asset'].rsplit('/', 1)[-1].startswith(pdb + '-a1-deposited-CA') for p in prior):
@@ -318,6 +322,7 @@ def a1_mmcif_deposited_assets(files, sources):
         existing_path = OUT / name
         if existing_path.exists() and existing_path.read_bytes() != body.encode('utf-8'):
             raise ValueError('Refusing to overwrite an existing A1 representation: ' + name)
+        record['asset'] = name
         files[name] = body
         sources[name] = dict(
             pdb=pdb, source=record['url'], page=record['page'], raw_path=record['raw_path'],
@@ -335,89 +340,196 @@ def a1_mmcif_deposited_assets(files, sources):
                     'Equal-weight points are not mass weighting or atom-specific scattering-factor weighting.',
                     'No capsid architecture is inferred. Missing residues, HETATM and unselected alternate conformers are omitted.',
                     'The planned pixel is a source-selection goal; assign the final scale from measured geometry.'])
+    return index
+
+
+def a1_capsid_assets(files, sources, index=None):
+    """S2 (2026-11-11): expand plan-designated icosahedral capsids with their own deposited operators.
+
+    Every protein chain of the deposited asymmetric unit must be the capsid protein named in the plan
+    (single-component viruses: CCMV/CMV/BMV/TYMV/Norwalk/norovirus/HBV core/AAV-2). The total copy count
+    N = chains x operators must equal 60 x t_number, else the entry is rejected here (recorded nowhere;
+    validate_a1 reports it as a missing asset). Emits one representation per entry: the CA expanded set
+    when small enough, otherwise the subunit-centroid table.
+    """
+    index_path = RAW / 'a1-assemblies.json'
+    if index is None:
+        if not index_path.exists():
+            return None
+        index = json.loads(index_path.read_text(encoding='utf-8'))
+    for pdb, record in sorted(index['files'].items()):
+        if not record.get('capsid'):
+            continue
+        try:
+            raw = (ROOT / record['raw_path']).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != record['sha256']:
+                raise ValueError('A1 raw input hash differs from the download record: ' + pdb)
+            text = gzip.decompress(raw).decode('utf-8')
+            ops, chains = assembly_operators(text)
+            ca = chain_ca(text, chains)
+            if not 12 <= len(ops) <= 60:
+                raise ValueError('deposited operator count %d outside 12-60; not a complete icosahedral shell'
+                                 % len(ops))
+            if not ca:
+                raise ValueError('no protein CA in the deposited asymmetric unit')
+            copies = len(ca) * len(ops)
+            t = record.get('t_number')
+            if t and copies != 60 * t:
+                raise ValueError('copy count %d != 60*T(%s); capsid assignment inconsistent' % (copies, t))
+            if copies % 60:
+                raise ValueError('copy count %d not divisible by 60' % copies)
+            component = record.get('component') or 'CP'
+            expanded = [('C', apply(op, p)) for op in ops for ch in sorted(ca) for p in ca[ch]]
+            cents = [(component, '%s.%02d' % (ch, k + 1), apply(op, centroid(ca[ch])))
+                     for k, op in enumerate(ops) for ch in sorted(ca)]
+            xyz_name = '%s-capsid-CA.xyz' % pdb
+            table_name = '%s-subunit-centroids.txt' % pdb
+            if len(expanded) <= 20000:
+                files[xyz_name] = xyz(expanded, '%s %s capsid: capsid-protein CA atoms of the deposited '
+                                      'asymmetric unit (%d chains) expanded by the %d deposited operators '
+                                      '(_pdbx_struct_assembly_gen), angstrom'
+                                      % (pdb, record['title'], len(ca), len(ops)))
+                chosen, kind, n = xyz_name, 'xyz', len(expanded)
+                representation = 'the capsid-protein Cα atoms of the complete capsid (deposited operators applied)'
+            else:
+                files[table_name] = table(cents, '%s %s capsid: Cα centroid of every capsid-protein copy '
+                                          '(component %s), %d deposited chains x %d operators, angstrom'
+                                          % (pdb, record['title'], component, len(ca), len(ops)))
+                chosen, kind, n = table_name, 'table', len(cents)
+                representation = ('the Cα centroid of every capsid-protein copy of the complete capsid '
+                                  '(%d chains x %d deposited operators)' % (len(ca), len(ops)))
+            record['asset'] = chosen
+            sources[chosen] = dict(
+                pdb=pdb, source=record['url'], page=record.get('page'), raw_path=record['raw_path'],
+                sha256=record['sha256'], bytes=len(raw), points=n,
+                chains={ch: len(ps) for ch, ps in sorted(ca.items())}, operators=len(ops),
+                component=component, t_number=copies // 60,
+                title=record['title'], method=record.get('method'), resolution_A=record.get('resolution_A'),
+                planned_pixel=record['planned_pixel'], planned_subdomain=record.get('planned_subdomain'),
+                selection_reason=record.get('why'), representation=representation,
+                suggested_registry_kind=kind,
+                reduction=('Capsid-protein CA of the deposited asymmetric unit (all protein chains, alternate '
+                           'location blank or A, first deposited model), expanded by the %d operators of '
+                           'assembly 1 exactly as deposited in _pdbx_struct_assembly_gen; %s. '
+                           'No other component (nucleic acid, lipid) is included.'
+                           % (len(ops), 'one centroid per chain copy' if kind == 'table'
+                              else 'one point per CA')),
+                limits=['The represented point set covers the protein shell only; the packaged genome is not included.',
+                        'Copy counts follow the deposited operator list; local departures (portal vertices etc.) are not modeled.'])
+        except (OSError, ValueError, KeyError) as exc:
+            record['capsid_error'] = '%s: %s' % (type(exc).__name__, str(exc)[:200])
+    return index
+
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--a1-only', action='store_true',
+                        help='只处理 inputs/pdb/a1-assemblies.json 的 A1 批次（沉积 CA 约简 + 计划点名衣壳展开），'
+                             '合并进现有 sources.json；用于没有 11-07 以前原始下载的工作区。旧行为不变。')
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     sources, files = {}, {}
-    for pdb, what in (('1AON', 'GroEL–GroES–(ADP)7 chaperonin'), ('1KX5', 'nucleosome core particle NCP147')):
-        text, digest, size = read(pdb + '.pdb')
+    index = None
+    if not args.a1_only:
+        text, digest, size = read('1AON.pdb')
         pts = pdb_residue_points(text)
-        name = '%s-residue-points.xyz' % pdb
-        files[name] = xyz(pts, '%s %s: one point per residue (protein CA as C, nucleic-acid P as P), deposited model, angstrom' % (pdb, what))
-        sources[name] = dict(pdb=pdb, source=URL % (pdb + '.pdb'), sha256=digest, bytes=size, points=len(pts),
+        name = '%s-residue-points.xyz' % '1AON'
+        files[name] = xyz(pts, '%s %s: one point per residue (protein CA as C, nucleic-acid P as P), deposited model, angstrom' % ('1AON', 'GroEL–GroES–(ADP)7 chaperonin'))
+        sources[name] = dict(pdb='1AON', source=URL % '1AON.pdb', sha256=digest, bytes=size, points=len(pts),
                              reduction='CA of every protein residue and P of every nucleotide, main alternate location')
-    text, digest, size = read('1A34.cif')
-    ops = operators(text)
-    atoms = cif_atoms(text)
-    entity = {r['id']: r.get('pdbx_description', '') for r in cif_loop(text, '_entity')}
-    protein = [r for r in atoms if r['label_atom_id'] == 'CA' and 'MOSAIC' in entity.get(r['label_entity_id'], '').upper()]
-    ca = [(float(r['Cartn_x']), float(r['Cartn_y']), float(r['Cartn_z'])) for r in protein]
-    expanded = [('C', apply(op, p)) for op in ops for p in ca]
-    files['1A34-capsid-CA.xyz'] = xyz(expanded, '1A34 satellite tobacco mosaic virus capsid: capsid-protein CA atoms x 60 deposited icosahedral operators, angstrom')
-    files['1A34-subunit-centroids.txt'] = table([('CP', '%02d' % (k + 1), apply(op, centroid(ca))) for k, op in enumerate(ops)],
-                                                '1A34 STMV capsid: CA centroid of each of the 60 capsid-protein copies')
-    for name, pts in (('1A34-capsid-CA.xyz', len(expanded)), ('1A34-subunit-centroids.txt', 60)):
-        sources[name] = dict(pdb='1A34', source=URL % '1A34.cif', sha256=digest, bytes=size, points=pts,
-                             reduction='capsid-protein CA atoms (%d per copy) expanded by operators 1-60 of assembly 1' % len(ca))
-    text, digest, size = read('6CGR.cif.gz')
-    ops = operators(text)
-    entity = {r['id']: SHORT.get(r.get('pdbx_description', '').strip("'"), r.get('pdbx_description', '')) for r in cif_loop(text, '_entity')}
-    chains = {}
-    for r in cif_atoms(text):
-        if r['label_atom_id'] == 'CA':
-            chains.setdefault((r['label_entity_id'], r['label_asym_id']), []).append(
-                (float(r['Cartn_x']), float(r['Cartn_y']), float(r['Cartn_z'])))
-    rows = []
-    for k, op in enumerate(ops):
-        for (ent, asym), pts in sorted(chains.items()):
-            rows.append((entity[ent], '%s.%02d' % (asym, k + 1), apply(op, centroid(pts))))
-    files['6CGR-chain-centroids.txt'] = table(rows, '6CGR HSV-1 capsid with tegument complexes: CA centroid of every protein chain '
-                                                    'of the asymmetric unit x 60 deposited icosahedral operators')
-    sources['6CGR-chain-centroids.txt'] = dict(pdb='6CGR', source=URL % '6CGR.cif.gz', sha256=digest, bytes=size, points=len(rows),
-                                               chains_per_unit=len(chains),
-                                               components={c: sum(1 for x in rows if x[0] == c) for c in sorted({x[0] for x in rows})},
-                                               reduction='CA centroid per protein chain, expanded by operators 1-60 of assembly 1')
-    text, digest, size = read('6NCL.cif.gz')
-    ops = operators(text)
-    entity = {r['id']: r.get('pdbx_description', '').strip("'") for r in cif_loop(text, '_entity')}
-    entity = {k: ('Vp54' if v == 'Major capsid protein' else v) for k, v in entity.items()}
-    chains = {}
-    for r in cif_atoms(text):
-        if r['label_atom_id'] == 'CA':
-            chains.setdefault((r['label_entity_id'], r['label_asym_id']), []).append(
-                (float(r['Cartn_x']), float(r['Cartn_y']), float(r['Cartn_z'])))
-    rows = []
-    for k, op in enumerate(ops):
-        for (ent, asym), pts in sorted(chains.items()):
-            rows.append((entity[ent], '%s.%02d' % (asym, k + 1), apply(op, centroid(pts))))
-    files['6NCL-chain-centroids.txt'] = table(rows, '6NCL PBCV-1 capsid (cryo-EM 3.5 A, icosahedrally averaged): CA centroid of every protein '
-                                                    'chain of the asymmetric unit x 60 deposited icosahedral operators')
-    sources['6NCL-chain-centroids.txt'] = dict(pdb='6NCL', source=URL % '6NCL.cif.gz', sha256=digest, bytes=size, points=len(rows),
-                                               chains_per_unit=len(chains),
-                                               components={c: sum(1 for x in rows if x[0] == c) for c in sorted({x[0] for x in rows})},
-                                               reduction='CA centroid per protein chain, expanded by operators 1-60 of assembly 1')
-    text, digest, size = read('7ARQ.cif.gz')
-    entity = {r['id']: r.get('pdbx_description', '').strip("'") for r in cif_loop(text, '_entity')}
-    rows = [('scaffold' if entity[r['label_entity_id']] == 'SCAFFOLD STRAND' else 'staple', '%s.%04d' % (r['auth_asym_id'], int(r['auth_seq_id'])),
-             (float(r['Cartn_x']), float(r['Cartn_y']), float(r['Cartn_z'])))
-            for r in cif_atoms(text) if r['label_atom_id'] == "C1'"]
-    files['7ARQ-nucleotide-points.txt'] = table(rows, "7ARQ DNA-origami 16-helix bundle (cryo-EM, 10 A pseudo-atomic model): C1' atom of every "
-                                                      'nucleotide, component = scaffold or staple strand, copy = chain.residue')
-    sources['7ARQ-nucleotide-points.txt'] = dict(pdb='7ARQ', source=URL % '7ARQ.cif.gz', sha256=digest, bytes=size, points=len(rows),
-                                                 components={c: sum(1 for x in rows if x[0] == c) for c in ('scaffold', 'staple')},
-                                                 reduction="C1' atom of every nucleotide of the deposited model (single copy; no symmetry operators)")
-    extra_assets(files, sources)
-    deposited_assets(files, sources)
-    a1_mmcif_deposited_assets(files, sources)
+        text, digest, size = read('1KX5.pdb')
+        pts = pdb_residue_points(text)
+        name = '%s-residue-points.xyz' % '1KX5'
+        files[name] = xyz(pts, '%s %s: one point per residue (protein CA as C, nucleic-acid P as P), deposited model, angstrom' % ('1KX5', 'nucleosome core particle NCP147'))
+        sources[name] = dict(pdb='1KX5', source=URL % '1KX5.pdb', sha256=digest, bytes=size, points=len(pts),
+                             reduction='CA of every protein residue and P of every nucleotide, main alternate location')
+        text, digest, size = read('1A34.cif')
+        ops = operators(text)
+        atoms = cif_atoms(text)
+        entity = {r['id']: r.get('pdbx_description', '') for r in cif_loop(text, '_entity')}
+        protein = [r for r in atoms if r['label_atom_id'] == 'CA' and 'MOSAIC' in entity.get(r['label_entity_id'], '').upper()]
+        ca = [(float(r['Cartn_x']), float(r['Cartn_y']), float(r['Cartn_z'])) for r in protein]
+        expanded = [('C', apply(op, p)) for op in ops for p in ca]
+        files['1A34-capsid-CA.xyz'] = xyz(expanded, '1A34 satellite tobacco mosaic virus capsid: capsid-protein CA atoms x 60 deposited icosahedral operators, angstrom')
+        files['1A34-subunit-centroids.txt'] = table([('CP', '%02d' % (k + 1), apply(op, centroid(ca))) for k, op in enumerate(ops)],
+                                                    '1A34 STMV capsid: CA centroid of each of the 60 capsid-protein copies')
+        for name, pts in (('1A34-capsid-CA.xyz', len(expanded)), ('1A34-subunit-centroids.txt', 60)):
+            sources[name] = dict(pdb='1A34', source=URL % '1A34.cif', sha256=digest, bytes=size, points=pts,
+                                 reduction='capsid-protein CA atoms (%d per copy) expanded by operators 1-60 of assembly 1' % len(ca))
+        text, digest, size = read('6CGR.cif.gz')
+        ops = operators(text)
+        entity = {r['id']: SHORT.get(r.get('pdbx_description', '').strip("'"), r.get('pdbx_description', '')) for r in cif_loop(text, '_entity')}
+        chains = {}
+        for r in cif_atoms(text):
+            if r['label_atom_id'] == 'CA':
+                chains.setdefault((r['label_entity_id'], r['label_asym_id']), []).append(
+                    (float(r['Cartn_x']), float(r['Cartn_y']), float(r['Cartn_z'])))
+        rows = []
+        for k, op in enumerate(ops):
+            for (ent, asym), pts in sorted(chains.items()):
+                rows.append((entity[ent], '%s.%02d' % (asym, k + 1), apply(op, centroid(pts))))
+        files['6CGR-chain-centroids.txt'] = table(rows, '6CGR HSV-1 capsid with tegument complexes: CA centroid of every protein chain '
+                                                        'of the asymmetric unit x 60 deposited icosahedral operators')
+        sources['6CGR-chain-centroids.txt'] = dict(pdb='6CGR', source=URL % '6CGR.cif.gz', sha256=digest, bytes=size, points=len(rows),
+                                                   chains_per_unit=len(chains),
+                                                   components={c: sum(1 for x in rows if x[0] == c) for c in sorted({x[0] for x in rows})},
+                                                   reduction='CA centroid per protein chain, expanded by operators 1-60 of assembly 1')
+        text, digest, size = read('6NCL.cif.gz')
+        ops = operators(text)
+        entity = {r['id']: r.get('pdbx_description', '').strip("'") for r in cif_loop(text, '_entity')}
+        entity = {k: ('Vp54' if v == 'Major capsid protein' else v) for k, v in entity.items()}
+        chains = {}
+        for r in cif_atoms(text):
+            if r['label_atom_id'] == 'CA':
+                chains.setdefault((r['label_entity_id'], r['label_asym_id']), []).append(
+                    (float(r['Cartn_x']), float(r['Cartn_y']), float(r['Cartn_z'])))
+        rows = []
+        for k, op in enumerate(ops):
+            for (ent, asym), pts in sorted(chains.items()):
+                rows.append((entity[ent], '%s.%02d' % (asym, k + 1), apply(op, centroid(pts))))
+        files['6NCL-chain-centroids.txt'] = table(rows, '6NCL PBCV-1 capsid (cryo-EM 3.5 A, icosahedrally averaged): CA centroid of every protein '
+                                                        'chain of the asymmetric unit x 60 deposited icosahedral operators')
+        sources['6NCL-chain-centroids.txt'] = dict(pdb='6NCL', source=URL % '6NCL.cif.gz', sha256=digest, bytes=size, points=len(rows),
+                                                   chains_per_unit=len(chains),
+                                                   components={c: sum(1 for x in rows if x[0] == c) for c in sorted({x[0] for x in rows})},
+                                                   reduction='CA centroid per protein chain, expanded by operators 1-60 of assembly 1')
+        text, digest, size = read('7ARQ.cif.gz')
+        entity = {r['id']: r.get('pdbx_description', '').strip("'") for r in cif_loop(text, '_entity')}
+        rows = [('scaffold' if entity[r['label_entity_id']] == 'SCAFFOLD STRAND' else 'staple', '%s.%04d' % (r['auth_asym_id'], int(r['auth_seq_id'])),
+                 (float(r['Cartn_x']), float(r['Cartn_y']), float(r['Cartn_z'])))
+                for r in cif_atoms(text) if r['label_atom_id'] == "C1'"]
+        files['7ARQ-nucleotide-points.txt'] = table(rows, "7ARQ DNA-origami 16-helix bundle (cryo-EM, 10 A pseudo-atomic model): C1' atom of every "
+                                                          'nucleotide, component = scaffold or staple strand, copy = chain.residue')
+        sources['7ARQ-nucleotide-points.txt'] = dict(pdb='7ARQ', source=URL % '7ARQ.cif.gz', sha256=digest, bytes=size, points=len(rows),
+                                                     components={c: sum(1 for x in rows if x[0] == c) for c in ('scaffold', 'staple')},
+                                                     reduction="C1' atom of every nucleotide of the deposited model (single copy; no symmetry operators)")
+        extra_assets(files, sources)
+        deposited_assets(files, sources)
+    index = a1_mmcif_deposited_assets(files, sources)
+    index = a1_capsid_assets(files, sources, index)
     for name, text in files.items():
         (OUT / name).write_text(text, encoding='utf-8', newline='\n')
         sources[name]['asset_sha256'] = hashlib.sha256(text.encode('utf-8')).hexdigest()
-    (OUT / 'sources.json').write_text(json.dumps(dict(license='wwPDB data: CC0 1.0',
-                                                      license_statement=license_note.statement('rcsb-usage-policy'),
-                                                      note='Raw downloads are kept locally in inputs/pdb (not in Git).',
-                                                      files=sources), ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
-    print(json.dumps({k: v['points'] for k, v in sources.items()}))
+    if args.a1_only:
+        path = OUT / 'sources.json'
+        old = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+        old.setdefault('license', 'wwPDB data: CC0 1.0')
+        old.setdefault('license_statement', license_note.statement('rcsb-usage-policy'))
+        old.setdefault('note', 'Raw downloads are kept locally in inputs/pdb (not in Git).')
+        old.setdefault('files', {}).update(sources)
+        payload = old
+        if index is not None:
+            (RAW / 'a1-assemblies.json').write_text(json.dumps(index, ensure_ascii=False, indent=1) + '\n',
+                                                    encoding='utf-8', newline='\n')
+    else:
+        payload = dict(license='wwPDB data: CC0 1.0',
+                       license_statement=license_note.statement('rcsb-usage-policy'),
+                       note='Raw downloads are kept locally in inputs/pdb (not in Git).',
+                       files=sources)
+    (OUT / 'sources.json').write_text(json.dumps(payload, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+    print(json.dumps({k: v['points'] for k, v in sources.items()}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
