@@ -3,6 +3,7 @@ import copy
 import hashlib
 import itertools
 import math
+import re
 import unittest
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -78,6 +79,28 @@ class LayerThicknessPrecondition(unittest.TestCase):
                 self.assertGreaterEqual(value, 0.5)
                 result = layers.layer_gap(copy.deepcopy(packet), key)
                 self.assertEqual(result['label'], 'A')
+
+
+class ExtendedNetworkPrecondition(unittest.TestCase):
+    """Spec section 5: the bond network must extend (walk from the first atom reaches an image with max|n| >= 2)."""
+
+    def test_molecular_crystal_mn2co10_fails(self):
+        packet, key, value = build(2103865, 'dimanganese decacarbonyl', 'gap', ['0.60', '1.30', '2.10'])
+        hkl = tuple(int(x) for x in re.search(r'layered along the \((-?\d+) (-?\d+) (-?\d+)\)', packet['question']).groups())
+        # build() picked the largest-d family with a bond-free cut, so the family check alone would not reject this
+        params, rows = cells.parse_table(packet['inputs'][0]['text'])
+        G = cells.metric(params)
+        Ginv = np.linalg.inv(G)
+        bonds, _ = _bonds(G, Ginv, rows)
+        self.assertGreaterEqual(layers._structure(Ginv, rows, bonds, hkl)['n'], 1, 'chosen %s has a bond-free cut' % (hkl,))
+        with self.assertRaises(CheckError) as cm:
+            layers.layer_gap(packet, key)
+        self.assertIn('Extended-network precondition', str(cm.exception))
+        self.assertIn('molecular crystal', str(cm.exception))
+
+    def test_layered_ws2_still_passes(self):
+        packet, key, _ = build(9012191, '2H-WS2', 'gap', ['0.60', '1.30', '2.10'])
+        self.assertEqual(layers.layer_gap(copy.deepcopy(packet), key)['label'], 'A')
 
 
 if __name__ == '__main__':

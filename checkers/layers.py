@@ -83,6 +83,42 @@ def _structure(Ginv, rows, bonds, hkl):
     return dict(d=d, free=free, n=len(free), gaps=gaps, layers=layers, positions=m)
 
 
+def _extended_network(G, Ginv, rows):
+    """Spec section 5: walk the section 4.1 bonds from the first atom, tracking the periodic image n; True if some
+    reached image has max|n_i| >= 2. Own bond search on the table (independent of cleavage._bonds)."""
+    N = len(rows)
+    F = np.array([f for _, f in rows], dtype=float)
+    reach = [int(math.ceil(1.0 * math.sqrt(Ginv[i, i]) * 8)) + 1 for i in range(3)]   # generous: 8 A radius
+    shifts = np.array(list(itertools.product(*[range(-r, r + 1) for r in reach])), dtype=float)
+    near = []                                    # per atom: (j, t, d) with d > 1e-6
+    for i in range(N):
+        out = []
+        for j in range(N):
+            v = (F[j] - F[i])[None, :] + shifts
+            d = np.sqrt(np.einsum('ni,ij,nj->n', v, G, v))
+            for k in np.nonzero((d > 1e-6) & (d < 8.0))[0]:
+                out.append((j, tuple(int(x) for x in shifts[k]), float(d[k])))
+        near.append(out)
+    short = [min(d for _, _, d in near[i]) for i in range(N)]
+    first = [{rows[j][0] for j, _, d in near[i] if d <= short[i] + 0.001} for i in range(N)]
+    adj = [[] for _ in range(N)]                 # adj[i]: (j, t) meaning bond from atom i (cell 0) to atom j in cell t
+    for i in range(N):
+        for j, t, d in near[i]:
+            if ((rows[j][0] in first[i] and d <= 1.2 * short[i]) or (rows[i][0] in first[j] and d <= 1.2 * short[j])):
+                adj[i].append((j, t))
+    seen, stack = {(0, (0, 0, 0))}, [(0, (0, 0, 0))]
+    while stack:
+        i, n = stack.pop()
+        for j, t in adj[i]:
+            m = (j, (n[0] + t[0], n[1] + t[1], n[2] + t[2]))
+            if max(abs(x) for x in m[1]) >= 2:
+                return True
+            if m not in seen:
+                seen.add(m)
+                stack.append(m)
+    return False
+
+
 def layer_gap(packet, key):
     q = packet['question'].strip()
     m = TEMPLATE.fullmatch(q)
@@ -114,6 +150,9 @@ def layer_gap(packet, key):
     Ginv = np.linalg.inv(G)
     bonds, shorts = _bonds(G, Ginv, rows)
     need(bonds, 'No bonds found')
+    need(_extended_network(G, Ginv, rows), 'Extended-network precondition violated (spec section 5): the bond network '
+         'from the first atom never reaches a periodic image with max|n_i| >= 2, so the crystal is made of discrete '
+         'molecules (molecular crystal) and no layer question may be asked')
 
     given = _structure(Ginv, rows, bonds, hkl)
     need(given['n'] >= 1, 'The given family (%d %d %d) has no bond-free gap' % hkl)
