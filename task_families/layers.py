@@ -214,6 +214,8 @@ def build(spec, root, seed):
 def admissible(root, c):
     """True when the crystal is inorganic, small enough and has a unique stacking family (for the enumerator)."""
     from .cell import read_cif
+    if c.get('source_kind') == 'xyz_cell':
+        return False
     path = root / 'docs' / c['asset']
     atoms = read_cif(path)[1]
     if len(atoms) > MAX_ATOMS or has_hydrogen(path, atoms):

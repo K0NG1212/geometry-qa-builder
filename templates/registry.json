@@ -738,6 +738,61 @@
       "independent_checker": "checkers/layers.py:layer_gap"
     },
     {
+      "id": "intercalation_choice",
+      "name": "插层宿主选择",
+      "ability": "design",
+      "status": "pilot",
+      "priority": 2,
+      "concept": "给定客体离子（Li⁺、Na⁺、K⁺、Cu⁺、Ag⁺、Mg²⁺），四个层状宿主里哪个的范德华间隙需要的刚性扩张最小：客体坐在间隙中面上余量最大的空穴（候选为原子投影与同面三原子质心），扩张使该处余量达到客体半径。不生成插层后结构（原则 9）。",
+      "domains": [
+        "physics",
+        "materials"
+      ],
+      "output": "choice",
+      "output_forms": [
+        "choice"
+      ],
+      "inputs": "四张常规晶胞全部原子分数坐标表；客体与阴离子的 Shannon 半径（题面给出）。",
+      "physical_conditions": "刚性层、硬球、位点固定在中面。",
+      "input_scale": "晶胞边长",
+      "reasoning_scale": "答案宿主的层间距",
+      "scale_cells": [
+        "0.1-1"
+      ],
+      "scale_limits": "宿主须为 F3 意义下沿 (0 0 1) 唯一堆叠的层状无机晶体，间隙面全为 S/Se/Te 且平整（面与同层下一原子层位 ≥ 1.0 Å；1T′-MoTe₂、Td-WTe₂ 不取）；四种不同化合物。",
+      "source_basis": "COD；Shannon (1976) 离子半径",
+      "answer_method": "同 F3 定层与间隙；候选位点取中面上原子投影与同面三原子质心，余量 = min(到面原子距离 − 离子半径)，取最大者为位点；扩张 Δ = max(0, max_i 2(√((r_G + r_i)² − h_i²) − v_i))；答案 Δ 最小且领先 ≥ 0.10 Å。规格见 templates/family-specs/intercalation_choice.md。",
+      "distractor_mechanisms": [
+        "largest_gap",
+        "largest_interlayer_spacing",
+        "vertical_only",
+        "largest_lattice_c",
+        "runner_up",
+        "larger_expansion"
+      ],
+      "four_choice_validation": "四个宿主（表号按 COD 排），恰好一个扩张最小且领先 ≥ 0.10 Å；至少一个错误选项由登记误读选出。",
+      "engine_families": [
+        "intercalation_choice"
+      ],
+      "legacy_families": [],
+      "legacy_qa": [],
+      "code": [
+        "task_families/intercalation.py",
+        "checkers/intercalation.py",
+        "enumerators.py"
+      ],
+      "tests": [
+        "tests/test_intercalation.py"
+      ],
+      "builder_modules": "无（族引擎新族，2026-11-12）。",
+      "principle": "插层位点的硬球几何（Whittingham 1978）；Shannon 离子半径。",
+      "validation": "独立检查器 checkers/intercalation.py 由另一个模型（sonnet）只按规格写成。核对：TiS₂ 插 Li⁺ 需扩张 0.55 Å，与 LiTiS₂ 实测 c 轴 +0.49 Å 同量级。",
+      "limits": "刚性层硬球模型；不计层滑移、电荷转移与客体极化；扩张量是几何下限。",
+      "gap": "宿主全在物理（S4 的层状晶体，11 个结构）。扫描 59 道、检查器 59/59、位置 A14 B15 C15 D15；每结构 4 道封顶后约 41。起作用的误读：间隙最宽 59、只看正对 24、层间距最大 17。",
+      "template_review": "用户 2026-11-12 要求实现；L1 未做。",
+      "independent_checker": "checkers/intercalation.py:intercalation_choice"
+    },
+    {
       "id": "epitaxy_match",
       "name": "外延衬底匹配",
       "ability": "design",

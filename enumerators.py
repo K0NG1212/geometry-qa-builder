@@ -477,11 +477,27 @@ def layer_gap(root, c):
         yield dict(spec, ask=ask, strict_rank=True)
 
 
+def intercalation_choice(root, c):
+    """This crystal as the answer host, once per guest ion, with three other layered hosts whose expansion is larger by
+    at least 0.10 A (task_families/intercalation.candidate_sets). Host geometry is cached across crystals."""
+    from task_families import intercalation
+    if c.get('source_kind') == 'xyz_cell':
+        return
+    pool = intercalation.host_pool(root, load_crystals(root))
+    if not any(x['cod'] == c['cod'] for x, _ in pool):
+        return
+    for guest in intercalation.GUESTS:
+        hosts = intercalation.candidate_sets(pool, c['cod'], guest)
+        if hosts:
+            _, spec = crystal_base(c, 'intercalation_choice', 'ICAL-%s' % guest)
+            yield dict(spec, guest=guest, candidates=hosts)
+
+
 CRYSTAL_ENUMERATORS = dict(coordination_shell=coordination_shell, first_diffraction_peak=first_diffraction_peak,
                            kinematic_extinction=kinematic_extinction, diffraction_design=diffraction_design,
                            polyhedron_angle=polyhedron_angle, epitaxy_match=epitaxy_match,
                            cleavage_plane=cleavage_plane, substitution_site=substitution_site,
-                           layer_gap=layer_gap)
+                           layer_gap=layer_gap, intercalation_choice=intercalation_choice)
 # polyhedron_type (F5) is defined above but not listed: its probe (2026-11-11 night) gave under 20 questions per cell, the
 # user's stop condition, so it stays out of batch selection until the spec question (central atom, CN 3) is decided.
 
@@ -954,6 +970,8 @@ def signature(spec):
     for k in ('centre', 'partner'):
         if spec.get(k):
             sig[k] = spec[k].get('element') if isinstance(spec[k], dict) else spec[k]
+    if spec.get('guest'):                      # intercalation_choice: one host set, different guests
+        sig['guest'] = spec['guest']
     if spec.get('plane'):                      # epitaxy_match: one film, different planes are different questions
         sig['plane'] = spec['plane']
     if spec.get('centre_row'):                 # polyhedron_angle: symmetry-distinct sites of one element are different questions
