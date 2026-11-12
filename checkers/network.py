@@ -296,15 +296,7 @@ def network_dimensionality(packet, key):
     paths = verify_hashes(key)
     need(len(paths) == 1 and all(p.suffix == '.cif' for p in paths.values()), 'Answer key must name exactly one CIF')
     cif_rel, cif_path = next(iter(paths.items()))
-    src_params, src_atoms = cells.cif_cell(cif_path)
-    for k, v in params.items():
-        tol = 5e-6 if k in ('a', 'b', 'c') else 5e-4          # printed precision: 5 decimals (Å), 3 decimals (degree)
-        need(abs(v - src_params[k]) <= tol + 1e-9, 'Cell parameter %s = %s differs from the CIF (%s) beyond printed precision'
-             % (k, v, src_params[k]))
-    need(len(rows) == len(src_atoms), 'Table has %d atoms, the expanded CIF %d' % (len(rows), len(src_atoms)))
-    for e, f in rows:
-        need(any(e == s and all(min(abs(x - y) % 1, 1 - abs(x - y) % 1) < cells.MATCH_TOL for x, y in zip(f, g))
-                 for s, g in src_atoms), 'Table atom %s %s not in the expanded CIF' % (e, f))
+    cells.same_cell(params, rows, cif_path)
 
     # computation
     frac = np.array([f for _, f in rows], dtype=float)
