@@ -255,7 +255,18 @@ class PublishedQueueTests(unittest.TestCase):
                     self.assertGreaterEqual(len(u['card']['samples']), 1, u['unit'])
 
     def test_no_review_is_recorded_on_anyones_behalf(self):
-        self.assertFalse(any((ROOT / 'reviews' / lvl).exists() and any((ROOT / 'reviews' / lvl).iterdir()) for lvl in ('L1', 'L2', 'L3')))
+        # Until 2026-11-12 reviews/ had to stay empty. Since then L1 / L2 records exist (agent panels), and every one
+        # must be a named human's decision or a cross-vendor panel whose members are not the author's vendor and whose
+        # raw outputs are stored verbatim (load_records validates each file). No L3 has run, so nothing is formal yet.
+        records = rs.load_records()
+        for level in ('L1', 'L2'):
+            for r in records[level]:
+                kind = r['reviewer']['kind']
+                self.assertIn(kind, ('human', 'agent_panel'), r['unit'])
+                if kind == 'agent_panel':
+                    author = r['reviewer']['author']['vendor'].lower()
+                    self.assertNotIn(author, [m['vendor'].lower() for m in r['reviewer']['panel']], r['unit'])
+        self.assertFalse((ROOT / 'reviews' / 'L3').exists() and any((ROOT / 'reviews' / 'L3').iterdir()))
         self.assertEqual(QUEUE['summary']['stages']['formal'], 0)
 
     def test_prompt_contains_packets_and_the_four_questions(self):

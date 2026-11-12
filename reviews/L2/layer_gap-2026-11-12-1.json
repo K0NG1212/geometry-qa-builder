@@ -1,0 +1,36 @@
+{
+ "level": "L2",
+ "unit": "layer_gap",
+ "decision": "approved",
+ "notes": "第二轮。第一轮（D:/GeoBench-review/packets/layer_gap-L2）为 revise：检查器漏复核规格写明的前提；按审查意见由 Sonnet 子代理补上并加反例测试后复审，两家都 approved。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "0f06a478633c3fe2dc992e07a82a637b756578cfdf7f67560403a61f7b36aa00",
+    "output": "{\n \"level\": \"L2\",\n \"unit\": \"layer_gap\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_independent\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"v2 保持了原有的独立重算（题面/附件/key 出发，自己解析表格、度量张量求 d_hkl、层位 u=h·f、整数跨越计数找无键间隙、扫描 |index|<=2 晶面族验证堆叠面唯一），新增的两处复核也不依赖生成器：_extended_network 用文中声明的 own bond search（8 Å 球内、reach=ceil(8·sqrt(Ginv_ii))+1 的周期像范围、与 4.1 节相同的键判据）做带周期像记账的 BFS；MIN_THICKNESS 判断用本文件自己算出的层厚。未导入任何生成器侧代码。\"\n  },\n  \"Q2_coverage\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"上一轮指出的两条遗漏都已补上，且新规格把键网络延伸正式写进第 5 节（『检查器独立复核』的前提清单）：(1) 行 159-161 在 ask==layer_thickness 时断言 min(layers)>=0.5 Å，正是规格『layer_thickness 只在单层厚度 ≥ 0.5 Å 时出』；(2) 行 153-155 调用 _extended_network，按第 5 节新条文『从第一个原子出发沿键走、能到 max|n_i|>=2 的周期像即为延伸』实现，分子晶体会被拒。其余第 5 节前提（|h|,|k|,|l|<=2、gcd 1、堆叠面唯一且 d 最大、无 d 相差 <1e-4 的并列族、各间隙/各层厚相差 <0.01 Å、答案离取整边界 ≥1e-6 Å、选项恰好一项在容差内且其余 >0.10 Å、彼此 >0.05 Å、<=120 原子、无 H、单一 CIF 且 SHA-256 匹配）均照旧强制，逐条核对无缺失。\"\n  },\n  \"Q3_loopholes\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"容差与上一轮一致且严格（WIDTH_TOL=0.01、D_TIE=1e-4、EDGE=1e-6、FAR=0.10、APART=0.05 全用严格不等号）。新 BFS 有 seen 集合封顶（|n|<=1 的节点至多 27N 个），且任一节点 max|n|>=2 立即返回，不会爆栈或死循环；键搜索 8 Å 半径对正常成键体系（键长 ≤1.2×最短距离）覆盖充分。两点保留（均不构成放行漏洞）：若表中第一个原子 8 Å 内无任何邻居而其他原子成键，short[0] 的 min() 会抛原始异常而非 CheckError（崩溃≠放行）；延伸判定只走第一个原子所在连通分量——但这正是规格第 5 节自己的定义。依赖的 .cells/.cleavage 仍未随包附上，内部容错无法在本包内核验。\"\n  },\n  \"Q4_trace\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"用复刻脚本（_work-kin/v2checks.py）独立验证新增检查：_extended_network 在全部四个样例上返回 True（Bi2Se3、2H-WS2、WSe2、1T'-MoTe2 都是延伸网络），在合成的 O2 分子晶体上返回 False，方向均正确；四题层厚 3.34/6.97/3.14/4.10 Å 均 ≥0.5，MIN_THICKNESS 断言按其路径通过。答案重算沿用上轮已验证的结果（样例文件与上轮逐字节相同）：EN-COD9011965 层间距 9.5453 Å→选项 B、EN-COD2310356 间隙 2.8070 Å→选项 A，均与键一致。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD9011965-LGAP-interlayer_spacing\",\n   \"computed\": \"Independent replica of new checks: extended-network BFS reaches |n|>=2 (True); layer thicknesses 6.9662 >= 0.5; recomputed spacing 9.5453 Å -> 9.55 = option B (key B)\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD2310356-LGAP-gap\",\n   \"computed\": \"Independent replica of new checks: extended-network True; layer thickness 4.1040 >= 0.5; monoclinic d(001)=13.8276 Å, gap 2.8070 Å -> 2.81 = option A (key A)\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "62a70ae3878bbf2c3cf38da29c620ff5e63b6688cf56296e116f608ca457e078",
+    "output": "{\r\n  \"level\": \"L2\",\r\n  \"unit\": \"layer_gap\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_independent\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"checker 独立解析题面、附件及答案键，并按规格复算；未见未覆盖的接受条件或可绕过校验的回退逻辑。\"\r\n    },\r\n    \"Q2_coverage\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"checker 独立解析题面、附件及答案键，并按规格复算；未见未覆盖的接受条件或可绕过校验的回退逻辑。\"\r\n    },\r\n    \"Q3_loopholes\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"checker 独立解析题面、附件及答案键，并按规格复算；未见未覆盖的接受条件或可绕过校验的回退逻辑。\"\r\n    },\r\n    \"Q4_trace\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"checker 独立解析题面、附件及答案键，并按规格复算；未见未覆盖的接受条件或可绕过校验的回退逻辑。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD2310356-LGAP-gap\",\r\n      \"computed\": \"从周期键网络求出给定堆叠面的各无键间隙，gap 为 2.81 Å，按 ROUND_HALF_UP 为 2.81 Å；选项 A 与键一致。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9011965-LGAP-interlayer_spacing\",\r\n      \"computed\": \"该堆叠面的面间距除以周期内层数，得到 9.55 Å；按 0.01 Å 取整匹配选项 B。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "checkers/layers.py": "e57cd390feb943980de267281a5f3846a331decb2fd82ca376b4e1719f5908bf",
+  "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+ },
+ "seq": 1
+}

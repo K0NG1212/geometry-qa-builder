@@ -1,0 +1,36 @@
+{
+ "level": "L2",
+ "unit": "substitution_site",
+ "decision": "approved",
+ "notes": "第二轮。第一轮（D:/GeoBench-review/packets/substitution_site-L2）为 revise：检查器漏复核规格写明的前提；按审查意见由 Sonnet 子代理补上并加反例测试后复审，两家都 approved。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "ffbbfadedfb758190973a0ec05f847aa91e2c168bd67b9b970e0def971d00c07",
+    "output": "{\n \"level\": \"L2\",\n \"unit\": \"substitution_site\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_independent\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"v2 未改变独立重算结构：题面模板、半径块、附件表在本文件解析；位点在表内定位（1e-4 容差）、度量张量重建 O 配位多面体、CN 与实测平均键长自己算、misfit 从嵌入 Shannon 表重算、与 key 所记 CIF 核对同晶胞；新增检查只比对题面已解析出的候选离子与位点元素，无任何生成器侧导入。\"\n  },\n  \"Q2_coverage\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"上一轮指出的唯一遗漏已修复：行 122-124 用 ION 正则取候选离子的元素符号与位点元素 el 比对，need(not host) 直接强制规格第 6 节『候选里不含位点本身的元素』（报错信息还引用了第 6 节和金红石 Ti 判例的语义）。候选在进入此检查前已通过 all(i in SHANNON) 验证，SHANNON 键都能被 ION 匹配，不会空引用。至此第 6 节六条前提全部强制：第一配位层是 O、(1.15d1,1.30d1) 带内无 O、CN∈{4,6,8,12} 且四候选有该 CN 表值、四候选同价互异、候选不含位点元素、最小 misfit<=0.10 且次小至少大 0.02、题面半径与第 4 节表逐值一致。\"\n  },\n  \"Q3_loopholes\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"新增检查无可钻的空子：它只依赖题面文本里已解析的 ions 和模板里的 el，与几何计算无关，篡改几何无法绕过。其余部分与上轮一致：搜索半径 1.30×bound+1e-6 覆盖 1.2×d1 截断与带检查；位点恰好一个原子；半径块要求列出全部表列配位数且逐值等于嵌入表；无 try/except 静默回退。保留：CUTOFF/BAND/_images_within/cells 等依赖未随包附上，无法在本包内核对常量取值（仅按命名与规格推定 CUTOFF=1.2、BAND=(1.15,1.30)）。\"\n  },\n  \"Q4_trace\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"样例与上轮逐字节相同，重算结论维持：EN-COD1001090-SUB-Fe-7-Q3 位点 (0,0,0.2212) 唯一匹配，CN=6，observed=2.0277 Å，misfits La 0.1994/Sc 0.0578/Ga 0.0038/Al 0.0457，最小 Ga³⁺→选项 C（键 C）；四候选 La/Sc/Ga/Al 的元素均不为 Fe，新增断言按其路径通过。EN-COD2300112-SUB-Zn-3-Q4 位点 (1/3,2/3,0) 唯一匹配，CN=4（3 个 1.9736 Å + 1 个 1.9901 Å 的周期像顶点），observed=1.9777 Å，misfits Zr 0.0062/Ti 0.0797/Ge 0.0949/Si 0.1606，最小 Zr⁴⁺→选项 A（键 A）；候选 Zr/Ti/Ge/Si 均不为 Zn。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1001090-SUB-Fe-7-Q3\",\n   \"computed\": \"CN=6, observed 2.0277 Å; misfits La 0.1994 / Sc 0.0578 / Ga 0.0038 / Al 0.0457; margins 0.0038<=0.10 and 0.0419>=0.02; winner Ga³⁺ = option C (key C); no candidate is of the site element Fe\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD2300112-SUB-Zn-3-Q4\",\n   \"computed\": \"CN=4, observed 1.9777 Å; misfits Zr 0.0062 / Ti 0.0797 / Ge 0.0949 / Si 0.1606; margins 0.0062<=0.10 and 0.0735>=0.02; winner Zr⁴⁺ = option A (key A); no candidate is of the site element Zn\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "9884c192ae4d58f7682767a188b3a8008210c367072b0f30440fb1811a174c4a",
+    "output": "{\r\n  \"level\": \"L2\",\r\n  \"unit\": \"substitution_site\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_independent\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"checker 独立解析题面、附件及答案键，并按规格复算；未见未覆盖的接受条件或可绕过校验的回退逻辑。\"\r\n    },\r\n    \"Q2_coverage\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"checker 独立解析题面、附件及答案键，并按规格复算；未见未覆盖的接受条件或可绕过校验的回退逻辑。\"\r\n    },\r\n    \"Q3_loopholes\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"checker 独立解析题面、附件及答案键，并按规格复算；未见未覆盖的接受条件或可绕过校验的回退逻辑。\"\r\n    },\r\n    \"Q4_trace\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"checker 独立解析题面、附件及答案键，并按规格复算；未见未覆盖的接受条件或可绕过校验的回退逻辑。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1001090-SUB-Fe-7-Q3\",\r\n      \"computed\": \"Fe 位点周期 O 壳层 CN=6，平均键长 2.0277 Å；Ga³⁺ 的 misfit 约 0.004，为四候选最低，选项 C。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD2300112-SUB-Zn-3-Q4\",\r\n      \"computed\": \"Zn 位点周期 O 壳层 CN=4，平均键长 1.9777 Å；Zr⁴⁺ 的 misfit 约 0.006，为四候选最低，选项 A。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
+  "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+ },
+ "seq": 1
+}

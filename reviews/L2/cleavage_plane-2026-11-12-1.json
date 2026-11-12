@@ -1,0 +1,36 @@
+{
+ "level": "L2",
+ "unit": "cleavage_plane",
+ "decision": "approved",
+ "notes": "第二轮。第一轮（D:/GeoBench-review/packets/cleavage_plane-L2）为 revise：检查器漏复核规格写明的前提；按审查意见由 Sonnet 子代理补上并加反例测试后复审，两家都 approved。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "9256f7154f9df22a0f4065f80b61d26d92ccc42bd7974af2414284ebd0fcd82f",
+    "output": "{\n \"level\": \"L2\",\n \"unit\": \"cleavage_plane\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_independent\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"v2 核心重算未变（自己的周期像邻居搜索、F6 键判据、逐间隙整数跨越计数、V/d_hkl 面积），新增的 _excluded_class 也完全用本文件内的 _shortest/_cost 实现：bcc 判定按『单质、最近距离上恰好八个原子』直接数；极性四面体判定按 v2 规格新条文——两种元素、每个原子 1.15×最短距离内恰好四个异种近邻、且在 |h|,|k|,|l|<=2、gcd=1、± 只取一个的晶面族集合（与第 7 节出题平面集相同）里没有任何零切断切口。无任何生成器侧导入。\"\n  },\n  \"Q2_coverage\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"规格第 5 节前提全部照旧强制（答案 <=0.85×其余任一含 1e-12 余量、四选项 ±(h k l) 互异、|index|<=2、gcd=1、<=80 原子、无 H、单一 CIF 且 SHA-256 匹配、模板逐字一致）。v2 规格把极性判定的晶面集合改为与出题集一致后，检查器的 _plane_families 正确实现了该集合（_canon 取 ± 代表、gcd=1 过滤），切口零切断判定用精确的整数计数 ==0。用户说明的两处修复中，规格写明范围这一项与检查器实现一致。第 8 节两类排除现已由行 190-191 强制。\"\n  },\n  \"Q3_loopholes\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"正向反向用复刻脚本（_work-kin/v2checks.py）验证：合成 ZnS 闪锌矿（a=5.41，常规晶胞 8 原子）判为 polar-tetrahedral、合成 bcc Fe（a=2.87）判为 bcc，两个该排除的类都能抓到；合成 fcc Cu、金刚石、岩盐 NaCl 均正确返回 None；真实样例 EN-COD4329645（反 PbO 型 FeSe，四面体配位但层状）通过 (0 0 1) 零切断切口正确返回 None——正是规格要求保留的边界情形。一点保留：_excluded_class 复用 _shortest 的 near 列表（只覆盖到 bound+eps，bound 通常等于 s），当某个原子在 (s, 1.15s] 内还有近邻时这些近邻可能漏数（需要该近邻所属 j 的最短像恰为 s 才漏）；这只能造成把额外晶体误排除（少出题），不可能让坏题通过，且对真实闪锌矿/纤锌矿（四个近邻恰在 s、带隙干净）无影响。\"\n  },\n  \"Q4_trace\": {\n   \"verdict\": \"pass\",\n    \"reason\": \"样例与上轮逐字节相同，代价重算维持上轮结论：EN-COD1001090-CLV-0 四族代价 0.1270/0.1788/0.2065/0.2219 键/Å²，最低 (1 0 -2)→选项 A（键 A），0.1270<=0.85×0.1788；EN-COD9012191-CLV-1 为 0.1152/0.0941/0.1189/0.1151，最低 (1 0 2)→选项 B（键 B）。新增排除检查在四个样例上均返回 None（复刻脚本验证：BiFeO3 三元素、Cr2O3/WS2 不满足四配位、FeSe 有零切断切口），与其余断言的通过路径与规格第 5、8 节一致。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1001090-CLV-0\",\n   \"computed\": \"Excluded-class replica returns None (3-element perovskite); costs (1 0 -2)=0.1270, (1 1 0)=0.1788, (1 0 0)=0.2065, (0 0 1)=0.2219 bonds/A2; lowest (1 0 -2) = option A (key A)\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD4329645-CLV-1\",\n   \"computed\": \"Excluded-class replica returns None via bond-free (0 0 1)-type cut (layered tetrahedral FeSe kept per spec); costs (1 0 0)=0.0960, (1 0 1)=0.0792, (1 0 2)=0.0566, (1 1 0)=0.1358; lowest (1 0 2) = option C (key C)\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "42ed365eef4b991ef4f60733da4c58911ee76bbd3fc89ae2c7b31a0854daf73a",
+    "output": "{\r\n  \"level\": \"L2\",\r\n  \"unit\": \"cleavage_plane\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_independent\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"checker 独立解析题面、附件及答案键，并按规格复算；未见未覆盖的接受条件或可绕过校验的回退逻辑。\"\r\n    },\r\n    \"Q2_coverage\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"checker 独立解析题面、附件及答案键，并按规格复算；未见未覆盖的接受条件或可绕过校验的回退逻辑。\"\r\n    },\r\n    \"Q3_loopholes\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"checker 独立解析题面、附件及答案键，并按规格复算；未见未覆盖的接受条件或可绕过校验的回退逻辑。\"\r\n    },\r\n    \"Q4_trace\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"checker 独立解析题面、附件及答案键，并按规格复算；未见未覆盖的接受条件或可绕过校验的回退逻辑。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1001090-CLV-0\",\r\n      \"computed\": \"周期成键及切口面积复算后 (1 0 -2) 的代价为 0.1270 键/Å²，低于 B 的 0.1788、C 的 0.2065 和 D；选项 A。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD4329645-CLV-1\",\r\n      \"computed\": \"(1 0 2) 代价为 0.0566 键/Å²，低于其余三项；选项 C。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "checkers/cleavage.py": "8fd10289ed8e34d0ee2f24b5e8e914f35adb2d76023db3938074e0853bcbbfe4",
+  "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+ },
+ "seq": 1
+}

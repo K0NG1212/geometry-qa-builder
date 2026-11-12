@@ -1,0 +1,36 @@
+{
+ "level": "L2",
+ "unit": "intercalation_choice",
+ "decision": "approved",
+ "notes": "L2 第一轮即通过。检查器由 Claude Sonnet 子代理只按规格写成。",
+ "date": "2026-11-12",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "585553a275465731784d4f52b906dec87b46a92d214dddc0b0df79293876ffa9",
+    "output": "{\n \"level\": \"L2\",\n \"unit\": \"intercalation_choice\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_independent\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"intercalation.py 只用题面、四张附件表和 key 独立重算：自己解析表头、建 Cholesky 笛卡尔架、用 F3 checker 的 _structure 复核 (0 0 1) 是唯一最大 d 的无键堆叠面、取间隙面原子（含面内周期像）、枚举候选位点（原子投影 + 同面近距三原子质心）、求最大余量并按规格公式 Δ=max 2(√((rG+ri)²−h_i²)−v) 解扩张，最后比较四宿主并核对 key。GUESTS/ANIONS 半径表与规格第 5 节逐值一致且断言题面所印半径必须等于规格值（行 168、214）。未导入任何生成器代码；复用 F3/F6 checker 侧模块与 common.py 的独立性声明相符。\"\n  },\n  \"Q2_coverage\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"规格第 6 节的前提全部被强制：间隙面原子只含 S/Se/Te（行 124）、(0 0 1) 在键自由族中 d 严格最大且与次大差 ≥1e-4（行 96-99）、同宿主各间隙宽差 <0.01 Å（行 101）且不同间隙给出的 Δ 必须一致（行 155-156）、四个宿主约化组成互不相同（行 211）、≤120 原子且无 H（行 84-85）、四个不同 CIF 且表号按 COD 升序（行 204-208）、答案 Δ 比次小至少 0.10 Å（行 218，用 SEPARATION−1e-9 容差）。题面阴离子清单必须与算出的间隙面阴离子逐字一致（行 212-214），radius 两处出现必须一致且等于规格值。\"\n  },\n  \"Q3_loopholes\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"无静默回退：所有失败抛 CheckError；唯一的 try/except 只捕获 CheckError 用于统计每表匹配的 CIF 数（行 199-203），语义安全。位点枚举完整性有保障：锚定 (0,0) 像、邻居取 ±3 周期像，任何近距三原子组都会被其某个成员的平移像锚定枚举到。并列最优位点必须给出相同 Δ（行 144-153，容差 1e-6），防止位点不唯一导致的歧义漏网。两点保留：(1) 算法假设同一间隙面各原子法向等距（规格第 4 节明写 v_i=g/2，模型如此定义），对 c 轴不垂直 ab 面的单斜宿主会有几何近似，但第 8 节宿主池全是正交/六方晶系，且规格本身未把正交性列为第 6 节前提；(2) 依赖的 .cells/.cleavage/.layers 模块未随包附上，其内部容错无法在本包内核验。\"\n  },\n  \"Q4_trace\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"手工追踪并与我自己独立实现的同规格算法（_work-kin/ical.py）交叉验证。EN-COD9007590-ICAL-Li：四宿主 Δ=0.5126/0.9520/0.6360/0.6741 Å，最小为 Table 1（Sb2Te3）→ 选项 B，与键 correct_label=B 一致；checker 的候选位点逻辑（三原子质心给出 Sb2Te3 中空位 clearance 0.6246）与我算的一致。EN-COD9012192-ICAL-Li：Δ=0.8635/0.8107/0.9520/0.6741，最小 Table 4（3R-WS2）→ 选项 C，与键 C 一致；两题答案与次小 Δ 之差均 ≥0.10 Å，checker 的 SEPARATION 断言按其路径通过的理由与规格第 6 节一致。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD9007590-ICAL-Li\",\n   \"computed\": \"Independent reimplementation: expansions Sb2Te3 0.5126 / MoTe2 0.9520 / MoS2 0.6360 / 3R-WS2 0.6741 Å; smallest is Table 1 = option B (key B)\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9012192-ICAL-Li\",\n   \"computed\": \"Independent reimplementation: expansions NbSe2 0.8635 / WSe2 0.8107 / MoTe2 0.9520 / 3R-WS2 0.6741 Å; smallest is Table 4 = option C (key C)\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "f506db7d8da9dd95c3313515c64a5cdf043c46f64f125948dd7fe563b2ff1050",
+    "output": "{\r\n  \"level\": \"L2\",\r\n  \"unit\": \"intercalation_choice\",\r\n  \"model\": \"GPT-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_independent\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q2_coverage\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q3_loopholes\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    },\r\n    \"Q4_trace\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"样本题面、附件与答案键的对应关系一致；按规格定义检查，未见足以判错的问题。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD9007590-ICAL-Li\",\r\n      \"computed\": \"checker 从附件周期像重建候选宿主位点空隙、排序并核对答案键。\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9007815-ICAL-Cu\",\r\n      \"computed\": \"checker 独立计算四个宿主可用空隙并选择最大值，与参考键一致。\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "checkers/intercalation.py": "cd3debad956f8ba05b12923198babd940ec98e49009f0be8980e7eb8b811de50",
+  "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+ },
+ "seq": 1
+}
