@@ -25,6 +25,8 @@ PIXEL_LEAF = {
     'B5 1-10': 'B5a', 'B6 10-100': 'B6a', 'B6 100-1000': 'B6a', 'B7 1-10': 'B7c',
     # S3 化学（2026-11-11）：有机小分子、分子配合物、肽/蛋白-配体
     'C1 0.1-1': 'C1a', 'C3 0.1-1': 'C3b', 'C7 0.1-1': 'C7b',
+    # S9 生物（2026-11-12）：单链蛋白补 design 格；默认叶按对象，具体归叶见 EXCEPTIONS
+    'B4 0.1-1': 'B4b', 'B6 0.1-1': 'B6a', 'B9 0.1-1': 'B9a',
 }
 EXCEPTIONS = {
     # Ion channels and aquaporins rather than carrier transporters.
@@ -59,6 +61,14 @@ EXCEPTIONS = {
     '9005809': 'M2b', '1000022': 'M2b', '1507756': 'M2b', '1508503': 'M2b',    # M2b：复杂氧化物（尖晶石、钙钛矿） Spinel、Perovskite、BaTiO3、LaAlO3
     '7108304': 'M4c', '1540676': 'M4c', '4112882': 'M4c',    # M4c：沸石 ITQ-29、Silicalite-1、ITQ-12
     '4004108': 'M1a', '9008463': 'M1a', '9006486': 'M1a', '9008517': 'M1a',    # M1a：纯金属 aluminium、gold、tungsten、α-titanium
+    # S9 生物批（2026-11-12，叶子超出像素默认叶时按对象归类；逐条由 RCSB 元数据确认）。
+    '3FMU': 'B1b', '3WGE': 'B1b', '1IX9': 'B1b', '1ZK4': 'B1b', '3L8W': 'B1b',   # 氧化还原酶
+    '8PB5': 'B1c', '5P9V': 'B1c', '1O7Q': 'B1c',                                  # 转移酶
+    '9IAY': 'B2b', '3X1X': 'B2b', '6HXU': 'B2b', '2PPN': 'B2b',                   # 信号与调控
+    '1FJR': 'B4c', '4UXU': 'B4c', '3P2T': 'B4c', '6K0L': 'B4c', '5L74': 'B4c',    # 受体胞外结构域
+    '7Y07': 'B5c', '7SNE': 'B5c', '1XTC': 'B5c', '1DTP': 'B5c',                   # 酶类毒素
+    '7Z8O': 'B6c', '5X4R': 'B6c', '4H14': 'B6c', '6CHX': 'B6c',                   # 病毒刺突/融合蛋白单结构域
+    '1K5N': 'B9b', '5NQ0': 'B9b', '6EH5': 'B9b', '1LK2': 'B9b', '3P73': 'B9b',    # MHC 与 TCR
 }
 
 
