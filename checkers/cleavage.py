@@ -112,6 +112,29 @@ def _cost(Ginv, rows, bonds, hkl, vol):
     return best / (vol / d), best
 
 
+POLAR_SHELL, POLAR_COORD, PLANE_RANGE = 1.15, 4, 3
+
+
+def _excluded_class(G, Ginv, rows, bonds, vol):
+    """Name of the excluded crystal class (spec section 8) or None."""
+    elements = {e for e, _ in rows}
+    near = []
+    for i in range(len(rows)):
+        s, nb = _shortest(G, Ginv, rows, i)
+        near.append([rows[j][0] for j, _, d in nb if d <= POLAR_SHELL * s])
+        if len(elements) == 1 and sum(1 for j, _, d in nb if abs(d - s) <= 1e-6 + 1e-4 * s) != 8:
+            return None
+    if len(elements) == 1:
+        return 'bcc metal (one element, exactly eight atoms at the shortest distance)'
+    if len(elements) != 2 or any(len(n) != POLAR_COORD or any(e == rows[i][0] for e in n) for i, n in enumerate(near)):
+        return None
+    rng = range(-PLANE_RANGE, PLANE_RANGE + 1)
+    for hkl in itertools.product(rng, rng, rng):
+        if any(hkl) and math.gcd(math.gcd(abs(hkl[0]), abs(hkl[1])), abs(hkl[2])) == 1                 and _cost(Ginv, rows, bonds, hkl, vol)[1] == 0:
+            return None                                   # a bond-free cut exists: layered, not a 3D network
+    return 'zinc-blende / wurtzite-type polar tetrahedral crystal (four unlike nearest neighbours, 3D network)'
+
+
 def _canon(hkl):
     for x in hkl:
         if x:
@@ -158,6 +181,8 @@ def cleavage_plane(packet, key):
     vol = math.sqrt(float(np.linalg.det(G)))
     bonds, shorts = _bonds(G, Ginv, rows)
     need(bonds, 'No bonds found')
+    cls = _excluded_class(G, Ginv, rows, bonds, vol)
+    need(cls is None, 'Excluded crystal class (spec section 8): ' + str(cls))
     costs, counts = {}, {}
     for o, hkl in zip(packet['options'], opts):
         costs[o['value']], counts[o['value']] = _cost(Ginv, rows, bonds, hkl, vol)
