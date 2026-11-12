@@ -275,6 +275,7 @@ from . import epitaxy as _epitaxy, shapes as _shapes
 from . import shapes as _shapes
 from . import cleavage as _cleavage
 from . import substitution as _substitution
+from . import layers as _layers
 
 CHECKERS = {
     'stereo_relationship': _stereo.stereo_relationship,
@@ -304,4 +305,5 @@ CHECKERS = {
     **_shapes.CHECKERS,
     **_cleavage.CHECKERS,
     **_substitution.CHECKERS,
+    **_layers.CHECKERS,
 }

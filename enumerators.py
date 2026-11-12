@@ -466,10 +466,22 @@ def substitution_site(root, c):
             yield dict(spec, centre=centre, centre_row=row, candidates=ions)
 
 
+def layer_gap(root, c):
+    """Three questions (gap, layer thickness, interlayer spacing) per layered crystal with a unique stacking family
+    (task_families/layers.py). strict_rank keeps the answer positions balanced."""
+    from task_families import layers
+    if c.get('source_kind') == 'xyz_cell' or not layers.admissible(root, c):
+        return
+    for ask in ('gap', 'layer_thickness', 'interlayer_spacing'):
+        _, spec = crystal_base(c, 'layer_gap', 'LGAP-%s' % ask)
+        yield dict(spec, ask=ask, strict_rank=True)
+
+
 CRYSTAL_ENUMERATORS = dict(coordination_shell=coordination_shell, first_diffraction_peak=first_diffraction_peak,
                            kinematic_extinction=kinematic_extinction, diffraction_design=diffraction_design,
                            polyhedron_angle=polyhedron_angle, epitaxy_match=epitaxy_match,
-                           cleavage_plane=cleavage_plane, substitution_site=substitution_site)
+                           cleavage_plane=cleavage_plane, substitution_site=substitution_site,
+                           layer_gap=layer_gap)
 # polyhedron_type (F5) is defined above but not listed: its probe (2026-11-11 night) gave under 20 questions per cell, the
 # user's stop condition, so it stays out of batch selection until the spec question (central atom, CN 3) is decided.
 
