@@ -113,7 +113,11 @@ def analyse(cell, rows):
     if max(thick) - min(thick) >= SAME_TOL:
         raise ValueError('Layers differ in thickness (%.3f-%.3f A)' % (min(thick), max(thick)))
     lo, hi = ends[gaps[0]]
-    return dict(hkl=hkl, d=d, n=n, gap=widths[0], thickness=thick[0], spacing=d / n, lo=lo, hi=hi,
+    # Distance from the lower gap face to the next atomic plane inside its layer (e.g. the S plane to the Mo plane);
+    # None for a one-plane layer, where there is no next plane inside the layer.
+    around = sorted(lv + [x + 1 for x in lv] + [x - 1 for x in lv])
+    step = (lo - max(x for x in around if x < lo - LEVEL_TOL)) * d if thick[0] > LEVEL_TOL * d else None
+    return dict(hkl=hkl, d=d, n=n, gap=widths[0], thickness=thick[0], spacing=d / n, lo=lo, hi=hi, step=step,
                 contact=shortest_contact(cell, rows, hkl, lo, hi))
 
 
@@ -178,12 +182,14 @@ def build(spec, root, seed):
     else:
         c += [dict(rule='gap_as_spacing', value=a['gap'], plausibility=2, reason='把间隙当层间距。'),
               dict(rule='thickness_as_spacing', value=a['thickness'], plausibility=2, reason='把单层厚度当层间距，忘了加上间隙。')]
-    # Mistakes that land below the answer (scan 2026-11-12: with only c, d and the spacing as wrong values -- all larger
-    # than a gap or a layer -- 35 of 57 proposals could not reach their target rank under strict_rank).
-    short = min(cell.params[k] for k in 'abc')
-    frac = value / a['d']
-    c.append(dict(rule='wrong_axis_length', value=frac * short, plausibility=2,
-                  reason='层位差乘了最短的晶胞边 %.3f Å，而不是法向周期 d。' % short))
+    # A mistake that lands below the answer (c, d and the spacing are all larger than a gap or a layer): reading the
+    # distance between two adjacent atomic planes (the face plane and the next plane inside the layer, e.g. S to Mo) as
+    # the gap or the layer. It replaces 'wrong_axis_length' (user, 2026-11-12: a value like 0.77 A for a gap is
+    # dismissed at a glance); answer positions are left to the batch's prune-and-stabilize pass.
+    if ask in ('gap', 'layer_thickness') and a['step'] is not None:
+        c.append(dict(rule='adjacent_plane_spacing', value=a['step'], plausibility=2,
+                      reason='把相邻两个原子面（间隙面到同层下一个原子面）的距离 %.3f Å 当成了%s。'
+                             % (a['step'], '间隙' if ask == 'gap' else '层厚')))
     if ask == 'gap':
         c.append(dict(rule='half_gap', value=a['gap'] / 2, plausibility=2, reason='从间隙中线量到一侧表面（半个间隙）。'))
     if ask == 'interlayer_spacing' and a['n'] != 2:

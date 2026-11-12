@@ -713,7 +713,10 @@
         "half_thickness",
         "spacing_as_thickness",
         "gap_as_spacing",
-        "thickness_as_spacing"
+        "thickness_as_spacing",
+        "half_gap",
+        "two_layer_repeat",
+        "adjacent_plane_spacing"
       ],
       "four_choice_validation": "四个距离选项（0.01 Å），恰好一项在正确值 ±0.005 Å 内，其余相差 > 0.10 Å、彼此 > 0.05 Å；答案位次按批内目标（strict_rank）。",
       "engine_families": [
@@ -733,7 +736,7 @@
       "principle": "断键模型的层划分 + 沿法向的层位差。",
       "validation": "独立检查器 checkers/layers.py 由另一个模型（sonnet）只按规格写成。",
       "limits": "层的划分依赖几何键定义（层间有离子成键的不算层状）；理想晶胞；不含层间滑移与堆垛层错。",
-      "gap": "只取键网络无限延伸的无机晶体（分子晶体如 Mn₂(CO)₁₀ 排除）。探针 D:\\GeoBench-families-scratch\\probe-layer_gap-v02：54 个候选，收 33 道，检查器 33/33，位置 A4 B7 C12 D10；全在物理（16 个晶体）。逐题位次可达：A 16、B 39、C 50、D 25（51 道可用），剪枝稳定后物理感知约可补 33–48 道。",
+      "gap": "只取键网络无限延伸的无机晶体。去掉「乘错轴长」后（用户 2026-11-12），探针 probe-layer_gap-v03：54 个候选，收 23 道，检查器 23/23，位置 A4 B7 C9 D3；全在物理（14 个晶体）。逐题位次可达 A 15、B 36、C 37、D 5（45 道可用）：答案很少能落在 D，交给选题时的剪枝与稳定去平衡。",
       "template_review": "规格已批（2026-11-12）；L1 未做。",
       "independent_checker": "checkers/layers.py:layer_gap"
     },

@@ -72,11 +72,13 @@ bond, and a layer is the slab of atoms between two such bond-free gaps. Measure 
 | `spacing_as_thickness` | 把层间距当单层厚度（忘了扣掉间隙） | thickness | 2 |
 | `gap_as_spacing` | 把间隙当层间距 | spacing | 2 |
 | `thickness_as_spacing` | 把单层厚度当层间距（忘了加上间隙） | spacing | 2 |
-| `wrong_axis_length` | 层位差乘了最短的晶胞边（通常是面内的 a），而不是法向周期 d | 三问 | 2 |
+| `adjacent_plane_spacing` | 把相邻两个原子面的距离（间隙面到同层下一个原子面，如 S 面到 Mo 面）当成间隙或层厚 | gap、thickness | 2 |
 | `half_gap` | 从间隙中线量到一侧表面（半个间隙） | gap | 2 |
 | `two_layer_repeat` | 数成两层的重复距离（每周期不是两层时才用） | spacing | 2 |
 
 后四条是 2026-11-12 扫描后加的：原有错误值（c、d、层间距）都比间隙和层厚大，57 个候选里 35 个够不到批内目标位次。
+曾用过「乘错轴长」（层位差乘了面内的最短晶胞边），它给出 0.77 Å 这种一眼能排除的值，用户 2026-11-12 要求去掉，换成 `adjacent_plane_spacing`；
+「把层的重复距离 c/n 当成间隙」即 `centre_plane_spacing`。答案若仍少落 A 位，如实报数，由选题时的剪枝与稳定去平衡，不再加一眼能排除的选项。
 
 ## 7. 枚举与产出
 
