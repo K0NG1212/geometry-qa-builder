@@ -83,5 +83,16 @@ class CleavagePreconditions(unittest.TestCase):
         self.assertEqual(cleavage.cleavage_plane(packet, key)['label'], 'D')
 
 
+    def test_class_test_plane_set_matches_spec(self):
+        self.assertEqual(cleavage.PLANE_RANGE, 2)
+        fam = cleavage._plane_families()
+        self.assertTrue(all(max(abs(x) for x in h) <= 2 for h in fam))
+        self.assertTrue(all(math.gcd(math.gcd(abs(h[0]), abs(h[1])), abs(h[2])) == 1 for h in fam))
+        ref = [h for h in itertools.product(range(-2, 3), repeat=3) if any(h)
+               and math.gcd(math.gcd(abs(h[0]), abs(h[1])), abs(h[2])) == 1]
+        self.assertEqual(len(fam), len(ref) // 2)
+        self.assertEqual(len(set(fam)), len(fam))
+
+
 if __name__ == '__main__':
     unittest.main()

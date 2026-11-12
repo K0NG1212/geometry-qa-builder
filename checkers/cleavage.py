@@ -112,7 +112,14 @@ def _cost(Ginv, rows, bonds, hkl, vol):
     return best / (vol / d), best
 
 
-POLAR_SHELL, POLAR_COORD, PLANE_RANGE = 1.15, 4, 3
+POLAR_SHELL, POLAR_COORD, PLANE_RANGE = 1.15, 4, 2
+
+
+def _plane_families():
+    """Spec section 7/8 plane set: |h|,|k|,|l| <= PLANE_RANGE, gcd 1, one of each +/- pair."""
+    rng = range(-PLANE_RANGE, PLANE_RANGE + 1)
+    return sorted({_canon(h) for h in itertools.product(rng, rng, rng)
+                   if any(h) and math.gcd(math.gcd(abs(h[0]), abs(h[1])), abs(h[2])) == 1})
 
 
 def _excluded_class(G, Ginv, rows, bonds, vol):
@@ -128,9 +135,8 @@ def _excluded_class(G, Ginv, rows, bonds, vol):
         return 'bcc metal (one element, exactly eight atoms at the shortest distance)'
     if len(elements) != 2 or any(len(n) != POLAR_COORD or any(e == rows[i][0] for e in n) for i, n in enumerate(near)):
         return None
-    rng = range(-PLANE_RANGE, PLANE_RANGE + 1)
-    for hkl in itertools.product(rng, rng, rng):
-        if any(hkl) and math.gcd(math.gcd(abs(hkl[0]), abs(hkl[1])), abs(hkl[2])) == 1                 and _cost(Ginv, rows, bonds, hkl, vol)[1] == 0:
+    for hkl in _plane_families():
+        if _cost(Ginv, rows, bonds, hkl, vol)[1] == 0:
             return None                                   # a bond-free cut exists: layered, not a 3D network
     return 'zinc-blende / wurtzite-type polar tetrahedral crystal (four unlike nearest neighbours, 3D network)'
 
