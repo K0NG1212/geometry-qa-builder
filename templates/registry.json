@@ -512,6 +512,60 @@
       "independent_checker": "checkers/polyhedra.py:polyhedron_angle"
     },
     {
+      "id": "epitaxy_match",
+      "name": "外延衬底匹配",
+      "ability": "design",
+      "status": "pilot",
+      "priority": 1,
+      "concept": "给定薄膜晶体与要贴的晶面、四个候选「衬底晶体 + 晶面」，选面内晶格失配最小的那个。网格按真实平移周期（含带心平移）在晶面内约化，网格角差 ≤ 2° 才相容，失配取两边相对差的较大者，一对一、允许面内转动、不算超胞。",
+      "domains": [
+        "materials",
+        "physics"
+      ],
+      "output": "choice",
+      "output_forms": [
+        "choice"
+      ],
+      "inputs": "五张常规晶胞全部原子分数坐标表（薄膜 1 张、候选衬底 4 张，六参数表头）；薄膜晶面的 Miller 指数；每个选项给出衬底表号与晶面。",
+      "physical_conditions": "理想体相晶格；一对一网格；不含热膨胀、界面化学与表面重构。",
+      "input_scale": "晶胞边长",
+      "reasoning_scale": "薄膜表面网格的较长边",
+      "scale_cells": [
+        "0.1-1"
+      ],
+      "scale_limits": "只读完全占位的 CIF；晶胞 ≤ 80 个原子；只取无机晶体（原子位点或 _chemical_formula_sum 含 H 的不取）；晶面限于七个低指数面。",
+      "source_basis": "COD",
+      "answer_method": "从原子坐标找带心平移（每个原子平移后落在同元素原子上，容差 1e-3），在 (hkl) 面内取平移格、二维高斯约化，按题面定义算失配，取最小。拒绝：最优失配 > 10%、与次优差 < 1 个百分点、任一选项网格角差贴近 2°（± 0.01°）、四个衬底不是四种不同化合物或与薄膜相同、少于两个错误选项由登记的误读选中。规格见 templates/family-specs/epitaxy_match.md。",
+      "distractor_mechanisms": [
+        "conventional_cell_mesh",
+        "bulk_lattice_parameter",
+        "ignore_mesh_angle",
+        "d_spacing_match",
+        "runner_up"
+      ],
+      "four_choice_validation": "四个衬底选项，按题面规则恰好一个失配最小且领先 ≥ 1 个百分点；表号按 COD 号排，与答案位置无关；答案位置按批内目标。",
+      "engine_families": [
+        "epitaxy_match"
+      ],
+      "legacy_families": [],
+      "legacy_qa": [],
+      "code": [
+        "task_families/epitaxy.py",
+        "checkers/epitaxy.py",
+        "enumerators.py"
+      ],
+      "tests": [
+        "tests/test_epitaxy.py"
+      ],
+      "builder_modules": "无（族引擎新族，2026-11-11）。",
+      "principle": "带心平移识别 + 晶面内平移格约化 + 网格比较。",
+      "validation": "独立检查器 checkers/epitaxy.py 由另一个模型只按规格写成：整数 Hermite 约化得平移格、整数核得面内格、度规张量算长度与角，与穷举法在 427 个网格上零差异。",
+      "limits": "几何定义下的失配，不考虑超胞重合（√3×√3 等）、热膨胀、界面化学与终止面；不等于真实生长一定成功。",
+      "gap": "超胞重合不在定义内；候选晶体不一定是常用衬底（用户 2026-11-12 定，题面不改）。排除三个坏 COD 条目 1539682、2107249、4124498（枚举器临时跳过，待 templates/withdrawn-structures.json）。探针 runs/enum-epitaxy-v04（含 S4）：133 道、检查器 133/133、答案位置 A34 B33 C31 D35；物理 74（24 个晶体）、材料 57（23 个）、化学 2。",
+      "template_review": "2026-11-12 用户 L1 通过（含 S4 后的新样题：NaCl (001) → BaFe₂As₂ (001)、Cr₂O₃ (1 0 1) → 赤铁矿 (1 0 1)、GaN (1 1 1) → NiO (1 1 1)）；衬底不收紧。",
+      "independent_checker": "checkers/epitaxy.py:epitaxy_match"
+    },
+    {
       "id": "assembly_size",
       "name": "大型组装体尺寸（最大间距 / 回转半径）",
       "ability": "perception",

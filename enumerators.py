@@ -310,9 +310,33 @@ def polyhedron_angle(root, c):
             yield dict(spec, centre=centre, partner=partner, centre_row=row, ask=ask, strict_rank=True)
 
 
+# Temporary (2026-11-12): three COD entries whose expanded cells are not a physical bulk crystal (densities 0.67-1.87
+# g/cm3: atoms missing or a surface model). Replaced by templates/withdrawn-structures.json once load_crystals reads it.
+EPITAXY_SKIP = ('1539682', '2107249', '4124498')
+
+
+def epitaxy_match(root, c):
+    """Film = this crystal; one proposal per distinct plane mesh, with the four substrate candidates chosen by
+    task_families/epitaxy.candidate_sets (true best + winners of the registered misreadings + runners-up). Cells over
+    80 atoms, crystals containing H (molecular crystals) and the two whole-cell XYZ MOFs are neither film nor substrate."""
+    from task_families import epitaxy
+    from task_families.cell import read_cif
+    def small(x):              # inorganic only: a molecular crystal (any H) is no one's epitaxial substrate
+        if x.get('source_kind') == 'xyz_cell' or x['cod'] in EPITAXY_SKIP:
+            return False
+        atoms = read_cif(ROOT / 'docs' / x['asset'])[1]
+        return len(atoms) <= epitaxy.MAX_ATOMS and not epitaxy.has_hydrogen(ROOT / 'docs' / x['asset'], atoms)
+    if not small(c):
+        return
+    pool = [x for x in load_crystals(root) if x['cod'] != c['cod'] and small(x)]
+    for plane, candidates in epitaxy.candidate_sets(root, c, pool):
+        _, spec = crystal_base(c, 'epitaxy_match', 'EPI-%d%d%d' % tuple(plane))
+        yield dict(spec, plane=list(plane), candidates=candidates)
+
+
 CRYSTAL_ENUMERATORS = dict(coordination_shell=coordination_shell, first_diffraction_peak=first_diffraction_peak,
                            kinematic_extinction=kinematic_extinction, diffraction_design=diffraction_design,
-                           polyhedron_angle=polyhedron_angle)
+                           polyhedron_angle=polyhedron_angle, epitaxy_match=epitaxy_match)
 
 
 # ------------------------------------------------------------------ small molecules (QM7-X, SAMPL9)
@@ -783,6 +807,8 @@ def signature(spec):
     for k in ('centre', 'partner'):
         if spec.get(k):
             sig[k] = spec[k].get('element') if isinstance(spec[k], dict) else spec[k]
+    if spec.get('plane'):                      # epitaxy_match: one film, different planes are different questions
+        sig['plane'] = spec['plane']
     if spec.get('centre_row'):                 # polyhedron_angle: symmetry-distinct sites of one element are different questions
         sig['centre_row'] = spec['centre_row']
     if spec.get('pairs'):
