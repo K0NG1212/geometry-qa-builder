@@ -617,9 +617,9 @@
       "builder_modules": "无（族引擎新族，2026-11-11 夜间）。",
       "principle": "断键模型（Gilman 1960；Galanakis et al. 2002）。",
       "validation": "独立检查器 checkers/cleavage.py 由另一个模型（sonnet）只按规格写成：度规张量、自己的近邻搜索、逐间隙显式计数；扫描 81/81 一致。核对教科书解理：岩盐 / MgO {100}、萤石 {111}、金刚石 / Si {111}、MoS₂ 基面。",
-      "limits": "极性晶体（闪锌矿 {110}、ZnO m 面）与 bcc 金属（{100}）的真实解理面与模型不同；题面写明「按断键模型预测」。",
-      "gap": "实际起作用的误读只有两种（面间距最大、单层最密）；规格与 L1 待批。",
-      "template_review": "规格未批、L1 未做（2026-11-11 夜间，用户在睡觉）。",
+      "limits": "闪锌矿 / 纤锌矿类极性晶体（三维四面体网络的二元化合物）与 bcc 金属整类排除（task_families/cleavage.py 的 excluded_class；用户 2026-11-12 定）；断键模型不计键强、极性与表面重构。",
+      "gap": "实际起作用的误读主要是「面间距最大」「单层最密」（用户 2026-11-12 接受这一干扰项构成与「至少一个误读干扰项」）。探针 D:\\GeoBench-families-scratch\\probe-cleavage_plane-v02（rebase 到 cb923f2 之后，含 S4、排除坏晶体与两类晶体）：102 道、检查器 102/102、位置 A29 B27 C25 D21；材料 38（22 个晶体）、物理 64（33 个晶体）。",
+      "template_review": "方向已批（2026-11-12）；L1 未做。",
       "independent_checker": "checkers/cleavage.py:cleavage_plane"
     },
     {

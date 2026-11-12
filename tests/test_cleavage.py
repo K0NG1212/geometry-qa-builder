@@ -30,6 +30,20 @@ class TextbookTests(unittest.TestCase):
         self.assertEqual(cheapest('9009148'), (0.0, {(0, 0, 1)}))      # MoS2: the van der Waals gap cuts nothing
 
 
+class ExcludedClassTests(unittest.TestCase):
+    def kind(self, cod):
+        cell, rows, _, _ = polyhedra.load(dict(asset=CRYSTALS[cod]['asset'], name=''), ROOT)
+        return cleavage.excluded_class(cell, rows)
+
+    def test_polar_tetrahedral_binaries_and_bcc_metals_are_excluded(self):
+        self.assertEqual(self.kind('1100043'), 'tetrahedral_binary')          # sphalerite ZnS: real cleavage {110}
+        self.assertEqual(self.kind('2300112'), 'tetrahedral_binary')          # wurtzite ZnO
+        self.assertEqual(self.kind('9000657'), 'bcc_metal')                   # alpha-Fe: real cleavage {100}
+        self.assertIsNone(self.kind('9008565'))                               # silicon: one element, not polar
+        self.assertIsNone(self.kind('4329645'))                               # FeSe: layered, cleaves at the vdW gap
+        self.assertEqual(list(enumerators.cleavage_plane(ROOT, CRYSTALS['1100043'])), [])
+
+
 class GeneratorAndCheckerTests(unittest.TestCase):
     def test_every_halite_question_passes_the_checker(self):
         specs = list(enumerators.cleavage_plane(ROOT, CRYSTALS['9008678']))

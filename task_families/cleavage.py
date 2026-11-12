@@ -26,7 +26,7 @@ MARGIN = 0.85                # best density at most 0.85 x the next option's
 MIN_MISREAD = 1               # wrong options that some registered misreading picks (2 left 25 questions; see spec 6)
 GAP_TOL = 1e-6               # fractional u: atoms closer than this along the normal sit on one level
 LIMITS = ('断键模型：只数几何上的键（≤ 1.2 × 两端原子各自最近距离之一），不计键强、极性与表面重构；'
-          '闪锌矿类极性晶体实际在 {110} 解理，模型给 {111}。理想晶胞坐标。')
+          '闪锌矿、纤锌矿类极性晶体与 bcc 金属整类排除（excluded_class）。理想晶胞坐标。')
 
 
 def planes():
@@ -130,6 +130,36 @@ def has_hydrogen(path, atoms):
     return bool(m and re.search(r"(^|[\s'\"])H\d*([\s'\"]|$)", m.group(1)))
 
 
+def excluded_class(cell, rows):
+    """Crystal classes whose real cleavage the broken-bond model gets wrong, excluded whole (user, 2026-11-12):
+    'tetrahedral_binary' -- a two-element compound in which every atom's first shell is four atoms of the other element
+    (zinc blende, wurtzite: ZnS, GaN, InP, ZnO, CdSe, c-BN; polar, real cleavage {110} / m-plane);
+    'bcc_metal' -- a one-element crystal whose first shell is eight atoms (body-centred cubic; real cleavage {100}).
+    Returns the class name or None. Diamond and silicon (one element, four neighbours) are not polar and stay."""
+    from .polyhedra import first_distance, neighbours
+    elements = sorted({e for e, _ in rows})
+    if len(elements) == 1:
+        # Count the nearest shell itself: bcc's second shell sits at 1.155 x d1, inside polyhedron_angle's ambiguous band.
+        d1 = first_distance(cell, rows, 0, elements[0])
+        nearest = [d for d, _, _ in neighbours(cell, rows, 0, elements[0], d1 + SHELL_TOL)]
+        return 'bcc_metal' if len(nearest) == 8 else None
+    if len(elements) == 2:
+        for i, (e, _) in enumerate(rows):
+            other = elements[1] if e == elements[0] else elements[0]
+            d1 = first_distance(cell, rows, i, other)
+            if min(first_distance(cell, rows, i, x) for x in elements) < d1 - SHELL_TOL:
+                return None
+            if len(neighbours(cell, rows, i, other, d1 * 1.15)) != 4:
+                return None
+        # A layered tetrahedral binary (anti-PbO FeSe) cleaves at its van der Waals gap as the model says; only the
+        # three-dimensional networks (zinc blende, wurtzite) are polar.
+        bond_list, _ = bonds(cell, rows)
+        if any(density(cell, rows, bond_list, h)[2] == 0 for h in planes()):
+            return None
+        return 'tetrahedral_binary'
+    return None
+
+
 def plane_scores(cell, rows, bond_list, hkl):
     cost, t, count, area = density(cell, rows, bond_list, hkl)
     u = np.round(np.array([f for _, f in rows], dtype=float) @ np.array(hkl, dtype=float) % 1.0, 9)
@@ -186,6 +216,9 @@ def build(spec, root, seed):
     cell, rows, text, digest = load(spec, root)
     if len(rows) > MAX_ATOMS:
         raise ValueError('Cell holds more than %d atoms' % MAX_ATOMS)
+    kind = excluded_class(cell, rows)
+    if kind:
+        raise ValueError('Excluded crystal class %s: the broken-bond model misses its real cleavage' % kind)
     opts = [tuple(h) for h in spec['candidates']]
     if len(opts) != 4 or len(set(opts)) != 4:
         raise ValueError('Exactly four distinct planes required')

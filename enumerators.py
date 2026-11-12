@@ -414,6 +414,8 @@ def cleavage_plane(root, c):
     if len(atoms) > cleavage.MAX_ATOMS or cleavage.has_hydrogen(ROOT / 'docs' / c['asset'], atoms):
         return
     cell, rows, _, _ = load(dict(asset=c['asset'], name=c['name']), root)
+    if cleavage.excluded_class(cell, rows):         # zinc blende / wurtzite / bcc metal (user, 2026-11-12)
+        return
     for v, candidates in cleavage.option_sets(cell, rows):
         _, spec = crystal_base(c, 'cleavage_plane', 'CLV-%d' % v)
         yield dict(spec, candidates=candidates)
