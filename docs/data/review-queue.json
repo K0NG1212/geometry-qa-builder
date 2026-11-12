@@ -1,9 +1,9 @@
 {
  "kind": "review_queue",
- "date": "2026-11-11",
+ "date": "2026-11-12",
  "summary": {
   "scope": "selection",
-  "units_all_active": 57,
+  "units_all_active": 64,
   "units": 29,
   "families": 29,
   "legacy_units": 0,
@@ -38,8 +38,8 @@
   "l3_steady_state_sample": 106,
   "model_calls": 0,
   "reviews_recorded": {
-   "L1": 0,
-   "L2": 0,
+   "L1": 4,
+   "L2": 4,
    "L3": 0
   }
  },
@@ -87,11 +87,13 @@
    "bindings": {
     "L1": {
      "registry_row": "a4e31c877bb0f0feb54a9322111f109d3d74a62438fcfb4758df924c84207be5",
-     "task_families/assembly.py": "5cbb7b6b4a45f6797fe9d4f6cdd31e4b7df60da7812d4ce5a0aba6ce248c77e6"
+     "task_families/assembly.py": "5cbb7b6b4a45f6797fe9d4f6cdd31e4b7df60da7812d4ce5a0aba6ce248c77e6",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
-     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb"
     }
    },
    "L1": "pending",
@@ -244,11 +246,13 @@
    "bindings": {
     "L1": {
      "registry_row": "a4e31c877bb0f0feb54a9322111f109d3d74a62438fcfb4758df924c84207be5",
-     "task_families/assembly.py": "5cbb7b6b4a45f6797fe9d4f6cdd31e4b7df60da7812d4ce5a0aba6ce248c77e6"
+     "task_families/assembly.py": "5cbb7b6b4a45f6797fe9d4f6cdd31e4b7df60da7812d4ce5a0aba6ce248c77e6",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
-     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb"
     }
    },
    "L1": "pending",
@@ -401,11 +405,34 @@
    "bindings": {
     "L1": {
      "registry_row": "09d756ae0abb6a83595dcb8446ef793340b12db85652c1c14182f34b2b4e36d4",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
      "task_families/local_geometry.py": "5f7867f2d96cbff718aa367ea23637bb59e567ddd8363e00e346bf046c4917f2"
     },
     "L2": {
-     "checkers/families.py": "5c2d7f0e31c83dc36a33b466e0426e7c5acd30aaa5ebd6746cbd9a2409210bfb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/cleavage.py": "8fd10289ed8e34d0ee2f24b5e8e914f35adb2d76023db3938074e0853bcbbfe4",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
+     "checkers/epitaxy.py": "b4b38457efb405a119a00aa1628ccc68f8e49ba4fd70bffefde475e93fef212b",
+     "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9",
+     "checkers/families.py": "54445062d5208cf9f4d6f41bde0b4fef1e4ccb92df23fc77e69f72eaf4c360f3",
+     "checkers/hbonds.py": "31403a45307cefac4c850430d1e6db93eaadf15c898a0d15822e7941a386ed0f",
+     "checkers/hostguest.py": "d6c8fb867e6d313c84cce0e6e3fa51e3497a11e4a0e9f826095a804dd5a46654",
+     "checkers/intercalation.py": "cd3debad956f8ba05b12923198babd940ec98e49009f0be8980e7eb8b811de50",
+     "checkers/layers.py": "e57cd390feb943980de267281a5f3846a331decb2fd82ca376b4e1719f5908bf",
+     "checkers/mesoscale.py": "55a3a182757904d2fc9680a142005bb6015d5926687a73e3ac51f71da824342f",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
+     "checkers/moire.py": "ceee9cd8039687cea219647978e575bb01c97d8c964b596fafb8df7b5d750a50",
+     "checkers/paper_design.py": "fa517e08d54b9ecb8f79f5c2fdc3a001d88121b401de264d0de6bcdd8d2991b3",
+     "checkers/polyhedra.py": "11877b86ca7a99b0197a70b6a442467ad1cdbe91b57cb9f7119664a4538a176d",
+     "checkers/quantum_dot.py": "d1cdad3a661f98dddac3c5d6bedfcd68e9bb6cb223a03624526e7d96cf3af63f",
+     "checkers/reaction_path.py": "2f8063c5f1a835d9919586a6af5304d2d35f5ae133c0141dc3624199bf3fd66f",
+     "checkers/rotational.py": "2ba544a31a644ef654de95c16143919963ca2afab72b5864101a1f54916f47d2",
+     "checkers/shapes.py": "3ce1f9a5b9d26d5649a87a813d41db649a754fbbf6075d98ab244702a1221533",
+     "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625",
+     "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
+     "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
+     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc"
     }
    },
    "L1": "pending",
@@ -556,11 +583,13 @@
    "bindings": {
     "L1": {
      "registry_row": "9dffa0f771eabb6fd3ed55d7320337d63a62ec0a6949d920752398a3b3d1c3a1",
-     "task_families/assembly.py": "5cbb7b6b4a45f6797fe9d4f6cdd31e4b7df60da7812d4ce5a0aba6ce248c77e6"
+     "task_families/assembly.py": "5cbb7b6b4a45f6797fe9d4f6cdd31e4b7df60da7812d4ce5a0aba6ce248c77e6",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
-     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb"
     }
    },
    "L1": "pending",
@@ -715,11 +744,34 @@
    "bindings": {
     "L1": {
      "registry_row": "7f32047e836e58fa4b90791fe659e41b593be983caad03c10821041c324a875a",
-     "task_families/conformer_design.py": "c1df20bcb3ca7c59938dcfc28012c37beca3d235e0181495fb2b6d9e9d54a211"
+     "task_families/conformer_design.py": "c1df20bcb3ca7c59938dcfc28012c37beca3d235e0181495fb2b6d9e9d54a211",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
-     "checkers/families.py": "5c2d7f0e31c83dc36a33b466e0426e7c5acd30aaa5ebd6746cbd9a2409210bfb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/cleavage.py": "8fd10289ed8e34d0ee2f24b5e8e914f35adb2d76023db3938074e0853bcbbfe4",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
+     "checkers/epitaxy.py": "b4b38457efb405a119a00aa1628ccc68f8e49ba4fd70bffefde475e93fef212b",
+     "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9",
+     "checkers/families.py": "54445062d5208cf9f4d6f41bde0b4fef1e4ccb92df23fc77e69f72eaf4c360f3",
+     "checkers/hbonds.py": "31403a45307cefac4c850430d1e6db93eaadf15c898a0d15822e7941a386ed0f",
+     "checkers/hostguest.py": "d6c8fb867e6d313c84cce0e6e3fa51e3497a11e4a0e9f826095a804dd5a46654",
+     "checkers/intercalation.py": "cd3debad956f8ba05b12923198babd940ec98e49009f0be8980e7eb8b811de50",
+     "checkers/layers.py": "e57cd390feb943980de267281a5f3846a331decb2fd82ca376b4e1719f5908bf",
+     "checkers/mesoscale.py": "55a3a182757904d2fc9680a142005bb6015d5926687a73e3ac51f71da824342f",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
+     "checkers/moire.py": "ceee9cd8039687cea219647978e575bb01c97d8c964b596fafb8df7b5d750a50",
+     "checkers/paper_design.py": "fa517e08d54b9ecb8f79f5c2fdc3a001d88121b401de264d0de6bcdd8d2991b3",
+     "checkers/polyhedra.py": "11877b86ca7a99b0197a70b6a442467ad1cdbe91b57cb9f7119664a4538a176d",
+     "checkers/quantum_dot.py": "d1cdad3a661f98dddac3c5d6bedfcd68e9bb6cb223a03624526e7d96cf3af63f",
+     "checkers/reaction_path.py": "2f8063c5f1a835d9919586a6af5304d2d35f5ae133c0141dc3624199bf3fd66f",
+     "checkers/rotational.py": "2ba544a31a644ef654de95c16143919963ca2afab72b5864101a1f54916f47d2",
+     "checkers/shapes.py": "3ce1f9a5b9d26d5649a87a813d41db649a754fbbf6075d98ab244702a1221533",
+     "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625",
+     "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
+     "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
+     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc"
     }
    },
    "L1": "pending",
@@ -867,11 +919,15 @@
    "bindings": {
     "L1": {
      "registry_row": "9f37f97ee78fb355bb08f1f8deb3489576816770b6805832e1a43381ffe6a770",
-     "task_families/crystal.py": "7c8a49460aadc9cb692081d49c585fe0180b6adca63ab5ccb5db414df9771502"
+     "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+     "task_families/crystal.py": "4c194db6e30f205a41d98be16aab73f6e65341945acbacac2764646c9bdaef03",
+     "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
-     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb"
     }
    },
    "L1": "pending",
@@ -1014,11 +1070,13 @@
    "bindings": {
     "L1": {
      "registry_row": "daa3c3ac3dec267869e4c95f7ed1bfdc8fc6b4fc96edeea11c0fa94046b61ffc",
-     "task_families/assembly.py": "5cbb7b6b4a45f6797fe9d4f6cdd31e4b7df60da7812d4ce5a0aba6ce248c77e6"
+     "task_families/assembly.py": "5cbb7b6b4a45f6797fe9d4f6cdd31e4b7df60da7812d4ce5a0aba6ce248c77e6",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
-     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb"
     }
    },
    "L1": "pending",
@@ -1175,11 +1233,12 @@
    "bindings": {
     "L1": {
      "registry_row": "185e48606201e15c5d73fe4aa0d1b2f4b1fec2dfcfa28f2ab62aa5617bd7b931",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
      "task_families/paper_design.py": "662a19ec5d48e09e63bca17e59819d9226e89c0983e96b9cfafb2a464fe910a8"
     },
     "L2": {
-     "checkers/paper_design.py": "fa517e08d54b9ecb8f79f5c2fdc3a001d88121b401de264d0de6bcdd8d2991b3",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/paper_design.py": "fa517e08d54b9ecb8f79f5c2fdc3a001d88121b401de264d0de6bcdd8d2991b3"
     }
    },
    "L1": "pending",
@@ -1324,11 +1383,17 @@
    "bindings": {
     "L1": {
      "registry_row": "9dc887771310868f148005cb1f05e8c260e8205dcbd7d618d456f2db2f1f2978",
-     "task_families/diffraction_design.py": "8187db90ef0060c3b3f9cfe99f8713bafb9c5696ddebec3b3367f1dd24bc0e8d"
+     "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+     "task_families/crystal.py": "4c194db6e30f205a41d98be16aab73f6e65341945acbacac2764646c9bdaef03",
+     "task_families/diffraction_design.py": "8187db90ef0060c3b3f9cfe99f8713bafb9c5696ddebec3b3367f1dd24bc0e8d",
+     "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
      "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb"
     }
    },
    "L1": "pending",
@@ -1477,11 +1542,15 @@
    "bindings": {
     "L1": {
      "registry_row": "8514ef5c18c3de43a3697a41cf6b5a8c3c6c4c6648eaef87bba65976635ee812",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+     "task_families/local_geometry.py": "5f7867f2d96cbff718aa367ea23637bb59e567ddd8363e00e346bf046c4917f2",
      "task_families/protein_design.py": "8c87b2ef8e77b72fe8391eac9d661141ecb7b15caa63aba9decea96a8b968f5c"
     },
     "L2": {
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
      "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb"
     }
    },
    "L1": "pending",
@@ -1621,11 +1690,12 @@
    "bindings": {
     "L1": {
      "registry_row": "5572d3ebf3b6312cc7b8f54d34c27634464c9bce131da8051912b1c6af944813",
-     "task_families/evidence.py": "212ee0b90156c8149ae25f0014c175a2d9be5f293a49d162bd7c7750a1731f27"
+     "task_families/evidence.py": "212ee0b90156c8149ae25f0014c175a2d9be5f293a49d162bd7c7750a1731f27",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
-     "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9"
     }
    },
    "L1": "pending",
@@ -1765,11 +1835,12 @@
    "bindings": {
     "L1": {
      "registry_row": "24357721608e582ef78e22b358bd57e6bbe6109a76da8654cf7269f7c058ac9c",
-     "task_families/evidence.py": "212ee0b90156c8149ae25f0014c175a2d9be5f293a49d162bd7c7750a1731f27"
+     "task_families/evidence.py": "212ee0b90156c8149ae25f0014c175a2d9be5f293a49d162bd7c7750a1731f27",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
-     "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9"
     }
    },
    "L1": "pending",
@@ -1911,11 +1982,34 @@
    "bindings": {
     "L1": {
      "registry_row": "1b682f60d135757ee9f8b56a3b34c672a379549d1831839b05deb2f93088754d",
-     "task_families/extent_choice.py": "e1ddb871279c3ae81c1e5e74590674b8f3fd71efdcd2c1c281a722ea123f4bf4"
+     "task_families/extent_choice.py": "e1ddb871279c3ae81c1e5e74590674b8f3fd71efdcd2c1c281a722ea123f4bf4",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
-     "checkers/families.py": "5c2d7f0e31c83dc36a33b466e0426e7c5acd30aaa5ebd6746cbd9a2409210bfb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/cleavage.py": "8fd10289ed8e34d0ee2f24b5e8e914f35adb2d76023db3938074e0853bcbbfe4",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
+     "checkers/epitaxy.py": "b4b38457efb405a119a00aa1628ccc68f8e49ba4fd70bffefde475e93fef212b",
+     "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9",
+     "checkers/families.py": "54445062d5208cf9f4d6f41bde0b4fef1e4ccb92df23fc77e69f72eaf4c360f3",
+     "checkers/hbonds.py": "31403a45307cefac4c850430d1e6db93eaadf15c898a0d15822e7941a386ed0f",
+     "checkers/hostguest.py": "d6c8fb867e6d313c84cce0e6e3fa51e3497a11e4a0e9f826095a804dd5a46654",
+     "checkers/intercalation.py": "cd3debad956f8ba05b12923198babd940ec98e49009f0be8980e7eb8b811de50",
+     "checkers/layers.py": "e57cd390feb943980de267281a5f3846a331decb2fd82ca376b4e1719f5908bf",
+     "checkers/mesoscale.py": "55a3a182757904d2fc9680a142005bb6015d5926687a73e3ac51f71da824342f",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
+     "checkers/moire.py": "ceee9cd8039687cea219647978e575bb01c97d8c964b596fafb8df7b5d750a50",
+     "checkers/paper_design.py": "fa517e08d54b9ecb8f79f5c2fdc3a001d88121b401de264d0de6bcdd8d2991b3",
+     "checkers/polyhedra.py": "11877b86ca7a99b0197a70b6a442467ad1cdbe91b57cb9f7119664a4538a176d",
+     "checkers/quantum_dot.py": "d1cdad3a661f98dddac3c5d6bedfcd68e9bb6cb223a03624526e7d96cf3af63f",
+     "checkers/reaction_path.py": "2f8063c5f1a835d9919586a6af5304d2d35f5ae133c0141dc3624199bf3fd66f",
+     "checkers/rotational.py": "2ba544a31a644ef654de95c16143919963ca2afab72b5864101a1f54916f47d2",
+     "checkers/shapes.py": "3ce1f9a5b9d26d5649a87a813d41db649a754fbbf6075d98ab244702a1221533",
+     "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625",
+     "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
+     "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
+     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc"
     }
    },
    "L1": "pending",
@@ -2067,11 +2161,15 @@
    "bindings": {
     "L1": {
      "registry_row": "7ba3e6eea3d5a6f5340e9723930ba3bff0b71e280eda66d01c0dae482670ba8c",
-     "task_families/crystal.py": "7c8a49460aadc9cb692081d49c585fe0180b6adca63ab5ccb5db414df9771502"
+     "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+     "task_families/crystal.py": "4c194db6e30f205a41d98be16aab73f6e65341945acbacac2764646c9bdaef03",
+     "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
-     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb"
     }
    },
    "L1": "pending",
@@ -2226,11 +2324,34 @@
    "bindings": {
     "L1": {
      "registry_row": "b6735e8a6f52d9f49e99fc71d96dc8d96a9c4cfd64682aeb6e3f31e76c44d141",
-     "task_families/force_path.py": "9ec4307787cd1993d35463f958a81162c70cbe580a2f21278691496866f025af"
+     "task_families/force_path.py": "9ec4307787cd1993d35463f958a81162c70cbe580a2f21278691496866f025af",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
-     "checkers/families.py": "5c2d7f0e31c83dc36a33b466e0426e7c5acd30aaa5ebd6746cbd9a2409210bfb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/cleavage.py": "8fd10289ed8e34d0ee2f24b5e8e914f35adb2d76023db3938074e0853bcbbfe4",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
+     "checkers/epitaxy.py": "b4b38457efb405a119a00aa1628ccc68f8e49ba4fd70bffefde475e93fef212b",
+     "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9",
+     "checkers/families.py": "54445062d5208cf9f4d6f41bde0b4fef1e4ccb92df23fc77e69f72eaf4c360f3",
+     "checkers/hbonds.py": "31403a45307cefac4c850430d1e6db93eaadf15c898a0d15822e7941a386ed0f",
+     "checkers/hostguest.py": "d6c8fb867e6d313c84cce0e6e3fa51e3497a11e4a0e9f826095a804dd5a46654",
+     "checkers/intercalation.py": "cd3debad956f8ba05b12923198babd940ec98e49009f0be8980e7eb8b811de50",
+     "checkers/layers.py": "e57cd390feb943980de267281a5f3846a331decb2fd82ca376b4e1719f5908bf",
+     "checkers/mesoscale.py": "55a3a182757904d2fc9680a142005bb6015d5926687a73e3ac51f71da824342f",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
+     "checkers/moire.py": "ceee9cd8039687cea219647978e575bb01c97d8c964b596fafb8df7b5d750a50",
+     "checkers/paper_design.py": "fa517e08d54b9ecb8f79f5c2fdc3a001d88121b401de264d0de6bcdd8d2991b3",
+     "checkers/polyhedra.py": "11877b86ca7a99b0197a70b6a442467ad1cdbe91b57cb9f7119664a4538a176d",
+     "checkers/quantum_dot.py": "d1cdad3a661f98dddac3c5d6bedfcd68e9bb6cb223a03624526e7d96cf3af63f",
+     "checkers/reaction_path.py": "2f8063c5f1a835d9919586a6af5304d2d35f5ae133c0141dc3624199bf3fd66f",
+     "checkers/rotational.py": "2ba544a31a644ef654de95c16143919963ca2afab72b5864101a1f54916f47d2",
+     "checkers/shapes.py": "3ce1f9a5b9d26d5649a87a813d41db649a754fbbf6075d98ab244702a1221533",
+     "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625",
+     "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
+     "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
+     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc"
     }
    },
    "L1": "pending",
@@ -2384,11 +2505,15 @@
    "bindings": {
     "L1": {
      "registry_row": "bfc6a89e6cf3159ded832a0f27a4090ce8f66bccb7666e289b71939244e6a996",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+     "task_families/local_geometry.py": "5f7867f2d96cbff718aa367ea23637bb59e567ddd8363e00e346bf046c4917f2",
      "task_families/protein_design.py": "8c87b2ef8e77b72fe8391eac9d661141ecb7b15caa63aba9decea96a8b968f5c"
     },
     "L2": {
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
      "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb"
     }
    },
    "L1": "pending",
@@ -2528,11 +2653,13 @@
    "bindings": {
     "L1": {
      "registry_row": "5c6c1ff9d1de2befa305e12501661b48983e7ea8bc35702c229f86780a3001b2",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
      "task_families/scattering.py": "546ac707ebadea8dd322cba363f52b8160da770f71fe48ae0afb6d835ee489c6"
     },
     "L2": {
-     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb"
     }
    },
    "L1": "pending",
@@ -2686,11 +2813,13 @@
    "bindings": {
     "L1": {
      "registry_row": "5c6c1ff9d1de2befa305e12501661b48983e7ea8bc35702c229f86780a3001b2",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
      "task_families/scattering.py": "546ac707ebadea8dd322cba363f52b8160da770f71fe48ae0afb6d835ee489c6"
     },
     "L2": {
-     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb"
     }
    },
    "L1": "pending",
@@ -2844,11 +2973,13 @@
    "bindings": {
     "L1": {
      "registry_row": "da0d527f33a59bab08fdc18af55daa7d1be4e1c33584a3a5b2f1d71a0fabe539",
-     "task_families/hbond.py": "1d4f4c97414f1ea9f179951b827fa412051fa5d429a918e00286dc1a59549c09"
+     "task_families/chem_names.py": "bf6f4f74001993743086869c424d71bb711977348fdca607fd59ec3fbd37e28b",
+     "task_families/hbond.py": "1d4f4c97414f1ea9f179951b827fa412051fa5d429a918e00286dc1a59549c09",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
-     "checkers/hbonds.py": "31403a45307cefac4c850430d1e6db93eaadf15c898a0d15822e7941a386ed0f",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/hbonds.py": "31403a45307cefac4c850430d1e6db93eaadf15c898a0d15822e7941a386ed0f"
     }
    },
    "L1": "pending",
@@ -3003,11 +3134,13 @@
    "bindings": {
     "L1": {
      "registry_row": "d85d3a24919c162078bc8ffc09a6fa6acb5cf5a266457c793378a7784f05c24b",
+     "task_families/chem_names.py": "bf6f4f74001993743086869c424d71bb711977348fdca607fd59ec3fbd37e28b",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
      "task_families/rotational.py": "ef8570ff19cf492f975faac17305b9c59625de37a61ce1230769f63ba46616a5"
     },
     "L2": {
-     "checkers/rotational.py": "2ba544a31a644ef654de95c16143919963ca2afab72b5864101a1f54916f47d2",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/rotational.py": "2ba544a31a644ef654de95c16143919963ca2afab72b5864101a1f54916f47d2"
     }
    },
    "L1": "pending",
@@ -3148,11 +3281,35 @@
    "bindings": {
     "L1": {
      "registry_row": "055b19b46354eee2381ecb2f40bae5bac9e4599d0b73aaeadf0a3fa49cea989b",
-     "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f"
+     "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+     "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
-     "checkers/families.py": "5c2d7f0e31c83dc36a33b466e0426e7c5acd30aaa5ebd6746cbd9a2409210bfb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/cleavage.py": "8fd10289ed8e34d0ee2f24b5e8e914f35adb2d76023db3938074e0853bcbbfe4",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
+     "checkers/epitaxy.py": "b4b38457efb405a119a00aa1628ccc68f8e49ba4fd70bffefde475e93fef212b",
+     "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9",
+     "checkers/families.py": "54445062d5208cf9f4d6f41bde0b4fef1e4ccb92df23fc77e69f72eaf4c360f3",
+     "checkers/hbonds.py": "31403a45307cefac4c850430d1e6db93eaadf15c898a0d15822e7941a386ed0f",
+     "checkers/hostguest.py": "d6c8fb867e6d313c84cce0e6e3fa51e3497a11e4a0e9f826095a804dd5a46654",
+     "checkers/intercalation.py": "cd3debad956f8ba05b12923198babd940ec98e49009f0be8980e7eb8b811de50",
+     "checkers/layers.py": "e57cd390feb943980de267281a5f3846a331decb2fd82ca376b4e1719f5908bf",
+     "checkers/mesoscale.py": "55a3a182757904d2fc9680a142005bb6015d5926687a73e3ac51f71da824342f",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
+     "checkers/moire.py": "ceee9cd8039687cea219647978e575bb01c97d8c964b596fafb8df7b5d750a50",
+     "checkers/paper_design.py": "fa517e08d54b9ecb8f79f5c2fdc3a001d88121b401de264d0de6bcdd8d2991b3",
+     "checkers/polyhedra.py": "11877b86ca7a99b0197a70b6a442467ad1cdbe91b57cb9f7119664a4538a176d",
+     "checkers/quantum_dot.py": "d1cdad3a661f98dddac3c5d6bedfcd68e9bb6cb223a03624526e7d96cf3af63f",
+     "checkers/reaction_path.py": "2f8063c5f1a835d9919586a6af5304d2d35f5ae133c0141dc3624199bf3fd66f",
+     "checkers/rotational.py": "2ba544a31a644ef654de95c16143919963ca2afab72b5864101a1f54916f47d2",
+     "checkers/shapes.py": "3ce1f9a5b9d26d5649a87a813d41db649a754fbbf6075d98ab244702a1221533",
+     "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625",
+     "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
+     "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
+     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc"
     }
    },
    "L1": "pending",
@@ -3295,11 +3452,34 @@
    "bindings": {
     "L1": {
      "registry_row": "523a4573451e57b69dc1409e93a57c6c638fb633592f08809383e1610cd901e8",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
      "task_families/local_geometry.py": "5f7867f2d96cbff718aa367ea23637bb59e567ddd8363e00e346bf046c4917f2"
     },
     "L2": {
-     "checkers/families.py": "5c2d7f0e31c83dc36a33b466e0426e7c5acd30aaa5ebd6746cbd9a2409210bfb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/cleavage.py": "8fd10289ed8e34d0ee2f24b5e8e914f35adb2d76023db3938074e0853bcbbfe4",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
+     "checkers/epitaxy.py": "b4b38457efb405a119a00aa1628ccc68f8e49ba4fd70bffefde475e93fef212b",
+     "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9",
+     "checkers/families.py": "54445062d5208cf9f4d6f41bde0b4fef1e4ccb92df23fc77e69f72eaf4c360f3",
+     "checkers/hbonds.py": "31403a45307cefac4c850430d1e6db93eaadf15c898a0d15822e7941a386ed0f",
+     "checkers/hostguest.py": "d6c8fb867e6d313c84cce0e6e3fa51e3497a11e4a0e9f826095a804dd5a46654",
+     "checkers/intercalation.py": "cd3debad956f8ba05b12923198babd940ec98e49009f0be8980e7eb8b811de50",
+     "checkers/layers.py": "e57cd390feb943980de267281a5f3846a331decb2fd82ca376b4e1719f5908bf",
+     "checkers/mesoscale.py": "55a3a182757904d2fc9680a142005bb6015d5926687a73e3ac51f71da824342f",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
+     "checkers/moire.py": "ceee9cd8039687cea219647978e575bb01c97d8c964b596fafb8df7b5d750a50",
+     "checkers/paper_design.py": "fa517e08d54b9ecb8f79f5c2fdc3a001d88121b401de264d0de6bcdd8d2991b3",
+     "checkers/polyhedra.py": "11877b86ca7a99b0197a70b6a442467ad1cdbe91b57cb9f7119664a4538a176d",
+     "checkers/quantum_dot.py": "d1cdad3a661f98dddac3c5d6bedfcd68e9bb6cb223a03624526e7d96cf3af63f",
+     "checkers/reaction_path.py": "2f8063c5f1a835d9919586a6af5304d2d35f5ae133c0141dc3624199bf3fd66f",
+     "checkers/rotational.py": "2ba544a31a644ef654de95c16143919963ca2afab72b5864101a1f54916f47d2",
+     "checkers/shapes.py": "3ce1f9a5b9d26d5649a87a813d41db649a754fbbf6075d98ab244702a1221533",
+     "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625",
+     "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
+     "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
+     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc"
     }
    },
    "L1": "pending",
@@ -3449,11 +3629,13 @@
    "bindings": {
     "L1": {
      "registry_row": "a0a30c558f4bc4dd752ab8816af160e02d4d3c81719cc1088a9624d70c1b9cc2",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
      "task_families/local_geometry.py": "5f7867f2d96cbff718aa367ea23637bb59e567ddd8363e00e346bf046c4917f2"
     },
     "L2": {
-     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb"
     }
    },
    "L1": "pending",
@@ -3604,11 +3786,12 @@
    "bindings": {
     "L1": {
      "registry_row": "f4c7212ab64559f8540c3e2a3100b1762906e2f3a86476cf93b2a16642b2d0dc",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
      "task_families/reaction_path.py": "0667b4fbc08c412ab41cd30bde5d5c2bf819d4f0b86883db151c0b023cc9f236"
     },
     "L2": {
-     "checkers/reaction_path.py": "2f8063c5f1a835d9919586a6af5304d2d35f5ae133c0141dc3624199bf3fd66f",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/reaction_path.py": "2f8063c5f1a835d9919586a6af5304d2d35f5ae133c0141dc3624199bf3fd66f"
     }
    },
    "L1": "pending",
@@ -3754,11 +3937,13 @@
    "bindings": {
     "L1": {
      "registry_row": "93b11060270ab4962032fcc78d6a6ae4f61b0c5fe0e1fa07a58071e9fd567ef8",
+     "task_families/chem_names.py": "bf6f4f74001993743086869c424d71bb711977348fdca607fd59ec3fbd37e28b",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
      "task_families/rotational.py": "ef8570ff19cf492f975faac17305b9c59625de37a61ce1230769f63ba46616a5"
     },
     "L2": {
-     "checkers/rotational.py": "2ba544a31a644ef654de95c16143919963ca2afab72b5864101a1f54916f47d2",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/rotational.py": "2ba544a31a644ef654de95c16143919963ca2afab72b5864101a1f54916f47d2"
     }
    },
    "L1": "pending",
@@ -3914,11 +4099,13 @@
    "bindings": {
     "L1": {
      "registry_row": "b6cf80ee1c743e0e7f97a12419f33675d12a2aa3958dd7de32f61683320983d5",
-     "task_families/assembly.py": "5cbb7b6b4a45f6797fe9d4f6cdd31e4b7df60da7812d4ce5a0aba6ce248c77e6"
+     "task_families/assembly.py": "5cbb7b6b4a45f6797fe9d4f6cdd31e4b7df60da7812d4ce5a0aba6ce248c77e6",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac"
     },
     "L2": {
-     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb"
     }
    },
    "L1": "pending",
@@ -4074,11 +4261,13 @@
    "bindings": {
     "L1": {
      "registry_row": "05d367ad84727c361f99c3d9984b26328d5d029d88ae39cb63071c0ee0ffceee",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
      "task_families/local_geometry.py": "5f7867f2d96cbff718aa367ea23637bb59e567ddd8363e00e346bf046c4917f2"
     },
     "L2": {
-     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/cells.py": "e8329a344f8dfb69e3768a28fe81bbcde791617c49986f4a287029635f57b248",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb"
     }
    },
    "L1": "pending",
@@ -4218,11 +4407,12 @@
    "bindings": {
     "L1": {
      "registry_row": "cafb6141512f88a3ffbde0a3e196ac83a66e9824e32a552bba79c1fcb17da485",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
      "task_families/stereo.py": "6b3b6af008d12b295cd89020110e1259d4941ec02424273e8f5f758e8401c370"
     },
     "L2": {
-     "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625"
     }
    },
    "L1": "pending",
@@ -4364,11 +4554,12 @@
    "bindings": {
     "L1": {
      "registry_row": "0bec8505ed45aa61a551cfb7289f77ad5ed9aebaa01346850763f59e55892549",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
      "task_families/stereo.py": "6b3b6af008d12b295cd89020110e1259d4941ec02424273e8f5f758e8401c370"
     },
     "L2": {
-     "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed"
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625"
     }
    },
    "L1": "pending",

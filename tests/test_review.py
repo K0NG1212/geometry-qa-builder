@@ -134,6 +134,19 @@ class AgentPanelTests(unittest.TestCase):
         with self.assertRaises(ValueError):                    # answered another version of the questions
             rs.validate_record(panel(member('moonshot', 'kimi-k2.8'), member('openai', 'gpt-6-luna'), prompt='0' * 64))
 
+    def test_bindings_cover_every_module_the_checker_and_generator_import(self):
+        # 2026-11-12: the intercalation checker imports the layer_gap and cleavage checkers and checkers/cells.py;
+        # the first records were bound to its own file only, so changing those left them current.
+        closure = rs.module_closure('checkers/intercalation.py')
+        for rel in ('checkers/cells.py', 'checkers/layers.py', 'checkers/cleavage.py', 'checkers/common.py'):
+            self.assertIn(rel, closure)
+        self.assertFalse(any(f.startswith('task_families/') for f in closure))
+        self.assertIn('task_families/kit.py', rs.module_closure('task_families/layers.py'))
+        registry, catalog, workbench, units = tool.context()
+        b = rs.bindings(units['intercalation_choice'], registry)
+        self.assertIn('checkers/cells.py', b['L2'])
+        self.assertIn('task_families/cell.py', b['L1'])
+
     def test_packet_has_spec_samples_and_answers_but_never_the_generator(self):
         registry, catalog, workbench, units = tool.context()
         family = next(u for u, v in units.items() if v['kind'] == 'family' and v['checker']
@@ -146,7 +159,8 @@ class AgentPanelTests(unittest.TestCase):
             out = tool.agent_packet('L2', family, run, Path(tmp) / 'packet', n=2)
             names = {x.relative_to(out).as_posix() for x in out.rglob('*') if x.is_file()}
             self.assertIn('prompt.md', names)
-            self.assertIn('checker/' + Path(units[family]['checker']).name, names)
+            for rel in rs.module_closure(units[family]['checker']):      # every checker module it imports
+                self.assertIn('checker/' + Path(rel).name, names)
             self.assertEqual(sum(n.endswith('reference-answer.json') for n in names), 2)
             self.assertNotIn(Path(units[family]['generator']).name, {Path(n).name for n in names})
             prompt = (out / 'prompt.md').read_text(encoding='utf-8')

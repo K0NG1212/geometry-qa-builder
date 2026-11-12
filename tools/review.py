@@ -197,7 +197,10 @@ def agent_packet(level, unit_id, run, out, n=4):
         (d / 'reference-answer.json').write_text(json.dumps(ref, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     if level == 'L2':
         (out / 'checker').mkdir()
-        for rel in (unit['checker'], 'checkers/common.py'):
+        closure = rs.module_closure(unit['checker'])
+        if any(f.startswith('task_families/') for f in closure):
+            raise SystemExit('The checker imports generator code: %s' % [f for f in closure if f.startswith('task_families/')])
+        for rel in sorted(set(closure) | {'checkers/common.py'}):
             (out / 'checker' / Path(rel).name).write_bytes((ROOT / rel).read_bytes())
     lv = questions['levels'][level]
     body = [lv['role'], '',

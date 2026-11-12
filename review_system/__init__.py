@@ -13,6 +13,7 @@ registry row it approved; when those change the record becomes stale and the fam
 Nothing here calls a model or approves anything by itself: records are written only by tools/review.py, from a
 named human's decision or from the saved raw outputs of an agent panel (user decision 2026-11-12).
 """
+import ast
 import hashlib
 import json
 import math
@@ -91,13 +92,43 @@ def units(registry, families, checkers, catalog, ids=None):
     return out
 
 
+def module_closure(rel):
+    """The file plus every module of its own package it imports, transitively (relative imports and absolute
+    task_families / checkers imports). Added 2026-11-12: the L2 packets held only the checker file and common.py,
+    while the checkers also call checkers/cells.py and functions of other family checkers, so a reviewer never saw
+    them and a change to them left the record current."""
+    packages = ('task_families', 'checkers')
+    seen, todo = set(), [rel]
+    while todo:
+        cur = todo.pop()
+        if cur in seen or not (ROOT / cur).exists():
+            continue
+        seen.add(cur)
+        package = cur.split('/')[0]
+        for node in ast.walk(ast.parse((ROOT / cur).read_text(encoding='utf-8'))):
+            names = []
+            if isinstance(node, ast.ImportFrom):
+                base = package if node.level == 1 else (node.module or '').split('.')[0] if node.level == 0 else None
+                if base in packages:
+                    mod = (node.module or '') if node.level == 1 else '.'.join((node.module or '').split('.')[1:])
+                    names = [mod] if mod else [a.name for a in node.names]
+                    names = ['%s/%s.py' % (base, n.replace('.', '/')) for n in names]
+                    if mod and not (ROOT / names[0]).exists():
+                        names = ['%s/%s/__init__.py' % (base, mod.replace('.', '/'))]
+            elif isinstance(node, ast.Import):
+                names = ['%s.py' % a.name.replace('.', '/') for a in node.names if a.name.split('.')[0] in packages and '.' in a.name]
+            todo += [n for n in names if (ROOT / n).exists()]
+    return sorted(seen)
+
+
 def bindings(unit, registry):
-    """Hashes an L1 / L2 record is bound to. Any change makes the record stale."""
+    """Hashes an L1 / L2 record is bound to: the registry row and every module of the generator's (L1) or the
+    checker's (L2) own package that it imports. Any change makes the record stale."""
     row = next((t for t in registry['templates'] if t['id'] == unit['registry_id']), None)
     row_sha = sha(canonical(row)) if row else None
     if unit['kind'] == 'family':
-        l1 = {'registry_row': row_sha, unit['generator']: file_sha(unit['generator'])}
-        l2 = {unit['checker']: file_sha(unit['checker']), 'checkers/common.py': file_sha('checkers/common.py')} if unit['checker'] else {}
+        l1 = dict({'registry_row': row_sha}, **{f: file_sha(f) for f in module_closure(unit['generator'])})
+        l2 = {f: file_sha(f) for f in module_closure(unit['checker']) + ['checkers/common.py']} if unit['checker'] else {}
     else:
         l1 = {'registry_row': row_sha}
         l2 = {c: file_sha(c) for c in unit.get('code', [])}

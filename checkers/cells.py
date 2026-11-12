@@ -113,7 +113,10 @@ def cif_cell(path):
 def same_cell(params, rows, path):
     """The student table must be exactly the symmetry-expanded CIF (parameters and every atom)."""
     src_params, src_atoms = cif_cell(path)
-    need(all(abs(params[k] - src_params[k]) < 1e-4 for k in params), 'Cell parameters differ from the CIF')
+    # The table prints lengths with 5 decimals and angles with 3 (task_families/cell.py header). Compare with the CIF
+    # value printed the same way: a flat 1e-4 rejected angles such as beta = 93.9791 printed as 93.979.
+    printed = {k: float(('%.5f' if k in ('a', 'b', 'c') else '%.3f') % src_params[k]) for k in params}
+    need(all(abs(params[k] - printed[k]) < 1e-9 for k in params), 'Cell parameters differ from the CIF')
     need(len(rows) == len(src_atoms), 'Table has %d atoms, the expanded CIF %d' % (len(rows), len(src_atoms)))
     for e, f in rows:
         need(any(e == s and all(min(abs(x - y) % 1, 1 - abs(x - y) % 1) < MATCH_TOL for x, y in zip(f, g)) for s, g in src_atoms),
