@@ -10,6 +10,8 @@ source_kind 'cif_general' and task_families/cell.py (all symmetry operations, la
 """
 import itertools
 import math
+from functools import lru_cache
+from pathlib import Path
 from . import kit
 import sys
 from .cell import CubicCell, GeneralCell, general_table, is_cubic, read_cif
@@ -20,7 +22,17 @@ SHELL_TOL = 1e-3       # angstrom: distances closer than this belong to one shel
 
 
 def load_cell(spec, root):
-    """(cell, rows as the student reads them, table text, source hash)."""
+    """(cell, rows as the student reads them, table text, source hash). Cached: the enumerators
+    re-parse the same CIF once per proposal pass (diffraction_design is quadratic in crystals),
+    and the published assets are immutable (hash-checked by check_structures)."""
+    return _load_cell_cached(spec['asset'], spec['source_kind'], spec.get('name'),
+                             spec.get('a'), str(root))
+
+
+@lru_cache(maxsize=None)
+def _load_cell_cached(asset, source_kind, name, a, root):
+    spec = {'asset': asset, 'source_kind': source_kind, 'name': name, 'a': a}
+    root = Path(root)
     raw = (root / 'docs' / spec['asset']).read_bytes()
     if spec['source_kind'] == 'cif_general':
         params, rows = read_cif(root / 'docs' / spec['asset'])
