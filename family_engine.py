@@ -56,8 +56,12 @@ def run(manifest_path, out, seed='geobench-family-v1'):
     counters = Counter()
     for spec in manifest['items']:
         # Batch-level balance: within each family, correct positions cycle A..D from a seeded offset.
+        # An admitted instance carries pinned_position (its position when it was admitted), so removing an instance
+        # earlier in the manifest no longer shifts the answer letters of the published questions after it
+        # (2026-11-12: retiring MNI071 / MNI077 moved 27 admitted kinematic_extinction answers). The counter still
+        # advances for pinned instances, so the cycle of the unpinned ones is unchanged.
         offset = kit.digest(seed, spec['family'], 'offset')[0] % 4
-        spec = dict(spec, target_position=1 + (offset + counters[spec['family']]) % 4)
+        spec = dict(spec, target_position=spec.get('pinned_position') or 1 + (offset + counters[spec['family']]) % 4)
         counters[spec['family']] += 1
         try:
             family, built = build_instance(spec, seed)

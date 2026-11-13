@@ -40,7 +40,7 @@ def target_positions(items):
     counters, out = Counter(), {}
     for spec in items:
         offset = kit.digest(SEED, spec['family'], 'offset')[0] % 4
-        out[spec['id']] = 1 + (offset + counters[spec['family']]) % 4
+        out[spec['id']] = spec.get('pinned_position') or 1 + (offset + counters[spec['family']]) % 4
         counters[spec['family']] += 1
     return out
 
