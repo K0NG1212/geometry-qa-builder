@@ -1,6 +1,6 @@
 """Reusable task families. Each family id maps to one build function and one
 ability; the engine never dispatches by question ID."""
-from . import local_geometry, force_path, extinction, conformer_design, extent_choice, stereo, crystal, scattering, assembly, superlattice, photonic, moire, hostguest, quantum_dot, diffraction_design, protein_design, vortex, cholesteric, rotational, hbond, evidence, paper_design, reaction_path, thin_paper, polyhedra, epitaxy, shapes, cleavage, substitution, layers, intercalation, network, linkage
+from . import local_geometry, force_path, extinction, conformer_design, extent_choice, stereo, crystal, scattering, assembly, superlattice, photonic, moire, hostguest, quantum_dot, diffraction_design, protein_design, vortex, cholesteric, rotational, hbond, evidence, paper_design, reaction_path, thin_paper, polyhedra, epitaxy, shapes, cleavage, substitution, layers, intercalation, network, linkage, stacking
 
 FAMILIES = {
     'named_bond_angle': dict(build=local_geometry.build_bond_angle, ability='perception',
@@ -41,6 +41,8 @@ FAMILIES = {
                                    output='choice', version=network.VERSION, module='task_families/network.py'),
     'polyhedral_linkage': dict(build=linkage.build, ability='perception',
                                output='choice', version=linkage.VERSION, module='task_families/linkage.py'),
+    'stacking_sequence': dict(build=stacking.build, ability='perception',
+                              output='choice', version=stacking.VERSION, module='task_families/stacking.py'),
     'coordination_shell': dict(build=crystal.build_coordination, ability='perception',
                                output='choice', version=crystal.VERSION, module='task_families/crystal.py'),
     'first_diffraction_peak': dict(build=crystal.build_first_peak, ability='inference',

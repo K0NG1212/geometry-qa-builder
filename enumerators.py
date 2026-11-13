@@ -512,12 +512,22 @@ def polyhedral_linkage(root, c):
         yield dict(spec, centre=X, row=row)
 
 
+def stacking_sequence(root, c):
+    """One element per distinct stacking answer of this crystal (task_families/stacking.plan: hexagonal cells along c,
+    face-centred cubic sublattices along [1 1 1], isotypes kept once)."""
+    from task_families import stacking
+    for E in stacking.plan(root, load_crystals(root)).get(c['cod'], []):
+        _, spec = crystal_base(c, 'stacking_sequence', 'STACK-%s' % E)
+        yield dict(spec, element=E)
+
+
 CRYSTAL_ENUMERATORS = dict(coordination_shell=coordination_shell, first_diffraction_peak=first_diffraction_peak,
                            kinematic_extinction=kinematic_extinction, diffraction_design=diffraction_design,
                            polyhedron_angle=polyhedron_angle, epitaxy_match=epitaxy_match,
                            cleavage_plane=cleavage_plane, substitution_site=substitution_site,
                            layer_gap=layer_gap, intercalation_choice=intercalation_choice,
-                           network_dimensionality=network_dimensionality, polyhedral_linkage=polyhedral_linkage)
+                           network_dimensionality=network_dimensionality, polyhedral_linkage=polyhedral_linkage,
+                           stacking_sequence=stacking_sequence)
 # polyhedron_type (F5) is defined above but not listed: its probe (2026-11-11 night) gave under 20 questions per cell, the
 # user's stop condition, so it stays out of batch selection until the spec question (central atom, CN 3) is decided.
 
@@ -994,6 +1004,8 @@ def signature(spec):
         sig['guest'] = spec['guest']
     if spec.get('subset'):                     # network_dimensionality: one crystal, different element sets
         sig['subset'] = sorted(spec['subset'])
+    if spec.get('element'):                    # stacking_sequence: one crystal, different elements
+        sig['element'] = spec['element']
     if spec.get('row'):                        # polyhedral_linkage: one cation element, different sites
         sig['row'] = spec['row']
     if spec.get('plane'):                      # epitaxy_match: one film, different planes are different questions
