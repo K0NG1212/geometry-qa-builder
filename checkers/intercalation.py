@@ -15,7 +15,7 @@ import numpy as np
 from .common import need, verify_hashes, LABELS, CheckError
 from . import cells
 from .cleavage import _bonds, TABLE_HEAD
-from .layers import _structure, _canon, LAYER_TOL, MAX_ATOMS, RANGE, D_TIE, WIDTH_TOL
+from .layers import _structure, _canon, _extended_network, LAYER_TOL, MAX_ATOMS, RANGE, D_TIE, WIDTH_TOL
 
 GUESTS = {'Li⁺': ('0.76', 0.76), 'Na⁺': ('1.02', 1.02), 'K⁺': ('1.38', 1.38), 'Cu⁺': ('0.77', 0.77),
           'Ag⁺': ('1.15', 1.15), 'Mg²⁺': ('0.72', 0.72)}
@@ -77,6 +77,16 @@ def _host(text, name):
          'Table header malformed or its name differs from the option')
     need(all(len(f) == 3 and all(0 <= x < 1 for x in f) for _, f in rows), 'Fractional coordinates outside [0,1)')
     return params, rows
+
+
+def _require_extended(params, rows, table):
+    """F3 spec section 5 (required for every host by intercalation_choice spec section 6): the bond network must be
+    infinitely extended, else the crystal is molecular and has no layers."""
+    G = cells.metric(params)
+    need(_extended_network(G, np.linalg.inv(G), rows),
+         'Table %s violates the extended-network condition (F3 spec section 5): the bond network from the first atom '
+         'never reaches a periodic image with max|n_i| >= 2, so the host is a molecular crystal, not a layered host'
+         % table)
 
 
 def _analyse(params, rows, rg):
@@ -194,6 +204,7 @@ def intercalation_choice(packet, key):
     hosts, source = {}, {}
     for n in (1, 2, 3, 4):
         params, rows = _host(tables[n], names[n])
+        _require_extended(params, rows, n)
         matches = []
         for p in paths.values():
             try:
