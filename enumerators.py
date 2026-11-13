@@ -43,6 +43,7 @@ SCOPE = {
     'fret_efficiency': '虚拟点探针（R0 为题设值）；不代表真实染料位置、连接臂或取向分布。',
     'disulfide_design': 'ATOM 片段逐行照抄；筛选窗口为题干给出的几何标准；不评估二面角与稳定性。',
     'fret_design': 'ATOM 片段逐行照抄；点偶极、R0 为题设模型参数（取向因子含于 R0）。',
+    'salt_bridge': 'ATOM 片段逐行照抄；盐桥按题面给出的侧链 O–N ≤ 4.0 Å 几何判据；不看质子化与静电能。',
     'molecule': '单一构象（QM7-X 为 DFTB3+MBD 优化几何，SAMPL9 为挑战赛提供的 3D 结构）；坐标原样；成键按共价半径规则。',
     'rotational': '单一构象的刚性转子（QM7-X 为 DFTB3+MBD 优化几何，SAMPL9 为挑战赛提供的 3D 结构）；坐标原样；同位素质量与常数见题干；不含振动平均与离心畸变。',
     'crystal': '常规晶胞按 CIF 全部对称操作展开（task_families/cell.py）；周期晶体；衍射题为运动学模型与原子序数权重。',
@@ -172,6 +173,17 @@ def fret_efficiency(root, s):
         if k in keep:
             yield dict(base(s, 'fret_efficiency', 'FRET-%d-%d' % (i, j), SCOPE['fret_efficiency']),
                        donor=[i, atom], acceptor=[j, atom], R0_choices=fits, path_atom=atom)
+
+
+def salt_bridge(root, s):
+    """Every bridging Asp/Glu-Lys/Arg pair of the chain (side-chain O-N <= 3.8 A) with three wrong pairs per
+    task_families/salt_bridge.candidate_sets; residues per residues_of (numbers >= 1, no insertion codes)."""
+    from task_families import salt_bridge as sb
+    if s['kind'] != 'protein':
+        return
+    residues, numbers = residues_of(root, s)
+    for good, pairs in sb.candidate_sets(residues, numbers, s['pdb']):
+        yield dict(base(s, 'salt_bridge', 'SB-%d-%d' % good, SCOPE['salt_bridge']), pairs=[list(p) for p in pairs])
 
 
 def disulfide_rows(residues, numbers):
@@ -950,7 +962,8 @@ REACTION_ENUMERATORS = dict(reaction_geometry_target=reaction_geometry_target,
 
 
 ENUMERATORS = dict(backbone_torsion=backbone_torsion, secondary_structure=secondary_structure, fret_efficiency=fret_efficiency,
-                   disulfide_design=disulfide_design, fret_design=fret_design, **CRYSTAL_ENUMERATORS, **MOLECULE_ENUMERATORS,
+                   disulfide_design=disulfide_design, fret_design=fret_design, salt_bridge=salt_bridge,
+                   **CRYSTAL_ENUMERATORS, **MOLECULE_ENUMERATORS,
                    **ASSEMBLY_ENUMERATORS, **STEREO_ENUMERATORS, **CONFORMER_ENUMERATORS, **FORCE_PATH_ENUMERATORS,
                    **BINDING_ENUMERATORS, **REACTION_ENUMERATORS)
 
