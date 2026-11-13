@@ -9,6 +9,7 @@ confused, the cubic cell read along its c axis, one layer only, paired layers me
 
 The independent checker (checkers/stacking.py) was written from the spec alone.
 """
+import math
 from fractions import Fraction
 
 from . import kit
@@ -138,7 +139,25 @@ def answer(cell, rows, E):
     return mode, u
 
 
+def neutral_name(rows, cod):
+    """Spec section 2: the structure is named by its formula and COD number only. COD titles carry polytype labels
+    (2H-WS2, 1T-TiS2, gamma-InSe), phase letters (alpha-titanium) and mineral names (wurtzite, tungstenite) that give the
+    stacking away (L1 review, gpt-6.1-sol, 2026-11-13)."""
+    counts = {}
+    for e, _ in rows:
+        counts[e] = counts.get(e, 0) + 1
+    g = 0
+    for n in counts.values():
+        g = math.gcd(g, n)
+    first = [e for e in ('C', 'H') if e in counts] if 'C' in counts else []
+    order = first + sorted(e for e in counts if e not in first)
+    formula = ''.join(e + (str(counts[e] // g) if counts[e] // g > 1 else '') for e in order)
+    return '%s (COD %s)' % (formula, cod)
+
+
 def build(spec, root, seed):
+    cell, rows, _, _ = load(spec, root)
+    spec = dict(spec, name=neutral_name(rows, spec['cod']))
     cell, rows, text, digest = load(spec, root)
     if len(rows) > MAX_ATOMS:
         raise ValueError('More than %d atoms' % MAX_ATOMS)

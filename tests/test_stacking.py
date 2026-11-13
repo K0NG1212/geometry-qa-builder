@@ -94,5 +94,44 @@ class IndependentCheckerTests(unittest.TestCase):
             checkers.CHECKERS['stacking_sequence'](bad, key)
 
 
+class NeutralNameTests(unittest.TestCase):
+    """Spec section 2 (L1 review, gpt-6.1-sol, 2026-11-13): COD titles such as 2H-WS2 give the stacking away."""
+
+    def built(self, cod='9012191', E='S'):
+        s = spec(cod, E)
+        built = stacking.build(s, ROOT, SEED)
+        packet, key, _ = run_checker(s, built)
+        return packet, key
+
+    def test_question_is_named_by_formula_and_cod_number(self):
+        packet, _ = self.built()
+        self.assertIn('of S2W (COD 9012191) (cell parameters', packet['question'])
+        self.assertTrue(packet['inputs'][0]['text'].startswith('S2W (COD 9012191); cell a ='))
+        self.assertEqual(stacking.neutral_name([('Cl', 0), ('Cu', 0), ('Cu', 0), ('H', 0)], '4100395'),
+                         'ClCu2H (COD 4100395)')                 # no carbon: plain alphabetical order
+        self.assertEqual(stacking.neutral_name([('Ca', 0), ('C', 0), ('O', 0), ('O', 0), ('O', 0)], '1547350'),
+                         'CCaO3 (COD 1547350)')                  # carbon first, no hydrogen (calcite)
+
+    def relabel(self, packet, name):
+        bad = copy.deepcopy(packet)
+        old = 'S2W (COD 9012191)'
+        bad['question'] = bad['question'].replace(old, name)
+        bad['inputs'][0]['text'] = bad['inputs'][0]['text'].replace(old, name, 1)
+        return bad
+
+    def test_polytype_labels_fail(self):
+        packet, key = self.built()
+        for name in ('2H-WS2', 'Tungstenite (2H-WS2)', '3R-WS2', '1T-WS2', "1T′-WS2", '4H-WS2', '6H-WS2',
+                     'S2W (COD 9012191, 2H)'):
+            with self.assertRaises(CheckError, msg=name):
+                checkers.CHECKERS['stacking_sequence'](self.relabel(packet, name), key)
+
+    def test_names_other_than_formula_and_cod_fail(self):
+        packet, key = self.built()
+        for name in ('tungstenite', 'WS2 (COD 9012191)', 'S2W (COD 9012192)', 'S2W'):
+            with self.assertRaises(CheckError, msg=name):
+                checkers.CHECKERS['stacking_sequence'](self.relabel(packet, name), key)
+
+
 if __name__ == '__main__':
     unittest.main()

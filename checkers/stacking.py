@@ -10,6 +10,25 @@ four face-centred translations, giving ABC along [1 1 1].
 import re
 
 from .common import need, verify_hashes, packet_shape, LABELS
+
+# Spec section 2 (L1 review, 2026-11-13): no polytype label anywhere in the question (2H, 3R, 1T, 1T', 4H, 6H, 15R ...),
+# and the structure is named only as "<formula> (COD <number>)".
+POLYTYPE = re.compile(r"(?<![A-Za-z0-9])\d{1,2}[HRTCOM](?:[′'’]|(?![a-z]))")
+NEUTRAL_NAME = re.compile(r'(?P<formula>(?:[A-Z][a-z]?\d*)+) \(COD (?P<cod>\d{7})\)')
+
+
+def hill_formula(rows):
+    """Reduced composition of the table in Hill order (C, H first when C is present, then alphabetical)."""
+    counts = {}
+    for e, _ in rows:
+        counts[e] = counts.get(e, 0) + 1
+    g = 0
+    for n in counts.values():
+        while n:
+            g, n = n, g % n
+    first = ['C', 'H'] if 'C' in counts else []
+    order = [e for e in first if e in counts] + sorted(e for e in counts if e not in first)
+    return ''.join(e + (str(counts[e] // g) if counts[e] // g > 1 else '') for e in order)
 from . import cells
 
 ELLIPSIS = '…'
@@ -101,6 +120,9 @@ def stacking_sequence(packet, key):
     m = TEMPLATE.fullmatch(q)
     need(m is not None, 'Question does not match the stacking_sequence template (spec section 2)')
     name, el, direction = m.group('name'), m.group('e'), m.group('dir')
+    need(POLYTYPE.search(q) is None, 'Question carries a polytype label %r (spec section 2)' % (POLYTYPE.search(q) or [''])[0])
+    neutral = NEUTRAL_NAME.fullmatch(name)
+    need(neutral is not None, 'Structure name %r is not "<formula> (COD <number>)" (spec section 2)' % name)
     need(direction in DIRECTIONS, 'Direction is not one of the two allowed strings')
 
     tables = [i for i in packet['inputs'] if i['format'] == 'fractional-cell-table']
@@ -121,6 +143,9 @@ def stacking_sequence(packet, key):
     [path] = paths.values()
     need(path.suffix == '.cif', 'Source asset is not a CIF')
     cif_atoms = cells.same_cell(params, rows, path)
+    need(neutral.group('cod') == path.stem, 'COD number in the name differs from the source CIF %s' % path.name)
+    need(neutral.group('formula') == hill_formula(rows),
+         'Formula in the name %s differs from the table composition %s' % (neutral.group('formula'), hill_formula(rows)))
 
     # Cell shape against the direction (spec 4.1 / 4.2).
     p = params
