@@ -279,6 +279,7 @@ from . import layers as _layers
 from . import intercalation as _intercalation
 from . import network as _network
 from . import salt_bridge as _salt_bridge
+from . import crosslink as _crosslink
 
 CHECKERS = {
     'stereo_relationship': _stereo.stereo_relationship,
@@ -312,4 +313,5 @@ CHECKERS = {
     **_intercalation.CHECKERS,
     **_network.CHECKERS,
     **_salt_bridge.CHECKERS,
+    **_crosslink.CHECKERS,
 }

@@ -44,6 +44,7 @@ SCOPE = {
     'disulfide_design': 'ATOM 片段逐行照抄；筛选窗口为题干给出的几何标准；不评估二面角与稳定性。',
     'fret_design': 'ATOM 片段逐行照抄；点偶极、R0 为题设模型参数（取向因子含于 R0）。',
     'salt_bridge': 'ATOM 片段逐行照抄；盐桥按题面给出的侧链 O–N ≤ 4.0 Å 几何判据；不看质子化与静电能。',
+    'crosslink_design': 'ATOM 片段逐行照抄；交联按题面给出的 NZ–NZ 上限与朝向判据；刚性几何，不计柔性与反应活性。',
     'molecule': '单一构象（QM7-X 为 DFTB3+MBD 优化几何，SAMPL9 为挑战赛提供的 3D 结构）；坐标原样；成键按共价半径规则。',
     'rotational': '单一构象的刚性转子（QM7-X 为 DFTB3+MBD 优化几何，SAMPL9 为挑战赛提供的 3D 结构）；坐标原样；同位素质量与常数见题干；不含振动平均与离心畸变。',
     'crystal': '常规晶胞按 CIF 全部对称操作展开（task_families/cell.py）；周期晶体；衍射题为运动学模型与原子序数权重。',
@@ -184,6 +185,19 @@ def salt_bridge(root, s):
     residues, numbers = residues_of(root, s)
     for good, pairs in sb.candidate_sets(residues, numbers, s['pdb']):
         yield dict(base(s, 'salt_bridge', 'SB-%d-%d' % good, SCOPE['salt_bridge']), pairs=[list(p) for p in pairs])
+
+
+def crosslink_design(root, s):
+    """Every clearly crosslinkable lysine pair of the chain, per crosslinker, with three wrong pairs per
+    task_families/crosslink.candidate_sets; residues per residues_of (numbers >= 1, no insertion codes)."""
+    from task_families import crosslink as xl
+    if s['kind'] != 'protein':
+        return
+    residues, numbers = residues_of(root, s)
+    for name in xl.CROSSLINKERS:
+        for good, pairs in xl.candidate_sets(residues, numbers, s['pdb'], name):
+            yield dict(base(s, 'crosslink_design', 'XL-%s-%d-%d' % ((xl.TAG[name],) + good), SCOPE['crosslink_design']),
+                       crosslinker=name, pairs=[list(p) for p in pairs])
 
 
 def disulfide_rows(residues, numbers):
@@ -963,6 +977,7 @@ REACTION_ENUMERATORS = dict(reaction_geometry_target=reaction_geometry_target,
 
 ENUMERATORS = dict(backbone_torsion=backbone_torsion, secondary_structure=secondary_structure, fret_efficiency=fret_efficiency,
                    disulfide_design=disulfide_design, fret_design=fret_design, salt_bridge=salt_bridge,
+                   crosslink_design=crosslink_design,
                    **CRYSTAL_ENUMERATORS, **MOLECULE_ENUMERATORS,
                    **ASSEMBLY_ENUMERATORS, **STEREO_ENUMERATORS, **CONFORMER_ENUMERATORS, **FORCE_PATH_ENUMERATORS,
                    **BINDING_ENUMERATORS, **REACTION_ENUMERATORS)
@@ -1001,6 +1016,8 @@ def signature(spec):
         sig['guest'] = spec['guest']
     if spec.get('subset'):                     # network_dimensionality: one crystal, different element sets
         sig['subset'] = sorted(spec['subset'])
+    if spec.get('crosslinker'):                # crosslink_design: one lysine set, different crosslinkers
+        sig['crosslinker'] = spec['crosslinker']
     if spec.get('plane'):                      # epitaxy_match: one film, different planes are different questions
         sig['plane'] = spec['plane']
     if spec.get('centre_row'):                 # polyhedron_angle: symmetry-distinct sites of one element are different questions
