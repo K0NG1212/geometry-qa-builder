@@ -97,6 +97,11 @@ def read_pdb_residues(text, chain):
         number = int(line[22:26])
         if line[16] != ' ':
             altloc.add(number)
+        # An insertion code (column 27: 184A after 184) is a second residue under the same number. Residues are keyed
+        # by number, so its atoms would overwrite the first residue's under the first residue's name (4I8H: Tyr184A's
+        # CA labelled Gly184; S8 probe 2026-11-13). The number is unusable, like an alternate location.
+        if line[26] != ' ':
+            altloc.add(number)
         if number not in residues:
             residues[number] = dict(name=line[17:20], atoms={}, lines=[])
             order.append(number)

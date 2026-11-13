@@ -106,7 +106,10 @@ def structure_of(spec):
 def residues_of(root, s):
     text = (root / 'docs' / s['asset']).read_text(encoding='utf-8')
     residues, order, altloc = read_pdb_residues(text, s['chain'])
-    return residues, [n for n in order if n not in altloc]
+    # Residues numbered 0 or below (N-terminal tags and linkers: 2ZTD -6..0, 8PB5 -10..0) are not proposed: their
+    # labels ('Arg-4', 'C(-3)') put a minus sign next to the en dash of a residue pair and the checkers read unsigned
+    # numbers only (S8 probe 2026-11-13: 14 checker mismatches).
+    return residues, [n for n in order if n not in altloc and n > 0]
 
 
 def base(s, family, key, scope):
