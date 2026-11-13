@@ -386,6 +386,15 @@ def polymorph_comparison(packet, key):
         hits = [o['label'] for o in options if Decimal(o['value']) == Decimal(expected)]
         need(len(hits) == 1, 'Recomputed %s matches %d options (need exactly 1)' % (expected, len(hits)))
         need(key['correct_label'] == hits[0], 'Key label %s != recomputed label %s' % (key['correct_label'], hits[0]))
+        # spec 6.1: wrong options at least 0.010 from the correct value and at least 0.005 from each other
+        wrong = [Decimal(o['value']) for o in options if o['label'] != hits[0]]
+        for w in wrong:
+            need(abs(w - Decimal(expected)) >= Decimal('0.010'),
+                 'Wrong option %s is closer than 0.010 to the correct value %s (spec 6.1)' % (w, expected))
+        for i in range(len(wrong)):
+            for j in range(i + 1, len(wrong)):
+                need(abs(wrong[i] - wrong[j]) >= Decimal('0.005'),
+                     'Wrong options %s and %s are closer than 0.005 (spec 6.1)' % (wrong[i], wrong[j]))
         return dict(label=hits[0], recomputed=expected,
                     parameters=dict(common_params, ratio=ratio, density_ratio_unrounded='%.9f' % ratio),
                     method='N/V per table with V from the cell parameters printed in the header (metric tensor, '

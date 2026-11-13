@@ -109,6 +109,35 @@ class IndependentCheckerTests(unittest.TestCase):
         with self.assertRaises(CheckError):
             checkers.CHECKERS['polymorph_comparison'](packet, key)
 
+    def density_packet(self):
+        s = spec('1010924', '9003985', 'density_ratio', target=1)
+        built = polymorph.build(s, ROOT, SEED)
+        packet, key, _ = run_checker(s, built)
+        return packet, key
+
+    def test_wrong_options_too_close_to_the_answer_fail(self):
+        """Spec 6.1 (L2 review, gpt-6.1-sol): a wrong option 0.001 from the correct value must be refused."""
+        packet, key = self.density_packet()
+        bad = copy.deepcopy(packet)
+        right = next(o for o in bad['options'] if o['label'] == key['correct_label'])
+        from decimal import Decimal
+        wrong = [o for o in bad['options'] if o['label'] != key['correct_label']]
+        wrong[0]['value'] = str(Decimal(right['value']) + Decimal('0.009'))
+        with self.assertRaises(CheckError):
+            checkers.CHECKERS['polymorph_comparison'](bad, key)
+
+    def test_wrong_options_too_close_to_each_other_fail(self):
+        """Spec 6.1: the reviewer's example -- wrong options 0.973 / 0.974 / 0.975 against 0.972."""
+        packet, key = self.density_packet()
+        bad = copy.deepcopy(packet)
+        right = next(o for o in bad['options'] if o['label'] == key['correct_label'])
+        from decimal import Decimal
+        base = Decimal(right['value']) + Decimal('0.020')
+        for k, o in enumerate(o for o in bad['options'] if o['label'] != key['correct_label']):
+            o['value'] = str(base + Decimal('0.004') * k)
+        with self.assertRaises(CheckError):
+            checkers.CHECKERS['polymorph_comparison'](bad, key)
+
 
 if __name__ == '__main__':
     unittest.main()
