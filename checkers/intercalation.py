@@ -23,6 +23,7 @@ ANIONS = {'S': ('S²⁻', '1.84', 1.84), 'Se': ('Se²⁻', '1.98', 1.98), 'Te': 
 STACK = (0, 0, 1)
 FACTOR, SEPARATION, IMG = 1.2, 0.10, 3
 TIE = 1e-7
+FLAT_STEP = 1.0           # spec 8: a gap face lies at least 1.0 A from the next atomic plane of its own layer
 
 _PRE = ('Tables 1–4 list every atom of one conventional cell of four layered host crystals (cell parameters in the '
         'first line of each table). Treat each crystal as infinite and periodic. The shortest distance of an atom is '
@@ -123,9 +124,23 @@ def _analyse(params, rows, rg):
     nvec = np.linalg.solve(L, h)
     nvec = nvec / np.linalg.norm(nvec)
     results = []
+    d_001 = 1.0 / math.sqrt(Ginv[2, 2])                # interplanar spacing of (0 0 1)
+    level = lambda i: merged[i % m] + (i // m)         # atomic plane i, periodic over the m planes of one cell
+    a_par, b_par = L.T @ np.array([1.0, 0.0, 0.0]), L.T @ np.array([0.0, 1.0, 0.0])   # in-plane lattice vectors
+    basis = np.linalg.pinv(np.column_stack([a_par, b_par]))
+    projections = []                                   # spec 4.2(a): every atom, periodic images included
+    for _, f in rows:
+        for w in range(-IMG, IMG + 1):
+            cart = L.T @ np.array([f[0], f[1], f[2] + w])
+            inplane = cart - float(cart @ nvec) * nvec
+            st_ = basis @ inplane                      # reduce into the central cell of the in-plane lattice
+            projections.append(((st_[0] % 1.0) * a_par + (st_[1] % 1.0) * b_par))
     for pos_in_free, k in enumerate(st['free']):
         lo = merged[k]
         hi = merged[k + 1] if k + 1 < m else merged[0] + 1.0
+        step = min(level(k) - level(k - 1), level(k + 2) - level(k + 1)) * d_001
+        need(step >= FLAT_STEP - 1e-9,
+             'Gap face not flat: next atomic plane of its layer only %.3f A away (< 1.0 A, spec section 8)' % step)
         lower, upper = _face_atoms(L, nvec, rows, lo), _face_atoms(L, nvec, rows, hi)
         need(lower and upper, 'Empty gap face')
         v = 0.5 * abs(upper[0][1] - lower[0][1])
@@ -138,7 +153,7 @@ def _analyse(params, rows, rg):
         def clearance(P):
             return float(np.min(np.sqrt(np.sum((allat - P) ** 2, axis=1) + v * v) - allr))
 
-        cands = []
+        cands = list(projections)
         for face in (lower, upper):
             pos = np.array([a[0] for a in face])
             dmat = np.sqrt(np.sum((pos[:, None, :] - pos[None, :, :]) ** 2, axis=2))
