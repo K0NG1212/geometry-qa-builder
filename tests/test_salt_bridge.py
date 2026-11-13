@@ -104,5 +104,20 @@ class IndependentCheckerTests(unittest.TestCase):
             checkers.CHECKERS['salt_bridge'](bad, key)
 
 
+class CompleteExcerptTests(unittest.TestCase):
+    """Spec section 3 (L2 review, gpt-6.1-sol, 2026-11-13): the excerpt holds every ATOM line of the eight residues."""
+
+    def test_a_dropped_backbone_line_fails(self):
+        spec = dict(proposals('1UBQ')[0], target_position=1)
+        built = salt_bridge.build(spec, ROOT, SEED)
+        packet, key, _ = run_checker(spec, built)
+        bad = copy.deepcopy(packet)
+        lines = bad['inputs'][0]['text'].splitlines()
+        drop = next(i for i, l in enumerate(lines) if l.startswith('ATOM') and l[12:16].strip() == 'N')
+        bad['inputs'][0]['text'] = '\n'.join(lines[:drop] + lines[drop + 1:]) + '\n'
+        with self.assertRaisesRegex(CheckError, 'lacks'):
+            checkers.CHECKERS['salt_bridge'](bad, key)
+
+
 if __name__ == '__main__':
     unittest.main()

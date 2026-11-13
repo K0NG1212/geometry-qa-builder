@@ -33,7 +33,7 @@ Which pair is it?
 - 名字 `{PDB}-{CHAIN}-design-excerpt.pdb`，`format = pdb-excerpt`，`unit = angstrom`。
 - 内容是这 8 个残基的全部 ATOM 行，从 PDB 文件逐行照抄（按残基编号排序），末尾一行 `END`。
 
-答案键的 `input_hashes` 记 PDB 资产的路径与 SHA-256；检查器应确认附件每一行都原样出现在该文件里。
+答案键的 `input_hashes` 记 PDB 资产的路径与 SHA-256。检查器两个方向都要核：附件每一行都原样出现在该文件里；反过来，该文件里这 8 个残基（该链、第一个模型，即第一个 `ENDMDL` 之前）的每一条 ATOM 行都在附件里，一条不少（L2 跨厂商意见，2026-11-13）。
 
 ## 4. 正确答案怎么算（定义，不是实现）
 

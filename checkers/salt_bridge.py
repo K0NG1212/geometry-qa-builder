@@ -73,9 +73,21 @@ def salt_bridge(packet, key):
     need(inp.get('unit') == 'angstrom', 'Input unit must be angstrom')
     expected_name = '%s-%s-design-excerpt.pdb' % (pdb, chain)
     need(inp.get('name') == expected_name, 'Attachment name %r != %r' % (inp.get('name'), expected_name))
-    verbatim(inp['text'], key)
+    source = verbatim(inp['text'], key)
     residues, chains = _read_excerpt(inp['text'])
     need(all(c == {chain} for c in chains.values()), 'Excerpt atoms not all from chain ' + chain)
+    # Spec section 3, the other direction: every ATOM line of these residues in the source (first model) is in the excerpt.
+    numbers = {k[1] for k in residues}
+    want = []
+    for line in source.read_text(encoding='utf-8').splitlines():
+        if line.startswith('ENDMDL'):
+            break
+        if line.startswith('ATOM') and line[21] == chain and int(line[22:26]) in numbers:
+            want.append(line.rstrip())
+    have = [l.rstrip() for l in inp['text'].splitlines() if l.startswith('ATOM')]
+    missing = [l for l in want if l not in set(have)]
+    need(not missing, 'Excerpt lacks %d ATOM line(s) of its residues, e.g. %s' % (len(missing), missing[:1]))
+    need(len(want) == len(have), 'Excerpt has %d ATOM lines, the source has %d for these residues' % (len(have), len(want)))
 
     options = packet['options']
     need([o['label'] for o in options] == LABELS, 'Options must be exactly A, B, C, D')
