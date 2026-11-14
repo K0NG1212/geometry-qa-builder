@@ -15,7 +15,7 @@ import numpy as np
 from .common import need, verify_hashes, LABELS, CheckError
 from . import cells
 from .cleavage import _bonds, TABLE_HEAD
-from .layers import _structure, _canon, LAYER_TOL, MAX_ATOMS, RANGE, D_TIE, WIDTH_TOL
+from .layers import _structure, _canon, _extended_network, LAYER_TOL, MAX_ATOMS, RANGE, D_TIE, WIDTH_TOL
 
 GUESTS = {'Li⁺': ('0.76', 0.76), 'Na⁺': ('1.02', 1.02), 'K⁺': ('1.38', 1.38), 'Cu⁺': ('0.77', 0.77),
           'Ag⁺': ('1.15', 1.15), 'Mg²⁺': ('0.72', 0.72)}
@@ -23,6 +23,7 @@ ANIONS = {'S': ('S²⁻', '1.84', 1.84), 'Se': ('Se²⁻', '1.98', 1.98), 'Te': 
 STACK = (0, 0, 1)
 FACTOR, SEPARATION, IMG = 1.2, 0.10, 3
 TIE = 1e-7
+FLAT_STEP = 1.0           # spec 8: a gap face lies at least 1.0 A from the next atomic plane of its own layer
 
 _PRE = ('Tables 1–4 list every atom of one conventional cell of four layered host crystals (cell parameters in the '
         'first line of each table). Treat each crystal as infinite and periodic. The shortest distance of an atom is '
@@ -79,6 +80,16 @@ def _host(text, name):
     return params, rows
 
 
+def _require_extended(params, rows, table):
+    """F3 spec section 5 (required for every host by intercalation_choice spec section 6): the bond network must be
+    infinitely extended, else the crystal is molecular and has no layers."""
+    G = cells.metric(params)
+    need(_extended_network(G, np.linalg.inv(G), rows),
+         'Table %s violates the extended-network condition (F3 spec section 5): the bond network from the first atom '
+         'never reaches a periodic image with max|n_i| >= 2, so the host is a molecular crystal, not a layered host'
+         % table)
+
+
 def _analyse(params, rows, rg):
     """Stacking checks and the section 4 computation for one host."""
     need(len(rows) <= MAX_ATOMS, 'More than %d atoms' % MAX_ATOMS)
@@ -113,9 +124,23 @@ def _analyse(params, rows, rg):
     nvec = np.linalg.solve(L, h)
     nvec = nvec / np.linalg.norm(nvec)
     results = []
+    d_001 = 1.0 / math.sqrt(Ginv[2, 2])                # interplanar spacing of (0 0 1)
+    level = lambda i: merged[i % m] + (i // m)         # atomic plane i, periodic over the m planes of one cell
+    a_par, b_par = L.T @ np.array([1.0, 0.0, 0.0]), L.T @ np.array([0.0, 1.0, 0.0])   # in-plane lattice vectors
+    basis = np.linalg.pinv(np.column_stack([a_par, b_par]))
+    projections = []                                   # spec 4.2(a): every atom, periodic images included
+    for _, f in rows:
+        for w in range(-IMG, IMG + 1):
+            cart = L.T @ np.array([f[0], f[1], f[2] + w])
+            inplane = cart - float(cart @ nvec) * nvec
+            st_ = basis @ inplane                      # reduce into the central cell of the in-plane lattice
+            projections.append(((st_[0] % 1.0) * a_par + (st_[1] % 1.0) * b_par))
     for pos_in_free, k in enumerate(st['free']):
         lo = merged[k]
         hi = merged[k + 1] if k + 1 < m else merged[0] + 1.0
+        step = min(level(k) - level(k - 1), level(k + 2) - level(k + 1)) * d_001
+        need(step >= FLAT_STEP - 1e-9,
+             'Gap face not flat: next atomic plane of its layer only %.3f A away (< 1.0 A, spec section 8)' % step)
         lower, upper = _face_atoms(L, nvec, rows, lo), _face_atoms(L, nvec, rows, hi)
         need(lower and upper, 'Empty gap face')
         v = 0.5 * abs(upper[0][1] - lower[0][1])
@@ -128,7 +153,7 @@ def _analyse(params, rows, rg):
         def clearance(P):
             return float(np.min(np.sqrt(np.sum((allat - P) ** 2, axis=1) + v * v) - allr))
 
-        cands = []
+        cands = list(projections)
         for face in (lower, upper):
             pos = np.array([a[0] for a in face])
             dmat = np.sqrt(np.sum((pos[:, None, :] - pos[None, :, :]) ** 2, axis=2))
@@ -194,6 +219,7 @@ def intercalation_choice(packet, key):
     hosts, source = {}, {}
     for n in (1, 2, 3, 4):
         params, rows = _host(tables[n], names[n])
+        _require_extended(params, rows, n)
         matches = []
         for p in paths.values():
             try:
