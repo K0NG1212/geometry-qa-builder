@@ -20,7 +20,9 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import check_handoff as ch  # noqa: E402
 
 RULES = json.loads((ROOT / ch.WHITELIST).read_text(encoding='utf-8'))['rules']
-HEAD = ch.GitRef(ROOT)
+# The v57 -> v58 handoff is a fixed piece of history, so its files are read from the last commit that describes
+# exactly that state (fd658d5, 2026-11-11, where v58 was admitted), not from a HEAD that later batches move on (S8 took it to v66).
+HEAD = ch.GitRef(ROOT, 'fd658d59abe85195ec23924af4cebd883c06a2cb')
 OLD_RUN, NEW_RUN = ROOT / 'runs/family-pilot-v57', ROOT / 'runs/family-pilot-v58'
 HAVE_RUNS = OLD_RUN.is_dir() and NEW_RUN.is_dir() and HEAD.blob('templates/admission-map.json') is not None
 
@@ -335,12 +337,13 @@ class CountsTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        import batch_plan
         cls.files = dict(catalog=head_json('docs/data/catalog.json'), admission=head_json('templates/admission-map.json'),
                          manifest=head_json('templates/family-manifest.json'), workbench=head_json('docs/data/family-workbench.json'),
                          capacity=head_json('docs/data/enumeration-capacity.json'), pruned=head_json('templates/pruned-instances.json'))
         cls.plan = head_json('docs/data/batch-plan.json')
-        cls.plan_now = batch_plan.plan()
+        # batch_plan.plan() reads the working tree, which later batches move past the pinned v58 commit; re-running it
+        # there would compare today's plan with v58's. For the pinned state the committed plan stands in for the re-run.
+        cls.plan_now = cls.plan
 
     def check(self, repo=HEAD, plan_now=None, **broken):
         files = {k: copy.deepcopy(v) for k, v in self.files.items()}
@@ -403,7 +406,7 @@ class CountsTests(unittest.TestCase):
 
     def test_a_stale_gap_analysis_is_caught(self):
         stale = copy.deepcopy(self.plan_now)
-        stale['summary']['held'] += 1
+        stale['summary']['max_selectable'] += 1      # a field the v58-era plan has (it predates 'held')
         self.assertIn('batch_plan', codes(self.check(plan_now=stale)))
 
 

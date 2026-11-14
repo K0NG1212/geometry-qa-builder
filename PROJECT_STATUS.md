@@ -2,6 +2,52 @@
 
 > 交接入口：[HANDOFF_2026-11-03.md](HANDOFF_2026-11-03.md)（现状、第 9 次组会定的四周排程、两个 agent 的分工、必读经验）；[HANDOFF_2026-10-24.md](HANDOFF_2026-10-24.md)（10-24 的现状与候选清单）；[HANDOFF_2026-10-21.md](HANDOFF_2026-10-21.md)（10-20 → 10-24 八条线的细节）；[HANDOFF_2026-10-19.md](HANDOFF_2026-10-19.md)（现状数字与待决事项）；[HANDOFF_2026-10-18.md](HANDOFF_2026-10-18.md)（证据题两族与子领域/旭日图）；[HANDOFF_2026-10-06.md](HANDOFF_2026-10-06.md)（协作方式与判断原则、批量选题规则、第六次会议记录）；[HANDOFF_2026-09-30.md](HANDOFF_2026-09-30.md)（来源路线、代码地图、流程与经验）；[HANDOFF_2026-09-24.md](HANDOFF_2026-09-24.md) 保留历史。
 
+## S8 合入 main：题库 946 → 1959；合入时修了 7 处；11-04 组会规模表冻结为历史（2026-11-14，指挥会话 Claude Code，模型 claude-opus-5-5）
+
+- **合入方式**：S8 工作区（基于 f2a17e3）的 2641 个改动文件按 `git status` 清单复制进 main（脚本 `D:\GeoBench-review\merge_s8.py`），复制前逐条断言：RUNBOOK、family_engine、stabilize_manifest、pin_positions、test_pinned_positions 与 main 字节相同；PROJECT_STATUS 只多了顶部一段；main 已有的 944 条 `pinned_position` 在 S8 清单里一条未变；未跟踪文件无撞名。
+- **check_handoff**（S8 continuation 6 跑、指挥会话复核）：② 旧题 83 处变化全部在 `runs/s8-expected-changes.json` 里；① 73 处附件变化属于预期的 36 个实例，另有 pin 修复 5 个文件、`tools/review.py`、structures.json 第 97 行（9BKX physics → quantum）、subdomain-draft 2 个键；③ 独立复算 1959/1959；④ manifest_hash 只因 `pinned_position` 不同；⑤ 换行符通过。
+- **子领域**：用户 11-13 决定的方案（21 个 PDB 重新归叶、C7 补 0.1-1、B6 补 1-10、16 条实例覆盖）随 S8 进 main，落在无效格子的题 87 → 0。
+- **合入时修的 7 处**（S8 工作区里没有，main 上才暴露）：
+  1. `templates/pruned-instances.json`：withdraw-2026-11-12 批次的键 `families` 改名 `families_touched`。原名被 FamilyHold 测试当成整族下线（f2a17e3 引入的错）。
+  2. `tests/test_admission.py`：下线题数 55 → 57（MNI071、MNI077，2026-11-12）。
+  3. `tests/test_check_handoff.py`：「真实 v58」测试固定读 fd658d5（v58 入库那次提交）而不是 HEAD；当时的 batch-plan 用提交里的那份代替现场重算；「过期」用例改为改动 `max_selectable`（v58 的计划里没有 `held`）。
+  4. `tests/test_check_structures.py`：1UBQ 的来源记录已在 66974f1 补登，测试里临时去掉它的记录，以重建「新结构没有来源记录必须拒」的情形。
+  5. `tools/review_sheet.py`：agent panel 记录没有 `name`，按 `reviewer` 比对（与 S8 修的 `tools/review.py` 同类）。
+  6. 重新生成 `docs/data/source-coverage.json`、`license-audit.json`、`system.json` 与 LICENSING.md 的表格；手写的数字跟着改：`evaluation/exam.py`（794/1959、969/1959）、DATA_SOURCES.md（PDB 667 题 / 86 条目，COD 859 / 177 CIF，QM7-X 220 / 72 分子）、LICENSING.md 第 4 条（850 道里 9 道）、`docs/content/gap-reasons.json`（S8 补上的 7 格去掉；M7|1-10 记为 gap/uncollected：MNI071 下线后 COD 4124498 是 SrTiO₃(001) 重构模型，不再用）。
+  7. **11-04 组会规模表冻结**（用户决定）：`MEETING_2026-11-04.md` 与 `docs/data/scale-plan.json` 恢复为 77c1ae2 的内容，不再随题库重算；`tools/export_scale_plan.py` 运行即退出；`tests/test_scale_plan.py` 从 77c1ae2 读这些文件，检查「冻结的记录没被改写」「工具拒绝重写」；`tests/test_license.py` 的标题数字检查不再包括 MEETING。今天的缺口看 `docs/data/batch-plan.json`。
+- **授权统计**（`docs/data/license-audit.json`）：1959 道里引用上游坐标 1917、只用我们自己文字 42；来源判定 clear 30、recheck 6、待决 1；来源 37 个。
+- **检查**：`check_structures --baseline HEAD` FAIL 0、INFO 2。全量测试 861 项（主仓库有 `inputs/`，S8 跳过的 23 项这里大多真跑，用时 9291 秒），失败 7 项，修掉 2 项（第 4 条、system.json），这一段写进来后授权数字那项通过；**剩 4 项是已知的内容问题，留给 S10**：
+  1. `test_admission.AnswerPositionTests`：first_diffraction_peak 答案位置偏 B（A33 B63 C33 D13）。
+  2. `test_audit.WholeBankTests`：network_dimensionality 7 对近似重复（MNP138/180、MNP145/157/181、MNP155/179、MNP156/185、MNP165/182）。
+  3. `test_qa_folders.AttachmentNameTests`：cleavage_plane 4 道附件名泄露答案（MNI236、MNI246、MNI276、MNI300，「CLV-2」）。
+  4. `test_enumeration.PublishedCapacityTests`：容量探针 15 处检查器不一致，主要是 2ZTD（只在探针里，未入库）。
+- **S10 待办**（另有 Kimi 撤下清单 `withdraw-plan.md`）：撤 COD 9017412、9017413、9012594、1534648、9011664、9006318 与核实的真重复；下线 MNI053、MNP066、MNI137、EN-12E8-FD-25-1-11 及上面 1–3 条；合入 F4 修复、F7、F10–F13 与残基修复（L1/L2 均已由 Kimi + Codex 两家通过）；补题。
+
+## S8 跑完（continuation 6）：题库 946 → 1959，关卡失败项全部有解释，待指挥会话审后合入（2026-11-13；生成到 v66 为 Codex GPT-6，精确服务模型名 unknown；入库与收尾为 Claude Code「补题 族」会话，模型 claude-opus-5-5）
+
+- **结果**：最终运行 `s8-family-pilot-v66`（`runs/s8-final-run.txt`）。入库新增 1015 道，在库 1959；1015 条 `pinned_position` 全部等于运行的 target_position（65 条与 correct_label 不同，是按数值排序的族，设计如此）。
+  12 格见 `docs/data/batch-plan.json`：满 5 格、可补满 3 格、补不满 4 格（材料感知 104、材料推断 150、物理感知 116、生物感知 128）。卡片 1959 张，全部四选一。
+- **收尾时修的四处**（全在 S8 工作区，未提交）：
+  1. `templates/admission-map.json` 补 6 个族条目（polyhedron_angle、network_dimensionality、layer_gap、epitaxy_match、substitution_site、cleavage_plane），否则 `extend_admission_map` 报 KeyError。**main 合这几族时漏了，合 S8 时须一起进 main。**
+  2. 9BKX 的 domain `physics` → `quantum`（structures.json 与 admission-map 四条），否则 `export_admission_audit` 断言 1959 ≠ 1955。
+  3. `tools/review.py` 加 `reviewer_label()`：L1/L2 记录的审查者是 agent panel 时没有 `name`，`review.py queue` 报 KeyError。main 有同样的 bug；`tools/review_sheet.py:219` 同类写法未改。
+  4. `templates/subdomain-draft.json`：用户 2026-11-13 晚决定（备份 `runs/s8-subdomain-before-decision.json`）——21 个 PDB 重新归叶、C7 补尺度 0.1-1、B6 补 1-10、16 个纳米笼材料题实例归 B3b/B8d，状态仍为 draft。重跑 subdomain_map：exit 0，落在无效格子的题 87 → 0，「materials → biology」16、「biology → chemistry」160 → 59，其余不变。
+- **check_handoff**（`runs/s8-handoff-c6.json`）166 处 FAIL，逐条核过，都在下列已知类别里，**没有清单外的旧题变化**：
+  - ② 83 处：全在 `runs/s8-expected-changes.json`（36 条预期改动 + 2 条退役）。
+  - ① 73 处 modified_existing：恰好是这 36 条的附件；5 处 not_whitelisted 是 main 77c1ae2 的钉位修复文件（相对基点 f2a17e3 显示为改动）；1 处 review.py；1 处 structures.json 第 97 条（9BKX）；2 处 subdomain-draft 的 domains 与 status_note（用户决定）。
+  - ④ 1 处 manifest_hash：清单 = v66 运行清单 + 1015 个 pinned_position，去掉后哈希与运行记录一致。batch_plan 过期那条重跑后已消失。③ 1959/1959 复核通过，⑤ 行尾通过。
+- **check_structures --stage used**：437 条，FAIL 0。**check_links**：内部链接 14758，坏链 0。
+- **全量测试**：860 项，24 失败、1 错误、23 跳过（约 77 分钟）。分三类：
+  - **基线就有、与 S8 无关（6）**：test_admission 的 FamilyHold 三项——`withdraw-2026-11-12` 剪枝记录把 coordination_shell、kinematic_extinction 写进了 `families`，测试按整族退出读，于是 222 道在库题都算违规（本意只撤 3 条）；retire_family 55 → 57（MNI071、MNI077）的硬编码；test_check_handoff 三项钉着 v57 → v58 的真实状态。
+  - **派生文件随题库变大而过期（14）**：scale-plan（5）、datasources（2）、license-audit（2）、`evaluation/exam.py` 文档串与 renders 拒绝信息里的「593/946」（应为 969/1959，3 项）、`docs/content/gap-reasons.json` 没跟上子领域尺度变化（legend 3 项，含 KeyError `B3|10-100`）。要重跑或手改，未在本步做。
+  - **S8 新引入、需要处理的内容问题（5）**：
+    1. first_diffraction_peak 答案位置偏 B：A33 B63 C33 D13（142 道，容差 21.3，超 27.5）；新增 82 道里 A18 B42 C18 D4。
+    2. network_dimensionality 7 对近重复（同一晶体、不同元素子集，附件与四个选项全同）：MNP138/180、MNP145/157/181、MNP155/179、MNP156/185、MNP165/182。
+    3. cleavage_plane 4 道附件名带答案（`EN-COD…-CLV-2-cell.txt`，答案为 2）：MNI236、MNI246、MNI276、MNI300。
+    4. 容量探针 s8-enum-v41 检查器 26305/26320，15 处不一致，11 处在 2ZTD（backbone_torsion、fret_efficiency、disulfide_design、fret_design），其余 3P73、12E8、1EL1、4I8H。入库题 ③ 全过，这些只在探针抽样里。
+    5. EN-COD9006318（磁赤铁矿，已知数据问题）被 S8 选进 COORD 题，S10 应撤。
+- **下一步（指挥会话）**：审上面三类后决定合入；合入时带上 admission-map 6 族条目与 review.py 修复；第三类 1–3 建议 S10 剪枝或重选，第二类派生文件随合入重跑。全过程见 `runs/s8-progress.md`（continuation 1–6），控制脚本 `runs/s8-resume-controller-*.py`。
+
 ## F2 新族「外延衬底匹配」epitaxy_match：L1 通过，可批量（2026-11-12，Claude Code 会话「补题 族」，模型 claude-opus-5-5）
 
 - **问什么**：给薄膜晶体与要贴的晶面、四个候选「衬底晶体 + 晶面」，选面内晶格失配最小者（设计）。网格按真实平移周期（含带心平移）约化，

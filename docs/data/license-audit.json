@@ -1,8 +1,8 @@
 {
  "kind": "license_audit",
- "date": "2026-11-11",
- "bank_run": "family-pilot-v58",
- "questions": 946,
+ "date": "2026-11-14",
+ "bank_run": "s8-family-pilot-v66",
+ "questions": 1959,
  "sources": 37,
  "scope": "逐来源核对：我们从它那里发布了什么、它的许可允许什么、许可写在哪。许可只从记录读——出版方本机副本、来源许可页面的抄录（docs/data/license-statements.json）、仓库自己的记录；只有我们自己记录的会写明，不替来源断定。",
  "verdicts": {
@@ -477,10 +477,59 @@
  },
  "rows": [
   {
+   "source": "cod-materials-cell",
+   "name": "Crystallography Open Database",
+   "kind": "database",
+   "questions": 850,
+   "families": [
+    "cleavage_plane",
+    "coordination_shell",
+    "diffraction_design",
+    "epitaxy_match",
+    "first_diffraction_peak",
+    "kinematic_extinction",
+    "layer_gap",
+    "network_dimensionality",
+    "polyhedron_angle",
+    "substitution_site"
+   ],
+   "publishes": {
+    "upstream_coordinates": 850
+   },
+   "publishes_label": [
+    "上游坐标（照抄／展开／约简／旋转／转格式）"
+   ],
+   "license": "public-domain",
+   "license_label": "公有领域（COD 贡献者声明）",
+   "declared_in_repo": "public-domain",
+   "stated_by_source": null,
+   "source_statement": null,
+   "confirmation": "publisher_page",
+   "evidence_paths": [
+    "docs/assets/materials/sources-cod-2026-10-03.json",
+    "docs/assets/materials/sources-noncubic.json",
+    "docs/data/license-statements.json"
+   ],
+   "confirmed_by_page": {
+    "statement": "cod-home",
+    "url": "https://www.crystallography.net/cod/",
+    "read_on": "2026-11-02",
+    "quote": "All data in the COD and the database itself are dedicated to the public domain and licensed under the CC0 License.",
+    "obligation": "许可本身无强制义务。同句之后另说：使用者应致谢结构数据的原作者（should acknowledge）。COD 的 CIF 文件头同样要求引用原始文献——本库 52 道 COD 题里只有 9 道在许可字段里记了原始文献，其余要在 L1 补齐。"
+   },
+   "fulltext_checked": null,
+   "obligations": [],
+   "also": "COD 文件头要求引用原始文献；850 道中只有 9 道在许可字段里记了原始文献",
+   "verdict": "clear",
+   "verdict_note": "",
+   "cards_to_reword": [],
+   "cards_unchecked": []
+  },
+  {
    "source": "pdb-bio-nm",
    "name": "RCSB PDB / wwPDB",
    "kind": "database",
-   "questions": 315,
+   "questions": 647,
    "families": [
     "assembly_extent",
     "assembly_rg",
@@ -497,7 +546,7 @@
     "secondary_structure"
    ],
    "publishes": {
-    "upstream_coordinates": 315
+    "upstream_coordinates": 647
    },
    "publishes_label": [
     "上游坐标（照抄／展开／约简／旋转／转格式）"
@@ -529,53 +578,10 @@
    "cards_unchecked": []
   },
   {
-   "source": "cod-materials-cell",
-   "name": "Crystallography Open Database",
-   "kind": "database",
-   "questions": 234,
-   "families": [
-    "coordination_shell",
-    "diffraction_design",
-    "first_diffraction_peak",
-    "kinematic_extinction"
-   ],
-   "publishes": {
-    "upstream_coordinates": 234
-   },
-   "publishes_label": [
-    "上游坐标（照抄／展开／约简／旋转／转格式）"
-   ],
-   "license": "public-domain",
-   "license_label": "公有领域（COD 贡献者声明）",
-   "declared_in_repo": "public-domain",
-   "stated_by_source": null,
-   "source_statement": null,
-   "confirmation": "publisher_page",
-   "evidence_paths": [
-    "docs/assets/materials/sources-cod-2026-10-03.json",
-    "docs/assets/materials/sources-noncubic.json",
-    "docs/data/license-statements.json"
-   ],
-   "confirmed_by_page": {
-    "statement": "cod-home",
-    "url": "https://www.crystallography.net/cod/",
-    "read_on": "2026-11-02",
-    "quote": "All data in the COD and the database itself are dedicated to the public domain and licensed under the CC0 License.",
-    "obligation": "许可本身无强制义务。同句之后另说：使用者应致谢结构数据的原作者（should acknowledge）。COD 的 CIF 文件头同样要求引用原始文献——本库 52 道 COD 题里只有 9 道在许可字段里记了原始文献，其余要在 L1 补齐。"
-   },
-   "fulltext_checked": null,
-   "obligations": [],
-   "also": "COD 文件头要求引用原始文献；234 道中只有 9 道在许可字段里记了原始文献",
-   "verdict": "clear",
-   "verdict_note": "",
-   "cards_to_reword": [],
-   "cards_unchecked": []
-  },
-  {
    "source": "qm7x",
    "name": "QM7-X（Zenodo 4288677）",
    "kind": "dataset",
-   "questions": 155,
+   "questions": 220,
    "families": [
     "conformer_target_selection",
     "extent_choice_v2",
@@ -589,7 +595,7 @@
     "stereo_relationship"
    ],
    "publishes": {
-    "upstream_coordinates": 155
+    "upstream_coordinates": 220
    },
    "publishes_label": [
     "上游坐标（照抄／展开／约简／旋转／转格式）"

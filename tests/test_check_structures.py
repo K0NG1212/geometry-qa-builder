@@ -107,10 +107,13 @@ class RegistryTests(unittest.TestCase):
                                  'license', 'record_no_url'}, info)
 
     def test_the_same_entry_is_refused_when_it_is_new_and_was_never_recorded(self):
-        # 1UBQ is one of the older structures that has no source record: grandfathered as old, refused as new.
+        # 1UBQ is one of the oldest structures. Its source record was backfilled on 2026-11-13 (66974f1,
+        # docs/assets/bio/sources-legacy-2026-11-13.json), so the record is taken away here to recreate the
+        # never-recorded case: grandfathered as old, refused as new.
         item = next(i for s, k, i in cs.entries(REGISTRY) if s == 'structures' and k == '1UBQ')
         base = dict(REGISTRY, structures=[i for i in REGISTRY['structures'] if i is not item])
-        findings, checked, report = cs.run(base=base, records=RECORDS, tree=TREE)
+        records = {name: entry for name, entry in RECORDS.items() if name != '1UBQ.pdb'}
+        findings, checked, report = cs.run(base=base, records=records, tree=TREE)
         self.assertEqual(checked['new'], 1)
         self.assertEqual(report[0]['id'], '1UBQ')
         self.assertIn('record_missing', codes(findings, 'FAIL'))

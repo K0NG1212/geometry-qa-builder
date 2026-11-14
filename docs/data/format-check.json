@@ -1,12 +1,12 @@
 {
  "kind": "format_check",
  "date": "2026-10-13",
- "checked": 946,
- "with_issues": 40,
+ "checked": 1959,
+ "with_issues": 66,
  "by_severity": {
   "high": 0,
   "medium": 0,
-  "low": 40
+  "low": 66
  },
  "by_rule": {
   "not_four_choice": 0,
@@ -16,7 +16,7 @@
   "needs_explanation": 0,
   "binary_inside": 0,
   "main_record_old_format": 0,
-  "two_binaries_combined": 16,
+  "two_binaries_combined": 42,
   "mirror_pair": 24,
   "precision_collapse": 0
  },
@@ -73,10 +73,10 @@
   }
  },
  "answer_positions": {
-  "A": 225,
-  "B": 257,
-  "C": 250,
-  "D": 214
+  "A": 473,
+  "B": 536,
+  "C": 511,
+  "D": 439
  },
  "note": "Automatic rules plus findings checked by hand (REVIEWED). Read-only; fixes follow the RUNBOOK (whole-family regeneration, supersede or archive), not edits of single questions.",
  "items": [
@@ -556,6 +556,396 @@
      "severity": "low",
      "label": "两个二选一拼成四选一",
      "detail": "证据计算族的设计：数值（正确 / 登记的错误做法）× 结论（原文 / 原文排除的解释）。"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI065",
+   "title": "QM7X-4052 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a smaller dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI066",
+   "title": "QM7X-4245 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI067",
+   "title": "QM7X-6695 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a larger dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI068",
+   "title": "QM7X-6286 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a smaller dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI069",
+   "title": "QM7X-6035 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is lower in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI070",
+   "title": "QM7X-6342 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a smaller dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI071",
+   "title": "QM7X-4150 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a smaller dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI072",
+   "title": "QM7X-4062 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a smaller dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI073",
+   "title": "QM7X-6293 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a larger dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI074",
+   "title": "QM7X-4152 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is lower in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a larger dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI075",
+   "title": "QM7X-4198 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a smaller dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI076",
+   "title": "QM7X-6265 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a larger dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI077",
+   "title": "QM7X-4208 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a larger dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI078",
+   "title": "QM7X-6043 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a smaller dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI079",
+   "title": "QM7X-6712 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a larger dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI080",
+   "title": "QM7X-6704 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is lower in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a larger dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI081",
+   "title": "QM7X-6306 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a smaller dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI082",
+   "title": "QM7X-6767 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is lower in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a larger dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI083",
+   "title": "QM7X-4960 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a larger dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI084",
+   "title": "QM7X-6364 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is lower in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a larger dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI085",
+   "title": "QM7X-6749 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a smaller dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI086",
+   "title": "QM7X-6798 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a smaller dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI087",
+   "title": "QM7X-4671 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is higher in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a smaller dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI088",
+   "title": "QM7X-4165 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a larger dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI089",
+   "title": "QM7X-6811 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment"
+    }
+   ],
+   "suggestion": ""
+  },
+  {
+   "id": "CNI090",
+   "title": "QM7X-6361 · 立体异构体性质推断（四选一）",
+   "legacy": false,
+   "worst": "low",
+   "issues": [
+    {
+     "rule": "two_binaries_combined",
+     "severity": "low",
+     "label": "两个二选一拼成四选一",
+     "detail": "选项：X is higher in energy than S0 and has a larger dipole moment / X is lower in energy than S0 and has a larger dipole moment / X is higher in energy than S0 and has a smaller dipole moment / X is lower in energy than S0 and has a smaller dipole moment"
     }
    ],
    "suggestion": ""

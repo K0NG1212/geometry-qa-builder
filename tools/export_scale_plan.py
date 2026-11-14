@@ -188,6 +188,10 @@ def table(plan):
 
 
 def main():
+    # Frozen 2026-11-14 (user decision): MEETING_2026-11-04.md and docs/data/scale-plan.json are the record of the
+    # 946-question bank the 11-04 meeting argued about; tests/test_scale_plan.py checks them at that commit.
+    # build() and table() stay importable for that check. Today's gap is in docs/data/batch-plan.json.
+    raise SystemExit('scale plan is frozen since 2026-11-14 (the 11-04 meeting record); see tools/batch_plan.py for today')
     plan = build()
     out = ROOT / 'docs/data/scale-plan.json'
     out.write_bytes((json.dumps(plan, ensure_ascii=False, indent=1) + '\n').encode('utf-8'))

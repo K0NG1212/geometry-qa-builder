@@ -89,6 +89,14 @@ def card(unit, registry, catalog, workbench, ids=None):
     return dict(template=info, samples=samples)
 
 
+def reviewer_label(rec):
+    """Display name of an L1/L2 record's reviewer: the human's name, or the models of an agent panel."""
+    r = rec['reviewer']
+    if r.get('kind') == 'agent_panel':
+        return 'agent panel: ' + ', '.join(m.get('model', '?') for m in r.get('panel', []))
+    return r['name']
+
+
 def queue(date, scope='selection'):
     ids = selection() if scope == 'selection' else None
     if scope == 'selection' and ids is None:
@@ -107,8 +115,8 @@ def queue(date, scope='selection'):
         l2, rec2 = rs.unit_state(uid, 'L2', b['L2'], records)
         states[uid] = (l1, l2)
         unit_rows.append(dict(u, bindings=b, L1=l1, L2=l2, instances=counts.get(uid, 0),
-                              L1_record=rec1 and dict(reviewer=rec1['reviewer']['name'], date=rec1['date'], decision=rec1['decision']),
-                              L2_record=rec2 and dict(reviewer=rec2['reviewer']['name'], date=rec2['date'], decision=rec2['decision']),
+                              L1_record=rec1 and dict(reviewer=reviewer_label(rec1), date=rec1['date'], decision=rec1['decision']),
+                              L2_record=rec2 and dict(reviewer=reviewer_label(rec2), date=rec2['date'], decision=rec2['decision']),
                               card=card(u, registry, catalog, workbench, ids)))
     l3_final = {r['id']: r.get('final') for b in records['L3'] for r in b.get('results', [])}
     stages = {it['id']: rs.instance_stage(it, states, l3_final) for it in items}

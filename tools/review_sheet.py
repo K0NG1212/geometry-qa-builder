@@ -216,7 +216,7 @@ def check(path):
         if errors and errors[-1].startswith(where):
             continue
         rec = dict(level=r['level'], unit=unit, decision=CHOICES[r['decision']], reviewer=r['reviewer'], date=date, notes=r['notes'])
-        same = [x for x in existing[r['level']] if x['unit'] == unit and x['decision'] == rec['decision'] and x['reviewer']['name'] == rec['reviewer']
+        same = [x for x in existing[r['level']] if x['unit'] == unit and x['decision'] == rec['decision'] and x['reviewer'].get('name') == rec['reviewer']
                 and x['date'] == date and x.get('notes', '') == rec['notes'] and x['bindings'] == current]
         (done if same else todo).append(rec)
     return todo, errors, done

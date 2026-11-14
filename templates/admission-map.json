@@ -474,6 +474,60 @@
    "attribution": "结构取自 Landscape17（CC BY 4.0，Cărare, Thiemann, Morrow, Wales, Pyzer-Knapp & Dicks, npj Comput. Mater. (2025), doi:10.1038/s41524-025-01878-x；数据集 Landscape17, doi:10.6084/m9.figshare.29949230（CC BY 4.0））；坐标逐位照抄，只去掉力列，力与能量不随资产发布。",
    "sizeDefinition": "输入：偶氮苯分子（约 0.9 nm）；推理：C–N=N–C 四原子片段（约 0.25–0.30 nm）。",
    "learningObjective": "在已发表的偶氮苯反应路径驻点上读出或判定关键几何量。"
+  },
+  "polyhedron_angle": {
+   "domain": "materials",
+   "scale": "crystal",
+   "reasoning": "periodic",
+   "paper": "cod-materials-cell",
+   "learningObjective": "以指定原子为中心，按题面规则（计入周期映像）划出配位多面体，读出最小或最大的配体–中心–配体键角；把多面体畸变与实际坐标联系起来。",
+   "sizeDefinition": "输入：晶胞边长；推理：中心原子与多面体全部顶点的最大间距。",
+   "attribution": "Crystallography Open Database（公有领域）。"
+  },
+  "network_dimensionality": {
+   "domain": "materials",
+   "scale": "crystal",
+   "reasoning": "periodic",
+   "paper": "cod-materials-cell",
+   "learningObjective": "按题面成键判据（计入周期映像）追踪连通分量，判断键网络是 0 维分子、1 维链、2 维层还是 3 维骨架；区分「连回自己的周期像」与「有键穿过晶胞面」。",
+   "sizeDefinition": "输入：晶胞边长；推理：晶胞最长边（判断分量是否连回自己周期像所需的尺度）。",
+   "attribution": "Crystallography Open Database（公有领域）。"
+  },
+  "layer_gap": {
+   "domain": "materials",
+   "scale": "crystal",
+   "reasoning": "periodic",
+   "paper": "cod-materials-cell",
+   "learningObjective": "在层状晶体中由坐标认出成键的层，读出范德华间隙宽度、单层厚度或层间重复距离；区分晶格常数 c、层间距与斜向最短接触。",
+   "sizeDefinition": "输入：晶胞边长；推理：层间重复距离。",
+   "attribution": "Crystallography Open Database（公有领域）。"
+  },
+  "epitaxy_match": {
+   "domain": "materials",
+   "scale": "crystal",
+   "reasoning": "periodic",
+   "paper": "cod-materials-cell",
+   "learningObjective": "从三维结构（含带心平移）推出指定晶面的二维表面网格，允许面内转动比较失配，从四个候选衬底晶面中选出与薄膜失配最小的一个。",
+   "sizeDefinition": "输入：晶胞边长；推理：薄膜表面网格的较长边。",
+   "attribution": "Crystallography Open Database（公有领域）。"
+  },
+  "substitution_site": {
+   "domain": "materials",
+   "scale": "crystal",
+   "reasoning": "periodic",
+   "paper": "cod-materials-cell",
+   "learningObjective": "从现有氧化物结构读出阳离子位点的配位数与 M–O 键长，按对应配位数的 Shannon 半径比较尺寸，从四个同价候选离子中选出最匹配的掺杂离子。",
+   "sizeDefinition": "输入：晶胞边长；推理：位点多面体的直径（2 × 最长 M–O）。",
+   "attribution": "Crystallography Open Database（公有领域）。"
+  },
+  "cleavage_plane": {
+   "domain": "materials",
+   "scale": "crystal",
+   "reasoning": "periodic",
+   "paper": "cod-materials-cell",
+   "learningObjective": "按断键模型（计入周期映像）数出各组晶面每单位面积切断的键，推断最易解理的晶面；区分断键密度与面间距、原子密度直觉。",
+   "sizeDefinition": "输入：晶胞边长；推理：答案晶面的面间距 d。",
+   "attribution": "Crystallography Open Database（公有领域）。"
   }
  },
  "instances": [
@@ -5270,12 +5324,6 @@
    "title": "QM7X-7038 · 立体关系判别（四选一）"
   },
   {
-   "instance": "EN-COD4124498-EXT",
-   "action": "new",
-   "catalog_id": "MNI071",
-   "title": "4124498 · 晶体衍射消光判别（四选一）"
-  },
-  {
    "instance": "EN-COD2104364-EXT",
    "action": "new",
    "catalog_id": "MNI072",
@@ -5322,12 +5370,6 @@
    "action": "new",
    "catalog_id": "CNP051",
    "title": "QM7X-7114 · 立体关系判别（四选一）"
-  },
-  {
-   "instance": "EN-COD2107249-EXT",
-   "action": "new",
-   "catalog_id": "MNI077",
-   "title": "2107249 · 晶体衍射消光判别（四选一）"
   },
   {
    "instance": "EN-COD1515464-EXT",
@@ -7664,6 +7706,6411 @@
    "domain": "quantum",
    "paper": "qm7x",
    "attribution": "QM7-X (Hoja et al., Sci. Data 2021) · CC BY 4.0；提供的几何坐标原样。"
+  },
+  {
+   "instance": "EN-COD2104122-PANG-O-Cr-13-MIN",
+   "action": "new",
+   "catalog_id": "MNP082",
+   "title": "2104122 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD4329645-PANG-Fe-Se-1-MIN",
+   "action": "new",
+   "catalog_id": "MNP083",
+   "title": "4329645 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD2104122-PANG-Cr-O-1-MAX",
+   "action": "new",
+   "catalog_id": "MNP084",
+   "title": "2104122 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-9BKX-EXT",
+   "action": "new",
+   "catalog_id": "QNP163",
+   "title": "9BKX · assembly_extent（四选一）",
+   "domain": "quantum",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-COD9006318-COORD-Fe-O",
+   "action": "new",
+   "catalog_id": "MNP085",
+   "title": "9006318 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9009148-COORD-S-Mo",
+   "action": "new",
+   "catalog_id": "MNP086",
+   "title": "9009148 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD4320508-COORD-O-O",
+   "action": "new",
+   "catalog_id": "MNP087",
+   "title": "4320508 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9012193-COORD-W-Se",
+   "action": "new",
+   "catalog_id": "MNP088",
+   "title": "9012193 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD2104122-COORD-Cr-O",
+   "action": "new",
+   "catalog_id": "MNP089",
+   "title": "2104122 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9009148-COORD-S-S",
+   "action": "new",
+   "catalog_id": "MNP090",
+   "title": "9009148 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1526507-COORD-B-Mg",
+   "action": "new",
+   "catalog_id": "MNP091",
+   "title": "1526507 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD2104122-COORD-Cr-Cr",
+   "action": "new",
+   "catalog_id": "MNP092",
+   "title": "2104122 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD2104122-COORD-O-O",
+   "action": "new",
+   "catalog_id": "MNP093",
+   "title": "2104122 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9006318-COORD-O-Fe",
+   "action": "new",
+   "catalog_id": "MNP094",
+   "title": "9006318 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD2016173-COORD-N-B",
+   "action": "new",
+   "catalog_id": "MNP095",
+   "title": "2016173 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1526507-COORD-B-B",
+   "action": "new",
+   "catalog_id": "MNP096",
+   "title": "1526507 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD4329645-COORD-Se-Fe",
+   "action": "new",
+   "catalog_id": "MNP097",
+   "title": "4329645 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD4329645-COORD-Fe-Se",
+   "action": "new",
+   "catalog_id": "MNP098",
+   "title": "4329645 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9009148-COORD-Mo-S",
+   "action": "new",
+   "catalog_id": "MNP099",
+   "title": "9009148 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD2104122-COORD-O-Cr",
+   "action": "new",
+   "catalog_id": "MNP100",
+   "title": "2104122 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1526507-COORD-Mg-Mg",
+   "action": "new",
+   "catalog_id": "MNP101",
+   "title": "1526507 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD4329645-COORD-Fe-Fe",
+   "action": "new",
+   "catalog_id": "MNP102",
+   "title": "4329645 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD4320508-COORD-Ni-O",
+   "action": "new",
+   "catalog_id": "MNP103",
+   "title": "4320508 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD4320508-COORD-Ni-Ni",
+   "action": "new",
+   "catalog_id": "MNP104",
+   "title": "4320508 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD4320508-COORD-O-Ni",
+   "action": "new",
+   "catalog_id": "MNP105",
+   "title": "4320508 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9012594-COORD-C-C",
+   "action": "new",
+   "catalog_id": "MNP106",
+   "title": "9012594 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9012193-COORD-Se-W",
+   "action": "new",
+   "catalog_id": "MNP107",
+   "title": "9012193 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9006318-COORD-O-O",
+   "action": "new",
+   "catalog_id": "MNP108",
+   "title": "9006318 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1526507-COORD-Mg-B",
+   "action": "new",
+   "catalog_id": "MNP109",
+   "title": "1526507 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9012193-COORD-Se-Se",
+   "action": "new",
+   "catalog_id": "MNP110",
+   "title": "9012193 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD2016173-COORD-B-N",
+   "action": "new",
+   "catalog_id": "MNP111",
+   "title": "2016173 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9006318-COORD-Fe-Fe",
+   "action": "new",
+   "catalog_id": "MNP112",
+   "title": "9006318 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD4329645-COORD-Se-Se",
+   "action": "new",
+   "catalog_id": "MNP113",
+   "title": "4329645 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9009146-COORD-Se-W",
+   "action": "new",
+   "catalog_id": "MNP114",
+   "title": "9009146 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1523423-COORD-Sn-Sn",
+   "action": "new",
+   "catalog_id": "MNP115",
+   "title": "1523423 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1523423-COORD-Nb-Sn",
+   "action": "new",
+   "catalog_id": "MNP116",
+   "title": "1523423 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD4124624-COORD-Mo-S",
+   "action": "new",
+   "catalog_id": "MNP117",
+   "title": "4124624 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9009146-COORD-Se-Se",
+   "action": "new",
+   "catalog_id": "MNP118",
+   "title": "9009146 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1541795-COORD-C-C",
+   "action": "new",
+   "catalog_id": "MNP119",
+   "title": "1541795 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9009146-COORD-W-Se",
+   "action": "new",
+   "catalog_id": "MNP120",
+   "title": "9009146 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-1IN8-SS-229",
+   "action": "new",
+   "catalog_id": "BNI115",
+   "title": "1IN8 · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-9DX3-SS-208",
+   "action": "new",
+   "catalog_id": "BNI116",
+   "title": "9DX3 · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-9DX3-SS-311",
+   "action": "new",
+   "catalog_id": "BNI117",
+   "title": "9DX3 · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-1IN5-SS-46",
+   "action": "new",
+   "catalog_id": "BNI118",
+   "title": "1IN5 · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-9DX3-SS-212",
+   "action": "new",
+   "catalog_id": "BNI119",
+   "title": "9DX3 · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-1IN5-SS-219",
+   "action": "new",
+   "catalog_id": "BNI120",
+   "title": "1IN5 · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-9DX3-SS-96",
+   "action": "new",
+   "catalog_id": "BNI121",
+   "title": "9DX3 · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-1D8L-SS-97",
+   "action": "new",
+   "catalog_id": "BNI122",
+   "title": "1D8L · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-1IN8-SS-185",
+   "action": "new",
+   "catalog_id": "BNI123",
+   "title": "1IN8 · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-1IN8-DS-56-64",
+   "action": "new",
+   "catalog_id": "BND110",
+   "title": "1IN8 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1IN5-SS-124",
+   "action": "new",
+   "catalog_id": "BNI124",
+   "title": "1IN5 · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-2ZTD-DS-179-184",
+   "action": "new",
+   "catalog_id": "BND111",
+   "title": "2ZTD · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-2ZTD-DS-100-105",
+   "action": "new",
+   "catalog_id": "BND112",
+   "title": "2ZTD · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1CUK-SS-198",
+   "action": "new",
+   "catalog_id": "BNI125",
+   "title": "1CUK · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-1CUK-DS-135-140",
+   "action": "new",
+   "catalog_id": "BND113",
+   "title": "1CUK · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1CUK-SS-102",
+   "action": "new",
+   "catalog_id": "BNI126",
+   "title": "1CUK · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-1IN5-DS-72-105",
+   "action": "new",
+   "catalog_id": "BND114",
+   "title": "1IN5 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-2ZTD-SS-187",
+   "action": "new",
+   "catalog_id": "BNI127",
+   "title": "2ZTD · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-2ZTD-SS-111",
+   "action": "new",
+   "catalog_id": "BNI128",
+   "title": "2ZTD · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-1D8L-SS-123",
+   "action": "new",
+   "catalog_id": "BNI129",
+   "title": "1D8L · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-COD4326299-XD-CRYSTAL-Cu",
+   "action": "new",
+   "catalog_id": "MND070",
+   "title": "4326299 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-1CUK-DS-167-177",
+   "action": "new",
+   "catalog_id": "BND115",
+   "title": "1CUK · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1543140-PANG-Al-Al-7-MAX",
+   "action": "new",
+   "catalog_id": "MNP121",
+   "title": "1543140 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-1IN5-DS-93-118",
+   "action": "new",
+   "catalog_id": "BND116",
+   "title": "1IN5 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1CUK-DS-11-18",
+   "action": "new",
+   "catalog_id": "BND117",
+   "title": "1CUK · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1IN5-DS-112-162",
+   "action": "new",
+   "catalog_id": "BND118",
+   "title": "1IN5 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1IN5-DS-185-209",
+   "action": "new",
+   "catalog_id": "BND119",
+   "title": "1IN5 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-2ZTD-DS-105-108",
+   "action": "new",
+   "catalog_id": "BND120",
+   "title": "2ZTD · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1IN8-DS-112-162",
+   "action": "new",
+   "catalog_id": "BND121",
+   "title": "1IN8 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-9DX3-DS-261-265",
+   "action": "new",
+   "catalog_id": "BND122",
+   "title": "9DX3 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-9DX3-DS-190-213",
+   "action": "new",
+   "catalog_id": "BND123",
+   "title": "9DX3 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1D8L-DS-32-91",
+   "action": "new",
+   "catalog_id": "BND124",
+   "title": "1D8L · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1CUK-DS-107-121",
+   "action": "new",
+   "catalog_id": "BND125",
+   "title": "1CUK · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1IN8-DS-21-26",
+   "action": "new",
+   "catalog_id": "BND126",
+   "title": "1IN8 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1IN8-DS-257-261",
+   "action": "new",
+   "catalog_id": "BND127",
+   "title": "1IN8 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-9DX3-DS-104-108",
+   "action": "new",
+   "catalog_id": "BND128",
+   "title": "9DX3 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1D8L-DS-63-68",
+   "action": "new",
+   "catalog_id": "BND129",
+   "title": "1D8L · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-9DX3-DS-68-160",
+   "action": "new",
+   "catalog_id": "BND130",
+   "title": "9DX3 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1D8L-DS-67-139",
+   "action": "new",
+   "catalog_id": "BND131",
+   "title": "1D8L · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-COD4326299-XD-WAVE-20",
+   "action": "new",
+   "catalog_id": "MND071",
+   "title": "4326299 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-1D8L-DS-63-69",
+   "action": "new",
+   "catalog_id": "BND132",
+   "title": "1D8L · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-6JOB-EXT",
+   "action": "new",
+   "catalog_id": "MNP122",
+   "title": "6JOB · assembly_extent（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-COD7157735-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI138",
+   "title": "7157735 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7157735-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI139",
+   "title": "7157735 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7157735-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI140",
+   "title": "7157735 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7157735-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI141",
+   "title": "7157735 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1552371-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI142",
+   "title": "1552371 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4326299-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI143",
+   "title": "4326299 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1552371-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI144",
+   "title": "1552371 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1552371-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI145",
+   "title": "1552371 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1552371-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI146",
+   "title": "1552371 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4326299-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI147",
+   "title": "4326299 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4326299-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI148",
+   "title": "4326299 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4326299-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI149",
+   "title": "4326299 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1552371-EXT",
+   "action": "new",
+   "catalog_id": "MNI150",
+   "title": "1552371 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD7157735-EXT",
+   "action": "new",
+   "catalog_id": "MNI151",
+   "title": "7157735 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD4326299-EXT",
+   "action": "new",
+   "catalog_id": "MNI152",
+   "title": "4326299 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-1DCW-QDES-30",
+   "action": "new",
+   "catalog_id": "CND043",
+   "title": "1DCW · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；约简表示：仅沉积模型的第一模型内、占据率 > 0、altLoc 为空或 A 的 ATOM CA/P 点；CA 记为 C，P 记为 P；保持原坐标与原记录顺序，全部点等权。未使用任何晶体或生物组装体对称操作；不代表完整生物组装体或溶液动态。全部 HETATM（含修饰残基和离子）不纳入，缺失原子不补全。本项保留 36 点，排除 0 个零占据率 CA/P 记录，略过 0 个 HETATM CA/P 记录。",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-1DCW-QDES-50",
+   "action": "new",
+   "catalog_id": "CND044",
+   "title": "1DCW · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；约简表示：仅沉积模型的第一模型内、占据率 > 0、altLoc 为空或 A 的 ATOM CA/P 点；CA 记为 C，P 记为 P；保持原坐标与原记录顺序，全部点等权。未使用任何晶体或生物组装体对称操作；不代表完整生物组装体或溶液动态。全部 HETATM（含修饰残基和离子）不纳入，缺失原子不补全。本项保留 36 点，排除 0 个零占据率 CA/P 记录，略过 0 个 HETATM CA/P 记录。",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-1DCW-QDES-70",
+   "action": "new",
+   "catalog_id": "CND045",
+   "title": "1DCW · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；约简表示：仅沉积模型的第一模型内、占据率 > 0、altLoc 为空或 A 的 ATOM CA/P 点；CA 记为 C，P 记为 P；保持原坐标与原记录顺序，全部点等权。未使用任何晶体或生物组装体对称操作；不代表完整生物组装体或溶液动态。全部 HETATM（含修饰残基和离子）不纳入，缺失原子不补全。本项保留 36 点，排除 0 个零占据率 CA/P 记录，略过 0 个 HETATM CA/P 记录。",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-COD9015274-COORD-O-Si",
+   "action": "new",
+   "catalog_id": "MNP123",
+   "title": "9015274 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9006482-COORD-O-Mg",
+   "action": "new",
+   "catalog_id": "MNP124",
+   "title": "9006482 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1543137-COORD-Sc-Sc",
+   "action": "new",
+   "catalog_id": "MNP125",
+   "title": "1543137 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1543138-COORD-Y-V",
+   "action": "new",
+   "catalog_id": "MNP126",
+   "title": "1543138 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9008852-COORD-In-In",
+   "action": "new",
+   "catalog_id": "MNP127",
+   "title": "9008852 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9015274-COORD-Si-Mg",
+   "action": "new",
+   "catalog_id": "MNP128",
+   "title": "9015274 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1543139-COORD-La-La",
+   "action": "new",
+   "catalog_id": "MNP129",
+   "title": "1543139 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1543140-COORD-Lu-V",
+   "action": "new",
+   "catalog_id": "MNP130",
+   "title": "1543140 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD7241895-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI153",
+   "title": "7241895 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7241895-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI154",
+   "title": "7241895 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7241895-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI155",
+   "title": "7241895 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7241895-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI156",
+   "title": "7241895 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4115045-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI157",
+   "title": "4115045 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4115045-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI158",
+   "title": "4115045 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4115045-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI159",
+   "title": "4115045 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4115045-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI160",
+   "title": "4115045 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-3T8P-QDES-50",
+   "action": "new",
+   "catalog_id": "CND046",
+   "title": "3T8P · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；约简表示：仅沉积模型的第一模型内、占据率 > 0、altLoc 为空或 A 的 ATOM CA/P 点；CA 记为 C，P 记为 P；保持原坐标与原记录顺序，全部点等权。未使用任何晶体或生物组装体对称操作；不代表完整生物组装体或溶液动态。全部 HETATM（含修饰残基和离子）不纳入，缺失原子不补全。本项保留 18 点，排除 0 个零占据率 CA/P 记录，略过 1 个 HETATM CA/P 记录。",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-COD7241894-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI161",
+   "title": "7241894 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7101243-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI162",
+   "title": "7101243 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7241894-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI163",
+   "title": "7241894 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7241894-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI164",
+   "title": "7241894 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7101243-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI165",
+   "title": "7101243 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7101243-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI166",
+   "title": "7101243 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7101243-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI167",
+   "title": "7101243 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7241894-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI168",
+   "title": "7241894 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1521678-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI169",
+   "title": "1521678 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1521678-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI170",
+   "title": "1521678 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1521678-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI171",
+   "title": "1521678 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2103865-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI172",
+   "title": "2103865 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2103865-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI173",
+   "title": "2103865 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2103865-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI174",
+   "title": "2103865 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1527502-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI175",
+   "title": "1527502 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1527502-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI176",
+   "title": "1527502 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4118591-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI177",
+   "title": "4118591 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4118591-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI178",
+   "title": "4118591 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4320508-XD-ANODE-Mo",
+   "action": "new",
+   "catalog_id": "MND072",
+   "title": "4320508 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-8TL7-QDES-70",
+   "action": "new",
+   "catalog_id": "MND073",
+   "title": "8TL7 · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records of the first deposited model, alternate location blank or A; no biological-assembly or crystal symmetry operators and no missing-atom reconstruction. Each selected CA is one equal-weight C point, in original record order. HETATM records are omitted. Coordinates and centroids are rounded to 0.001 angstrom. The measured quantity refers only to this representation, not native particle size, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-7DQO-QDES-70",
+   "action": "new",
+   "catalog_id": "MND074",
+   "title": "7DQO · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records of the first deposited model, alternate location blank or A; no biological-assembly or crystal symmetry operators and no missing-atom reconstruction. Each selected CA is one equal-weight C point, in original record order. HETATM records are omitted. Coordinates and centroids are rounded to 0.001 angstrom. The measured quantity refers only to this representation, not native particle size, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-5GOU-QDES-50",
+   "action": "new",
+   "catalog_id": "MND075",
+   "title": "5GOU · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records of the first deposited model, alternate location blank or A; no biological-assembly or crystal symmetry operators and no missing-atom reconstruction. Each selected CA is one equal-weight C point, in original record order. HETATM records are omitted. Coordinates and centroids are rounded to 0.001 angstrom. The measured quantity refers only to this representation, not native particle size, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-COD4320508-XD-CRYSTAL-Cr",
+   "action": "new",
+   "catalog_id": "MND076",
+   "title": "4320508 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD4320508-XD-ANODE-Cu",
+   "action": "new",
+   "catalog_id": "MND077",
+   "title": "4320508 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9011580-XD-CRYSTAL-Cu",
+   "action": "new",
+   "catalog_id": "MND078",
+   "title": "9011580 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-8TL7-QDES-30",
+   "action": "new",
+   "catalog_id": "MND079",
+   "title": "8TL7 · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records of the first deposited model, alternate location blank or A; no biological-assembly or crystal symmetry operators and no missing-atom reconstruction. Each selected CA is one equal-weight C point, in original record order. HETATM records are omitted. Coordinates and centroids are rounded to 0.001 angstrom. The measured quantity refers only to this representation, not native particle size, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-9UOL-QDES-70",
+   "action": "new",
+   "catalog_id": "MND080",
+   "title": "9UOL · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records of the first deposited model, alternate location blank or A; no biological-assembly or crystal symmetry operators and no missing-atom reconstruction. Each selected CA is one equal-weight C point, in original record order. HETATM records are omitted. Coordinates and centroids are rounded to 0.001 angstrom. The measured quantity refers only to this representation, not native particle size, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-COD9011580-XD-ANODE-Cu",
+   "action": "new",
+   "catalog_id": "MND081",
+   "title": "9011580 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD4320508-XD-ANODE-Cr",
+   "action": "new",
+   "catalog_id": "MND082",
+   "title": "4320508 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-6JOB-QDES-70",
+   "action": "new",
+   "catalog_id": "MND083",
+   "title": "6JOB · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-COD9011580-XD-ANODE-Co",
+   "action": "new",
+   "catalog_id": "MND084",
+   "title": "9011580 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-9BKX-QDES-50",
+   "action": "new",
+   "catalog_id": "QND071",
+   "title": "9BKX · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "quantum",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-6JOB-QDES-30",
+   "action": "new",
+   "catalog_id": "MND085",
+   "title": "6JOB · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-9BKX-QDES-70",
+   "action": "new",
+   "catalog_id": "QND072",
+   "title": "9BKX · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "quantum",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-7DQO-QDES-30",
+   "action": "new",
+   "catalog_id": "MND086",
+   "title": "7DQO · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records of the first deposited model, alternate location blank or A; no biological-assembly or crystal symmetry operators and no missing-atom reconstruction. Each selected CA is one equal-weight C point, in original record order. HETATM records are omitted. Coordinates and centroids are rounded to 0.001 angstrom. The measured quantity refers only to this representation, not native particle size, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-9UOL-QDES-30",
+   "action": "new",
+   "catalog_id": "MND087",
+   "title": "9UOL · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records of the first deposited model, alternate location blank or A; no biological-assembly or crystal symmetry operators and no missing-atom reconstruction. Each selected CA is one equal-weight C point, in original record order. HETATM records are omitted. Coordinates and centroids are rounded to 0.001 angstrom. The measured quantity refers only to this representation, not native particle size, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-9UOL-QDES-50",
+   "action": "new",
+   "catalog_id": "MND088",
+   "title": "9UOL · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records of the first deposited model, alternate location blank or A; no biological-assembly or crystal symmetry operators and no missing-atom reconstruction. Each selected CA is one equal-weight C point, in original record order. HETATM records are omitted. Coordinates and centroids are rounded to 0.001 angstrom. The measured quantity refers only to this representation, not native particle size, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-9BKX-QDES-30",
+   "action": "new",
+   "catalog_id": "QND073",
+   "title": "9BKX · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "quantum",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-8TL7-QDES-50",
+   "action": "new",
+   "catalog_id": "MND089",
+   "title": "8TL7 · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records of the first deposited model, alternate location blank or A; no biological-assembly or crystal symmetry operators and no missing-atom reconstruction. Each selected CA is one equal-weight C point, in original record order. HETATM records are omitted. Coordinates and centroids are rounded to 0.001 angstrom. The measured quantity refers only to this representation, not native particle size, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-6JOB-QDES-50",
+   "action": "new",
+   "catalog_id": "MND090",
+   "title": "6JOB · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-7DQO-QDES-50",
+   "action": "new",
+   "catalog_id": "MND091",
+   "title": "7DQO · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records of the first deposited model, alternate location blank or A; no biological-assembly or crystal symmetry operators and no missing-atom reconstruction. Each selected CA is one equal-weight C point, in original record order. HETATM records are omitted. Coordinates and centroids are rounded to 0.001 angstrom. The measured quantity refers only to this representation, not native particle size, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-5GOU-QDES-70",
+   "action": "new",
+   "catalog_id": "MND092",
+   "title": "5GOU · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records of the first deposited model, alternate location blank or A; no biological-assembly or crystal symmetry operators and no missing-atom reconstruction. Each selected CA is one equal-weight C point, in original record order. HETATM records are omitted. Coordinates and centroids are rounded to 0.001 angstrom. The measured quantity refers only to this representation, not native particle size, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-5GOU-QDES-30",
+   "action": "new",
+   "catalog_id": "MND093",
+   "title": "5GOU · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "materials",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records of the first deposited model, alternate location blank or A; no biological-assembly or crystal symmetry operators and no missing-atom reconstruction. Each selected CA is one equal-weight C point, in original record order. HETATM records are omitted. Coordinates and centroids are rounded to 0.001 angstrom. The measured quantity refers only to this representation, not native particle size, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-COD1523423-XD-ANODE-Cu",
+   "action": "new",
+   "catalog_id": "MND094",
+   "title": "1523423 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1523423-XD-CRYSTAL-Mo",
+   "action": "new",
+   "catalog_id": "MND095",
+   "title": "1523423 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1523423-XD-WAVE-35",
+   "action": "new",
+   "catalog_id": "MND096",
+   "title": "1523423 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1523423-XD-WAVE-20",
+   "action": "new",
+   "catalog_id": "MND097",
+   "title": "1523423 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9011073-XD-ANODE-Cu",
+   "action": "new",
+   "catalog_id": "MND098",
+   "title": "9011073 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9011073-XD-ANODE-Co",
+   "action": "new",
+   "catalog_id": "MND099",
+   "title": "9011073 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9011073-XD-WAVE-35",
+   "action": "new",
+   "catalog_id": "MND100",
+   "title": "9011073 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9008834-XD-CRYSTAL-Cu",
+   "action": "new",
+   "catalog_id": "MND101",
+   "title": "9008834 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9008834-XD-WAVE-35",
+   "action": "new",
+   "catalog_id": "MND102",
+   "title": "9008834 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9008834-XD-ANODE-Mo",
+   "action": "new",
+   "catalog_id": "MND103",
+   "title": "9008834 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1538281-XD-WAVE-35",
+   "action": "new",
+   "catalog_id": "MND104",
+   "title": "1538281 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9011580-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI179",
+   "title": "9011580 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4329645-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI180",
+   "title": "4329645 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2104122-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI181",
+   "title": "2104122 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9009148-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI182",
+   "title": "9009148 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9009148-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI183",
+   "title": "9009148 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9011580-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI184",
+   "title": "9011580 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9012193-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI185",
+   "title": "9012193 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9011580-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI186",
+   "title": "9011580 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2016173-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI187",
+   "title": "2016173 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2016173-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI188",
+   "title": "2016173 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4320508-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI189",
+   "title": "4320508 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4329645-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI190",
+   "title": "4329645 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2016173-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI191",
+   "title": "2016173 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9011580-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI192",
+   "title": "9011580 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1526507-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI193",
+   "title": "1526507 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2104122-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI194",
+   "title": "2104122 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4320508-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI195",
+   "title": "4320508 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1526507-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI196",
+   "title": "1526507 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2016173-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI197",
+   "title": "2016173 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9012193-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI198",
+   "title": "9012193 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9012193-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI199",
+   "title": "9012193 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2104122-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI200",
+   "title": "2104122 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9012193-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI201",
+   "title": "9012193 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9009148-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI202",
+   "title": "9009148 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4329645-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI203",
+   "title": "4329645 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4320508-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI204",
+   "title": "4320508 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9009148-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI205",
+   "title": "9009148 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1526507-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI206",
+   "title": "1526507 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2104122-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI207",
+   "title": "2104122 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1526507-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI208",
+   "title": "1526507 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4329645-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI209",
+   "title": "4329645 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9006318-EXT",
+   "action": "new",
+   "catalog_id": "MNI210",
+   "title": "9006318 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9009148-EXT",
+   "action": "new",
+   "catalog_id": "MNI211",
+   "title": "9009148 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9012193-EXT",
+   "action": "new",
+   "catalog_id": "MNI212",
+   "title": "9012193 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD4329645-EXT",
+   "action": "new",
+   "catalog_id": "MNI213",
+   "title": "4329645 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9011580-EXT",
+   "action": "new",
+   "catalog_id": "MNI214",
+   "title": "9011580 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD2104122-EXT",
+   "action": "new",
+   "catalog_id": "MNI215",
+   "title": "2104122 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9012594-EXT",
+   "action": "new",
+   "catalog_id": "MNI216",
+   "title": "9012594 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD2016173-EXT",
+   "action": "new",
+   "catalog_id": "MNI217",
+   "title": "2016173 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9009146-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI218",
+   "title": "9009146 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1523423-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI219",
+   "title": "1523423 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4124624-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI220",
+   "title": "4124624 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD4124624-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI221",
+   "title": "4124624 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9009146-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI222",
+   "title": "9009146 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1523423-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI223",
+   "title": "1523423 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-8WUC-EXT",
+   "action": "new",
+   "catalog_id": "BNP132",
+   "title": "8WUC · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-1IBL-EXT",
+   "action": "new",
+   "catalog_id": "BNP133",
+   "title": "1IBL · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records from the first deposited model, alternate location blank or A; no symmetry operators or missing-atom reconstruction. First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. The measured quantity refers only to this representation, not a complete biological particle, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-5TJ5-EXT",
+   "action": "new",
+   "catalog_id": "BNP134",
+   "title": "5TJ5 · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records from the first deposited model, alternate location blank or A; no symmetry operators or missing-atom reconstruction. First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. The measured quantity refers only to this representation, not a complete biological particle, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-8FAK-EXT",
+   "action": "new",
+   "catalog_id": "BNP135",
+   "title": "8FAK · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-8P4M-EXT",
+   "action": "new",
+   "catalog_id": "BNP136",
+   "title": "8P4M · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-3PFI-EXT",
+   "action": "new",
+   "catalog_id": "BNP137",
+   "title": "3PFI · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-6GH6-EXT",
+   "action": "new",
+   "catalog_id": "BNP138",
+   "title": "6GH6 · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-5KCS-EXT",
+   "action": "new",
+   "catalog_id": "BNP139",
+   "title": "5KCS · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-7APD-EXT",
+   "action": "new",
+   "catalog_id": "BNP140",
+   "title": "7APD · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records from the first deposited model, alternate location blank or A; no symmetry operators or missing-atom reconstruction. First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. The measured quantity refers only to this representation, not a complete biological particle, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-8WKK-EXT-ALL",
+   "action": "new",
+   "catalog_id": "BNP141",
+   "title": "8WKK-T · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records from the first deposited model, alternate location blank or A; no symmetry operators or missing-atom reconstruction. First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. The measured quantity refers only to this representation, not a complete biological particle, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-9CPK-EXT",
+   "action": "new",
+   "catalog_id": "BNP142",
+   "title": "9CPK · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-6AWB-EXT",
+   "action": "new",
+   "catalog_id": "BNP143",
+   "title": "6AWB · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-1TYF-EXT",
+   "action": "new",
+   "catalog_id": "BNP144",
+   "title": "1TYF · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records from the first deposited model, alternate location blank or A; no symmetry operators or missing-atom reconstruction. First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. The measured quantity refers only to this representation, not a complete biological particle, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-7CLR-EXT",
+   "action": "new",
+   "catalog_id": "BNP145",
+   "title": "7CLR · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records from the first deposited model, alternate location blank or A; no symmetry operators or missing-atom reconstruction. First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. The measured quantity refers only to this representation, not a complete biological particle, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-9QSJ-EXT",
+   "action": "new",
+   "catalog_id": "BNP146",
+   "title": "9QSJ · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-6XBW-EXT",
+   "action": "new",
+   "catalog_id": "BNP147",
+   "title": "6XBW · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records from the first deposited model, alternate location blank or A; no symmetry operators or missing-atom reconstruction. First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. The measured quantity refers only to this representation, not a complete biological particle, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-9WBT-EXT",
+   "action": "new",
+   "catalog_id": "BNP148",
+   "title": "9WBT · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-9MN3-EXT",
+   "action": "new",
+   "catalog_id": "BNP149",
+   "title": "9MN3 · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-5LI0-EXT",
+   "action": "new",
+   "catalog_id": "BNP150",
+   "title": "5LI0 · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-2ANE-EXT",
+   "action": "new",
+   "catalog_id": "BNP151",
+   "title": "2ANE · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records from the first deposited model, alternate location blank or A; no symmetry operators or missing-atom reconstruction. First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. The measured quantity refers only to this representation, not a complete biological particle, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-5O61-EXT",
+   "action": "new",
+   "catalog_id": "BNP152",
+   "title": "5O61 · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-1QO1-EXT",
+   "action": "new",
+   "catalog_id": "BNP153",
+   "title": "1QO1 · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records from the first deposited model, alternate location blank or A; no symmetry operators or missing-atom reconstruction. First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. The measured quantity refers only to this representation, not a complete biological particle, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-6GFW-EXT",
+   "action": "new",
+   "catalog_id": "BNP154",
+   "title": "6GFW · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-9WM1-EXT",
+   "action": "new",
+   "catalog_id": "BNP155",
+   "title": "9WM1 · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records from the first deposited model, alternate location blank or A; no symmetry operators or missing-atom reconstruction. First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. The measured quantity refers only to this representation, not a complete biological particle, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-7QXI-EXT",
+   "action": "new",
+   "catalog_id": "BNP156",
+   "title": "7QXI · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-6ORE-EXT",
+   "action": "new",
+   "catalog_id": "BNP157",
+   "title": "6ORE · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-8RE4-EXT",
+   "action": "new",
+   "catalog_id": "BNP158",
+   "title": "8RE4 · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-9I3K-EXT",
+   "action": "new",
+   "catalog_id": "BNP159",
+   "title": "9I3K · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-6KS6-EXT",
+   "action": "new",
+   "catalog_id": "BNP160",
+   "title": "6KS6 · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-6GH5-EXT",
+   "action": "new",
+   "catalog_id": "BNP161",
+   "title": "6GH5 · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-9PIM-EXT",
+   "action": "new",
+   "catalog_id": "BNP162",
+   "title": "9PIM · assembly_extent（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
+  },
+  {
+   "instance": "EN-COD2003066-EXT",
+   "action": "new",
+   "catalog_id": "MNI224",
+   "title": "2003066 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9015274-EXT",
+   "action": "new",
+   "catalog_id": "MNI225",
+   "title": "9015274 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD4127358-EXT",
+   "action": "new",
+   "catalog_id": "MNI226",
+   "title": "4127358 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1543140-EXT",
+   "action": "new",
+   "catalog_id": "MNI227",
+   "title": "1543140 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9011267-EXT",
+   "action": "new",
+   "catalog_id": "MNI228",
+   "title": "9011267 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1543137-EXT",
+   "action": "new",
+   "catalog_id": "MNI229",
+   "title": "1543137 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9011664-EXT",
+   "action": "new",
+   "catalog_id": "MNI230",
+   "title": "9011664 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1544263-EXT",
+   "action": "new",
+   "catalog_id": "MNI231",
+   "title": "1544263 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1543139-EXT",
+   "action": "new",
+   "catalog_id": "MNI232",
+   "title": "1543139 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1543139-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI233",
+   "title": "1543139 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-1Q3S-QDES-70",
+   "action": "new",
+   "catalog_id": "BND133",
+   "title": "1Q3S · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；Only positive-occupancy ATOM CA records from the first deposited model, alternate location blank or A; no symmetry operators or missing-atom reconstruction. First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. The measured quantity refers only to this representation, not a complete biological particle, mass-weighted radius or solution dynamics.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-6KS6-QDES-50",
+   "action": "new",
+   "catalog_id": "BND134",
+   "title": "6KS6 · 测量条件设计：使散射强度降到目标的 q（四选一）",
+   "domain": "biology",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；按 docs/assets/families/assemblies/sources.json 约简；First deposited model only; ATOM CA, occupancy > 0, alternate location blank or A. No symmetry operators; no missing atom reconstruction. Over 20000 selected CA points, replace each protein chain by its selected-CA centroid and weight every retained centroid equally. No symmetry operators or missing-atom reconstruction; this deposited point set is not asserted to be a complete biological assembly.",
+   "sizeDefinition": "输入：全部提供的约简点集最大间距；推理：题目指定点集的最大间距。",
+   "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
+  },
+  {
+   "instance": "EN-COD1008628-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP131",
+   "title": "1008628 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9008326-LGAP-gap",
+   "action": "new",
+   "catalog_id": "MNP132",
+   "title": "9008326 · 层间距与范德华间隙（四选一）"
+  },
+  {
+   "instance": "EN-COD9011965-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP133",
+   "title": "9011965 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1008541-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP134",
+   "title": "1008541 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD4107570-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP135",
+   "title": "4107570 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9011965-LGAP-layer_thickness",
+   "action": "new",
+   "catalog_id": "MNP136",
+   "title": "9011965 · 层间距与范德华间隙（四选一）"
+  },
+  {
+   "instance": "EN-COD9008997-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP137",
+   "title": "9008997 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD4107570-NDIM-SUB-As-Fe-O",
+   "action": "new",
+   "catalog_id": "MNP138",
+   "title": "4107570 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9012191-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP139",
+   "title": "9012191 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1539310-LGAP-gap",
+   "action": "new",
+   "catalog_id": "MNP140",
+   "title": "1539310 · 层间距与范德华间隙（四选一）"
+  },
+  {
+   "instance": "EN-COD9009147-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP141",
+   "title": "9009147 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9007590-LGAP-gap",
+   "action": "new",
+   "catalog_id": "MNP142",
+   "title": "9007590 · 层间距与范德华间隙（四选一）"
+  },
+  {
+   "instance": "EN-COD1010151-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP143",
+   "title": "1010151 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9007590-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP144",
+   "title": "9007590 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD4100395-NDIM-SUB-Cl-Cu-H-O",
+   "action": "new",
+   "catalog_id": "MNP145",
+   "title": "4100395 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1537675-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP146",
+   "title": "1537675 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1006142-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP147",
+   "title": "1006142 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1530081-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP148",
+   "title": "1530081 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1010062-LGAP-gap",
+   "action": "new",
+   "catalog_id": "MNP149",
+   "title": "1010062 · 层间距与范德华间隙（四选一）"
+  },
+  {
+   "instance": "EN-COD2310945-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP150",
+   "title": "2310945 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1001457-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP151",
+   "title": "1001457 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1522909-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP152",
+   "title": "1522909 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9016374-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP153",
+   "title": "9016374 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1528948-NDIM-SUB-Co-S",
+   "action": "new",
+   "catalog_id": "MNP154",
+   "title": "1528948 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD4123005-NDIM-SUB-As-Ba",
+   "action": "new",
+   "catalog_id": "MNP155",
+   "title": "4123005 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1001457-NDIM-SUB-O-Y",
+   "action": "new",
+   "catalog_id": "MNP156",
+   "title": "1001457 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD4100395-NDIM-SUB-Cl-H-O",
+   "action": "new",
+   "catalog_id": "MNP157",
+   "title": "4100395 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD2310355-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP158",
+   "title": "2310355 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1526905-NDIM-SUB-O-Ru",
+   "action": "new",
+   "catalog_id": "MNP159",
+   "title": "1526905 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1526905-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP160",
+   "title": "1526905 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1011330-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP161",
+   "title": "1011330 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD2105478-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP162",
+   "title": "2105478 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1011148-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP163",
+   "title": "1011148 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1528948-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP164",
+   "title": "1528948 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9016374-NDIM-SUB-As-Fe",
+   "action": "new",
+   "catalog_id": "MNP165",
+   "title": "9016374 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD4123005-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP166",
+   "title": "4123005 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1001090-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP167",
+   "title": "1001090 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1537865-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP168",
+   "title": "1537865 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD2310356-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP169",
+   "title": "2310356 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1200018-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP170",
+   "title": "1200018 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1539310-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP171",
+   "title": "1539310 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9007536-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP172",
+   "title": "9007536 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9007815-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP173",
+   "title": "9007815 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1010062-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP174",
+   "title": "1010062 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD4100395-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP175",
+   "title": "4100395 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1524640-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP176",
+   "title": "1524640 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1534648-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP177",
+   "title": "1534648 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9011577-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP178",
+   "title": "9011577 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD4123005-NDIM-SUB-As-Fe",
+   "action": "new",
+   "catalog_id": "MNP179",
+   "title": "4123005 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD4107570-NDIM-SUB-As-La-O",
+   "action": "new",
+   "catalog_id": "MNP180",
+   "title": "4107570 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD4100395-NDIM-SUB-Cl-H-O-Zn",
+   "action": "new",
+   "catalog_id": "MNP181",
+   "title": "4100395 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9016374-NDIM-SUB-As-Sr",
+   "action": "new",
+   "catalog_id": "MNP182",
+   "title": "9016374 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1538299-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP183",
+   "title": "1538299 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9000139-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP184",
+   "title": "9000139 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1001457-NDIM-SUB-Cu-O",
+   "action": "new",
+   "catalog_id": "MNP185",
+   "title": "1001457 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD2310355-PANG-Te-W-2-MIN",
+   "action": "new",
+   "catalog_id": "MNP186",
+   "title": "2310355 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD9007590-PANG-Te-Sb-7-MIN",
+   "action": "new",
+   "catalog_id": "MNP187",
+   "title": "9007590 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD1010062-PANG-Pb-I-3-MIN",
+   "action": "new",
+   "catalog_id": "MNP188",
+   "title": "1010062 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD1001457-COORD-O-Y",
+   "action": "new",
+   "catalog_id": "MNP189",
+   "title": "1001457 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD4100395-COORD-Cl-H",
+   "action": "new",
+   "catalog_id": "MNP190",
+   "title": "4100395 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9008997-COORD-N-B",
+   "action": "new",
+   "catalog_id": "MNP191",
+   "title": "9008997 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9013970-COORD-Mn-Si",
+   "action": "new",
+   "catalog_id": "MNP192",
+   "title": "9013970 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-1NAG-FD-50-11-54",
+   "action": "new",
+   "catalog_id": "BND135",
+   "title": "1NAG · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3E07-FD-50-43-68",
+   "action": "new",
+   "catalog_id": "BND136",
+   "title": "3E07 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1SWD-FD-25-29-68",
+   "action": "new",
+   "catalog_id": "BND137",
+   "title": "1SWD · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-6M9B-FD-75-43-95",
+   "action": "new",
+   "catalog_id": "BND138",
+   "title": "6M9B · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-4RVX-FD-50-17-93",
+   "action": "new",
+   "catalog_id": "BND139",
+   "title": "4RVX · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-4QF3-FD-50-1931-1963",
+   "action": "new",
+   "catalog_id": "BND140",
+   "title": "4QF3 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1SWD-FD-50-38-114",
+   "action": "new",
+   "catalog_id": "BND141",
+   "title": "1SWD · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1SWD-FD-50-16-55",
+   "action": "new",
+   "catalog_id": "BND142",
+   "title": "1SWD · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-6M9B-FD-25-26-72",
+   "action": "new",
+   "catalog_id": "BND143",
+   "title": "6M9B · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1WBK-FD-50-52-94",
+   "action": "new",
+   "catalog_id": "BND144",
+   "title": "1WBK · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-4RVX-FD-75-19-97",
+   "action": "new",
+   "catalog_id": "BND145",
+   "title": "4RVX · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-COD1529926-EPI-100",
+   "action": "new",
+   "catalog_id": "MND105",
+   "title": "1529926 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-1WBK-FD-25-37-93",
+   "action": "new",
+   "catalog_id": "BND146",
+   "title": "1WBK · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-2GWA-FD-25-2-7",
+   "action": "new",
+   "catalog_id": "CND047",
+   "title": "2GWA · FRET 标记位点设计（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-COD1540676-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP193",
+   "title": "1540676 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-4QF3-FD-50-1929-1964",
+   "action": "new",
+   "catalog_id": "BND147",
+   "title": "4QF3 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1NAG-FD-50-35-53",
+   "action": "new",
+   "catalog_id": "BND148",
+   "title": "1NAG · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1WBK-FD-75-29-81",
+   "action": "new",
+   "catalog_id": "BND149",
+   "title": "1WBK · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1WBK-FD-75-40-85",
+   "action": "new",
+   "catalog_id": "BND150",
+   "title": "1WBK · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-4QF3-FD-50-1936-1981",
+   "action": "new",
+   "catalog_id": "BND151",
+   "title": "4QF3 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-4RVX-FD-50-7-33",
+   "action": "new",
+   "catalog_id": "BND152",
+   "title": "4RVX · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-6FHQ-FD-25-1926-1972",
+   "action": "new",
+   "catalog_id": "BND153",
+   "title": "6FHQ · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1DFN-FD-75-12-27",
+   "action": "new",
+   "catalog_id": "BND154",
+   "title": "1DFN · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-4QF3-FD-75-1940-1973",
+   "action": "new",
+   "catalog_id": "BND155",
+   "title": "4QF3 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-6FHQ-FD-25-1926-1975",
+   "action": "new",
+   "catalog_id": "BND156",
+   "title": "6FHQ · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1NAG-FD-75-25-47",
+   "action": "new",
+   "catalog_id": "BND157",
+   "title": "1NAG · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1SWD-FD-50-69-116",
+   "action": "new",
+   "catalog_id": "BND158",
+   "title": "1SWD · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1FD4-FD-75-10-18",
+   "action": "new",
+   "catalog_id": "BND159",
+   "title": "1FD4 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1NAG-FD-50-4-13",
+   "action": "new",
+   "catalog_id": "BND160",
+   "title": "1NAG · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-4RVX-FD-50-77-96",
+   "action": "new",
+   "catalog_id": "BND161",
+   "title": "4RVX · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-6FHQ-FD-25-1927-1943",
+   "action": "new",
+   "catalog_id": "BND162",
+   "title": "6FHQ · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-6FHQ-FD-75-1937-1976",
+   "action": "new",
+   "catalog_id": "BND163",
+   "title": "6FHQ · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3E07-FD-50-49-80",
+   "action": "new",
+   "catalog_id": "BND164",
+   "title": "3E07 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-COD4004108-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP194",
+   "title": "4004108 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-6M9B-FD-50-73-100",
+   "action": "new",
+   "catalog_id": "BND165",
+   "title": "6M9B · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-COD2300612-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP195",
+   "title": "2300612 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD7108304-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP196",
+   "title": "7108304 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-5CGO-FD-75-6-20",
+   "action": "new",
+   "catalog_id": "BND166",
+   "title": "5CGO · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-6M9B-FD-25-30-79",
+   "action": "new",
+   "catalog_id": "BND167",
+   "title": "6M9B · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-5CGO-FD-50-7-24",
+   "action": "new",
+   "catalog_id": "BND168",
+   "title": "5CGO · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-COD9000802-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP197",
+   "title": "9000802 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-3E07-FD-50-7-40",
+   "action": "new",
+   "catalog_id": "BND169",
+   "title": "3E07 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1DFN-FD-75-23-31",
+   "action": "new",
+   "catalog_id": "BND170",
+   "title": "1DFN · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1DFN-FD-25-13-25",
+   "action": "new",
+   "catalog_id": "BND171",
+   "title": "1DFN · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-5CGO-FD-75-9-23",
+   "action": "new",
+   "catalog_id": "BND172",
+   "title": "5CGO · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3E07-FD-25-9-19",
+   "action": "new",
+   "catalog_id": "BND173",
+   "title": "3E07 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1FD4-FD-75-7-24",
+   "action": "new",
+   "catalog_id": "BND174",
+   "title": "1FD4 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1ZNI-FD-75-8-14",
+   "action": "new",
+   "catalog_id": "BND175",
+   "title": "1ZNI · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1ZNI-FD-50-8-20",
+   "action": "new",
+   "catalog_id": "BND176",
+   "title": "1ZNI · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1FD4-FD-75-1-23",
+   "action": "new",
+   "catalog_id": "BND177",
+   "title": "1FD4 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1ZNI-FD-75-7-21",
+   "action": "new",
+   "catalog_id": "BND178",
+   "title": "1ZNI · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1FD4-FD-75-10-25",
+   "action": "new",
+   "catalog_id": "BND179",
+   "title": "1FD4 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-COD9014297-NDIM-SUB-O-Si",
+   "action": "new",
+   "catalog_id": "MNP198",
+   "title": "9014297 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9001578-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP199",
+   "title": "9001578 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9013496-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP200",
+   "title": "9013496 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-467D-FD-25-4-8",
+   "action": "new",
+   "catalog_id": "CND048",
+   "title": "467D · FRET 标记位点设计（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-COD1010924-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP201",
+   "title": "1010924 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1008755-NDIM-SUB-O-Si",
+   "action": "new",
+   "catalog_id": "MNP202",
+   "title": "1008755 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-467D-FD-75-2-9",
+   "action": "new",
+   "catalog_id": "CND049",
+   "title": "467D · FRET 标记位点设计（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-COD4112882-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP203",
+   "title": "4112882 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9013412-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP204",
+   "title": "9013412 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9005809-NDIM-SUB-Mg-O",
+   "action": "new",
+   "catalog_id": "MNP205",
+   "title": "9005809 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-1DFN-FD-75-16-22",
+   "action": "new",
+   "catalog_id": "BND180",
+   "title": "1DFN · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-COD1010912-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP206",
+   "title": "1010912 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-2GWA-FD-75-5-10",
+   "action": "new",
+   "catalog_id": "CND050",
+   "title": "2GWA · FRET 标记位点设计（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-COD1544731-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP207",
+   "title": "1544731 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1529926-EPI-110",
+   "action": "new",
+   "catalog_id": "MND106",
+   "title": "1529926 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD5910147-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP208",
+   "title": "5910147 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD7206075-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP209",
+   "title": "7206075 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1008755-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP210",
+   "title": "1008755 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD5910078-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP211",
+   "title": "5910078 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9014297-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP212",
+   "title": "9014297 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1507756-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP213",
+   "title": "1507756 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1529926-EPI-010",
+   "action": "new",
+   "catalog_id": "MND107",
+   "title": "1529926 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9001573-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP214",
+   "title": "9001573 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1000022-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP215",
+   "title": "1000022 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9001573-NDIM-SUB-O-Si",
+   "action": "new",
+   "catalog_id": "MNP216",
+   "title": "9001573 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9008517-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP217",
+   "title": "9008517 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1508503-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP218",
+   "title": "1508503 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9003985-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP219",
+   "title": "9003985 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6712-SDES-6025",
+   "action": "new",
+   "catalog_id": "CND051",
+   "title": "QM7X-6712 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6749-SDES-6306",
+   "action": "new",
+   "catalog_id": "CND052",
+   "title": "QM7X-6749 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6265-SDES-4671",
+   "action": "new",
+   "catalog_id": "CND053",
+   "title": "QM7X-6265 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4152-SDES-4150",
+   "action": "new",
+   "catalog_id": "CND054",
+   "title": "QM7X-4152 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4062-SDES-4052",
+   "action": "new",
+   "catalog_id": "CND055",
+   "title": "QM7X-4062 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4150-SDES-4152",
+   "action": "new",
+   "catalog_id": "CND056",
+   "title": "QM7X-4150 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6286-SDES-4698",
+   "action": "new",
+   "catalog_id": "CND057",
+   "title": "QM7X-6286 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4052-SDES-4062",
+   "action": "new",
+   "catalog_id": "CND058",
+   "title": "QM7X-4052 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4960-SDES-4671",
+   "action": "new",
+   "catalog_id": "CND059",
+   "title": "QM7X-4960 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6323-SDES-6031",
+   "action": "new",
+   "catalog_id": "CND060",
+   "title": "QM7X-6323 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6035-SDES-6043",
+   "action": "new",
+   "catalog_id": "CND061",
+   "title": "QM7X-6035 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6043-SDES-6035",
+   "action": "new",
+   "catalog_id": "CND062",
+   "title": "QM7X-6043 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4671-SDES-4960",
+   "action": "new",
+   "catalog_id": "CND063",
+   "title": "QM7X-4671 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6811-SDES-6405",
+   "action": "new",
+   "catalog_id": "CND064",
+   "title": "QM7X-6811 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4698-SDES-6286",
+   "action": "new",
+   "catalog_id": "CND065",
+   "title": "QM7X-4698 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6031-SDES-6323",
+   "action": "new",
+   "catalog_id": "CND066",
+   "title": "QM7X-6031 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6025-SDES-6246",
+   "action": "new",
+   "catalog_id": "CND067",
+   "title": "QM7X-6025 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6364-SDES-4698",
+   "action": "new",
+   "catalog_id": "CND068",
+   "title": "QM7X-6364 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6405-SDES-6767",
+   "action": "new",
+   "catalog_id": "CND069",
+   "title": "QM7X-6405 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6767-SDES-6405",
+   "action": "new",
+   "catalog_id": "CND070",
+   "title": "QM7X-6767 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6695-SDES-6293",
+   "action": "new",
+   "catalog_id": "CND071",
+   "title": "QM7X-6695 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6803-SDES-6306",
+   "action": "new",
+   "catalog_id": "CND072",
+   "title": "QM7X-6803 · 立体构型设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4054-CONF-Geom-m4054-i1-c8-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND074",
+   "title": "QM7X-4054 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X7049-CONF-Geom-m7049-i1-c8-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND075",
+   "title": "QM7X-7049 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6002-CONF-Geom-m6002-i1-c11-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND076",
+   "title": "QM7X-6002 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4003-CONF-Geom-m4003-i1-c4-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND077",
+   "title": "QM7X-4003 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6214-CONF-Geom-m6214-i1-c6-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND078",
+   "title": "QM7X-6214 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X7162-CONF-Geom-m7162-i1-c5-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND079",
+   "title": "QM7X-7162 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4001-CONF-Geom-m4001-i1-c8-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND080",
+   "title": "QM7X-4001 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4467-CONF-Geom-m4467-i1-c4-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND081",
+   "title": "QM7X-4467 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6380-CONF-Geom-m6380-i1-c8-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND082",
+   "title": "QM7X-6380 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6003-CONF-Geom-m6003-i1-c7-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND083",
+   "title": "QM7X-6003 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6709-CONF-Geom-m6709-i1-c9-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND084",
+   "title": "QM7X-6709 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X7186-CONF-Geom-m7186-i1-c4-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND085",
+   "title": "QM7X-7186 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-3E07-DS-69-102",
+   "action": "new",
+   "catalog_id": "BND181",
+   "title": "3E07 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-6M9B-DS-96-122",
+   "action": "new",
+   "catalog_id": "BND182",
+   "title": "6M9B · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-3E07-DS-72-94",
+   "action": "new",
+   "catalog_id": "BND183",
+   "title": "3E07 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1SWD-DS-21-29",
+   "action": "new",
+   "catalog_id": "BND184",
+   "title": "1SWD · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-6FHQ-DS-1942-1945",
+   "action": "new",
+   "catalog_id": "BND185",
+   "title": "6FHQ · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-6M9B-DS-20-36",
+   "action": "new",
+   "catalog_id": "BND186",
+   "title": "6M9B · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-4RVX-DS-62-75",
+   "action": "new",
+   "catalog_id": "BND187",
+   "title": "4RVX · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1WBK-DS-69-93",
+   "action": "new",
+   "catalog_id": "BND188",
+   "title": "1WBK · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-4RVX-DS-71-92",
+   "action": "new",
+   "catalog_id": "BND189",
+   "title": "4RVX · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-3E07-DS-77-89",
+   "action": "new",
+   "catalog_id": "BND190",
+   "title": "3E07 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1NAG-DS-21-45",
+   "action": "new",
+   "catalog_id": "BND191",
+   "title": "1NAG · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1SWD-DS-49-86",
+   "action": "new",
+   "catalog_id": "BND192",
+   "title": "1SWD · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1NAG-DS-20-35",
+   "action": "new",
+   "catalog_id": "BND193",
+   "title": "1NAG · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1WBK-DS-22-83",
+   "action": "new",
+   "catalog_id": "BND194",
+   "title": "1WBK · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-6M9B-DS-13-21",
+   "action": "new",
+   "catalog_id": "BND195",
+   "title": "6M9B · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-6M9B-DS-71-78",
+   "action": "new",
+   "catalog_id": "BND196",
+   "title": "6M9B · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1SWD-DS-17-33",
+   "action": "new",
+   "catalog_id": "BND197",
+   "title": "1SWD · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1WBK-DS-56-76",
+   "action": "new",
+   "catalog_id": "BND198",
+   "title": "1WBK · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1SWD-DS-110-124",
+   "action": "new",
+   "catalog_id": "BND199",
+   "title": "1SWD · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-3E07-DS-50-70",
+   "action": "new",
+   "catalog_id": "BND200",
+   "title": "3E07 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-4QF3-DS-1958-1965",
+   "action": "new",
+   "catalog_id": "BND201",
+   "title": "4QF3 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-4QF3-DS-1942-1945",
+   "action": "new",
+   "catalog_id": "BND202",
+   "title": "4QF3 · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-COD7108304-COORD-O-Si",
+   "action": "new",
+   "catalog_id": "MNP220",
+   "title": "7108304 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9017412-NDIM-SUB-C-O",
+   "action": "new",
+   "catalog_id": "MNP221",
+   "title": "9017412 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD2310687-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP222",
+   "title": "2310687 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD7234259-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP223",
+   "title": "7234259 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1515464-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP224",
+   "title": "1515464 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD7243051-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP225",
+   "title": "7243051 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD4127358-NDIM-SUB-I-Pb",
+   "action": "new",
+   "catalog_id": "MNP226",
+   "title": "4127358 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1503581-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP227",
+   "title": "1503581 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9011267-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP228",
+   "title": "9011267 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9014501-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP229",
+   "title": "9014501 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD4127358-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP230",
+   "title": "4127358 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9017412-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP231",
+   "title": "9017412 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9017413-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP232",
+   "title": "9017413 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9004137-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP233",
+   "title": "9004137 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD5000181-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP234",
+   "title": "5000181 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1543137-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP235",
+   "title": "1543137 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD4127359-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP236",
+   "title": "4127359 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9007060-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP237",
+   "title": "9007060 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD7217892-NDIM-SUB-O-P",
+   "action": "new",
+   "catalog_id": "MNP238",
+   "title": "7217892 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1547350-NDIM-SUB-C-O",
+   "action": "new",
+   "catalog_id": "MNP239",
+   "title": "1547350 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD2012157-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP240",
+   "title": "2012157 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD5000035-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP241",
+   "title": "5000035 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1547350-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP242",
+   "title": "1547350 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD7217892-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP243",
+   "title": "7217892 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1538299-EPI-110",
+   "action": "new",
+   "catalog_id": "MND108",
+   "title": "1538299 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9007536-EPI-110",
+   "action": "new",
+   "catalog_id": "MND109",
+   "title": "9007536 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1008755-SUB-Al-4-Q3",
+   "action": "new",
+   "catalog_id": "MND110",
+   "title": "1008755 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1008755-SUB-Al-2-Q4",
+   "action": "new",
+   "catalog_id": "MND111",
+   "title": "1008755 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD7206075-SUB-Ti-9-Q3",
+   "action": "new",
+   "catalog_id": "MND112",
+   "title": "7206075 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1534648-EPI-110",
+   "action": "new",
+   "catalog_id": "MND113",
+   "title": "1534648 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1011330-EPI-111",
+   "action": "new",
+   "catalog_id": "MND114",
+   "title": "1011330 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9013496-EPI-110",
+   "action": "new",
+   "catalog_id": "MND115",
+   "title": "9013496 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD4123005-EPI-110",
+   "action": "new",
+   "catalog_id": "MND116",
+   "title": "4123005 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD2310355-EPI-110",
+   "action": "new",
+   "catalog_id": "MND117",
+   "title": "2310355 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1524640-EPI-101",
+   "action": "new",
+   "catalog_id": "MND118",
+   "title": "1524640 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD4107570-EPI-001",
+   "action": "new",
+   "catalog_id": "MND119",
+   "title": "4107570 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9000139-SUB-Fe-1-Q2",
+   "action": "new",
+   "catalog_id": "MND120",
+   "title": "9000139 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1010912-EPI-011",
+   "action": "new",
+   "catalog_id": "MND121",
+   "title": "1010912 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD4107570-EPI-101",
+   "action": "new",
+   "catalog_id": "MND122",
+   "title": "4107570 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1008628-SUB-Fe-1-Q3",
+   "action": "new",
+   "catalog_id": "MND123",
+   "title": "1008628 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9013412-EPI-101",
+   "action": "new",
+   "catalog_id": "MND124",
+   "title": "9013412 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1507756-SUB-Ti-5-Q3",
+   "action": "new",
+   "catalog_id": "MND125",
+   "title": "1507756 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1008541-EPI-110",
+   "action": "new",
+   "catalog_id": "MND126",
+   "title": "1008541 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1008541-EPI-010",
+   "action": "new",
+   "catalog_id": "MND127",
+   "title": "1008541 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1008755-EPI-111",
+   "action": "new",
+   "catalog_id": "MND128",
+   "title": "1008755 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9012064-EPI-010",
+   "action": "new",
+   "catalog_id": "MND129",
+   "title": "9012064 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1001457-EPI-100",
+   "action": "new",
+   "catalog_id": "MND130",
+   "title": "1001457 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1526905-SUB-Ru-9-Q3",
+   "action": "new",
+   "catalog_id": "MND131",
+   "title": "1526905 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9011577-EPI-001",
+   "action": "new",
+   "catalog_id": "MND132",
+   "title": "9011577 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD4123005-EPI-010",
+   "action": "new",
+   "catalog_id": "MND133",
+   "title": "4123005 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD7206075-EPI-010",
+   "action": "new",
+   "catalog_id": "MND134",
+   "title": "7206075 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1001090-SUB-Bi-1-Q2",
+   "action": "new",
+   "catalog_id": "MND135",
+   "title": "1001090 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9003985-SUB-Al-1-Q3",
+   "action": "new",
+   "catalog_id": "MND136",
+   "title": "9003985 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9014297-EPI-111",
+   "action": "new",
+   "catalog_id": "MND137",
+   "title": "9014297 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1000022-EPI-110",
+   "action": "new",
+   "catalog_id": "MND138",
+   "title": "1000022 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1001090-SUB-Bi-1-Q3",
+   "action": "new",
+   "catalog_id": "MND139",
+   "title": "1001090 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1008628-SUB-Y-137-Q3",
+   "action": "new",
+   "catalog_id": "MND140",
+   "title": "1008628 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9012064-EPI-101",
+   "action": "new",
+   "catalog_id": "MND141",
+   "title": "9012064 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD2310355-EPI-010",
+   "action": "new",
+   "catalog_id": "MND142",
+   "title": "2310355 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9000926-SUB-Fe-5-Q2",
+   "action": "new",
+   "catalog_id": "MND143",
+   "title": "9000926 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9014297-SUB-Mg-3-Q4",
+   "action": "new",
+   "catalog_id": "MND144",
+   "title": "9014297 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD4004108-EPI-111",
+   "action": "new",
+   "catalog_id": "MND145",
+   "title": "4004108 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD5910078-EPI-001",
+   "action": "new",
+   "catalog_id": "MND146",
+   "title": "5910078 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9016374-EPI-010",
+   "action": "new",
+   "catalog_id": "MND147",
+   "title": "9016374 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1008628-SUB-Y-137-Q2",
+   "action": "new",
+   "catalog_id": "MND148",
+   "title": "1008628 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1508503-SUB-Al-1-Q3",
+   "action": "new",
+   "catalog_id": "MND149",
+   "title": "1508503 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1000022-SUB-Ti-17-Q2",
+   "action": "new",
+   "catalog_id": "MND150",
+   "title": "1000022 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9006486-EPI-001",
+   "action": "new",
+   "catalog_id": "MND151",
+   "title": "9006486 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9009147-EPI-111",
+   "action": "new",
+   "catalog_id": "MND152",
+   "title": "9009147 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1539310-EPI-110",
+   "action": "new",
+   "catalog_id": "MND153",
+   "title": "1539310 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1008541-EPI-101",
+   "action": "new",
+   "catalog_id": "MND154",
+   "title": "1008541 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9014297-EPI-001",
+   "action": "new",
+   "catalog_id": "MND155",
+   "title": "9014297 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD2300612-EPI-110",
+   "action": "new",
+   "catalog_id": "MND156",
+   "title": "2300612 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9000926-EPI-111",
+   "action": "new",
+   "catalog_id": "MND157",
+   "title": "9000926 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1001457-SUB-Cu-3-Q2",
+   "action": "new",
+   "catalog_id": "MND158",
+   "title": "1001457 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1526905-SUB-Ru-9-Q2",
+   "action": "new",
+   "catalog_id": "MND159",
+   "title": "1526905 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9009051-EPI-110",
+   "action": "new",
+   "catalog_id": "MND160",
+   "title": "9009051 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1011148-EPI-101",
+   "action": "new",
+   "catalog_id": "MND161",
+   "title": "1011148 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1006142-SUB-Mn-5-Q4",
+   "action": "new",
+   "catalog_id": "MND162",
+   "title": "1006142 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1000022-EPI-011",
+   "action": "new",
+   "catalog_id": "MND163",
+   "title": "1000022 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD2300612-EPI-111",
+   "action": "new",
+   "catalog_id": "MND164",
+   "title": "2300612 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9000802-EPI-110",
+   "action": "new",
+   "catalog_id": "MND165",
+   "title": "9000802 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1011148-SUB-Cu-1-Q2",
+   "action": "new",
+   "catalog_id": "MND166",
+   "title": "1011148 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1010924-SUB-Al-1-Q3",
+   "action": "new",
+   "catalog_id": "MND167",
+   "title": "1010924 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD5910147-EPI-101",
+   "action": "new",
+   "catalog_id": "MND168",
+   "title": "5910147 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9001578-EPI-010",
+   "action": "new",
+   "catalog_id": "MND169",
+   "title": "9001578 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9014297-SUB-Mg-3-Q2",
+   "action": "new",
+   "catalog_id": "MND170",
+   "title": "9014297 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9001578-EPI-101",
+   "action": "new",
+   "catalog_id": "MND171",
+   "title": "9001578 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9008517-EPI-001",
+   "action": "new",
+   "catalog_id": "MND172",
+   "title": "9008517 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9008517-EPI-010",
+   "action": "new",
+   "catalog_id": "MND173",
+   "title": "9008517 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9014297-SUB-Mg-1-Q2",
+   "action": "new",
+   "catalog_id": "MND174",
+   "title": "9014297 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD2300612-EPI-001",
+   "action": "new",
+   "catalog_id": "MND175",
+   "title": "2300612 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1010924-EPI-011",
+   "action": "new",
+   "catalog_id": "MND176",
+   "title": "1010924 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1010912-EPI-110",
+   "action": "new",
+   "catalog_id": "MND177",
+   "title": "1010912 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9000802-EPI-101",
+   "action": "new",
+   "catalog_id": "MND178",
+   "title": "9000802 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9005809-SUB-Al-1-Q4",
+   "action": "new",
+   "catalog_id": "MND179",
+   "title": "9005809 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9008517-EPI-110",
+   "action": "new",
+   "catalog_id": "MND180",
+   "title": "9008517 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9000802-EPI-001",
+   "action": "new",
+   "catalog_id": "MND181",
+   "title": "9000802 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1000022-EPI-001",
+   "action": "new",
+   "catalog_id": "MND182",
+   "title": "1000022 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD5910078-EPI-101",
+   "action": "new",
+   "catalog_id": "MND183",
+   "title": "5910078 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1001457-SUB-Y-13-Q3",
+   "action": "new",
+   "catalog_id": "MND184",
+   "title": "1001457 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD5910078-EPI-110",
+   "action": "new",
+   "catalog_id": "MND185",
+   "title": "5910078 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1008628-SUB-Fe-1-Q2",
+   "action": "new",
+   "catalog_id": "MND186",
+   "title": "1008628 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1508503-SUB-Al-1-Q2",
+   "action": "new",
+   "catalog_id": "MND187",
+   "title": "1508503 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1507756-EPI-101",
+   "action": "new",
+   "catalog_id": "MND188",
+   "title": "1507756 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9003985-SUB-Al-1-Q2",
+   "action": "new",
+   "catalog_id": "MND189",
+   "title": "9003985 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9000926-SUB-Fe-1-Q2",
+   "action": "new",
+   "catalog_id": "MND190",
+   "title": "9000926 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9000926-SUB-Fe-1-Q3",
+   "action": "new",
+   "catalog_id": "MND191",
+   "title": "9000926 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1001090-SUB-Fe-7-Q2",
+   "action": "new",
+   "catalog_id": "MND192",
+   "title": "1001090 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1010924-EPI-101",
+   "action": "new",
+   "catalog_id": "MND193",
+   "title": "1010924 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9009051-EPI-001",
+   "action": "new",
+   "catalog_id": "MND194",
+   "title": "9009051 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1010924-EPI-110",
+   "action": "new",
+   "catalog_id": "MND195",
+   "title": "1010924 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1001090-SUB-Fe-7-Q4",
+   "action": "new",
+   "catalog_id": "MND196",
+   "title": "1001090 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9003985-EPI-010",
+   "action": "new",
+   "catalog_id": "MND197",
+   "title": "9003985 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1000022-SUB-Ti-17-Q3",
+   "action": "new",
+   "catalog_id": "MND198",
+   "title": "1000022 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9000139-SUB-Fe-1-Q3",
+   "action": "new",
+   "catalog_id": "MND199",
+   "title": "9000139 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9006662-SUB-Mn-1-Q3",
+   "action": "new",
+   "catalog_id": "MND200",
+   "title": "9006662 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9005809-SUB-Al-1-Q2",
+   "action": "new",
+   "catalog_id": "MND201",
+   "title": "9005809 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1008755-EPI-001",
+   "action": "new",
+   "catalog_id": "MND202",
+   "title": "1008755 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1011148-SUB-Cu-1-Q4",
+   "action": "new",
+   "catalog_id": "MND203",
+   "title": "1011148 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1008755-SUB-Al-1-Q4",
+   "action": "new",
+   "catalog_id": "MND204",
+   "title": "1008755 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD2300612-SUB-Zr-5-Q2",
+   "action": "new",
+   "catalog_id": "MND205",
+   "title": "2300612 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9008618-SUB-Co-1-Q3",
+   "action": "new",
+   "catalog_id": "MND206",
+   "title": "9008618 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1507756-SUB-Ti-5-Q2",
+   "action": "new",
+   "catalog_id": "MND207",
+   "title": "1507756 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1008755-SUB-Al-3-Q4",
+   "action": "new",
+   "catalog_id": "MND208",
+   "title": "1008755 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9001573-SUB-Mg-1-Q2",
+   "action": "new",
+   "catalog_id": "MND209",
+   "title": "9001573 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD7206075-SUB-Ti-9-Q2",
+   "action": "new",
+   "catalog_id": "MND210",
+   "title": "7206075 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1508503-SUB-Al-1-Q4",
+   "action": "new",
+   "catalog_id": "MND211",
+   "title": "1508503 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1010924-SUB-Al-1-Q4",
+   "action": "new",
+   "catalog_id": "MND212",
+   "title": "1010924 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1010924-SUB-Al-1-Q2",
+   "action": "new",
+   "catalog_id": "MND213",
+   "title": "1010924 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9009051-SUB-Zr-9-Q3",
+   "action": "new",
+   "catalog_id": "MND214",
+   "title": "9009051 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9006662-SUB-Mn-1-Q2",
+   "action": "new",
+   "catalog_id": "MND215",
+   "title": "9006662 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1544731-SUB-Si-5-Q3",
+   "action": "new",
+   "catalog_id": "MND216",
+   "title": "1544731 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1006142-SUB-Mn-5-Q3",
+   "action": "new",
+   "catalog_id": "MND217",
+   "title": "1006142 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1001457-SUB-Y-13-Q2",
+   "action": "new",
+   "catalog_id": "MND218",
+   "title": "1001457 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1006142-SUB-La-1-Q3",
+   "action": "new",
+   "catalog_id": "MND219",
+   "title": "1006142 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9001573-SUB-Mg-1-Q3",
+   "action": "new",
+   "catalog_id": "MND220",
+   "title": "9001573 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9014297-SUB-Mg-1-Q3",
+   "action": "new",
+   "catalog_id": "MND221",
+   "title": "9014297 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD2300612-SUB-Zr-5-Q3",
+   "action": "new",
+   "catalog_id": "MND222",
+   "title": "2300612 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1006142-SUB-Mn-5-Q2",
+   "action": "new",
+   "catalog_id": "MND223",
+   "title": "1006142 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9003985-SUB-Al-1-Q4",
+   "action": "new",
+   "catalog_id": "MND224",
+   "title": "9003985 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9009051-SUB-Zr-9-Q2",
+   "action": "new",
+   "catalog_id": "MND225",
+   "title": "9009051 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9005809-SUB-Al-1-Q3",
+   "action": "new",
+   "catalog_id": "MND226",
+   "title": "9005809 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9008618-SUB-Co-1-Q2",
+   "action": "new",
+   "catalog_id": "MND227",
+   "title": "9008618 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9005809-SUB-Mg-17-Q2",
+   "action": "new",
+   "catalog_id": "MND228",
+   "title": "9005809 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9000139-SUB-Fe-1-Q4",
+   "action": "new",
+   "catalog_id": "MND229",
+   "title": "9000139 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1008628-XD-CRYSTAL-Co",
+   "action": "new",
+   "catalog_id": "MND230",
+   "title": "1008628 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1537803-XD-CRYSTAL-Co",
+   "action": "new",
+   "catalog_id": "MND231",
+   "title": "1537803 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9006662-XD-WAVE-20",
+   "action": "new",
+   "catalog_id": "MND232",
+   "title": "9006662 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1524803-XD-CRYSTAL-Cu",
+   "action": "new",
+   "catalog_id": "MND233",
+   "title": "1524803 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1524803-XD-CRYSTAL-Co",
+   "action": "new",
+   "catalog_id": "MND234",
+   "title": "1524803 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9013970-XD-WAVE-20",
+   "action": "new",
+   "catalog_id": "MND235",
+   "title": "9013970 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1008628-XD-CRYSTAL-Cr",
+   "action": "new",
+   "catalog_id": "MND236",
+   "title": "1008628 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1537803-XD-ANODE-Cu",
+   "action": "new",
+   "catalog_id": "MND237",
+   "title": "1537803 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1537803-XD-WAVE-20",
+   "action": "new",
+   "catalog_id": "MND238",
+   "title": "1537803 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1524803-XD-ANODE-Mo",
+   "action": "new",
+   "catalog_id": "MND239",
+   "title": "1524803 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1008628-XD-CRYSTAL-Cu",
+   "action": "new",
+   "catalog_id": "MND240",
+   "title": "1008628 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9006662-XD-WAVE-35",
+   "action": "new",
+   "catalog_id": "MND241",
+   "title": "9006662 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1537803-XD-CRYSTAL-Cu",
+   "action": "new",
+   "catalog_id": "MND242",
+   "title": "1537803 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1524803-XD-CRYSTAL-Cr",
+   "action": "new",
+   "catalog_id": "MND243",
+   "title": "1524803 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9000926-XD-ANODE-Cr",
+   "action": "new",
+   "catalog_id": "MND244",
+   "title": "9000926 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9006662-XD-ANODE-Cr",
+   "action": "new",
+   "catalog_id": "MND245",
+   "title": "9006662 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1008628-XD-ANODE-Mo",
+   "action": "new",
+   "catalog_id": "MND246",
+   "title": "1008628 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9000926-XD-ANODE-Co",
+   "action": "new",
+   "catalog_id": "MND247",
+   "title": "9000926 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9000926-XD-ANODE-Cu",
+   "action": "new",
+   "catalog_id": "MND248",
+   "title": "9000926 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9008618-XD-WAVE-20",
+   "action": "new",
+   "catalog_id": "MND249",
+   "title": "9008618 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9013970-XD-CRYSTAL-Co",
+   "action": "new",
+   "catalog_id": "MND250",
+   "title": "9013970 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9000926-XD-WAVE-35",
+   "action": "new",
+   "catalog_id": "MND251",
+   "title": "9000926 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9006662-XD-ANODE-Mo",
+   "action": "new",
+   "catalog_id": "MND252",
+   "title": "9006662 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9013970-XD-ANODE-Mo",
+   "action": "new",
+   "catalog_id": "MND253",
+   "title": "9013970 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9008618-XD-ANODE-Cu",
+   "action": "new",
+   "catalog_id": "MND254",
+   "title": "9008618 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9008618-XD-WAVE-35",
+   "action": "new",
+   "catalog_id": "MND255",
+   "title": "9008618 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9008618-XD-CRYSTAL-Co",
+   "action": "new",
+   "catalog_id": "MND256",
+   "title": "9008618 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9014501-SUB-Mg-2-Q2",
+   "action": "new",
+   "catalog_id": "MND257",
+   "title": "9014501 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9014501-SUB-Mg-5-Q3",
+   "action": "new",
+   "catalog_id": "MND258",
+   "title": "9014501 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD2310687-SUB-Ti-17-Q3",
+   "action": "new",
+   "catalog_id": "MND259",
+   "title": "2310687 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD2003066-SUB-Al-1-Q4",
+   "action": "new",
+   "catalog_id": "MND260",
+   "title": "2003066 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9017412-SUB-Ca-39-Q3",
+   "action": "new",
+   "catalog_id": "MND261",
+   "title": "9017412 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD2003066-SUB-Al-1-Q3",
+   "action": "new",
+   "catalog_id": "MND262",
+   "title": "2003066 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9017412-SUB-Ca-44-Q3",
+   "action": "new",
+   "catalog_id": "MND263",
+   "title": "9017412 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9006482-SUB-Mg-1-Q2",
+   "action": "new",
+   "catalog_id": "MND264",
+   "title": "9006482 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9014501-SUB-Mg-1-Q2",
+   "action": "new",
+   "catalog_id": "MND265",
+   "title": "9014501 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9017412-SUB-Ca-42-Q3",
+   "action": "new",
+   "catalog_id": "MND266",
+   "title": "9017412 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9017412-SUB-Ca-39-Q2",
+   "action": "new",
+   "catalog_id": "MND267",
+   "title": "9017412 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD2003066-SUB-Al-1-Q2",
+   "action": "new",
+   "catalog_id": "MND268",
+   "title": "2003066 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD2310687-SUB-Ti-17-Q2",
+   "action": "new",
+   "catalog_id": "MND269",
+   "title": "2310687 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9006482-SUB-Mg-1-Q3",
+   "action": "new",
+   "catalog_id": "MND270",
+   "title": "9006482 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9014501-SUB-Mg-2-Q3",
+   "action": "new",
+   "catalog_id": "MND271",
+   "title": "9014501 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD2003066-SUB-Y-137-Q2",
+   "action": "new",
+   "catalog_id": "MND272",
+   "title": "2003066 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9008084-SUB-Cr-1-Q4",
+   "action": "new",
+   "catalog_id": "MND273",
+   "title": "9008084 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9008084-SUB-Cr-1-Q3",
+   "action": "new",
+   "catalog_id": "MND274",
+   "title": "9008084 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9008084-SUB-Cr-1-Q2",
+   "action": "new",
+   "catalog_id": "MND275",
+   "title": "9008084 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9006318-SUB-Fe-27-Q2",
+   "action": "new",
+   "catalog_id": "MND276",
+   "title": "9006318 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9006318-SUB-Fe-13-Q2",
+   "action": "new",
+   "catalog_id": "MND277",
+   "title": "9006318 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9006318-SUB-Fe-13-Q3",
+   "action": "new",
+   "catalog_id": "MND278",
+   "title": "9006318 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9006318-SUB-Fe-7-Q3",
+   "action": "new",
+   "catalog_id": "MND279",
+   "title": "9006318 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD4320505-SUB-Ni-1-Q3",
+   "action": "new",
+   "catalog_id": "MND280",
+   "title": "4320505 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD4320505-SUB-Ni-1-Q2",
+   "action": "new",
+   "catalog_id": "MND281",
+   "title": "4320505 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9008834-XD-CRYSTAL-Mo",
+   "action": "new",
+   "catalog_id": "MND282",
+   "title": "9008834 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9011580-XD-CRYSTAL-Mo",
+   "action": "new",
+   "catalog_id": "MND283",
+   "title": "9011580 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD2104122-SUB-Cr-1-Q4",
+   "action": "new",
+   "catalog_id": "MND284",
+   "title": "2104122 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-1SWD-FRET-36-105",
+   "action": "new",
+   "catalog_id": "BNI130",
+   "title": "1SWD · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-3E07-FRET-91-104",
+   "action": "new",
+   "catalog_id": "BNI131",
+   "title": "3E07 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-4QF3-FRET-1930-1981",
+   "action": "new",
+   "catalog_id": "BNI132",
+   "title": "4QF3 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-3E07-FRET-7-72",
+   "action": "new",
+   "catalog_id": "BNI133",
+   "title": "3E07 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-4QF3-FRET-1928-1973",
+   "action": "new",
+   "catalog_id": "BNI134",
+   "title": "4QF3 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1WBK-FRET-1-82",
+   "action": "new",
+   "catalog_id": "BNI135",
+   "title": "1WBK · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1NAG-FRET-1-34",
+   "action": "new",
+   "catalog_id": "BNI136",
+   "title": "1NAG · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-4QF3-FRET-1928-1956",
+   "action": "new",
+   "catalog_id": "BNI137",
+   "title": "4QF3 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-3E07-FRET-6-74",
+   "action": "new",
+   "catalog_id": "BNI138",
+   "title": "3E07 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-3E07-FRET-7-74",
+   "action": "new",
+   "catalog_id": "BNI139",
+   "title": "3E07 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1WBK-FRET-16-91",
+   "action": "new",
+   "catalog_id": "BNI140",
+   "title": "1WBK · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-6M9B-FRET-15-55",
+   "action": "new",
+   "catalog_id": "BNI141",
+   "title": "6M9B · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-5CGO-FRET-6-24",
+   "action": "new",
+   "catalog_id": "BNI142",
+   "title": "5CGO · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1WBK-FRET-50-74",
+   "action": "new",
+   "catalog_id": "BNI143",
+   "title": "1WBK · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-467D-FRET-3-8",
+   "action": "new",
+   "catalog_id": "CNI059",
+   "title": "467D · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-6M9B-FRET-78-87",
+   "action": "new",
+   "catalog_id": "BNI144",
+   "title": "6M9B · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-COD9005809-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI234",
+   "title": "9005809 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-1NAG-FRET-25-36",
+   "action": "new",
+   "catalog_id": "BNI145",
+   "title": "1NAG · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1FD4-FRET-6-23",
+   "action": "new",
+   "catalog_id": "BNI146",
+   "title": "1FD4 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-4RVX-FRET-24-38",
+   "action": "new",
+   "catalog_id": "BNI147",
+   "title": "4RVX · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-4QF3-FRET-1937-1971",
+   "action": "new",
+   "catalog_id": "BNI148",
+   "title": "4QF3 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-4RVX-FRET-2-52",
+   "action": "new",
+   "catalog_id": "BNI149",
+   "title": "4RVX · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-5CGO-FRET-11-25",
+   "action": "new",
+   "catalog_id": "BNI150",
+   "title": "5CGO · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1WBK-FRET-2-60",
+   "action": "new",
+   "catalog_id": "BNI151",
+   "title": "1WBK · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-5CGO-FRET-10-24",
+   "action": "new",
+   "catalog_id": "BNI152",
+   "title": "5CGO · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-4RVX-FRET-52-68",
+   "action": "new",
+   "catalog_id": "BNI153",
+   "title": "4RVX · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-COD1010924-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI235",
+   "title": "1010924 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-1SWD-FRET-17-111",
+   "action": "new",
+   "catalog_id": "BNI154",
+   "title": "1SWD · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1SWD-FRET-40-48",
+   "action": "new",
+   "catalog_id": "BNI155",
+   "title": "1SWD · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1ZNI-FRET-7-21",
+   "action": "new",
+   "catalog_id": "BNI156",
+   "title": "1ZNI · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1SWD-FRET-54-66",
+   "action": "new",
+   "catalog_id": "BNI157",
+   "title": "1SWD · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-2GWA-FRET-2-9",
+   "action": "new",
+   "catalog_id": "CNI060",
+   "title": "2GWA · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-1NAG-FRET-13-30",
+   "action": "new",
+   "catalog_id": "BNI158",
+   "title": "1NAG · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-4RVX-FRET-56-96",
+   "action": "new",
+   "catalog_id": "BNI159",
+   "title": "4RVX · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-6M9B-FRET-70-125",
+   "action": "new",
+   "catalog_id": "BNI160",
+   "title": "6M9B · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1NAG-FRET-2-13",
+   "action": "new",
+   "catalog_id": "BNI161",
+   "title": "1NAG · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-COD1529926-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI236",
+   "title": "1529926 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-5CGO-FRET-3-18",
+   "action": "new",
+   "catalog_id": "BNI162",
+   "title": "5CGO · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-467D-FRET-1-7",
+   "action": "new",
+   "catalog_id": "CNI061",
+   "title": "467D · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-467D-FRET-2-10",
+   "action": "new",
+   "catalog_id": "CNI062",
+   "title": "467D · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-6M9B-FRET-55-69",
+   "action": "new",
+   "catalog_id": "BNI163",
+   "title": "6M9B · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-6FHQ-FRET-1929-1961",
+   "action": "new",
+   "catalog_id": "BNI164",
+   "title": "6FHQ · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-6FHQ-FRET-1934-1983",
+   "action": "new",
+   "catalog_id": "BNI165",
+   "title": "6FHQ · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-6FHQ-FRET-1964-1981",
+   "action": "new",
+   "catalog_id": "BNI166",
+   "title": "6FHQ · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1FD4-FRET-23-32",
+   "action": "new",
+   "catalog_id": "BNI167",
+   "title": "1FD4 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1FD4-FRET-3-23",
+   "action": "new",
+   "catalog_id": "BNI168",
+   "title": "1FD4 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-COD1010912-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI237",
+   "title": "1010912 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-1FD4-FRET-1-23",
+   "action": "new",
+   "catalog_id": "BNI169",
+   "title": "1FD4 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-2GWA-FRET-3-10",
+   "action": "new",
+   "catalog_id": "CNI063",
+   "title": "2GWA · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-2GWA-FRET-1-10",
+   "action": "new",
+   "catalog_id": "CNI064",
+   "title": "2GWA · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-1DFN-FRET-14-24",
+   "action": "new",
+   "catalog_id": "BNI170",
+   "title": "1DFN · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-6FHQ-FRET-1927-1967",
+   "action": "new",
+   "catalog_id": "BNI171",
+   "title": "6FHQ · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1DFN-FRET-2-23",
+   "action": "new",
+   "catalog_id": "BNI172",
+   "title": "1DFN · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-COD1010924-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI238",
+   "title": "1010924 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-1DFN-FRET-13-23",
+   "action": "new",
+   "catalog_id": "BNI173",
+   "title": "1DFN · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-COD9001578-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI239",
+   "title": "9001578 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD4004108-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI240",
+   "title": "4004108 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1010912-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI241",
+   "title": "1010912 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9013496-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI242",
+   "title": "9013496 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD2300612-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI243",
+   "title": "2300612 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1008755-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI244",
+   "title": "1008755 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD4112882-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI245",
+   "title": "4112882 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1010924-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI246",
+   "title": "1010924 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD7206075-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI247",
+   "title": "7206075 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1544731-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI248",
+   "title": "1544731 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9008463-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI249",
+   "title": "9008463 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD2300612-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI250",
+   "title": "2300612 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD4112882-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI251",
+   "title": "4112882 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9001578-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI252",
+   "title": "9001578 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9009051-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI253",
+   "title": "9009051 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9001573-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI254",
+   "title": "9001573 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9003985-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI255",
+   "title": "9003985 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9001573-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI256",
+   "title": "9001573 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9009051-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI257",
+   "title": "9009051 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9000802-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI258",
+   "title": "9000802 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9014297-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI259",
+   "title": "9014297 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9000802-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI260",
+   "title": "9000802 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1000022-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI261",
+   "title": "1000022 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1544731-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI262",
+   "title": "1544731 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1529926-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI263",
+   "title": "1529926 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1529926-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI264",
+   "title": "1529926 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1010912-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI265",
+   "title": "1010912 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD2300612-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI266",
+   "title": "2300612 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD7108304-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI267",
+   "title": "7108304 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD7206075-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI268",
+   "title": "7206075 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9003985-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI269",
+   "title": "9003985 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1544731-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI270",
+   "title": "1544731 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD4112882-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI271",
+   "title": "4112882 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9005809-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI272",
+   "title": "9005809 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9014297-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI273",
+   "title": "9014297 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD7206075-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI274",
+   "title": "7206075 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD5910147-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI275",
+   "title": "5910147 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9001578-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI276",
+   "title": "9001578 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1008755-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI277",
+   "title": "1008755 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9014297-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI278",
+   "title": "9014297 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4052-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI065",
+   "title": "QM7X-4052 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4245-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI066",
+   "title": "QM7X-4245 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6695-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI067",
+   "title": "QM7X-6695 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6286-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI068",
+   "title": "QM7X-6286 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6035-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI069",
+   "title": "QM7X-6035 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6342-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI070",
+   "title": "QM7X-6342 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4150-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI071",
+   "title": "QM7X-4150 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4062-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI072",
+   "title": "QM7X-4062 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6293-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI073",
+   "title": "QM7X-6293 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4152-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI074",
+   "title": "QM7X-4152 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4198-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI075",
+   "title": "QM7X-4198 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6265-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI076",
+   "title": "QM7X-6265 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4208-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI077",
+   "title": "QM7X-4208 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6043-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI078",
+   "title": "QM7X-6043 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6712-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI079",
+   "title": "QM7X-6712 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6704-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI080",
+   "title": "QM7X-6704 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6306-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI081",
+   "title": "QM7X-6306 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6767-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI082",
+   "title": "QM7X-6767 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4960-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI083",
+   "title": "QM7X-4960 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6364-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI084",
+   "title": "QM7X-6364 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6749-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI085",
+   "title": "QM7X-6749 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6798-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI086",
+   "title": "QM7X-6798 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4671-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI087",
+   "title": "QM7X-4671 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4165-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI088",
+   "title": "QM7X-4165 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6811-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI089",
+   "title": "QM7X-6811 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6361-SPROP-i1-i2",
+   "action": "new",
+   "catalog_id": "CNI090",
+   "title": "QM7X-6361 · 立体异构体性质推断（四选一）"
+  },
+  {
+   "instance": "EN-7VQG-FRET-30-49",
+   "action": "new",
+   "catalog_id": "BNI174",
+   "title": "7VQG · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-9IAY-FRET-105-144",
+   "action": "new",
+   "catalog_id": "BNI175",
+   "title": "9IAY · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1K5N-FRET-175-195",
+   "action": "new",
+   "catalog_id": "BNI176",
+   "title": "1K5N · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-3C02-FRET-104-172",
+   "action": "new",
+   "catalog_id": "BNI177",
+   "title": "3C02 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-4H14-FRET-85-118",
+   "action": "new",
+   "catalog_id": "BNI178",
+   "title": "4H14 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1F94-FRET-23-32",
+   "action": "new",
+   "catalog_id": "BNI179",
+   "title": "1F94 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1EL1-FRET-55-126",
+   "action": "new",
+   "catalog_id": "BNI180",
+   "title": "1EL1 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1QKE-FRET-11-30",
+   "action": "new",
+   "catalog_id": "BNI181",
+   "title": "1QKE · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-7SNE-FRET-49-125",
+   "action": "new",
+   "catalog_id": "BNI182",
+   "title": "7SNE · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-9IA3-FRET-37-160",
+   "action": "new",
+   "catalog_id": "BNI183",
+   "title": "9IA3 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-6CHX-FRET-90-114",
+   "action": "new",
+   "catalog_id": "BNI184",
+   "title": "6CHX · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-3W5H-FRET-1035-1208",
+   "action": "new",
+   "catalog_id": "BNI185",
+   "title": "3W5H · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1FJR-FRET-36-125",
+   "action": "new",
+   "catalog_id": "BNI186",
+   "title": "1FJR · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1K5N-FRET-117-247",
+   "action": "new",
+   "catalog_id": "BNI187",
+   "title": "1K5N · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-3FMU-FRET-72-167",
+   "action": "new",
+   "catalog_id": "BNI188",
+   "title": "3FMU · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-5NQ0-FRET-15-63",
+   "action": "new",
+   "catalog_id": "BNI189",
+   "title": "5NQ0 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1VPI-FRET-26-97",
+   "action": "new",
+   "catalog_id": "BNI190",
+   "title": "1VPI · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-5L74-FRET-670-775",
+   "action": "new",
+   "catalog_id": "BNI191",
+   "title": "5L74 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-7Z8O-FRET-342-405",
+   "action": "new",
+   "catalog_id": "BNI192",
+   "title": "7Z8O · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1TFD-FRET-221-229",
+   "action": "new",
+   "catalog_id": "BNI193",
+   "title": "1TFD · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1GN1-FRET-220-282",
+   "action": "new",
+   "catalog_id": "BNI194",
+   "title": "1GN1 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-6EH5-FRET-148-163",
+   "action": "new",
+   "catalog_id": "BNI195",
+   "title": "6EH5 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-2OV0-FRET-40-48",
+   "action": "new",
+   "catalog_id": "BNI196",
+   "title": "2OV0 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-7SNE-FRET-107-141",
+   "action": "new",
+   "catalog_id": "BNI197",
+   "title": "7SNE · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-9L8E-FRET-47-154",
+   "action": "new",
+   "catalog_id": "BNI198",
+   "title": "9L8E · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1IX9-FRET-67-161",
+   "action": "new",
+   "catalog_id": "BNI199",
+   "title": "1IX9 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-2W2E-FRET-78-250",
+   "action": "new",
+   "catalog_id": "BNI200",
+   "title": "2W2E · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-3B9Y-FRET-67-155",
+   "action": "new",
+   "catalog_id": "BNI201",
+   "title": "3B9Y · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1IX9-FRET-22-104",
+   "action": "new",
+   "catalog_id": "BNI202",
+   "title": "1IX9 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-7FEZ-FRET-89-119",
+   "action": "new",
+   "catalog_id": "BNI203",
+   "title": "7FEZ · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1EL1-FRET-6-75",
+   "action": "new",
+   "catalog_id": "BNI204",
+   "title": "1EL1 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1XTC-FRET-128-187",
+   "action": "new",
+   "catalog_id": "BNI205",
+   "title": "1XTC · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1LK2-FRET-60-213",
+   "action": "new",
+   "catalog_id": "BNI206",
+   "title": "1LK2 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1TFD-FRET-53-114",
+   "action": "new",
+   "catalog_id": "BNI207",
+   "title": "1TFD · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-4H14-FRET-33-234",
+   "action": "new",
+   "catalog_id": "BNI208",
+   "title": "4H14 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-9IA3-FRET-16-117",
+   "action": "new",
+   "catalog_id": "BNI209",
+   "title": "9IA3 · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-3ADK-FRET-40-181",
+   "action": "new",
+   "catalog_id": "BNI210",
+   "title": "3ADK · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1QKE-FRET-31-58",
+   "action": "new",
+   "catalog_id": "BNI211",
+   "title": "1QKE · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1TFD-FRET-15-231",
+   "action": "new",
+   "catalog_id": "BNI212",
+   "title": "1TFD · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-3P2T-FRET-21-148",
+   "action": "new",
+   "catalog_id": "BNI213",
+   "title": "3P2T · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-6HXU-FRET-41-142",
+   "action": "new",
+   "catalog_id": "BNI214",
+   "title": "6HXU · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-1EXR-FRET-69-86",
+   "action": "new",
+   "catalog_id": "BNI215",
+   "title": "1EXR · fret_efficiency（四选一）"
+  },
+  {
+   "instance": "EN-COD7033936-EXT",
+   "action": "new",
+   "catalog_id": "MNI279",
+   "title": "7033936 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1504389-EXT",
+   "action": "new",
+   "catalog_id": "MNI280",
+   "title": "1504389 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD2011913-EXT",
+   "action": "new",
+   "catalog_id": "MNI281",
+   "title": "2011913 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD4344215-EXT",
+   "action": "new",
+   "catalog_id": "MNI282",
+   "title": "4344215 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD2226727-EXT",
+   "action": "new",
+   "catalog_id": "MNI283",
+   "title": "2226727 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD7233775-EXT",
+   "action": "new",
+   "catalog_id": "MNI284",
+   "title": "7233775 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD2106540-EXT",
+   "action": "new",
+   "catalog_id": "MNI285",
+   "title": "2106540 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1530610-EXT",
+   "action": "new",
+   "catalog_id": "MNI286",
+   "title": "1530610 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1529926-EXT",
+   "action": "new",
+   "catalog_id": "MNI287",
+   "title": "1529926 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD2312417-EXT",
+   "action": "new",
+   "catalog_id": "MNI288",
+   "title": "2312417 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD2019332-EXT",
+   "action": "new",
+   "catalog_id": "MNI289",
+   "title": "2019332 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1556577-EXT",
+   "action": "new",
+   "catalog_id": "MNI290",
+   "title": "1556577 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-1QGT-CAPSID-capsomers-CP",
+   "action": "new",
+   "catalog_id": "BNI216",
+   "title": "1QGT-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1F15-CAPSID-hexons-CP",
+   "action": "new",
+   "catalog_id": "BNI217",
+   "title": "1F15-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1ZA7-CAPSID-hexons-CP",
+   "action": "new",
+   "catalog_id": "BNI218",
+   "title": "1ZA7-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1LP3-CAPSID-capsomers-CP",
+   "action": "new",
+   "catalog_id": "BNI219",
+   "title": "1LP3-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1F15-CAPSID-capsomers-CP",
+   "action": "new",
+   "catalog_id": "BNI220",
+   "title": "1F15-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1IHM-CAPSID-hexons-CP",
+   "action": "new",
+   "catalog_id": "BNI221",
+   "title": "1IHM-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1AUY-CAPSID-capsomers-CP",
+   "action": "new",
+   "catalog_id": "BNI222",
+   "title": "1AUY-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1IHM-CAPSID-T-CP",
+   "action": "new",
+   "catalog_id": "BNI223",
+   "title": "1IHM-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1JS9-CAPSID-T-CP",
+   "action": "new",
+   "catalog_id": "BNI224",
+   "title": "1JS9-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1AUY-CAPSID-T-CP",
+   "action": "new",
+   "catalog_id": "BNI225",
+   "title": "1AUY-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1ZA7-CAPSID-capsomers-CP",
+   "action": "new",
+   "catalog_id": "BNI226",
+   "title": "1ZA7-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1QGT-CAPSID-T-CP",
+   "action": "new",
+   "catalog_id": "BNI227",
+   "title": "1QGT-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1JS9-CAPSID-hexons-CP",
+   "action": "new",
+   "catalog_id": "BNI228",
+   "title": "1JS9-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1IHM-CAPSID-capsomers-CP",
+   "action": "new",
+   "catalog_id": "BNI229",
+   "title": "1IHM-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-COD1000022-EXT",
+   "action": "new",
+   "catalog_id": "MNI291",
+   "title": "1000022 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9014501-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI292",
+   "title": "9014501 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9006482-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI293",
+   "title": "9006482 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-3P73-FD-75-32-211",
+   "action": "new",
+   "catalog_id": "BND203",
+   "title": "3P73 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1GCI-FD-75-29-53",
+   "action": "new",
+   "catalog_id": "BND204",
+   "title": "1GCI · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-9IAY-FD-50-31-159",
+   "action": "new",
+   "catalog_id": "BND205",
+   "title": "9IAY · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-2NRL-FD-75-36-84",
+   "action": "new",
+   "catalog_id": "BND206",
+   "title": "2NRL · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-6EI3-FD-25-168-399",
+   "action": "new",
+   "catalog_id": "BND207",
+   "title": "6EI3 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1QKE-FD-25-21-31",
+   "action": "new",
+   "catalog_id": "BND208",
+   "title": "1QKE · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3C02-FD-50-161-197",
+   "action": "new",
+   "catalog_id": "BND209",
+   "title": "3C02 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1GWY-FD-75-98-164",
+   "action": "new",
+   "catalog_id": "BND210",
+   "title": "1GWY · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3EBX-FD-25-30-59",
+   "action": "new",
+   "catalog_id": "BND211",
+   "title": "3EBX · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-5I32-FD-25-74-138",
+   "action": "new",
+   "catalog_id": "BND212",
+   "title": "5I32 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3LZM-FD-25-68-86",
+   "action": "new",
+   "catalog_id": "BND213",
+   "title": "3LZM · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1TFD-FD-25-149-292",
+   "action": "new",
+   "catalog_id": "BND214",
+   "title": "1TFD · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-5L74-FD-50-714-724",
+   "action": "new",
+   "catalog_id": "BND215",
+   "title": "5L74 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1F94-FD-25-19-50",
+   "action": "new",
+   "catalog_id": "BND216",
+   "title": "1F94 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3WGE-FD-50-207-282",
+   "action": "new",
+   "catalog_id": "BND217",
+   "title": "3WGE · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3HD6-FD-25-57-396",
+   "action": "new",
+   "catalog_id": "BND218",
+   "title": "3HD6 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-9IAY-FD-50-130-147",
+   "action": "new",
+   "catalog_id": "BND219",
+   "title": "9IAY · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1VPI-FD-25-50-111",
+   "action": "new",
+   "catalog_id": "BND220",
+   "title": "1VPI · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3V5U-FD-25-185-270",
+   "action": "new",
+   "catalog_id": "BND221",
+   "title": "3V5U · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3KFB-FD-75-392-469",
+   "action": "new",
+   "catalog_id": "BND222",
+   "title": "3KFB · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-9H8H-FD-50-113-209",
+   "action": "new",
+   "catalog_id": "BND223",
+   "title": "9H8H · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-9H8H-FD-50-9-47",
+   "action": "new",
+   "catalog_id": "BND224",
+   "title": "9H8H · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1XTC-FD-75-81-171",
+   "action": "new",
+   "catalog_id": "BND225",
+   "title": "1XTC · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1US0-FD-50-30-218",
+   "action": "new",
+   "catalog_id": "BND226",
+   "title": "1US0 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3C02-FD-75-45-236",
+   "action": "new",
+   "catalog_id": "BND227",
+   "title": "3C02 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-4H14-FD-50-56-184",
+   "action": "new",
+   "catalog_id": "BND228",
+   "title": "4H14 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1K5N-FD-50-34-234",
+   "action": "new",
+   "catalog_id": "BND229",
+   "title": "1K5N · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1LK2-FD-25-54-269",
+   "action": "new",
+   "catalog_id": "BND230",
+   "title": "1LK2 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-4H14-FD-25-30-197",
+   "action": "new",
+   "catalog_id": "BND231",
+   "title": "4H14 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1FJR-FD-50-78-187",
+   "action": "new",
+   "catalog_id": "BND232",
+   "title": "1FJR · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1ZK4-FD-75-90-106",
+   "action": "new",
+   "catalog_id": "BND233",
+   "title": "1ZK4 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-5P9V-FD-50-93-124",
+   "action": "new",
+   "catalog_id": "BND234",
+   "title": "5P9V · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3V5U-FD-50-121-168",
+   "action": "new",
+   "catalog_id": "BND235",
+   "title": "3V5U · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1ZIN-FD-75-17-125",
+   "action": "new",
+   "catalog_id": "BND236",
+   "title": "1ZIN · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3WGE-FD-75-261-273",
+   "action": "new",
+   "catalog_id": "BND237",
+   "title": "3WGE · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-1EXR-FD-25-28-108",
+   "action": "new",
+   "catalog_id": "BND238",
+   "title": "1EXR · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-7Y07-FD-50-63-99",
+   "action": "new",
+   "catalog_id": "BND239",
+   "title": "7Y07 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3KFB-FD-25-148-232",
+   "action": "new",
+   "catalog_id": "BND240",
+   "title": "3KFB · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3C02-FD-25-105-173",
+   "action": "new",
+   "catalog_id": "BND241",
+   "title": "3C02 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-6EI3-FD-75-158-401",
+   "action": "new",
+   "catalog_id": "BND242",
+   "title": "6EI3 · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-5HWY-FD-75-63-98",
+   "action": "new",
+   "catalog_id": "BND243",
+   "title": "5HWY · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-3W5H-FD-75-1005-1230",
+   "action": "new",
+   "catalog_id": "BND244",
+   "title": "3W5H · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-9IAY-FD-75-46-88",
+   "action": "new",
+   "catalog_id": "BND245",
+   "title": "9IAY · FRET 标记位点设计（四选一）"
+  },
+  {
+   "instance": "EN-COD1011330-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI294",
+   "title": "1011330 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1537675-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI295",
+   "title": "1537675 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9011577-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI296",
+   "title": "9011577 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD4107570-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI297",
+   "title": "4107570 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1522909-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI298",
+   "title": "1522909 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1528948-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI299",
+   "title": "1528948 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1200018-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI300",
+   "title": "1200018 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9000926-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI301",
+   "title": "9000926 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1537865-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI302",
+   "title": "1537865 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9012191-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI303",
+   "title": "9012191 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1001457-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI304",
+   "title": "1001457 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1530081-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI305",
+   "title": "1530081 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1010062-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI306",
+   "title": "1010062 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9008997-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI307",
+   "title": "9008997 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9007590-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI308",
+   "title": "9007590 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1534648-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI309",
+   "title": "1534648 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9016374-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI310",
+   "title": "9016374 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1010151-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI311",
+   "title": "1010151 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1200018-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI312",
+   "title": "1200018 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1008541-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI313",
+   "title": "1008541 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD4107570-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI314",
+   "title": "4107570 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1538299-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI315",
+   "title": "1538299 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9012064-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI316",
+   "title": "9012064 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1538299-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI317",
+   "title": "1538299 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9008618-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI318",
+   "title": "9008618 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD2310355-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI319",
+   "title": "2310355 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1006142-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI320",
+   "title": "1006142 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD2310945-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI321",
+   "title": "2310945 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9011577-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI322",
+   "title": "9011577 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9008997-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI323",
+   "title": "9008997 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9012192-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI324",
+   "title": "9012192 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD4123005-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI325",
+   "title": "4123005 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9007536-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI326",
+   "title": "9007536 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD2310356-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI327",
+   "title": "2310356 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1001090-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI328",
+   "title": "1001090 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD2310355-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI329",
+   "title": "2310355 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1534648-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI330",
+   "title": "1534648 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9007536-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI331",
+   "title": "9007536 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9011965-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI332",
+   "title": "9011965 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1530081-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI333",
+   "title": "1530081 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD4100395-EXT",
+   "action": "new",
+   "catalog_id": "MNI334",
+   "title": "4100395 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD4107570-EXT",
+   "action": "new",
+   "catalog_id": "MNI335",
+   "title": "4107570 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9011965-EXT",
+   "action": "new",
+   "catalog_id": "MNI336",
+   "title": "9011965 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1537803-EXT",
+   "action": "new",
+   "catalog_id": "MNI337",
+   "title": "1537803 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1537675-EXT",
+   "action": "new",
+   "catalog_id": "MNI338",
+   "title": "1537675 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD2310355-EXT",
+   "action": "new",
+   "catalog_id": "MNI339",
+   "title": "2310355 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1539310-EXT",
+   "action": "new",
+   "catalog_id": "MNI340",
+   "title": "1539310 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9012191-EXT",
+   "action": "new",
+   "catalog_id": "MNI341",
+   "title": "9012191 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9013970-EXT",
+   "action": "new",
+   "catalog_id": "MNI342",
+   "title": "9013970 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1006142-EXT",
+   "action": "new",
+   "catalog_id": "MNI343",
+   "title": "1006142 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD4123005-EXT",
+   "action": "new",
+   "catalog_id": "MNI344",
+   "title": "4123005 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1530081-EXT",
+   "action": "new",
+   "catalog_id": "MNI345",
+   "title": "1530081 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1001090-EXT",
+   "action": "new",
+   "catalog_id": "MNI346",
+   "title": "1001090 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1524803-EXT",
+   "action": "new",
+   "catalog_id": "MNI347",
+   "title": "1524803 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9000926-EXT",
+   "action": "new",
+   "catalog_id": "MNI348",
+   "title": "9000926 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1540676-COORD-Si-Si",
+   "action": "new",
+   "catalog_id": "MNP244",
+   "title": "1540676 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9008326-COORD-As-Fe",
+   "action": "new",
+   "catalog_id": "MNP245",
+   "title": "9008326 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD2310356-LGAP-layer_thickness",
+   "action": "new",
+   "catalog_id": "MNP246",
+   "title": "2310356 · 层间距与范德华间隙（四选一）"
+  },
+  {
+   "instance": "EN-COD9012064-LGAP-gap",
+   "action": "new",
+   "catalog_id": "MNP247",
+   "title": "9012064 · 层间距与范德华间隙（四选一）"
+  },
+  {
+   "instance": "EN-COD4124624-LGAP-gap",
+   "action": "new",
+   "catalog_id": "MNP248",
+   "title": "4124624 · 层间距与范德华间隙（四选一）"
+  },
+  {
+   "instance": "EN-COD1538299-LGAP-gap",
+   "action": "new",
+   "catalog_id": "MNP249",
+   "title": "1538299 · 层间距与范德华间隙（四选一）"
+  },
+  {
+   "instance": "EN-COD9006483-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI349",
+   "title": "9006483 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9007496-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI350",
+   "title": "9007496 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9015274-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI351",
+   "title": "9015274 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9007496-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI352",
+   "title": "9007496 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9011664-EPI-110",
+   "action": "new",
+   "catalog_id": "MND285",
+   "title": "9011664 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9008852-EPI-110",
+   "action": "new",
+   "catalog_id": "MND286",
+   "title": "9008852 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9011664-EPI-010",
+   "action": "new",
+   "catalog_id": "MND287",
+   "title": "9011664 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9011664-EPI-001",
+   "action": "new",
+   "catalog_id": "MND288",
+   "title": "9011664 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9008852-EPI-111",
+   "action": "new",
+   "catalog_id": "MND289",
+   "title": "9008852 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9008852-EPI-001",
+   "action": "new",
+   "catalog_id": "MND290",
+   "title": "9008852 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9011664-EPI-101",
+   "action": "new",
+   "catalog_id": "MND291",
+   "title": "9011664 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9008463-EPI-111",
+   "action": "new",
+   "catalog_id": "MND292",
+   "title": "9008463 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-1LP3-CAPSID-T-CP",
+   "action": "new",
+   "catalog_id": "BNI230",
+   "title": "1LP3-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-COD9006486-EPI-110",
+   "action": "new",
+   "catalog_id": "MND293",
+   "title": "9006486 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9006486-EPI-111",
+   "action": "new",
+   "catalog_id": "MND294",
+   "title": "9006486 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1538801-EPI-110",
+   "action": "new",
+   "catalog_id": "MND295",
+   "title": "1538801 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-1QGT-CAPSID-hexons-CP",
+   "action": "new",
+   "catalog_id": "BNI231",
+   "title": "1QGT-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1JS9-CAPSID-capsomers-CP",
+   "action": "new",
+   "catalog_id": "BNI232",
+   "title": "1JS9-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1AUY-CAPSID-hexons-CP",
+   "action": "new",
+   "catalog_id": "BNI233",
+   "title": "1AUY-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1ZA7-CAPSID-T-CP",
+   "action": "new",
+   "catalog_id": "BNI234",
+   "title": "1ZA7-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-1F15-CAPSID-T-CP",
+   "action": "new",
+   "catalog_id": "BNI235",
+   "title": "1F15-T · 病毒衣壳结构（Caspar–Klug）（四选一）"
+  },
+  {
+   "instance": "EN-6S6N-SS-8",
+   "action": "new",
+   "catalog_id": "BNI236",
+   "title": "6S6N · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-5OQZ-SS-16",
+   "action": "new",
+   "catalog_id": "BNI237",
+   "title": "5OQZ · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-6S6N-SS-4",
+   "action": "new",
+   "catalog_id": "BNI238",
+   "title": "6S6N · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-6S6N-SS-9",
+   "action": "new",
+   "catalog_id": "BNI239",
+   "title": "6S6N · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-6S6N-SS-10",
+   "action": "new",
+   "catalog_id": "BNI240",
+   "title": "6S6N · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4586-CONF-Geom-m4586-i1-c3-opt-max_dipole",
+   "action": "new",
+   "catalog_id": "QND086",
+   "title": "QM7X-4586 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6443-CONF-Geom-m6443-i1-c1-opt-max_dipole",
+   "action": "new",
+   "catalog_id": "QND087",
+   "title": "QM7X-6443 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X7047-CONF-Geom-m7047-i1-c2-opt-max_dipole",
+   "action": "new",
+   "catalog_id": "QND088",
+   "title": "QM7X-7047 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4514-CONF-Geom-m4514-i1-c1-opt-max_dipole",
+   "action": "new",
+   "catalog_id": "QND089",
+   "title": "QM7X-4514 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X7064-CONF-Geom-m7064-i1-c5-opt-max_dipole",
+   "action": "new",
+   "catalog_id": "QND090",
+   "title": "QM7X-7064 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-COD4316509-EXT",
+   "action": "new",
+   "catalog_id": "MNI353",
+   "title": "4316509 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-5OQZ-DS-9-16",
+   "action": "new",
+   "catalog_id": "BND246",
+   "title": "5OQZ · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-5OQZ-DS-4-17",
+   "action": "new",
+   "catalog_id": "BND247",
+   "title": "5OQZ · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-5OQZ-DS-8-18",
+   "action": "new",
+   "catalog_id": "BND248",
+   "title": "5OQZ · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-6S6N-DS-1-4",
+   "action": "new",
+   "catalog_id": "BND249",
+   "title": "6S6N · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-5OQZ-DS-11-16",
+   "action": "new",
+   "catalog_id": "BND250",
+   "title": "5OQZ · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9007815-EPI-110",
+   "action": "new",
+   "catalog_id": "MND296",
+   "title": "9007815 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD2105478-EPI-110",
+   "action": "new",
+   "catalog_id": "MND297",
+   "title": "2105478 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9007815-EPI-111",
+   "action": "new",
+   "catalog_id": "MND298",
+   "title": "9007815 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9008326-EPI-110",
+   "action": "new",
+   "catalog_id": "MND299",
+   "title": "9008326 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9008326-EPI-010",
+   "action": "new",
+   "catalog_id": "MND300",
+   "title": "9008326 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9008326-EPI-111",
+   "action": "new",
+   "catalog_id": "MND301",
+   "title": "9008326 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9012192-EXT",
+   "action": "new",
+   "catalog_id": "MNI354",
+   "title": "9012192 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD2105478-EXT",
+   "action": "new",
+   "catalog_id": "MNI355",
+   "title": "2105478 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9008326-EXT",
+   "action": "new",
+   "catalog_id": "MNI356",
+   "title": "9008326 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9007815-EXT",
+   "action": "new",
+   "catalog_id": "MNI357",
+   "title": "9007815 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9008326-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI358",
+   "title": "9008326 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD2105478-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI359",
+   "title": "2105478 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9007815-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI360",
+   "title": "9007815 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9008326-CLV-1",
+   "action": "new",
+   "catalog_id": "MNI361",
+   "title": "9008326 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9008326-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI362",
+   "title": "9008326 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9007815-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI363",
+   "title": "9007815 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9007815-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI364",
+   "title": "9007815 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9008326-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI365",
+   "title": "9008326 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2105478-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI366",
+   "title": "2105478 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9007815-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI367",
+   "title": "9007815 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1010151-EPI-011",
+   "action": "new",
+   "catalog_id": "MND302",
+   "title": "1010151 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1537865-EPI-010",
+   "action": "new",
+   "catalog_id": "MND303",
+   "title": "1537865 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1537865-EPI-110",
+   "action": "new",
+   "catalog_id": "MND304",
+   "title": "1537865 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9013970-XD-ANODE-Cu",
+   "action": "new",
+   "catalog_id": "MND305",
+   "title": "9013970 · 衍射设计：选晶体、选谱线或定波长（四选一）"
   }
  ],
  "retire": [

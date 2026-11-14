@@ -160,9 +160,8 @@ python tools/export_license_audit.py --print
 LICENSING.md 里的四张表（结论、三类发布物、逐来源、许可页面原话）都由工具写在 `<!-- audit-*:begin -->` 标记之间，
 不手写数字；`tests/test_license.py` 会把页面上的数字和 JSON 对一遍。
 
-规模的算术（3000 道还差多少、三处上限各是多少）由 `python tools/export_scale_plan.py` 从数据算出，
-写进 [docs/data/scale-plan.json](docs/data/scale-plan.json) 与 [MEETING_2026-11-04.md](MEETING_2026-11-04.md)
-的标记区间，不手写数字。
+11-04 组会的规模算术（[MEETING_2026-11-04.md](MEETING_2026-11-04.md) 与 [docs/data/scale-plan.json](docs/data/scale-plan.json)）2026-11-14 起冻结为当次组会的记录，`tools/export_scale_plan.py` 不再改写它们；
+现在的差距看 `tools/batch_plan.py` 生成的 [docs/data/batch-plan.json](docs/data/batch-plan.json)。
 
 ## 五、例外：无法写成代码的题
 

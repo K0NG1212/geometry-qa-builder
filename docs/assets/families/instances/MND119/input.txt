@@ -1,0 +1,67 @@
+Table 1 lists every atom of one conventional cell of the film crystal LaFeAsO (As Fe La O, COD 4107570); tables 2–5 list every atom of one conventional cell of four candidate substrate crystals (cell parameters in the first line of each table). The film is to be grown with its (0 0 1) plane on the substrate surface. Each option names a substrate table and the plane of that substrate used as the surface (Miller indices of its conventional cell). For each crystal use its true translational periodicity: every lattice translation of the structure, including centring translations. The surface mesh of a plane is its two-dimensional lattice of translations, in reduced form (the two shortest non-parallel translations in the plane; mesh angle taken between 60° and 90°). A film mesh and a substrate mesh are compatible only if their mesh angles differ by at most 2°; their mismatch is then the larger of |s₁ − f₁|/f₁ and |s₂ − f₂|/f₂, where f₁ ≤ f₂ and s₁ ≤ s₂ are the two mesh lengths of film and substrate. Meshes are compared one to one (no supercells), and the film may be rotated within the plane. Which substrate surface gives the smallest mismatch?
+
+选项：
+A. Table 4: Cs I3 Pb (Cs I3 Pb, COD 4127359), (1 0 0)
+B. Table 3: aluminium (Al, COD 4004108), (0 0 1)
+C. Table 2: BaTiO3 (Ba O3 Ti, COD 1507756), (0 0 1)
+D. Table 5: iron (Fe, COD 9000657), (1 1 1)
+
+附件：EN-COD4107570-EPI-001-film.txt、EN-COD4107570-EPI-001-substrate-2.txt、EN-COD4107570-EPI-001-substrate-3.txt、EN-COD4107570-EPI-001-substrate-4.txt、EN-COD4107570-EPI-001-substrate-5.txt（均为本题完整输入）。范围：常规晶胞按 CIF 全部对称操作展开（task_families/cell.py）；周期晶体；衍射题为运动学模型与原子序数权重。 只回答一个字母 A、B、C 或 D。
+
+===== EN-COD4107570-EPI-001-film.txt =====
+LaFeAsO (As Fe La O, COD 4107570); cell a = 4.03533 b = 4.03533 c = 8.74090 angstrom, alpha = 90.000 beta = 90.000 gamma = 90.000 degree; 8 atoms; element x y z (fractional)
+As 0.25000000 0.25000000 0.65120000
+As 0.75000000 0.75000000 0.34880000
+Fe 0.25000000 0.75000000 0.50000000
+Fe 0.75000000 0.25000000 0.50000000
+La 0.25000000 0.25000000 0.14154000
+La 0.75000000 0.75000000 0.85846000
+O 0.25000000 0.75000000 0.00000000
+O 0.75000000 0.25000000 0.00000000
+
+
+===== EN-COD4107570-EPI-001-substrate-2.txt =====
+BaTiO3 (Ba O3 Ti, COD 1507756); cell a = 3.99990 b = 3.99990 c = 4.01700 angstrom, alpha = 90.000 beta = 90.000 gamma = 90.000 degree; 5 atoms; element x y z (fractional)
+Ba 0.00000000 0.00000000 0.00000000
+O 0.00000000 0.50000000 0.51500000
+O 0.50000000 0.00000000 0.51500000
+O 0.50000000 0.50000000 0.01600000
+Ti 0.50000000 0.50000000 0.48200000
+
+
+===== EN-COD4107570-EPI-001-substrate-3.txt =====
+aluminium (Al, COD 4004108); cell a = 4.04940 b = 4.04940 c = 4.04940 angstrom, alpha = 90.000 beta = 90.000 gamma = 90.000 degree; 4 atoms; element x y z (fractional)
+Al 0.00000000 0.00000000 0.00000000
+Al 0.00000000 0.50000000 0.50000000
+Al 0.50000000 0.00000000 0.50000000
+Al 0.50000000 0.50000000 0.00000000
+
+
+===== EN-COD4107570-EPI-001-substrate-4.txt =====
+Cs I3 Pb (Cs I3 Pb, COD 4127359); cell a = 8.86370 b = 12.48380 c = 8.57830 angstrom, alpha = 90.000 beta = 90.000 gamma = 90.000 degree; 20 atoms; element x y z (fractional)
+Cs 0.06161000 0.75000000 0.52006000
+Cs 0.43839000 0.25000000 0.02006000
+Cs 0.56161000 0.75000000 0.97994000
+Cs 0.93839000 0.25000000 0.47994000
+I 0.00303000 0.25000000 0.93542000
+I 0.19871000 0.03272000 0.30445000
+I 0.19871000 0.46728000 0.30445000
+I 0.30129000 0.96728000 0.80445000
+I 0.30129000 0.53272000 0.80445000
+I 0.49697000 0.75000000 0.43542000
+I 0.50303000 0.25000000 0.56458000
+I 0.69871000 0.03272000 0.19555000
+I 0.69871000 0.46728000 0.19555000
+I 0.80129000 0.53272000 0.69555000
+I 0.80129000 0.96728000 0.69555000
+I 0.99697000 0.75000000 0.06458000
+Pb 0.00000000 0.00000000 0.00000000
+Pb 0.00000000 0.50000000 0.00000000
+Pb 0.50000000 0.00000000 0.50000000
+Pb 0.50000000 0.50000000 0.50000000
+
+
+===== EN-COD4107570-EPI-001-substrate-5.txt =====
+iron (Fe, COD 9000657); cell a = 2.86600 b = 2.86600 c = 2.86600 angstrom, alpha = 90.000 beta = 90.000 gamma = 90.000 degree; 2 atoms; element x y z (fractional)
+Fe 0.00000000 0.00000000 0.00000000
+Fe 0.50000000 0.50000000 0.50000000

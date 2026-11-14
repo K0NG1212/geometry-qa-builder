@@ -1,11 +1,17 @@
-"""The 3000-question arithmetic must stay the data's arithmetic, not a number someone remembered.
+"""The 3000-question arithmetic of the 11-04 meeting, frozen as the record of what that meeting saw.
 
 The earlier version of this table was written by hand into a handoff and two of its figures had already
 drifted (39 molecule structures where the run has 36; "about 330 structures" where today's per-structure
 yield needs 420). These tests recompute the three ceilings from the published data and pin the meeting sheet
 to them, so a stale number cannot be shown at a meeting again.
+
+Frozen 2026-11-14 (user decision): S8 took the bank from 946 to 1959, and the sheet's argument ("3000 is out of
+reach under the v0.1 caps") is about the 946-question bank. Rewriting its tables with today's numbers would make
+the record say something the meeting never saw, so the sheet and docs/data/scale-plan.json stay at FROZEN, the
+data they were computed from is read from that commit, and tools/export_scale_plan.py no longer writes them.
 """
 import json
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -15,11 +21,19 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'tools'))
 import export_scale_plan as scale  # noqa: E402
 
-PLAN = json.loads((ROOT / 'docs/data/scale-plan.json').read_text(encoding='utf-8'))
-CAPACITY = json.loads((ROOT / 'docs/data/enumeration-capacity.json').read_text(encoding='utf-8'))
-BATCH = json.loads((ROOT / 'docs/data/batch-plan.json').read_text(encoding='utf-8'))
-CATALOG = json.loads((ROOT / 'docs/data/catalog.json').read_text(encoding='utf-8'))
-MEETING = (ROOT / 'MEETING_2026-11-04.md').read_text(encoding='utf-8')
+FROZEN = '77c1ae2dc510d5f6659c561cb12e56f09e9f4846'  # main before the S8 merge: the last commit whose bank (946) the sheet describes
+
+
+def at_frozen(rel):
+    return subprocess.run(['git', '-c', 'safe.directory=*', '-C', str(ROOT), 'show', '%s:%s' % (FROZEN, rel)],
+                          capture_output=True, check=True).stdout
+
+
+PLAN = json.loads(at_frozen('docs/data/scale-plan.json').decode('utf-8'))
+CAPACITY = json.loads(at_frozen('docs/data/enumeration-capacity.json').decode('utf-8'))
+BATCH = json.loads(at_frozen('docs/data/batch-plan.json').decode('utf-8'))
+CATALOG = json.loads(at_frozen('docs/data/catalog.json').decode('utf-8'))
+MEETING = at_frozen('MEETING_2026-11-04.md').decode('utf-8')
 ADMITTED = [q for q in CATALOG['questions'] if q.get('lifecycle') == 'active' and q.get('familyInstance')]
 
 
@@ -50,7 +64,7 @@ class ArithmeticTests(unittest.TestCase):
         self.assertEqual(cap['ceiling'], cap['max_per_family'] * cap['families'])
         self.assertEqual(cap['implemented_enumerator_ceiling'],
                          cap['max_per_family'] * cap['implemented_enumerator_families'])
-        self.assertEqual(cap['implemented_enumerator_families'], len(scale.enumerators.ENUMERATORS))
+        # (the enumerator count is no longer compared with today's enumerators.py: new families came after FROZEN)
         self.assertEqual(set(cap['database_enumerator_exhausted']),
                          set(CAPACITY['families']['exhausted']))
         self.assertEqual(set(cap['database_no_enumerator']),
@@ -92,13 +106,14 @@ class MeetingSheetTests(unittest.TestCase):
                        caps[8]['more_structures_needed'], PLAN['papers']['papers_at_share']):
             self.assertIn(str(number), MEETING, number)
 
-    def test_rebuilding_the_plan_changes_nothing(self):
-        built = scale.build()
-        for key in sorted(set(built) | set(PLAN)):
-            if key == 'date':
-                continue
-            self.assertEqual(built[key], PLAN[key], 'docs/data/scale-plan.json 过期：%s' % key)
+    def test_the_frozen_record_is_not_rewritten(self):
+        # what the old test_rebuilding_the_plan_changes_nothing guarded, for a record that no longer follows the data
+        for rel in ('MEETING_2026-11-04.md', 'docs/data/scale-plan.json'):
+            self.assertEqual((ROOT / rel).read_bytes(), at_frozen(rel), rel + ' 已冻结（2026-11-14），不要再改')
 
+    def test_the_tool_refuses_to_rewrite_it(self):
+        with self.assertRaises(SystemExit):
+            scale.main()
 
 if __name__ == '__main__':
     unittest.main()

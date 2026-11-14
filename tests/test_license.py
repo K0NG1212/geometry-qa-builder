@@ -286,7 +286,8 @@ class QuoteTests(unittest.TestCase):
 class WrittenUpTests(unittest.TestCase):
     """The two pages a reader sees must quote the audit's numbers, not numbers someone typed."""
 
-    PAGES = ('LICENSING.md', 'MEETING_2026-11-04.md', 'PROJECT_STATUS.md')
+    # MEETING_2026-11-04.md left this list on 2026-11-14: it is frozen as the record of the 11-04 meeting
+    PAGES = ('LICENSING.md', 'PROJECT_STATUS.md')
 
     def test_the_headline_counts_appear_as_computed(self):
         totals = {}
