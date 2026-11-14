@@ -2197,6 +2197,113 @@
       "independent_checker": "checkers/design_extra.py:fret_design"
     },
     {
+      "id": "salt_bridge",
+      "name": "盐桥识别",
+      "ability": "perception",
+      "status": "pilot",
+      "priority": 2,
+      "concept": "蛋白链上 8 个残基的 ATOM 记录与 4 对候选酸性–碱性残基，按题面判据（侧链羧基 O 到侧链 N ≤ 4.0 Å，Barlow & Thornton 1983）认出唯一构成盐桥的一对。",
+      "domains": [
+        "biology"
+      ],
+      "output": "choice",
+      "output_forms": [
+        "choice"
+      ],
+      "inputs": "8 个残基的 ATOM 记录（PDB 原样照抄）；题面给出判据与原子名。",
+      "physical_conditions": "晶体结构单一构象；几何判据。",
+      "input_scale": "残基间距（Å）",
+      "reasoning_scale": "候选残基对的 Cα–Cα 距离",
+      "scale_cells": [
+        "0.1-1",
+        "1-10"
+      ],
+      "scale_limits": "只用编号 ≥ 1、无替代构象、无插入码的残基（fix-protein-residues 规则）。",
+      "source_basis": "RCSB PDB（wwPDB，CC0）",
+      "answer_method": "逐对求侧链羧基 O（Asp OD1/OD2、Glu OE1/OE2）到侧链 N（Lys NZ、Arg NE/NH1/NH2）的最短距离，≤ 4.0 Å 为盐桥。答案 ≤ 3.8 Å，其余 ≥ 4.3 Å。规格见 templates/family-specs/salt_bridge.md。",
+      "distractor_mechanisms": [
+        "calpha_closer",
+        "backbone_atoms",
+        "loose_cutoff",
+        "no_contact"
+      ],
+      "four_choice_validation": "四对共 8 个不同残基，恰好一对构成盐桥；至少两个错误选项来自登记的误读。",
+      "engine_families": [
+        "salt_bridge"
+      ],
+      "legacy_families": [],
+      "legacy_qa": [],
+      "code": [
+        "task_families/salt_bridge.py",
+        "checkers/salt_bridge.py",
+        "enumerators.py"
+      ],
+      "tests": [
+        "tests/test_salt_bridge.py"
+      ],
+      "builder_modules": "无（族引擎新族，2026-11-13）。",
+      "principle": "盐桥的几何判据（Barlow & Thornton 1983；Kumar & Nussinov 2002）。",
+      "validation": "独立检查器 checkers/salt_bridge.py 由另一个模型（sonnet）只按规格写成。探针 probe-salt_bridge-v01：503/503 一致。",
+      "limits": "只看 O–N 距离，不看质子化状态、溶剂暴露与静电能；单一构象；His 不算碱性残基。",
+      "gap": "全在生物 · 感知：503 道、81 个结构，每结构封顶 4 道后 261 道。",
+      "template_review": "待审（L1 由跨厂商审查组判）。",
+      "independent_checker": "checkers/salt_bridge.py:salt_bridge"
+    },
+    {
+      "id": "crosslink_design",
+      "name": "交联剂位点设计",
+      "ability": "design",
+      "status": "pilot",
+      "priority": 2,
+      "concept": "蛋白链上 8 个赖氨酸的 ATOM 记录、一种 NHS 酯交联剂（DSG 7.7 Å、DSS 11.4 Å、BS(PEG)5 21.7 Å）：从 4 对候选赖氨酸里选出唯一可交联的一对——NZ–NZ ≤ 间隔臂 + 2 × 1.35 Å，且 NZ–NZ 短于 CA–CA（侧链相向）。",
+      "domains": [
+        "biology"
+      ],
+      "output": "choice",
+      "output_forms": [
+        "choice"
+      ],
+      "inputs": "8 个赖氨酸的 ATOM 记录（PDB 原样照抄）；题面给出交联剂、间隔臂与判据。",
+      "physical_conditions": "晶体结构单一构象；刚性几何判据。",
+      "input_scale": "残基间距（Å）",
+      "reasoning_scale": "候选赖氨酸对的 CA–CA 距离",
+      "scale_cells": [
+        "0.1-1",
+        "1-10"
+      ],
+      "scale_limits": "只用编号 ≥ 1、无替代构象、无插入码、有 CA 与 NZ 的赖氨酸（fix-protein-residues 规则）。",
+      "source_basis": "RCSB PDB（wwPDB，CC0）；交联剂间隔臂长度按厂商标称值",
+      "answer_method": "逐对求 NZ–NZ 与 CA–CA；可交联 = NZ–NZ ≤ L + 2.7 Å 且 NZ–NZ < CA–CA。答案两条判据都有 0.5 Å 余量，错误选项至少一条以 0.5 Å 失败且都不卡在边界 0.5 Å 内。规格见 templates/family-specs/crosslink_design.md。",
+      "distractor_mechanisms": [
+        "calpha_only",
+        "side_chains_away",
+        "nz_ca_mixed",
+        "sequence_spacing",
+        "not_crosslinkable"
+      ],
+      "four_choice_validation": "四对共 8 个不同赖氨酸，恰好一对可交联；至少两个错误选项来自登记的误读。",
+      "engine_families": [
+        "crosslink_design"
+      ],
+      "legacy_families": [],
+      "legacy_qa": [],
+      "code": [
+        "task_families/crosslink.py",
+        "checkers/crosslink.py",
+        "enumerators.py"
+      ],
+      "tests": [
+        "tests/test_crosslink.py"
+      ],
+      "builder_modules": "无（族引擎新族，2026-11-13）。",
+      "principle": "胺反应性双功能交联剂的几何可达性（Merkley et al. 2014；Leitner et al. 2016）。",
+      "validation": "独立检查器 checkers/crosslink.py 由另一个模型（sonnet）只按规格写成。探针 probe-crosslink_design-v02：875/875 一致。",
+      "limits": "刚性几何：不计侧链柔性、溶剂可及性、交联剂构象与赖氨酸反应活性；朝向只用 NZ–NZ < CA–CA 近似。",
+      "gap": "全在生物 · 设计：875 道、59 个结构，每结构封顶 4 道后 208 道。",
+      "template_review": "待审（L1 由跨厂商审查组判）。",
+      "independent_checker": "checkers/crosslink.py:crosslink_design"
+    },
+    {
       "id": "vortex_geometry",
       "name": "超导涡旋晶格几何（间距 / 密度）",
       "ability": "perception",

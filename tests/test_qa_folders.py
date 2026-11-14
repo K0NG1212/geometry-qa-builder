@@ -273,6 +273,11 @@ class AttachmentNameTests(unittest.TestCase):
     FORMERLY_LEAKING = {'EN-1A6M-DS-2-6', 'EN-1A6M-FD-25-1-18', 'EN-1FHA-DS-6-9', 'EN-1FHA-FD-25-5-42',
                         'EN-12E8-DS-7-21', 'EN-12E8-FD-25-1-11', 'EN-1HHK-DS-5-168', 'EN-1HHK-FD-25-1-16'}
 
+    # EN-12E8-FD-25-1-11 names residue 100 of 12E8 chain H, which has insertion codes (Arg100, Gly100A, Arg100B,
+    # Phe100C): the generator now refuses such residues (fix-protein-residues, 2026-11-13) and the question is
+    # withdrawn in S10 (user's decision). Until then this test only requires that it is refused.
+    INSERTION_CODE_RESIDUE = {'EN-12E8-FD-25-1-11'}
+
     # Keep all 24 historical regressions while checking every newly registered anode too.
     FORMERLY_LEAKING_ANODE = {
         'EN-COD1000028-XD-ANODE-Mo',
@@ -325,6 +330,10 @@ class AttachmentNameTests(unittest.TestCase):
         build = {'disulfide_design': protein_design.build_disulfide, 'fret_design': protein_design.build_fret}
         for instance in sorted(self.FORMERLY_LEAKING):
             spec = specs[instance]
+            if instance in self.INSERTION_CODE_RESIDUE:
+                with self.assertRaises(ValueError):
+                    build[spec['family']](spec, ROOT, 'geobench-family-v1')
+                continue
             packet = build[spec['family']](spec, ROOT, 'geobench-family-v1')
             names = [i['name'] for i in packet['inputs']]
             self.assertEqual(names, ['%s-%s-design-excerpt.pdb' % (spec['pdb'], spec['chain'])], instance)
