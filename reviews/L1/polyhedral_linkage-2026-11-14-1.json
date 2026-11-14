@@ -1,0 +1,41 @@
+{
+ "level": "L1",
+ "unit": "polyhedral_linkage",
+ "decision": "approved",
+ "notes": "F12 配位多面体连接方式（材料·感知）。两家都 approved。",
+ "date": "2026-11-14",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "unknown (Kimi Work agent)",
+    "decision": "approved",
+    "output_sha256": "d6f8659019e48aa485531ea500b6de50fe056d78ec13dd34760879d7eed28047",
+    "output": "{\n \"level\": \"L1\",\n \"unit\": \"polyhedral_linkage\",\n \"model\": \"Kimi Work\",\n \"answers\": {\n  \"Q1_science\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"配位多面体按共用顶点数分类（1 共角 / 2 共边 / ≥3 共面）是氧化物与硅酸盐结构描述的标准语言，与 Pauling 第三规则一致；1.2·d₁ 的第一配位层几何划法与 F1 族同源，不按键价的简化已在第 8 节声明。四个样例的计数与结构化学常识吻合（tenorite 共边链、WSe₂ 层内共边、ITQ-29 纯共角硅氧四面体、wadsleyite 镁氧八面体以共边为主）。\"\n  },\n  \"Q2_value\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"必须自己从分数坐标表和晶胞参数建度量张量、展开周期像划多面体、再按共用顶点数分类计数；不考虑的周期像、把共边数成两个共角、第二配位层混入、共面当成共边等都会落到对应错误选项，不是背教科书结论能答的（四个样例的结构并非全在教科书例子里）。\"\n  },\n  \"Q3_distractors\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"每个错误选项对应一种登记的误读且形式合理：CuO 的 D（8+2×2=12 corner）与 B（第二壳层 6/12）、ITQ-29 的 C（共角共边对调 0/4/0）、WSe₂ 的 C（0+2×6=12 corner）与 D（无周期像得 0/0/0）、wadsleyite 的 B（2+2×7=16 corner）与 C（无周期像 4/2/0）都按规格第 6 节的构造规则可复现，没有能一眼排除的选项。\"\n  },\n  \"Q4_answer\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"自写脚本按规格第 4 节全流程复算（度量张量距离、±2 周期像、顶点=(P 行号,整数平移)、相邻=顶点集交集非空）：CuO row1 = 8 共角 2 共边 0 共面（中心 CuO₄，d₁=1.947 Å，无边界断层）、ITQ-29 Si row49 = 4/0/0、WSe₂ W row5 = 0/6/0（WSe₆）、wadsleyite Mg row5 = 2/7/0，与键入答案 C/A/B/D 完全一致；前提检查（≤120 原子、无 H、最近邻为 P 且其他元素远 ≥0.001 Å、无 (1.15,1.30)·d₁ 断层、≥3 顶点、≥1 相邻）全部通过。\"\n  },\n  \"Q5_leak\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"题面只给化学式与晶胞参数，不给配位数或连接方式；行号 ROW 是定位信息而非答案线索；附件是完整晶胞表，无答案泄露；四类计数表述无歧义。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1011148-LINK-Cu-1\",\n   \"computed\": \"Tenorite CuO 中心 Cu（row 1，CuO₄ 平面四配位，d₁=1.947 Å）：与 10 个相邻 Cu 多面体相连——8 个共用 1 顶点（共角）、2 个共用 2 顶点（共边，来自 Cu3 及其周期像，即 tenorite 共边链），0 共面；选中键入 C。\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9012193-LINK-W-5\",\n   \"computed\": \"WSe₂ 中心 W（row 5，WSe₆，d₁=2.526 Å）：6 个相邻 W 多面体各共用 2 个 Se 顶点（层内共边网络），0 共角 0 共面；选中键入 B。\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD7108304-LINK-Si-49\",\n   \"computed\": \"ITQ-29 中心 Si（row 49，SiO₄，d₁=1.578 Å）：4 个相邻 Si 各共用 1 个 O 顶点，0 共边 0 共面；选中键入 A。\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9014501-LINK-Mg-5\",\n   \"computed\": \"Wadsleyite 中心 Mg（row 5，MgO₆，d₁=2.024 Å）：9 个相邻 Mg 多面体——2 个共 1 顶点、7 个共 2 顶点，0 共面；选中键入 D。\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "ff0514dbd3d614e7f8f31ee5d86938de1436762f358ad5b881dddb0f356a1ff1",
+    "output": "{\r\n  \"level\": \"L1\",\r\n  \"unit\": \"polyhedral_linkage\",\r\n  \"model\": \"gpt-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_science\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"在题面限定的共享顶点计数定义下，共角/共边/共面的分类明确；周期像必须作为不同顶点身份处理，规格正确强调这一点。\"\r\n    },\r\n    \"Q2_value\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"需要按距离划分每个配位多面体、匹配同一配体周期像并计算共享顶点，不能仅靠晶胞常数代公式。\"\r\n    },\r\n    \"Q3_distractors\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"CuO题A漏周期像、B加入第二壳层、D把共边拆成两个共角；WSe₂题C同样把6共边变成12共角，都是具体误读。\"\r\n    },\r\n    \"Q4_answer\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"独立重建周期顶点及相邻中心：CuO为(8,2,0)选C；ITQ-29为(4,0,0)选A；另WSe₂为(0,6,0)，Wadsleyite为(2,7,0)，全与键一致。\"\r\n    },\r\n    \"Q5_leak\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"材料名可能提示结构类型，但没有直接给出指定原子行的三类邻居数；行号和周期像约定清晰。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1011148-LINK-Cu-1\",\r\n      \"computed\": \"{\\\"counts\\\": [8, 2, 0], \\\"CN\\\": 4}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD7108304-LINK-Si-49\",\r\n      \"computed\": \"{\\\"counts\\\": [4, 0, 0], \\\"CN\\\": 4}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9012193-LINK-W-5\",\r\n      \"computed\": \"{\\\"counts\\\": [0, 6, 0], \\\"CN\\\": 6}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9014501-LINK-Mg-5\",\r\n      \"computed\": \"{\\\"counts\\\": [2, 7, 0], \\\"CN\\\": 6}\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "registry_row": "7362dcad6cc2bd53df350f74f1e331ac86eac57aa432625802eef940b661d5cc",
+  "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+  "task_families/epitaxy.py": "03b6c3b94e84d582dc2ad2ee47430ec1d7a1e47ed44ca15464f94a9dd680e62e",
+  "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+  "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+  "task_families/linkage.py": "226f1b88c75fc599db8df3b881c0a9d650e7950c6cf1b53cc054eef7e3d55df6",
+  "task_families/polyhedra.py": "7cb8a8b635cad76abab11c66b4f2b6008fd3b7c66f404b7284c55914553d8013"
+ },
+ "seq": 1
+}

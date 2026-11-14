@@ -1,0 +1,39 @@
+{
+ "level": "L2",
+ "unit": "intercalation_choice",
+ "decision": "approved",
+ "notes": "F4 第六轮。检查器补两项复核：§8 间隙面平整（≥1.0 Å）、§4.2(a) 候选位点取全部原子投影（55681be，补丁 claude-opus-5-5）。两家都 approved。",
+ "date": "2026-11-14",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5+claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "unknown (Kimi Work agent)",
+    "decision": "approved",
+    "output_sha256": "877c80b6b81cc0828ff8d06a631ebc4b4a3cc944e5c4fc111430cad13807f3fb",
+    "output": "{\n \"level\": \"L2\",\n \"unit\": \"intercalation_choice\",\n \"model\": \"Kimi Work\",\n \"answers\": {\n  \"Q1_independent\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"The checker recomputes everything from the attached tables and the specification: it runs its own bond search (cleavage._bonds with the F6 rule), its own metric-tensor/Cholesky geometry, its own candidate enumeration (projections of all atoms plus gap-face triples), and its own CIF expansion for provenance (cells.cif_cell, a character scanner for symmetry ops). Nothing imports or trusts generator code; constants (guest radii, S/Se/Te radii, 1.2 bond factor, 0.10 separation, 1.0 flatness) match the spec.\"\n  },\n  \"Q2_coverage\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"Every acceptance rule in the spec is enforced: question template with both radius occurrences, four uniquely named/numbered tables with ascending COD numbers, one-to-one CIF matching (each table matches exactly one source CIF), extended-network precondition per host, <=120 atoms, no H, (0 0 1) the unique largest-d bond-free family, equal gap widths, the new spec-8 flatness check (gap face >= 1.0 A from the next same-layer plane, message 'Gap face not flat'), gap faces restricted to S/Se/Te with the question's anion list matching, four distinct reduced compositions, answer separation >= 0.10 A, tied best sites required to give equal expansions, all gaps of one host equal, and key label / numeric_answer=None. The expansion formula carries the spec's max(0, .) clamp implicitly via worst = 0.0 initialization.\"\n  },\n  \"Q3_loopholes\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"Negative tests behave correctly: a synthetic host whose gap face has a second same-layer plane only 0.8 A below the face is rejected with the exact new message 'Gap face not flat: next atomic plane of its layer only 0.800 A away (< 1.0 A, spec section 8)', while the identical structure without the extra plane is accepted. The all-atom projection rule (spec 4.2a) is genuinely enforced: on the real SnS2 table the face-only candidate set would give clearance 0.056 / expansion 2.261, whereas the checker (and my independent recomputation) gives 0.711 / 0.980 via the Sn projection, so an implementation restricted to gap-face atoms would be caught by the keyed answers. Tolerances are tight (TIE 1e-7, flatness boundary >= 1.0-1e-9 per the spec's 'at least 1.0'), no silent fallbacks or swallowed exceptions: every failure raises CheckError with a message.\"\n  },\n  \"Q4_trace\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"Ran the full checker (provenance patched to stub CIFs, matching logic intact) on all four samples: EN-COD1011330-ICAL-Na -> B with expansions {1: 0.9796, 2: 1.3718, 3: 1.6411, 4: 1.3362}; EN-COD9007815-ICAL-Cu -> B {1: 0.7544, 2: 0.6180, 3: 0.9793, 4: 0.7214}; EN-COD9012064-ICAL-Li -> B {1: 0.5886, 2: 0.9520, 3: 0.6360, 4: 0.4670}; EN-COD9012192-ICAL-Li -> C {1: 0.8635, 2: 0.8107, 3: 0.9520, 4: 0.6741}; all agree with reference-answer.json to the quoted 3 decimals. Independently recomputed SnS2 host-1 (Na+) from the table by hand: 6 bonds/cell, shortest 2.5509 A, single bond-free gap (u 0.25->0.75, width 2.925), mid-plane half-gap v = 1.4625; best candidate is the Sn projection at 2.090 A from the face S nets, clearance sqrt(2.090^2+1.4625^2)-1.84 = 0.7109, expansion 2*(sqrt(2.86^2-2.090^2)-1.4625) = 0.9796 — identical to the checker.\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1011330-ICAL-Na\",\n   \"computed\": \"label B (Table 1 SnS2), expansion 0.9796 A, clearance 0.7109 A; hand recomputation from the table gives the same 0.9796 A\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9007815-ICAL-Cu\",\n   \"computed\": \"label B (Table 2 TaS2), expansion 0.6180 A, runner-up 0.7214 A (Table 4 WS2), separation 0.1034 >= 0.10 OK\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9012064-ICAL-Li\",\n   \"computed\": \"label B (Table 4 Bi2Te3), expansion 0.4670 A, runner-up 0.5886 A\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9012192-ICAL-Li\",\n   \"computed\": \"label C (Table 4, 3R-WS2), expansion 0.6741 A, runner-up 0.8107 A\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "e49040dbb089e44c7a9637e67097afe7bdca4dd287267ebad8f958cd931b0aaa",
+    "output": "{\r\n  \"level\": \"L2\",\r\n  \"unit\": \"intercalation_choice\",\r\n  \"model\": \"gpt-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_independent\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"已核对全部五模块：自建周期键和切口，用Cholesky笛卡尔几何计算位点余量与扩张；未调用生成器。共用cells/common保持独立CIF展开、一一匹配和哈希检查。\"\r\n    },\r\n    \"Q2_coverage\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"从头核对唯一堆叠面、无限网络、无H/规模、不同组成、四表来源、阴离子半径及0.10 Å领先条件；新增对每个间隙面的1.0 Å台阶检查，候选点现在包含所有原子在中面的投影。\"\r\n    },\r\n    \"Q3_loopholes\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"把首样本SnS₂的两个S面各增加向层内偏移0.02分数高度的S层，网络延伸仍通过，但_analyse准确报Gap face not flat（0.117 Å<1.0 Å）；负面试验未借助来源校验提前拒绝。名义样本全部通过，未见本包样本范围内可放行的新增漏洞。\"\r\n    },\r\n    \"Q4_trace\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"运行四道样本所有宿主的网络和几何路径：首题最优扩张0.979596 Å，第二题0.618031 Å，均选B；其余题也匹配键。源CIF未随包提供，运行不包括原始资产溯源，来源代码另经静态审查。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1011330-ICAL-Na\",\r\n      \"computed\": \"expansion by table: {1: 0.9795956277337301, 2: 1.3717674885797893, 3: 1.6411329709500126, 4: 1.3361775225891375}; chosen B; ran network and geometric helpers, no source-asset provenance test\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9007815-ICAL-Cu\",\r\n      \"computed\": \"expansion by table: {1: 0.7543728873509301, 2: 0.6180306988090805, 3: 0.9793472963414089, 4: 0.7213872732851634}; chosen B; ran network and geometric helpers, no source-asset provenance test\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9012064-ICAL-Li\",\r\n      \"computed\": \"expansion by table: {1: 0.5885591033125728, 2: 0.9519738062981711, 3: 0.6359937738513599, 4: 0.46702228910192245}; chosen B; ran network and geometric helpers, no source-asset provenance test\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9012192-ICAL-Li\",\r\n      \"computed\": \"expansion by table: {1: 0.8635061034779579, 2: 0.8107241717519105, 3: 0.9519738062981711, 4: 0.6741405234134814}; chosen C; ran network and geometric helpers, no source-asset provenance test\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "checkers/cells.py": "32f8883449688764b630f784426bc067c5b23b09e54bbd1d4b6693e0f06fe285",
+  "checkers/cleavage.py": "8fd10289ed8e34d0ee2f24b5e8e914f35adb2d76023db3938074e0853bcbbfe4",
+  "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+  "checkers/intercalation.py": "372af2a437409670b8b20810f39e93a37edfa4c3ef2640afe464dd36ef7d1abf",
+  "checkers/layers.py": "e57cd390feb943980de267281a5f3846a331decb2fd82ca376b4e1719f5908bf"
+ },
+ "seq": 1
+}

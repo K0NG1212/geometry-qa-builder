@@ -1,0 +1,37 @@
+{
+ "level": "L2",
+ "unit": "stacking_sequence",
+ "decision": "approved",
+ "notes": "F13 第二轮。检查器拒绝多型标记并核对中性名（0eaf7b5，补丁 claude-opus-5-5）。两家都 approved。",
+ "date": "2026-11-14",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5+claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "unknown (Kimi Work agent)",
+    "decision": "approved",
+    "output_sha256": "c7de995671f9811a5233a9e5aa473af581ed5e7c97f0687888ca9a8f99c7c8ef",
+    "output": "{\n \"level\": \"L2\",\n \"unit\": \"stacking_sequence\",\n \"model\": \"Kimi Work\",\n \"answers\": {\n  \"Q1_independent\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"The checker recomputes the answer from the question text and the attached table alone: its own z-layering with wrap-around clustering, its own A/B/C offset classification against the lowest layer, its own shortest-unit and canonical-form reduction (all cyclic shifts plus reversal, relabelled by first appearance, lexicographic minimum), its own fcc translation test for the cubic [1 1 1] branch, and provenance through its own CIF expansion (cells.cif_cell with the one-to-one greedy matching fix). Hill-formula composition is derived from the table, not trusted from the name. No generation code is imported.\"\n  },\n  \"Q2_coverage\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"All spec rules are enforced: fixed template with the {E} atom name used consistently and only the two allowed direction strings; the new spec-2 checks - no polytype label anywhere in the question (regex: 1-2 digits + H/R/T/C/O/M with optional prime, bounded so formulas like Cl2H or P2H5 cannot false-positive), structure name exactly '<formula> (COD <7 digits>)' (which also rejects phase symbols like gamma-InSe and mineral names like Tungstenite since they cannot match the formula grammar), formula equal to the reduced Hill composition of the table, COD number equal to the key's CIF stem; cell shape must match the direction (hexagonal 90/90/120 for c axis, cubic for [1 1 1]); single-atom-per-layer, adjacent z gap >= 0.01, offsets exactly A/B/C; canonical unit must be one of the five allowed; four distinct options all from the six allowed sequences with exactly one matching the recomputed answer; key label and numeric_answer=None; atom count <= 120, coordinates in [0,1), header/row count agreement; packet_shape also forbids answer-key fields in the student packet.\"\n  },\n  \"Q3_loopholes\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"Every negative test is rejected with a specific message: '2H-MoTe2' and \\\"1T'-MoTe2\\\" names hit 'Question carries a polytype label'; 'Tungstenite (MoTe2)' and 'gamma-MoTe2' hit the neutral-name grammar; a MoTe3 name with a matched header hits 'Formula in the name MoTe3 differs from the table composition MoTe2'; a name/key COD mismatch hits 'COD number in the name differs from the source CIF'; replacing the correct option with another allowed sequence hits 'Recomputed answer ... matches 0 options (need exactly 1)'; a duplicated option hits 'Duplicate option values'. A consistent name/key pair (name COD 9009148 + CIF 9009148.cif) correctly passes, which is the specified behavior since the check ties the printed COD to the keyed source. Tolerances are the spec's 0.001 fractional / 1e-9 shape tolerances, no silent fallbacks, every failure raises CheckError.\"\n  },\n  \"Q4_trace\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"Ran the checker on the packet's sample EN-COD1537865-STACK-S (letters AB, unit AB, label A, key A) and, as additional traces, on all four stacking_sequence-L1-v2 tables through this same checker: EN-COD1537865-STACK-S -> AB/A, EN-COD1547350-STACK-C -> ABCABC/ABC/D, EN-COD4100395-STACK-Cl -> ABCABC/ABC/D, EN-COD9009147-STACK-Te -> AACC/AABB/C, all matching their keyed labels. The layer strings agree with my independent L1 recomputation from the same tables (including the raw AACC -> canonical AABB reduction of 2H-MoTe2), so the checker reaches each keyed answer for exactly the reason the specification gives.\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1537865-STACK-S\",\n   \"computed\": \"S layers at z 0.25/0.75, offsets (0,0) and (1/3,2/3) -> letters AB, canonical unit AB, option A = key A\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD1547350-STACK-C (L1-v2 table traced through this checker)\",\n   \"computed\": \"6 C layers cycling the three triangular-net positions -> letters ABCABC, unit ABC, option D = key D\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD4100395-STACK-Cl (L1-v2 table traced through this checker)\",\n   \"computed\": \"6 Cl layers, same 3-position cycle -> letters ABCABC, unit ABC, option D = key D\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9009147-STACK-Te (L1-v2 table traced through this checker)\",\n   \"computed\": \"4 Te layers, raw letters AACC, canonical unit AABB, option C = key C\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "ccb787468bd4ac58a8ff7cc599fcedc55db00284dc2d30c87d0b138370145ca4",
+    "output": "{\r\n  \"level\": \"L2\",\r\n  \"unit\": \"stacking_sequence\",\r\n  \"model\": \"gpt-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_independent\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"已核对stacking/cells/common三模块，层序由附件z分层、面内偏移、最短周期和旋转/逆序规范化独立求出，CIF解析和一一匹配也独立于生成器。\"\r\n    },\r\n    \"Q2_coverage\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"从头核对表规模、晶胞形状与方向、单层单原子、周期z间距、三种偏移、fcc子格、允许规范单元及四项唯一性；新增多型正则、中性名称、Hill组成和源CIF编号一致性均有显式检查。\"\r\n    },\r\n    \"Q3_loopholes\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"对题面及表头同时改名的五个负面试验均被对应新增检查拒绝：2H、1T′、矿物名、错误Hill顺序TiS2、错误COD编号；正确中性名全部通过。测试仅用表格夹具提供包外CIF事实，未冒充原始资产溯源验证。\"\r\n    },\r\n    \"Q4_trace\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"实际运行四题依次得到AB/ABC/ABC/AABB，选A/D/D/C，与本轮L1的独立附件复算相符；CCaO3六C层ABCABC约化为ABC，MoTe2四Te层AACC规范成AABB。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1537865-STACK-S\",\r\n      \"computed\": \"S=AB, canonical=AB, answer=A; source CIF/hash supplied as explicit table fixture\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD1547350-STACK-C\",\r\n      \"computed\": \"S=ABCABC, canonical=ABC, answer=D; source CIF/hash supplied as explicit table fixture\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD4100395-STACK-Cl\",\r\n      \"computed\": \"S=ABCABC, canonical=ABC, answer=D; source CIF/hash supplied as explicit table fixture\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9009147-STACK-Te\",\r\n      \"computed\": \"S=AACC, canonical=AABB, answer=C; source CIF/hash supplied as explicit table fixture\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "checkers/cells.py": "32f8883449688764b630f784426bc067c5b23b09e54bbd1d4b6693e0f06fe285",
+  "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+  "checkers/stacking.py": "46ef7bbc37b2d5dba4cc7938df83060d864c696ceb2d5406dd650879972c6a3a"
+ },
+ "seq": 1
+}

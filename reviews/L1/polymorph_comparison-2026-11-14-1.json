@@ -1,0 +1,42 @@
+{
+ "level": "L1",
+ "unit": "polymorph_comparison",
+ "decision": "approved",
+ "notes": "F7 同质多晶比较（推断）。两家都 approved。",
+ "date": "2026-11-14",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "kimi-k2-thinking",
+    "decision": "approved",
+    "output_sha256": "a8d244da2354e04d91f43e6e8dc89cfd49a37bdaf529c5116874cf6d6db5bf8d",
+    "output": "{\n \"level\": \"L1\",\n \"unit\": \"polymorph_comparison\",\n \"model\": \"Kimi (Moonshot AI), kimi-k2-thinking 2026-11-12 via Kimi Work agent\",\n \"answers\": {\n  \"Q1_science\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"密度比 = 单位体积原子数之比（同成分质量约掉）与按第一配位层（1.2×d₁ 几何规则）的平均配位数变化，都是晶体化学的标准几何量；体积公式对非正交晶胞正确。题面把判据完整写出，不给相名、表头只写成分，避免了背诵；理想晶胞等简化已写进规格第 8 节局限，不使键值对专家而言错误。\"\n  },\n  \"Q2_value\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"必须自己数两张表的原子数、从表头晶胞参数算（可能非正交的）晶胞体积，才能得到密度比；题面没有任何可代入的现成数字。配位数变体还要带周期像逐原子数第一配位层。结构名只暴露成分，推不出比值。\"\n  },\n  \"Q3_distractors\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"我逐一复算了四个样例里每个错误选项的声称值，全部精确吻合：样例1 B=只比原子数 32/32=1.000、C=倒置 1.029、D=最近距立方 (1.573/1.533)³=1.079；样例2 A=只比体积且比反 V₁/V₂=0.413、B=倒置 0.619、D=只比体积 V₂/V₁=2.424；样例3 A=只比原子数 0.500、C=倒置 1.062、D=只比体积 1.883；样例4 B=倒置 1.029、C=只比原子数 4.000、D=只比体积且比反 4.115。每个选项都对应真实可犯的读错方式，无一眼可排除项。\"\n  },\n  \"Q4_answer\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"我独立重算了全部四个样例（脚本 _work-kin/poly.py）：样例1 N/V = 32/340.850 与 32/331.207，比值 0.97171 → 0.972（键 A）；样例2 6/46.590 与 9/112.933，比值 1.61596 → 1.616（键 C）；样例3 12/136.380 与 24/256.844，比值 0.94165 → 0.942（键 B）；样例4 24/256.844 与 6/62.422，比值 0.97214 → 0.972（键 A）。与参考键值及参考给出的中间值逐一吻合，且每个错误选项与正确值之差 ≥0.010，键值唯一。\"\n  },\n  \"Q5_leak\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"表头按规格只写成分和表号、不写相名；题面是固定模板；选项是无标注数值。附件名只含 COD 号，不含相名或密度信息；知道成分和 COD 号无法不经计算报出三位小数比值，无泄漏、无歧义。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1010924-POLY-9003985-DENS\",\n   \"computed\": \"rho1/rho2 = (32/340.850)/(32/331.207) = 0.97171 -> 0.972 (A)\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD1544731-POLY-5000035-DENS\",\n   \"computed\": \"rho1/rho2 = (6/46.590)/(9/112.933) = 1.61596 -> 1.616 (C)\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD7206075-POLY-9004137-DENS\",\n   \"computed\": \"rho1/rho2 = (12/136.380)/(24/256.844) = 0.94165 -> 0.942 (B)\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9004137-POLY-9004141-DENS\",\n   \"computed\": \"rho1/rho2 = (24/256.844)/(6/62.422) = 0.97214 -> 0.972 (A)\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "dfc609a46c4f31d37378dcfd1dbaaff4d277e67b1f1bb03e447b94ad7cd47271",
+    "output": "{\r\n  \"level\": \"L1\",\r\n  \"unit\": \"polymorph_comparison\",\r\n  \"model\": \"gpt-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_science\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"同一约化组成使质量因子约掉，密度比可由 N/V 比直接得到；非正交体积公式正确。第一配位层的操作定义及其局限也明确。\"\r\n    },\r\n    \"Q2_value\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"需要从附件数原子、识别晶胞几何并计算体积；例如 SiO₂ 两表原子数为 6 和 9，不能只比较体积。\"\r\n    },\r\n    \"Q3_distractors\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"EN-COD1544731-POLY-5000035-DENS 的 A 为体积比倒置、B 为密度比倒置、D 为漏计原子数，均是具体且合理的错误；没有仅凭选项格式即可排除的项。\"\r\n    },\r\n    \"Q4_answer\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"独立计算四题均吻合：Al₂SiO₅ 两表体积 340.850240 与 331.207296 Å³，N 均32，比值 0.971709→0.972（A）；SiO₂ 为 N=6/9、V=46.590455/112.932670，比值1.615963→1.616（C）。\"\r\n    },\r\n    \"Q5_leak\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"两张表只用约化成分和表号，不给相名；未发现直接泄漏正确密度比或顺序歧义。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1010924-POLY-9003985-DENS\",\r\n      \"computed\": \"{\\\"N\\\": [32, 32], \\\"V\\\": [340.8502399999997, 331.20729588162214], \\\"ratio\\\": 0.9717091467549573}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD1544731-POLY-5000035-DENS\",\r\n      \"computed\": \"{\\\"N\\\": [6, 9], \\\"V\\\": [46.590455214821, 112.93266955092705], \\\"ratio\\\": 1.6159628838169093}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD7206075-POLY-9004137-DENS\",\r\n      \"computed\": \"{\\\"N\\\": [12, 24], \\\"V\\\": [136.37993151000006, 256.84412938800006], \\\"ratio\\\": 0.9416492827948332}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9004137-POLY-9004141-DENS\",\r\n      \"computed\": \"{\\\"N\\\": [24, 6], \\\"V\\\": [256.84412938800006, 62.42202539100001], \\\"ratio\\\": 0.9721386358292434}\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "registry_row": "090ebbd7b1f3199f34a111c5f055f1f51bda224707d7c2f98d5b8f78c4ef11a0",
+  "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+  "task_families/cleavage.py": "e16ce6ce1571dd6d619446f35d9a0b7d61cf4cbf5182a0dab643c612dc88fe1b",
+  "task_families/epitaxy.py": "03b6c3b94e84d582dc2ad2ee47430ec1d7a1e47ed44ca15464f94a9dd680e62e",
+  "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+  "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+  "task_families/polyhedra.py": "7cb8a8b635cad76abab11c66b4f2b6008fd3b7c66f404b7284c55914553d8013",
+  "task_families/polymorph.py": "1fd423b4b18d58a6d665ee71dfc08f564b8f3cbdf23a9f8237ed001b59feb4bf"
+ },
+ "seq": 1
+}

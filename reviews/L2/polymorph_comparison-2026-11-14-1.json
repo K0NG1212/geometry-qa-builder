@@ -1,0 +1,37 @@
+{
+ "level": "L2",
+ "unit": "polymorph_comparison",
+ "decision": "approved",
+ "notes": "F7 第二轮。检查器补规格 §6.1 密度比选项间距（36ee44e，补丁 claude-opus-5-5）。两家都 approved。",
+ "date": "2026-11-14",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5+claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "unknown (Kimi Work agent)",
+    "decision": "approved",
+    "output_sha256": "29f2eabb7f62f4d3a70b668fdbf4cc272f7278c34119442414f99f64cf87cf8f",
+    "output": "{\n \"level\": \"L2\",\n \"unit\": \"polymorph_comparison\",\n \"model\": \"Kimi Work\",\n \"answers\": {\n  \"Q1_independent\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"polymorph.py 只用题面模板（两种问法）、附件两张表和答案键独立重算：公式解析与规范形、表头与组成的独立复核、metric tensor/Cholesky 几何、向量化周期像邻居搜索、第一壳层与 (1.15,1.30) 带守卫、键网络维度（BFS + 平移秩）全部自实现；key 仅用于 CIF 哈希溯源与标签比对，全程不导入生成器代码。\"\n  },\n  \"Q2_coverage\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"规格第 2、3、4、5、6 节的验收规则全部在案：题面模板逐字（密度比与配位数两分支）、formula 约化规范形、输入名/格式/表头格式/原子数一致、≤600 原子、无 H、两表不 identical、两个 CIF 一一对应且表 1 为 COD 号较小者、CIF 空间群不同、_chemical_formula_sum 无 H、键网络 ≥ 2 维；密度比分支核对比值 ≥ 0.01 对比度、1000·比值不贴 0.5 舍入边界、三位小数格式、单位、数值键 value/tolerance/decimals、恰一项等于重算值；本轮新增的规格 §6.1 两条（错误选项离正确值 ≥ 0.010、错误选项之间 ≥ 0.005，均按 Decimal 比较显示值）已落实在密度比分支尾部。配位数分支核对第一壳层唯一且为 P、带守卫、均值不贴舍入边界、选项格式与唯一匹配。\"\n  },\n  \"Q3_loopholes\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"所有失败路径 raise CheckError，无吞异常、无静默回退；邻居搜索半径带 12 轮收敛上限，不收敛即报错而非放行。针对本轮新检查的反例全部被 caught：错误选项 1.625（距正确值 0.009）报「closer than 0.010 (spec 6.1)」；两个错误选项 1.650/1.654（相距 0.004）报「closer than 0.005 (spec 6.1)」；边界语义正确——恰好 0.010 的选项按规格「至少差」通过。回归反例（错键、第二个选项等于答案）同样被 caught。\"\n  },\n  \"Q4_trace\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"在 _work-kin/run_poly_v2.py 中构造 packet 实跑（CIF 溯源用按样例表头合成的伪 CIF：空间群 14/15 不同、formula_sum 与题面一致），4 个 DENS 样例全部通过；检查器未舍入比值与我用表头晶胞参数独立算出的 N/V 比完全一致（0.971709147、1.615962884、0.941649283、0.972138636），均因「恰一项等于三位小数舍入值」选中键入答案，与规格第 4.1 节理由相同。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1544731-POLY-5000035-DENS\",\n   \"computed\": \"实跑检查器：ρ₁/ρ₂ = 1.616（未舍入 1.615962884，与我独立计算一致），恰选项 C 匹配；间距反例 1.625（Δ0.009）与 1.650/1.654（Δ0.004）均被新规拒绝，Δ=0.010 恰过。\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9004137-POLY-9004141-DENS\",\n   \"computed\": \"实跑检查器：ρ₁/ρ₂ = 0.972（未舍入 0.972138636，与我独立计算一致），恰选项 A 匹配。\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "0ca5d8d2f464dc9e7da012b2d9b53c2eaac35c80cfe0db1b718e729d072fa93a",
+    "output": "{\r\n  \"level\": \"L2\",\r\n  \"unit\": \"polymorph_comparison\",\r\n  \"model\": \"gpt-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_independent\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"已核对 polymorph.py、cells.py、common.py：自解析题面、组成、周期邻居、CIF空间群与原子表，未依赖生成器中间值。\"\r\n    },\r\n    \"Q2_coverage\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"从头核对密度与配位数分支、同成分/不同空间群、无H、扩展网络、壳层空带、舍入保护和唯一选项；密度分支现新增Decimal比较的0.010/0.005间距检查。\"\r\n    },\r\n    \"Q3_loopholes\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"对首样本分别将错误项改成0.973及把两个错误项设成1.000/1.004，分别收到0.010与0.005间距错误；原样本正常通过，新增检查确实生效。本次运行仅以夹具提供未随包提供的CIF/哈希事实，未声称验证原始资产来源。\"\r\n    },\r\n    \"Q4_trace\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"运行四个样本的计算路径，依次得到0.972、1.616、0.942、0.972，均匹配键；前两例由32/340.850240对32/331.207296及6/46.590455对9/112.932670计算。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1010924-POLY-9003985-DENS\",\r\n      \"computed\": \"isolated geometry path: 0.972; N={1: 32, 2: 32}, V={1: 340.85024, 2: 331.20729588162214}; CIF/hash facts supplied as fixtures because not packaged\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD1544731-POLY-5000035-DENS\",\r\n      \"computed\": \"isolated geometry path: 1.616; N={1: 6, 2: 9}, V={1: 46.590455214821006, 2: 112.9326695509271}; CIF/hash facts supplied as fixtures because not packaged\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD7206075-POLY-9004137-DENS\",\r\n      \"computed\": \"isolated geometry path: 0.942; N={1: 12, 2: 24}, V={1: 136.37993151, 2: 256.844129388}; CIF/hash facts supplied as fixtures because not packaged\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9004137-POLY-9004141-DENS\",\r\n      \"computed\": \"isolated geometry path: 0.972; N={1: 24, 2: 6}, V={1: 256.844129388, 2: 62.422025391}; CIF/hash facts supplied as fixtures because not packaged\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "checkers/cells.py": "32f8883449688764b630f784426bc067c5b23b09e54bbd1d4b6693e0f06fe285",
+  "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+  "checkers/polymorph.py": "c9284c72f87fc87fbe04989e1e00b6358f021cf15954f98a5f98143d151afb5b"
+ },
+ "seq": 1
+}

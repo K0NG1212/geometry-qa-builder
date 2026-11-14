@@ -1,0 +1,39 @@
+{
+ "level": "L1",
+ "unit": "crosslink_design",
+ "decision": "approved",
+ "notes": "F11 交联剂位点设计（生物·设计）。两家都 approved。",
+ "date": "2026-11-14",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "unknown (Kimi Work agent)",
+    "decision": "approved",
+    "output_sha256": "3a98d464bdb055e9fa8f8bfb148c037f8b7a54f45c5f75f4d49e60059ece0659",
+    "output": "{\n \"level\": \"L1\",\n \"unit\": \"crosslink_design\",\n \"model\": \"Kimi Work\",\n \"answers\": {\n  \"Q1_science\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"判据（Nζ–Nζ ≤ 间隔臂 + 2 × 1.35 Å 酰胺键、且 Nζ–Nζ < Cα–Cα 表示侧链相向）是 XL-MS 结构相容性筛选的合理简化，DSS/BS3/DSG 的 NHS 酯化学与间隔臂长度取值符合文献惯例；忽略侧链柔性与 pKa 的局限已在规格第 8 节声明，不会使键入答案对专家失效。\"\n  },\n  \"Q2_value\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"必须从 PDB 行中按原子名取每个赖氨酸的 CA 与 NZ 并逐对算两种距离再比较；只看 Cα、混淆 Nζ/Cα、只看序列间隔、只看 Nζ–Nζ 不管朝向都会选中错误选项，四道题的错误选项分别恰好对应这几种误读。\"\n  },\n  \"Q3_distractors\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"每个错误选项的误读标注都经我复算数值成立：3KFB B side_chains_away（NZ–NZ 14.73 < CA–CA 9.85）、C calpha_only（CA–CA 22.87 ≤ 24.4 但 NZ–NZ 26.58）、D nz_ca_mixed（NZ→CA 最短 23.38 ≤ 24.4）；6EI3 A not_crosslinkable、C/D 同上型；9MMZ 两题 A nz_ca_mixed（13.92 / 12.79）、C calpha_only（13.62 / 9.22 对 15.84 / 15.11）、D side_chains_away（12.06 / 11.15 对 9.81 / 10.41）。没有能一眼排除的选项。\"\n  },\n  \"Q4_answer\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"自写脚本对全部 4 个样例复算 d_NZ、d_CA 与混合距离：键入答案 3KFB A Lys190–Lys495 17.36<19.65、6EI3 B Lys153–Lys445 12.40<16.21、9MMZ(34-51) B Lys34–Lys51 9.39<10.13、9MMZ(80-327) B Lys80–Lys327 8.44<9.23，均为唯一满足判据的对且满足余量（d_NZ ≤ LIM−0.5 且 ≤ d_C−0.5）；其余各对至少一条判据以 ≥ 0.5 Å 失败，数字与参考答案逐项一致到 0.01 Å。\"\n  },\n  \"Q5_leak\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"题面 CONTEXT 只有结构与实验信息；附件只含 8 个赖氨酸本身；选项仅是赖氨酸对，不泄露距离；LIM 值在题面给出属于判据的一部分而非答案线索；无替代构象、无插入码、编号 ≥ 1，题义无歧义。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-3KFB-XL-PEG5-190-495\",\n   \"computed\": \"BS(PEG)5 LIM=24.4：Lys190–Lys495 NZ–NZ 17.36 Å ≤ 24.4 且 < CA–CA 19.65 Å，唯一可交联，选中键入 A；B 14.73 vs 9.85（背向）、C 26.58 vs 22.87（只看 Cα 会误选）、D NZ→CA 23.38（混淆会误选）。\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-9MMZ-XL-DSS-80-327\",\n   \"computed\": \"DSS LIM=14.1：Lys80–Lys327 NZ–NZ 8.44 Å ≤ 14.1 且 < CA–CA 9.23 Å，唯一可交联，选中键入 B；A NZ→CA 12.79、C CA–CA 9.22 但 NZ–NZ 15.11、D 11.15 vs 10.41（背向）。\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "7287090dc54de0807e90debc32f2512e54047ebf62358964cf36912035c07556",
+    "output": "{\r\n  \"level\": \"L1\",\r\n  \"unit\": \"crosslink_design\",\r\n  \"model\": \"gpt-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_science\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"题面给出刚性几何筛选的明确定义，NZ–NZ<CA–CA只能作为整体朝向的代理，不能保证两侧链各自朝向对方；规格已承认此近似和可及性/柔性局限，因此按定义的答案成立。\"\r\n    },\r\n    \"Q2_value\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"需要从附件辨认每个Lys的CA/NZ，计算两种距离；序列间隔与单独的CA距离不能替代。\"\r\n    },\r\n    \"Q3_distractors\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"9MMZ-DSS-80-327 的A为NZ/CA混用、C为只看CA、D为忽略朝向；独立计算分别重现这些距离，不是任意填充项。\"\r\n    },\r\n    \"Q4_answer\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"独立复算全部四题；3KFB-PEG5答案A的NZ/CA为17.356703/19.646817 Å，6EI3-PEG5答案B为12.401640/16.205961 Å；其余选项均违反至少一条条件。\"\r\n    },\r\n    \"Q5_leak\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"交联剂参数为计算必需输入，标题未透露最佳残基；四对共八个不同Lys，未发现答案泄漏。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-3KFB-XL-PEG5-190-495\",\r\n      \"computed\": \"{\\\"A\\\": {\\\"sidechain\\\": 17.356702739863927, \\\"CA\\\": 19.64681689231108}, \\\"B\\\": {\\\"sidechain\\\": 14.72722492528718, \\\"CA\\\": 9.845615521642104}, \\\"C\\\": {\\\"sidechain\\\": 26.57585471814594, \\\"CA\\\": 22.874207243093693}, \\\"D\\\": {\\\"sidechain\\\": 26.571417783023925, \\\"CA\\\": 25.40183615410508}}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-6EI3-XL-PEG5-153-445\",\r\n      \"computed\": \"{\\\"A\\\": {\\\"sidechain\\\": 48.412093675031244, \\\"CA\\\": 45.22927880256329}, \\\"B\\\": {\\\"sidechain\\\": 12.401639810928234, \\\"CA\\\": 16.20596057011124}, \\\"C\\\": {\\\"sidechain\\\": 14.761609194122451, \\\"CA\\\": 10.64205661514729}, \\\"D\\\": {\\\"sidechain\\\": 26.47648552961665, \\\"CA\\\": 22.055413711830475}}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-9MMZ-XL-DSS-34-51\",\r\n      \"computed\": \"{\\\"A\\\": {\\\"sidechain\\\": 19.177527369293472, \\\"CA\\\": 17.920297932791193}, \\\"B\\\": {\\\"sidechain\\\": 9.386894960528734, \\\"CA\\\": 10.126921101697208}, \\\"C\\\": {\\\"sidechain\\\": 15.841655374360341, \\\"CA\\\": 13.61722034778023}, \\\"D\\\": {\\\"sidechain\\\": 12.063491202798637, \\\"CA\\\": 9.808073867992654}}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-9MMZ-XL-DSS-80-327\",\r\n      \"computed\": \"{\\\"A\\\": {\\\"sidechain\\\": 17.924541221465077, \\\"CA\\\": 16.205994755028136}, \\\"B\\\": {\\\"sidechain\\\": 8.43598512326808, \\\"CA\\\": 9.227061287322176}, \\\"C\\\": {\\\"sidechain\\\": 15.114399127983868, \\\"CA\\\": 9.220000921908852}, \\\"D\\\": {\\\"sidechain\\\": 11.151445556518679, \\\"CA\\\": 10.414710605676975}}\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "registry_row": "965e8ec4357cdb23988ce1b127556b52cf20efefccbcdf57ff23ef7e5fcbc150",
+  "task_families/crosslink.py": "01b97d63b70bf274c10bed112399853b3996c6feafce8f3bd53cfd4ab9d35db8",
+  "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+  "task_families/local_geometry.py": "665e26a336196774810b484a5c628e4edeba0065a411a4f4965a5e3f86f34e60",
+  "task_families/protein_design.py": "8c87b2ef8e77b72fe8391eac9d661141ecb7b15caa63aba9decea96a8b968f5c"
+ },
+ "seq": 1
+}

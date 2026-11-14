@@ -1,0 +1,38 @@
+{
+ "level": "L2",
+ "unit": "salt_bridge",
+ "decision": "approved",
+ "notes": "F10 第二轮。检查器反向核对八个残基的全部 ATOM 行（18d188a，补丁 claude-opus-5-5）。两家都 approved。",
+ "date": "2026-11-14",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5+claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "unknown (Kimi Work agent)",
+    "decision": "approved",
+    "output_sha256": "119ff4d8e08b9d760657338bfae4e5ce3e4fc27b46bbb8a9dd6d259694788327",
+    "output": "{\n \"level\": \"L2\",\n \"unit\": \"salt_bridge\",\n \"model\": \"Kimi Work\",\n \"answers\": {\n  \"Q1_independent\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"The checker recomputes everything from the excerpt and the question text alone: its own fixed-column PDB parser (_read_excerpt), Decimal side-chain O-N distances (dec_dist with 40-digit context), the 4.0 A criterion with the spec's 3.8/4.3 A margins, and provenance via SHA-256 plus line-level verbatim comparison against the named source PDB. Nothing is imported from or trusted of the generator; only the public source asset named in the key is read.\"\n  },\n  \"Q2_coverage\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"All spec rules are enforced: single-line question matching the fixed template (chain, 4-char PDB id, context), input name/format/unit, the excerpt must end in END and contain only ATOM lines with no altloc (column 17) or insertion code (column 27), residue numbers >= 1, strictly sorted, no duplicate atom names; options are exactly A-D in 'Asp/Glu n–Lys/Arg m' form using 8 distinct residues identical to the excerpt set; every residue carries CA and its side-chain carboxylate oxygens / basic nitrogens; exactly one pair has d_sc <= 4.0, the answer is <= 3.8 and the other three >= 4.3; key label and numeric_answer=None. Both directions of the spec section 3 provenance rule are now checked: every excerpt line appears in the source (verbatim) AND every ATOM line of these residues (that chain, first model before ENDMDL) appears in the excerpt, with total-count equality.\"\n  },\n  \"Q3_loopholes\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"Negative tests all behave: deleting a single backbone N line of a residue (CA and side chain intact) is caught by the new reverse check with 'Excerpt lacks 1 ATOM line(s) of its residues, e.g. ATOM 93 N ASP A 12 ...'; adding a 9th residue's line is rejected (excerpt residues then differ from the options); altering one coordinate digit is caught by 'Excerpt lines not copied unchanged from the source'. Positive controls confirm the reverse check's filters: distractor source lines with the same residue number on another chain, a chain-A residue outside the 8 numbers, and a full second model after ENDMDL are all correctly ignored, and the count-equality check closes the swap-a-line hole that a set-only comparison would miss. No loose tolerances (margins 3.8/4.3 around the 4.0 criterion), no silent fallbacks, every failure raises CheckError with a concrete message.\"\n  },\n  \"Q4_trace\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"Ran the full checker on all four samples with a fabricated source PDB (first model = the excerpt's ATOM lines plus distractors): EN-1FJR-SB-40-54 -> C (Asp40-Arg54), EN-1ZK4-SB-66-122 -> D, EN-3P2T-SB-34-36 -> A, EN-6HXU-SB-102-70 -> D, all equal to the keyed labels. Independently recomputed d_sc per pair from the excerpts with my own Decimal parser: 1FJR A 4.807 / B 4.316 / C 3.709 / D 9.055 A (reference quotes 4.81/4.32/3.71/9.06, unique pair under 4.0 is C); 1ZK4 D 2.876 unique with C 4.413 the nearest wrong pair; 3P2T A 2.676 unique, D 4.787; 6HXU D 3.102 unique, A 4.719. The keyed answers are reached for exactly the reason the specification gives (unique side-chain O-N distance under the 4.0 A cutoff with the stated margins).\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-1FJR-SB-40-54\",\n   \"computed\": \"label C; my own d_sc A 4.807, B 4.316, C 3.709, D 9.055 A - exactly one pair (C, Asp40-Arg54) below 4.0 A and within the 3.8/4.3 margins\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-1ZK4-SB-66-122\",\n   \"computed\": \"label D; my own d_sc D 2.876 A is the unique bridge, nearest distractor C at 4.413 A >= 4.3\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-3P2T-SB-34-36\",\n   \"computed\": \"label A; my own d_sc A 2.676 A unique bridge, distractors 4.787 / 8.690 / 37.68 A\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-6HXU-SB-102-70\",\n   \"computed\": \"label D; my own d_sc D 3.102 A unique bridge, distractors 4.719 / 8.129 / 26.08 A\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "f3f91acbd8fbb6168fe1f92f2cae27b77f688e64d847d51fe704765ddb181584",
+    "output": "{\r\n  \"level\": \"L2\",\r\n  \"unit\": \"salt_bridge\",\r\n  \"model\": \"gpt-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_independent\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"已核对salt_bridge、migrated、cells、common；实际调用的verbatim/dec_dist仅做来源成员校验和Decimal距离，盐桥自身按固定PDB列和侧链原子名复算，没有生成器数据依赖。\"\r\n    },\r\n    \"Q2_coverage\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"从头核对八个不同酸/碱残基、所需侧链原子、链号、无altloc/插入码、编号、排序、唯一4.0 Å接触和3.8/4.3 Å余量；新增按源文件首模型反向检查全部ATOM行及总行数。\"\r\n    },\r\n    \"Q3_loopholes\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"从1FJR附件删除一条主链N记录，保留CA与所有盐桥侧链原子，并以完整附件作为源文件夹具；verbatim成员检查通过后，新增检查报Excerpt lacks 1 ATOM line(s)。基线通过，缺行反例确实击中新检查；未宣称核实包外原始PDB的完整性。\"\r\n    },\r\n    \"Q4_trace\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"实际运行四个样本：1FJR的侧链最短距4.808/4.317/3.710/9.056 Å，选C；1ZK4为39.508/13.347/4.413/2.876 Å，选D；其余两题也吻合。源文件来源环节使用工作目录中的显式夹具。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-1FJR-SB-40-54\",\r\n      \"computed\": \"sidechain O–N by label: {'A': '4.808', 'B': '4.317', 'C': '3.710', 'D': '9.056'}; chosen C; original PDB not packaged, source membership/completeness exercised against explicit full-excerpt fixture\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-1ZK4-SB-66-122\",\r\n      \"computed\": \"sidechain O–N by label: {'A': '39.508', 'B': '13.347', 'C': '4.413', 'D': '2.876'}; chosen D; original PDB not packaged, source membership/completeness exercised against explicit full-excerpt fixture\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-3P2T-SB-34-36\",\r\n      \"computed\": \"sidechain O–N by label: {'A': '2.677', 'B': '37.684', 'C': '8.690', 'D': '4.788'}; chosen A; original PDB not packaged, source membership/completeness exercised against explicit full-excerpt fixture\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-6HXU-SB-102-70\",\r\n      \"computed\": \"sidechain O–N by label: {'A': '4.719', 'B': '26.084', 'C': '8.130', 'D': '3.102'}; chosen D; original PDB not packaged, source membership/completeness exercised against explicit full-excerpt fixture\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "checkers/cells.py": "32f8883449688764b630f784426bc067c5b23b09e54bbd1d4b6693e0f06fe285",
+  "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+  "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
+  "checkers/salt_bridge.py": "f6e03ffb1dfeefe12b6c6f332b63ccc42a8d4a7e21d067f51e792a37f17141cb"
+ },
+ "seq": 1
+}

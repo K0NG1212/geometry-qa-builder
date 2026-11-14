@@ -1,0 +1,37 @@
+{
+ "level": "L2",
+ "unit": "polyhedral_linkage",
+ "decision": "approved",
+ "notes": "F12。两家都 approved。",
+ "date": "2026-11-14",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "unknown (Kimi Work agent)",
+    "decision": "approved",
+    "output_sha256": "455badf5d9ecb8639911bc60060c1fa0144ad1492c0155900e556d9186f5eada",
+    "output": "{\n \"level\": \"L2\",\n \"unit\": \"polyhedral_linkage\",\n \"model\": \"Kimi Work\",\n \"answers\": {\n  \"Q1_independent\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"linkage.py 从题面解析 X/P/行号（题面模板正则还对 X、P 两处出现用反向引用锁成同一元素），自己解析分数坐标表、建度量张量、用 numpy 向量化展开周期像，并用「中心顶点平移 − 邻居顶点平移」的差值计数法直接得到每个 (X 行, 平移) 的共用顶点数，完全不复用生成器中间值；key 仅用于哈希溯源与最终标签比对。\"\n  },\n  \"Q2_coverage\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"规格第 2、3、5 节全部落实：题面模板逐字匹配、X≠P 且 P 属阴离子集合 X 不属于、恰一个 fractional-cell-table 输入、表头六位晶胞参数格式且名称与题面一致、原子数与表头一致、分数坐标 ∈ [0,1)、≤120 原子、无 H、CIF 后缀 + SHA-256 + cells.same_cell 溯源、行号范围且该行确为 X、每个 X 的最近邻为 P（其他元素 ≥ d1+0.001 Å）、(1.15,1.30)·d₁ 无 P 距离（边界开区间与规格一致）、≥3 顶点、中心 ≥1 相邻、选项格式与规范整数、A–D 互异、恰一个选项等于重算计数、键标签一致、numeric_answer 为 None。镜像搜索半径按 |a_i*| ≥ 1/|a_i| 论证充分，顶点与断层带都被覆盖。\"\n  },\n  \"Q3_loopholes\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"无 try/except 吞异常、无静默回退，所有验收失败都 raise CheckError。七项负面试验全部被 caught：键标签错、(1.15,1.30)·d₁ 断层内放入 O、非 P 元素近到破坏第一壳层、顶点 < 3、分数坐标越界、选项重复、原子重合；其中非 P 近邻与顶点不足两项互为兜底，任一破坏都会被某条规则拦截。\"\n  },\n  \"Q4_trace\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"在 _work-kin/run_link_l2.py 中构造 packet 实跑（仅桩掉需完整仓库的 CIF 哈希溯源），4 样例全部通过且与我 L1 独立复算逐项目一致：CuO 8/2/0（CN=4，d₁=1.947，linked=10）、ITQ-29 4/0/0（CN=4，d₁=1.578）、WSe₂ 0/6/0（CN=6，d₁=2.526）、wadsleyite 2/7/0（CN=6，d₁=2.024），选中键入 C/A/B/D 的理由与规格第 4 节相同。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-COD1011148-LINK-Cu-1\",\n   \"computed\": \"实跑检查器：8 共角 2 共边 0 共面（中心 CuO₄，10 个相邻多面体），恰选项 C 匹配；与我自写脚本（8/2/0）一致。\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-COD9014501-LINK-Mg-5\",\n   \"computed\": \"实跑检查器：2 共角 7 共边 0 共面（中心 MgO₆，9 个相邻多面体），恰选项 D 匹配；与我自写脚本（2/7/0）一致。\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "819e9650bfe6efd031c5b331fab525ef8e7352f098ee37a0dc210f682a40524e",
+    "output": "{\r\n  \"level\": \"L2\",\r\n  \"unit\": \"polyhedral_linkage\",\r\n  \"model\": \"gpt-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_independent\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"linkage.py 自行构造以(配体行,整数平移)标记的顶点，按共同配体反推出相邻中心平移；cells/common独立核验CIF与原子表。\"\r\n    },\r\n    \"Q2_coverage\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"核验所有X的第一层元素、0.001 Å间隔、壳层空带、至少3顶点、中心至少1邻居、表规模及唯一三元组选项。\"\r\n    },\r\n    \"Q3_loopholes\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"搜索半径由实际配体距离上界和逆度规推导，顶点身份不因模1而混淆；去除中心自身而保留其非零周期像，未发现答案放行漏洞。\"\r\n    },\r\n    \"Q4_trace\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"手工追踪共享顶点计数：CuO得到8个共享1顶点、2个共享2顶点，选C；ITQ-29为4个共享1顶点，选A，与独立复算一致。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-COD1011148-LINK-Cu-1\",\r\n      \"computed\": \"{\\\"counts\\\": [8, 2, 0], \\\"CN\\\": 4}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD7108304-LINK-Si-49\",\r\n      \"computed\": \"{\\\"counts\\\": [4, 0, 0], \\\"CN\\\": 4}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9012193-LINK-W-5\",\r\n      \"computed\": \"{\\\"counts\\\": [0, 6, 0], \\\"CN\\\": 6}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-COD9014501-LINK-Mg-5\",\r\n      \"computed\": \"{\\\"counts\\\": [2, 7, 0], \\\"CN\\\": 6}\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "checkers/cells.py": "32f8883449688764b630f784426bc067c5b23b09e54bbd1d4b6693e0f06fe285",
+  "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+  "checkers/linkage.py": "cbc0b1f6d440e30ff306d38f9a9a1e9e4f553eff245e9530afac555ebb38ce51"
+ },
+ "seq": 1
+}

@@ -1,0 +1,36 @@
+{
+ "level": "L2",
+ "unit": "crosslink_design",
+ "decision": "approved",
+ "notes": "F11。两家都 approved。",
+ "date": "2026-11-14",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "unknown (Kimi Work agent)",
+    "decision": "approved",
+    "output_sha256": "9d62ab2297f4ae54a56232e4e08d74ef30ef5cad55b4b61ff50c7e92275a69b7",
+    "output": "{\n \"level\": \"L2\",\n \"unit\": \"crosslink_design\",\n \"model\": \"Kimi Work\",\n \"answers\": {\n  \"Q1_independent\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"crosslink.py 从题面文本中解析交联剂名、间隔臂 L 与上限 LIM（并用 TABLE 和 L+2×1.35 的算术独立验证），自己解析 PDB 固定列坐标重算每对 NZ–NZ 与 CA–CA 距离得出答案标签，不导入任何生成器代码，只把 key['correct_label'] 当比对对象。\"\n  },\n  \"Q2_coverage\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"规格第 2、3、5 节全部落实：题面模板逐字正则（含 chain/pdb/context/xl/L/LIM 槽）、交联剂必须是表内三行之一且 (L, LIM) 与表一致、LIM=L+2.7 算术复核、附件名/format/unit/END/仅 ATOM 行、替代构象/插入码/编号 ≥ 1/重复原子检查、单链、恰 8 个 LYS 且 CA/NZ 齐全、按编号排序、选项 LysI–LysJ（小编号在前、en dash）A–D 共 8 个互异残基且与附件一致、恰一对可交联、答案两条余量（≤ LIM−0.5、≤ d_C−0.5）、每个错误选项两条判据余量（至少一条以 ≥ 0.5 Å 失败且均不贴边）、numeric_answer 为 None。溯源比规格要求更强：除每行原样出现于源文件（SHA-256 校验）外，还核对了附件恰为该链这 8 个残基在第一模型中的全部 ATOM 行。\"\n  },\n  \"Q3_loopholes\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"全部失败路径 raise CheckError，无静默回退；平局（d_N = d_C）被显式标记并经余量检查拒绝。十项负面试验全部被 caught：键标签错、假间隔臂数值、LIM 不符表行、答案贴 LIM 边（0 对可交联拒绝）、错误选项贴判据边、第二对可交联、替代构象、选项编号倒序、丢残基（CA/NZ 缺失）、七残基。唯一小瑕疵：key 缺 input_hashes 字段时抛 KeyError 而非规整的 CheckError，但属于失败关闭方向，不构成放行漏洞。\"\n  },\n  \"Q4_trace\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"在 _work-kin/run_xl_l2.py 中用包内题面/附件/参考答案构造 packet 实跑（仅桩掉需完整仓库 docs/assets 的哈希溯源），4 个样例全部通过且 NZ–NZ / CA–CA 与我 L1 独立复算一致到 0.01 Å：3KFB A（17.36/19.65）、6EI3 B（12.40/16.21）、9MMZ(34-51) B（9.39/10.13）、9MMZ(80-327) B（8.44/9.23），均因「唯一满足 d_N ≤ LIM 且 d_N < d_C」选中键入答案，理由与规格第 4 节相同。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-3KFB-XL-PEG5-190-495\",\n   \"computed\": \"实跑检查器：Lys190–Lys495 NZ–NZ 17.3567 ≤ 24.4 且 < CA–CA 19.6468，唯一可交联，选中键入 A；B 14.73 vs 9.85、C 26.58 vs 22.87、D 26.57 vs 25.40 被余量规则拒绝。\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-9MMZ-XL-DSS-80-327\",\n   \"computed\": \"实跑检查器：Lys80–Lys327 NZ–NZ 8.436 ≤ 14.1 且 < CA–CA 9.227，唯一可交联，选中键入 B；A 17.92、C 15.11 vs 9.22、D 11.15 vs 10.41 被拒绝。\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "8ab8ef7df9d0415b6130bf85c25936d88da50ff2a141129189c91fbf51ca0154",
+    "output": "{\r\n  \"level\": \"L2\",\r\n  \"unit\": \"crosslink_design\",\r\n  \"model\": \"gpt-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_independent\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"crosslink.py 独立解析PDB、交联剂表和选项，来源核验要求首模型中八残基所有ATOM行齐全；common没有生成器导入。\"\r\n    },\r\n    \"Q2_coverage\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"检查了八Lys、无替代/插入码、CA/NZ、参数表、唯一答案及两种0.5 Å余量；来源完整性核验比盐桥版本更严格。\"\r\n    },\r\n    \"Q3_loopholes\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"等距分支会先标候选，但随后的答案余量检查必定拒绝，不会使等距错题获准；未发现静默放行路径。\"\r\n    },\r\n    \"Q4_trace\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"3KFB-PEG5按24.4 Å和NZ<CA判A，6EI3-PEG5判B；四选项距离见sample_checks，手工追踪与独立附件计算一致。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-3KFB-XL-PEG5-190-495\",\r\n      \"computed\": \"{\\\"A\\\": {\\\"sidechain\\\": 17.356702739863927, \\\"CA\\\": 19.64681689231108}, \\\"B\\\": {\\\"sidechain\\\": 14.72722492528718, \\\"CA\\\": 9.845615521642104}, \\\"C\\\": {\\\"sidechain\\\": 26.57585471814594, \\\"CA\\\": 22.874207243093693}, \\\"D\\\": {\\\"sidechain\\\": 26.571417783023925, \\\"CA\\\": 25.40183615410508}}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-6EI3-XL-PEG5-153-445\",\r\n      \"computed\": \"{\\\"A\\\": {\\\"sidechain\\\": 48.412093675031244, \\\"CA\\\": 45.22927880256329}, \\\"B\\\": {\\\"sidechain\\\": 12.401639810928234, \\\"CA\\\": 16.20596057011124}, \\\"C\\\": {\\\"sidechain\\\": 14.761609194122451, \\\"CA\\\": 10.64205661514729}, \\\"D\\\": {\\\"sidechain\\\": 26.47648552961665, \\\"CA\\\": 22.055413711830475}}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-9MMZ-XL-DSS-34-51\",\r\n      \"computed\": \"{\\\"A\\\": {\\\"sidechain\\\": 19.177527369293472, \\\"CA\\\": 17.920297932791193}, \\\"B\\\": {\\\"sidechain\\\": 9.386894960528734, \\\"CA\\\": 10.126921101697208}, \\\"C\\\": {\\\"sidechain\\\": 15.841655374360341, \\\"CA\\\": 13.61722034778023}, \\\"D\\\": {\\\"sidechain\\\": 12.063491202798637, \\\"CA\\\": 9.808073867992654}}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-9MMZ-XL-DSS-80-327\",\r\n      \"computed\": \"{\\\"A\\\": {\\\"sidechain\\\": 17.924541221465077, \\\"CA\\\": 16.205994755028136}, \\\"B\\\": {\\\"sidechain\\\": 8.43598512326808, \\\"CA\\\": 9.227061287322176}, \\\"C\\\": {\\\"sidechain\\\": 15.114399127983868, \\\"CA\\\": 9.220000921908852}, \\\"D\\\": {\\\"sidechain\\\": 11.151445556518679, \\\"CA\\\": 10.414710605676975}}\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+  "checkers/crosslink.py": "1f1e8c41a681c0ede8957dfe15acc7bca8f905af0b7feea16fa166ac939cc64a"
+ },
+ "seq": 1
+}

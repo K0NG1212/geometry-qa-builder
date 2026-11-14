@@ -1,0 +1,39 @@
+{
+ "level": "L1",
+ "unit": "salt_bridge",
+ "decision": "approved",
+ "notes": "F10 盐桥识别（生物·感知）。送审后规格 §3 只补了检查器方向的一句（18d188a），由 L2 v2 覆盖。两家都 approved。",
+ "date": "2026-11-14",
+ "reviewer": {
+  "kind": "agent_panel",
+  "author": {
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5"
+  },
+  "prompt_sha256": "5d98712515bb0eab1c1272c78f02dc72241e34a0854bb2b603ed693e0a6cb8df",
+  "panel": [
+   {
+    "vendor": "moonshot",
+    "model": "unknown (Kimi Work agent)",
+    "decision": "approved",
+    "output_sha256": "c34d40f9b75aa26667b2549acb691effb647e9741a0360fe8388125426a9f515",
+    "output": "{\n \"level\": \"L1\",\n \"unit\": \"salt_bridge\",\n \"model\": \"Kimi Work\",\n \"answers\": {\n  \"Q1_science\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"盐桥判据（酸性侧链羧基氧 Asp OD1/OD2、Glu OE1/OE2 与碱性侧链氮 Lys NZ、Arg NE/NH1/NH2 最短距离 ≤ 4.0 Å）是 Barlow & Thornton (1983) 以来的标准用法，忽略质子化/溶剂/静电的简化已在规格第 8 节声明为局限，不会使键入答案对专家失效。\"\n  },\n  \"Q2_value\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"必须从 PDB ATOM 行（第 31–54 列坐标）中按原子名找出侧链羧基氧和侧链氮并逐对算最短距离；判据虽写在题面上，但只看 Cα 远近、把主链原子算进来、或把截断放宽到 5.0 Å 都会得出错误选项，符合「代公式」之外的结构性推理。\"\n  },\n  \"Q3_distractors\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"四个样例的每个错误选项都对应一种登记在册的误读且数值上成立：calpha_closer（1FJR A：Cα–Cα 4.44 < 答案 4.67；1ZK4 B：9.29 < 10.71；3P2T C：6.25 < 6.78；6HXU C：5.26 < 9.81）、backbone_atoms（1FJR D：任一 O–任一 N 3.84 ≤ 4.0 但侧链 9.06）、loose_cutoff（1FJR B 4.32、1ZK4 C 4.41、3P2T D 4.79、6HXU A 4.72，均 4.3–5.0）、no_contact（1ZK4 A 39.51、3P2T B 37.68、6HXU B 26.08）。没有任何选项能一眼排除。\"\n  },\n  \"Q4_answer\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"用自写脚本对全部 4 个样例的 16 个候选对复算 d_sc、Cα–Cα 与含主链的任一 O–任一 N 距离：键入答案 1FJR C Asp40–Arg54 3.71 Å、1ZK4 D Glu66–Arg122 2.88 Å、3P2T A Glu34–Arg36 2.68 Å、6HXU D Glu102–Arg70 3.10 Å，均 ≤ 3.8 Å 且为各题唯一 ≤ 4.0 Å 的对；其余各对 d_sc ≥ 4.3 Å，与参考答案数字逐项一致，坐标末位取舍不可能翻转结论。\"\n  },\n  \"Q5_leak\": {\n   \"verdict\": \"pass\",\n   \"reason\": \"题面 CONTEXT 只含结构与实验方法信息，不含残基线索；附件只有 8 个残基本身；选项仅是残基名，不泄露距离信息；无替代构象、无插入码、残基编号均 ≥ 1，题义无歧义。\"\n  }\n },\n \"sample_checks\": [\n  {\n   \"instance\": \"EN-1FJR-SB-40-54\",\n   \"computed\": \"自写脚本解析 1FJR-A-design-excerpt.pdb：Asp40–Arg54 侧链 O–N 最短 3.71 Å（唯一 ≤ 4.0）；Asp12–Arg57 4.81（Cα–Cα 4.44 < 答案 4.67）、Glu115–Arg110 4.32、Glu136–Lys140 侧链 9.06 但任一 O–任一 N 3.84，与键入 C 及各误读标注一致。\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-1ZK4-SB-66-122\",\n   \"computed\": \"Glu66–Arg122 侧链 O–N 最短 2.88 Å（唯一 ≤ 4.0）；Glu29–Lys32 Cα–Cα 9.29 < 答案 10.71 但侧链 13.35、Asp149–Lys210 4.41、Glu100–Lys71 39.51，与键入 D 一致。\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-3P2T-SB-34-36\",\n   \"computed\": \"Glu34–Arg36 侧链 O–N 最短 2.68 Å（唯一 ≤ 4.0）；Glu41–Lys39 Cα–Cα 6.25 < 答案 6.78 但侧链 8.69、Glu53–Arg59 4.79、Glu67–Arg33 37.68，与键入 A 一致。\",\n   \"agrees\": true\n  },\n  {\n   \"instance\": \"EN-6HXU-SB-102-70\",\n   \"computed\": \"Glu102–Arg70 侧链 O–N 最短 3.10 Å（唯一 ≤ 4.0）；Asp120–Lys118 Cα–Cα 5.26 < 答案 9.81 但侧链 8.13、Glu64–Lys98 4.72、Asp78–Lys164 26.08；附件含氢原子（Lys 22 原子/残基）但不影响按名取原子，与键入 D 一致。\",\n   \"agrees\": true\n  }\n ],\n \"decision\": \"approved\"\n}\n"
+   },
+   {
+    "vendor": "openai",
+    "model": "gpt-6.1-sol",
+    "decision": "approved",
+    "output_sha256": "3f286997c0f833200482d91751713ecd92d31e48f780907b9a9d50c7d8ce0b06",
+    "output": "{\r\n  \"level\": \"L1\",\r\n  \"unit\": \"salt_bridge\",\r\n  \"model\": \"gpt-6.1-sol\",\r\n  \"answers\": {\r\n    \"Q1_science\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"侧链羧基氧到 Lys/Arg 氮的最短距离是明确的盐桥几何筛选；4.0 Å定义合理，题面不把几何接触等同于确定的质子化状态或静电能。\"\r\n    },\r\n    \"Q2_value\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"必须从PDB原子名定位侧链带电基团并逐对量距，Cα距离和主链接触不足以回答。\"\r\n    },\r\n    \"Q3_distractors\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"EN-1FJR-SB-40-54 的 A/B 是4.808/4.317 Å侧链接触，Cα或宽松阈值会混淆；其他样本含主链与侧链混淆的选项。给定附件下这些错误均可解释。\"\r\n    },\r\n    \"Q4_answer\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"独立按PDB固定列计算全部四题；1FJR四对侧链最短距为4.807813、4.316552、3.709630、9.055915 Å，唯一C；1ZK4为39.507884、13.347233、4.413378、2.876317 Å，唯一D。\"\r\n    },\r\n    \"Q5_leak\": {\r\n      \"verdict\": \"pass\",\r\n      \"reason\": \"上下文未列出残基相互作用信息，正确配对不由PDB标题直接给出；八个候选残基与附件对应清楚。\"\r\n    }\r\n  },\r\n  \"sample_checks\": [\r\n    {\r\n      \"instance\": \"EN-1FJR-SB-40-54\",\r\n      \"computed\": \"{\\\"A\\\": {\\\"sidechain\\\": 4.807812912333422, \\\"CA\\\": 4.44343864591377}, \\\"B\\\": {\\\"sidechain\\\": 4.316551748792084, \\\"CA\\\": 5.838907945840553}, \\\"C\\\": {\\\"sidechain\\\": 3.7096299006774247, \\\"CA\\\": 4.673045045791876}, \\\"D\\\": {\\\"sidechain\\\": 9.055915470011852, \\\"CA\\\": 7.092044980116804}}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-1ZK4-SB-66-122\",\r\n      \"computed\": \"{\\\"A\\\": {\\\"sidechain\\\": 39.50788445361255, \\\"CA\\\": 36.30896409979221}, \\\"B\\\": {\\\"sidechain\\\": 13.347232746903005, \\\"CA\\\": 9.288256133419234}, \\\"C\\\": {\\\"sidechain\\\": 4.413377504814199, \\\"CA\\\": 11.358206240423705}, \\\"D\\\": {\\\"sidechain\\\": 2.8763174372798286, \\\"CA\\\": 10.712347455156596}}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-3P2T-SB-34-36\",\r\n      \"computed\": \"{\\\"A\\\": {\\\"sidechain\\\": 2.6769028745922037, \\\"CA\\\": 6.778962531243257}, \\\"B\\\": {\\\"sidechain\\\": 37.68357473754315, \\\"CA\\\": 30.776415288334018}, \\\"C\\\": {\\\"sidechain\\\": 8.69027536963012, \\\"CA\\\": 6.250763873319805}, \\\"D\\\": {\\\"sidechain\\\": 4.787956662293427, \\\"CA\\\": 8.052305073704053}}\",\r\n      \"agrees\": true\r\n    },\r\n    {\r\n      \"instance\": \"EN-6HXU-SB-102-70\",\r\n      \"computed\": \"{\\\"A\\\": {\\\"sidechain\\\": 4.71920904389708, \\\"CA\\\": 10.094796976660799}, \\\"B\\\": {\\\"sidechain\\\": 26.083668664511134, \\\"CA\\\": 24.0044139482721}, \\\"C\\\": {\\\"sidechain\\\": 8.129732898441375, \\\"CA\\\": 5.259722996508467}, \\\"D\\\": {\\\"sidechain\\\": 3.1020939702078647, \\\"CA\\\": 9.812144413939288}}\",\r\n      \"agrees\": true\r\n    }\r\n  ],\r\n  \"decision\": \"approved\"\r\n}\r\n"
+   }
+  ]
+ },
+ "bindings": {
+  "registry_row": "60479e0f4e6f878a6bb43493518cd5e08720bac951e7d45eb8681530adaa7164",
+  "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+  "task_families/local_geometry.py": "665e26a336196774810b484a5c628e4edeba0065a411a4f4965a5e3f86f34e60",
+  "task_families/protein_design.py": "8c87b2ef8e77b72fe8391eac9d661141ecb7b15caa63aba9decea96a8b968f5c",
+  "task_families/salt_bridge.py": "a4e16231b714b1a797faf3a81a2cae6fa12aa5b9c889e1c8da7c6323f0a99734"
+ },
+ "seq": 1
+}
