@@ -281,6 +281,8 @@ from . import network as _network
 from . import polymorph as _polymorph
 from . import salt_bridge as _salt_bridge
 from . import crosslink as _crosslink
+from . import linkage as _linkage
+from . import stacking as _stacking
 
 CHECKERS = {
     'stereo_relationship': _stereo.stereo_relationship,
@@ -316,4 +318,6 @@ CHECKERS = {
     **_polymorph.CHECKERS,
     **_salt_bridge.CHECKERS,
     **_crosslink.CHECKERS,
+    **_linkage.CHECKERS,
+    **_stacking.CHECKERS,
 }

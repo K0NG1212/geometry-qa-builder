@@ -970,6 +970,116 @@
       "independent_checker": "checkers/network.py:network_dimensionality"
     },
     {
+      "id": "polyhedral_linkage",
+      "name": "配位多面体连接方式",
+      "ability": "perception",
+      "status": "pilot",
+      "priority": 2,
+      "concept": "在无限周期晶体里，数一个指定阳离子的配位多面体与同种阳离子相邻多面体之间各有多少个共角、共边、共面（共用 1、2、≥ 3 个顶点）。多面体按 F1 的第一配位层规则。如金红石 TiO₆ 8 共角 + 2 共边，刚玉 AlO₆ 9 + 3 + 1 共面，钙钛矿 TiO₆ 6 共角。",
+      "domains": [
+        "materials",
+        "physics",
+        "chemistry"
+      ],
+      "output": "choice",
+      "output_forms": [
+        "choice"
+      ],
+      "inputs": "一张常规晶胞全部原子分数坐标表（六参数表头）；题面给出中心原子的行号与多面体规则。",
+      "physical_conditions": "理想晶胞坐标、完全占位；几何第一配位层。",
+      "input_scale": "晶胞边长",
+      "reasoning_scale": "第一配位层与相邻多面体（几 Å）",
+      "scale_cells": [
+        "0.1-1"
+      ],
+      "scale_limits": "只读完全占位的 CIF；晶胞 ≤ 120 个原子；不含 H；配体须是阴离子（金属间化合物不收）。",
+      "source_basis": "COD",
+      "answer_method": "每个 X 原子的多面体 = ≤ 1.2·d₁ 的全部 P 原子周期像（(1.15, 1.30)·d₁ 区间无原子）；与中心共用顶点的其他 X 多面体按共用顶点数 1、2、≥ 3 分为共角、共边、共面。同型晶体只留一道。规格见 templates/family-specs/polyhedral_linkage.md。",
+      "distractor_mechanisms": [
+        "no_periodic_images",
+        "edge_as_two_corners",
+        "second_shell",
+        "face_as_edges",
+        "shared_vertices_as_corners",
+        "corners_edges_swapped"
+      ],
+      "four_choice_validation": "四个不同的计数组合，恰好一个按定义算出；至少两个错误选项来自可信度 ≥ 2 的误读。",
+      "engine_families": [
+        "polyhedral_linkage"
+      ],
+      "legacy_families": [],
+      "legacy_qa": [],
+      "code": [
+        "task_families/linkage.py",
+        "checkers/linkage.py",
+        "enumerators.py"
+      ],
+      "tests": [
+        "tests/test_linkage.py"
+      ],
+      "builder_modules": "无（族引擎新族，2026-11-13）。",
+      "principle": "配位多面体的共角、共边、共面连接（Pauling 第三规则的几何基础）。",
+      "validation": "独立检查器 checkers/linkage.py 由另一个模型（sonnet）只按规格写成。探针 probe-polyhedral_linkage-v01：82/82 一致。",
+      "limits": "多面体按几何规则，不按键价；只数同种阳离子之间的连接。",
+      "gap": "探针 82 道：材料 38、物理 42、化学 2。",
+      "template_review": "待审（L1 由跨厂商审查组判）。",
+      "independent_checker": "checkers/linkage.py:polyhedral_linkage"
+    },
+    {
+      "id": "stacking_sequence",
+      "name": "堆垛序列",
+      "ability": "perception",
+      "status": "pilot",
+      "priority": 2,
+      "concept": "只看一种元素，沿六方 / 三方晶胞的 c 轴（每层一个原子的三角网）或立方晶胞的 [1 1 1]（面心立方子格），按层的面内位置标 A、B、C，判断堆垛序列：…AAAA…、…ABAB…（hcp、纤锌矿、2H 的金属层）、…ABCABC…（fcc、闪锌矿、3R）、…AABBAABB…（2H 的硫族层）、…AABBCCAABBCC…（3R 的硫族层）。",
+      "domains": [
+        "materials",
+        "physics"
+      ],
+      "output": "choice",
+      "output_forms": [
+        "choice"
+      ],
+      "inputs": "一张常规晶胞全部原子分数坐标表（六参数表头）；题面给出元素与堆垛方向。",
+      "physical_conditions": "理想晶胞坐标、完全占位。",
+      "input_scale": "晶胞边长",
+      "reasoning_scale": "堆垛方向上的晶胞重复长度",
+      "scale_cells": [
+        "0.1-1"
+      ],
+      "scale_limits": "晶胞 ≤ 120 个原子；只处理六方 / 三方沿 c 且每层一个原子、立方的面心立方子格。",
+      "source_basis": "COD",
+      "answer_method": "按 z 分层（容差 0.001），以最低层为 A，其余层相对平移 (0,0)/(1/3,2/3)/(2/3,1/3) 记 A/B/C；立方面心子格沿 [111] 为 ABC；取最短重复单元并规范化（按出现顺序重标、循环移位与逆序取最小）。同型晶体只留一道。规格见 templates/family-specs/stacking_sequence.md。",
+      "distractor_mechanisms": [
+        "two_three_layer_confused",
+        "cell_axis_as_stacking",
+        "single_layer",
+        "pairs_merged",
+        "other_sequence"
+      ],
+      "four_choice_validation": "四个不同的堆垛串，恰好一个按定义算出；至少两个错误选项来自登记的误读。",
+      "engine_families": [
+        "stacking_sequence"
+      ],
+      "legacy_families": [],
+      "legacy_qa": [],
+      "code": [
+        "task_families/stacking.py",
+        "checkers/stacking.py",
+        "enumerators.py"
+      ],
+      "tests": [
+        "tests/test_stacking.py"
+      ],
+      "builder_modules": "无（族引擎新族，2026-11-13）。",
+      "principle": "密堆积与层状多型的堆垛描述（ABC 记号）。",
+      "validation": "独立检查器 checkers/stacking.py 由另一个模型（sonnet）只按规格写成。探针 probe-stacking_sequence-v01：45/45 一致。",
+      "limits": "只处理两类晶胞；多原子层与非密堆层不在定义内。",
+      "gap": "探针 45 道：物理 33、材料 12（材料里满足「六方每层一个原子或立方面心子格」的结构少）。",
+      "template_review": "待审（L1 由跨厂商审查组判）。",
+      "independent_checker": "checkers/stacking.py:stacking_sequence"
+    },
+    {
       "id": "assembly_size",
       "name": "大型组装体尺寸（最大间距 / 回转半径）",
       "ability": "perception",
