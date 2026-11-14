@@ -796,6 +796,67 @@
       "independent_checker": "checkers/intercalation.py:intercalation_choice"
     },
     {
+      "id": "polymorph_comparison",
+      "name": "同质多晶比较",
+      "ability": "inference",
+      "status": "pilot",
+      "priority": 2,
+      "concept": "同一成分的两种晶体结构（不同空间群的两个相），题面不给相名，从结构推断宏观差别：质量密度之比 ρ₁/ρ₂（三位小数，同成分时等于单位体积原子数之比），或指定元素的平均第一配位层配位数怎么变（如石英 → 斯石英 Si「4 → 6」、蓝晶石 → 夕线石 Al「6 → 5」）。",
+      "domains": [
+        "materials",
+        "physics"
+      ],
+      "output": "choice+numeric",
+      "output_forms": [
+        "choice",
+        "choice+numeric"
+      ],
+      "inputs": "两张常规晶胞全部原子分数坐标表（六参数表头，只写成分与表号，不写相名）。",
+      "physical_conditions": "理想晶胞坐标、完全占位；几何第一配位层。",
+      "input_scale": "晶胞边长",
+      "reasoning_scale": "晶胞边长（密度比）；第一配位层（配位数）",
+      "scale_cells": [
+        "0.1-1"
+      ],
+      "scale_limits": "只读完全占位的 CIF；每表 ≤ 600 个原子；不含 H；两个都是扩展固体（第一配位层键网络 ≥ 2 维，富勒烯不收）。",
+      "source_basis": "COD",
+      "answer_method": "密度比 = (N₁/V₁)/(N₂/V₂)；配位数按 F1 的第一配位层规则（≤ 1.2·d₁，(1.15, 1.30)·d₁ 区间无原子）逐原子数再平均。相 = (约化组成, 空间群号)，重复条目只留 COD 号最小的；拒绝：密度差 < 1%、平均配位数不变、舍入边界。每种成分每种问法最多 8 对、每个相最多 3 次。规格见 templates/family-specs/polymorph_comparison.md。",
+      "distractor_mechanisms": [
+        "inverted_ratio",
+        "cell_volume_only",
+        "atom_count_only",
+        "orthogonal_volume",
+        "cube_of_a",
+        "no_periodic_images",
+        "reversed_tables",
+        "no_change_assumed",
+        "shortest_bonds_only",
+        "overextended_polyhedron",
+        "no_change_to_second"
+      ],
+      "four_choice_validation": "密度比：四个三位小数，与正确值至少差 0.010、彼此至少差 0.005，答案位次按批内目标；配位数：四个「a → b」互不相同，恰好一个按定义算出。",
+      "engine_families": [
+        "polymorph_comparison"
+      ],
+      "legacy_families": [],
+      "legacy_qa": [],
+      "code": [
+        "task_families/polymorph.py",
+        "checkers/polymorph.py",
+        "enumerators.py"
+      ],
+      "tests": [
+        "tests/test_polymorph.py"
+      ],
+      "builder_modules": "无（族引擎新族，2026-11-12）。",
+      "principle": "同质多晶的密度规则（Burger & Ramberger 1979）与压力–配位数规则（Prewitt & Downs 1998）；数值一律由结构算出，不用文献密度。",
+      "validation": "独立检查器 checkers/polymorph.py 由另一个模型（sonnet）只按规格写成（度规张量、自己的周期图与秩、cells.same_cell 核对 CIF）。探针 probe-polymorph_comparison-v02：39/39 一致。",
+      "limits": "理想晶胞、完全占位；配位数按几何规则，不按键价；不直接问哪个是高压相。",
+      "gap": "真正的多晶型只有 13 种成分，题量受成分数限制：探针 39 道（材料 31、物理 8；密度比 29、配位数 10）。物理只有 C、BN、MoTe₂。",
+      "template_review": "规格 2026-11-11 写成、停在规格；S5/S6 合入后用户 2026-11-12 要求实现；L1 未做。",
+      "independent_checker": "checkers/polymorph.py:polymorph_comparison"
+    },
+    {
       "id": "epitaxy_match",
       "name": "外延衬底匹配",
       "ability": "design",
