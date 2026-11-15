@@ -116,6 +116,25 @@ def linkage(cell, polys, centre, shifts=None):
     return tuple(counts)
 
 
+def linked_span(cell, polys, centre, shifts=None):
+    """Reasoning extent in nm: the largest distance between two vertices of the centre polyhedron and of every
+    polyhedron image linked to it (the same images linkage() counts)."""
+    mine = polys[centre]
+    if shifts is None:
+        shifts = list(itertools.product(*image_range(cell, REACH)))
+    keys = set(mine)
+    for j, verts in polys.items():
+        for s in shifts:
+            if j == centre and not any(s):
+                continue
+            moved = {(v[0] + s[0] * 1000000, v[1] + s[1] * 1000000, v[2] + s[2] * 1000000) for v in verts}
+            if mine & moved:
+                keys |= moved
+    lattice = np.array(cell.vectors)
+    points = [tuple(float(x) for x in (np.array(k, dtype=float) / 1e6) @ lattice) for k in sorted(keys)]
+    return kit.dmax(points) / 10
+
+
 def in_cell_linkage(cr, X, P, centre):
     """no_periodic_images: polyhedra from table atoms only (d1 searched in the table too), neighbours in the table."""
     polys = {}
@@ -189,7 +208,8 @@ def build(spec, root, seed):
                 numeric=None, options=options, correct_label=key, option_audit=audit, excluded_candidates=[], rank=None,
                 checks=dict(centre=X, partner=P, row=row, coordination=len(polys[row - 1]), counts=list(truth),
                             misreadings={k: list(v) for k, v in wrong.items()}, limits=LIMITS),
-                scales=dict(input_nm=cr.cell.longest / 10, reasoning_nm=None, reasoning_definition='第一配位层与相邻多面体（几 Å）'),
+                scales=dict(input_nm=cr.cell.longest / 10, reasoning_nm=linked_span(cr.cell, polys, row - 1),
+                            reasoning_definition='中心多面体与全部相连多面体（含周期像）的顶点最大间距'),
                 input_hashes={spec['asset']: cr.digest})
 
 
