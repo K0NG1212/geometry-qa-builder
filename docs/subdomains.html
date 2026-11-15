@@ -78,6 +78,21 @@ button.leaf:hover{box-shadow:0 0 0 1px currentColor}
 @media(max-width:650px){.sd-wrap{margin:0 22px}.l1head,.scalehead{grid-template-columns:34px minmax(0,1fr) auto}.l1head .ltot,.scalehead .sp{display:none}.pxrow{grid-template-columns:repeat(4,34px)}.l1 .chipset{padding-left:0}.leaf{white-space:normal}}
 @media(max-width:1320px) and (min-width:651px){.sd-wrap{margin:0 48px}}
 .sd-note{font-size:12px;color:var(--muted);margin-top:10px}
+.abrow,.abhead{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center}
+.abrow{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 14px;margin:5px 0}
+.abrow .lid{font-family:Consolas,ui-monospace,monospace;font-size:12.5px;font-weight:600;color:var(--green);background:none;border:0;padding:0;text-align:left;text-decoration:underline}
+.abname{font-size:13.5px;min-width:0}
+.abhead{font-size:10.5px;color:var(--muted);padding:0 15px;margin-top:10px}
+.abhead.sub{margin-top:2px}
+.abgrid{display:inline-grid;grid-template-columns:repeat(4,90px);gap:6px}
+.abhead .abgrid>span{text-align:center}
+.abpx,.abk{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.abpx i,.abk i{font-style:normal;text-align:center;font-size:11px;line-height:22px;border-radius:3px;font-variant-numeric:tabular-nums}
+.abpx i.zero{background:var(--zero);color:var(--zero-ink)}
+.abpx i.has{background:var(--has);color:var(--has-ink)}
+.abpx i.deep{background:var(--has-ink);color:#fff}
+.abpx.na{display:block;text-align:center;font-size:11px;line-height:22px;background:var(--na);color:var(--muted);border-radius:3px}
+@media(max-width:650px){.abrow,.abhead{grid-template-columns:34px minmax(0,1fr)}.abgrid{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.abhead>span:not(.abgrid){display:none}.abpx i,.abk i{font-size:10px}}
 </style></head><body>
 <header class="site-header"><a class="brand" href="index.html" aria-label="GeoBench 首页"><span class="brand-mark">g<span>·</span></span><span>GeoBench<small>SUB-DOMAINS</small></span></a><nav aria-label="主导航"><a href="index.html">概览</a><a href="cards.html">题目卡片</a><a href="subdomains.html" aria-current="page">子领域</a><a href="legend.html">读图指南</a><a href="system.html">方法与审核</a><a href="https://github.com/K0NG1212/geometry-qa-builder" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
 <div class="sd-wrap">
@@ -93,8 +108,13 @@ button.leaf:hover{box-shadow:0 0 0 1px currentColor}
 <section class="sd-table" id="table"><div class="eyebrow">TABLE VIEW</div><h2>表格视图</h2><p>与旭日图是同一份数据，按第一层子领域逐行列出四个尺度上的题数。点编号可在旭日图中定位。</p>
 <div class="scalehead"><span></span><span></span><span class="sp"></span><span class="pxrow"><span>0.1–1</span><span>1–10</span><span>10–100</span><span>100–1k nm</span></span></div>
 <div id="sd-rows"></div></section>
+<section class="sd-table" id="abilities"><div class="eyebrow">ABILITY COVERAGE</div><h2>像素 × 能力</h2><p>每个有意义的像素（第一层 × 尺度）再分成感知、推断、设计三个小格，看每个小领域里三类能力是否都被测到。数字是该小格的现有题数；浅绿 1–9 道，深绿 10 道以上，浅红还没有题，“—”表示这个尺度上做不出题。哪类能力在哪个尺度上本来就做不出（例如没有原子坐标时的感知题）尚未逐格标注，所以分母暂按三类都算。</p>
+<div class="sd-stats" id="ab-stats"></div>
+<div class="abhead"><span></span><span></span><span class="abgrid"><span>0.1–1</span><span>1–10</span><span>10–100</span><span>100–1k nm</span></span></div>
+<div class="abhead sub"><span></span><span></span><span class="abgrid"><span class="abk"><i>感</i><i>推</i><i>设</i></span><span class="abk"><i>感</i><i>推</i><i>设</i></span><span class="abk"><i>感</i><i>推</i><i>设</i></span><span class="abk"><i>感</i><i>推</i><i>设</i></span></span></div>
+<div id="ab-rows"></div></section>
 <p id="sd-error" class="empty" hidden>子领域数据载入失败，请刷新页面重试。</p>
 </div>
-<script src="subdomains.js?v=cbe7255b" defer></script>
+<script src="subdomains.js?v=9dc2ceba" defer></script>
 <script src="i18n.js?v=04f7f22a" defer></script>
 </body></html>

@@ -19,6 +19,7 @@
     DATA = tree(map);
     stats(map);
     table();
+    abilityTable();
     build();
     zoom(root, true);
     $('sd-mode-struct').addEventListener('click', () => setMode('struct'));
@@ -37,6 +38,7 @@
         c: d.l1.map(o => ({
           kind: 'l1', id: o.id, dom: d.id, name: o.name, src: o.data_sources, sel: o.selection_criterion,
           scales: SCALES.map(s => [s, pix[o.id + ' ' + s].meaningful ? pix[o.id + ' ' + s].questions : null]),
+          abilities: SCALES.map(s => [s, pix[o.id + ' ' + s].meaningful ? pix[o.id + ' ' + s].abilities : null]),
           c: o.leaves.map(lf => {
             const p = leaf[lf.id];
             const qs = p.ids.map(id => ({ kind: 'q', id, dom: d.id, name: (map.titles[id] || [id])[0], ab: ABILITY[(map.titles[id] || [])[1]] || '' }));
@@ -273,5 +275,30 @@
           `</span></div><div class="chipset">${o.c.map(l => leafChip(l, 'button')).join('')}</div></div>`;
       }).join('') + '</div>').join('');
     $('sd-rows').addEventListener('click', e => { const b = e.target.closest('[data-locate]'); if (b) locate(b.dataset.locate); });
+  }
+
+  // ---- pixel x ability coverage -------------------------------------------------------------------------------------
+  // Each meaningful pixel (level-1 x scale) splits into three small cells, one per ability. A cell counts as covered
+  // when it has at least one active question; the shade steps at 1-9 / 10+ questions.
+  function abilityTable() {
+    const ABS = Object.keys(ABILITY);
+    const l1s = DATA.c.flatMap(d => d.c);
+    const cells = l1s.flatMap(o => o.abilities.filter(([, a]) => a).flatMap(([, a]) => ABS.map(k => a[k])));
+    const pixels = l1s.flatMap(o => o.abilities.filter(([, a]) => a).map(([, a]) => a));
+    const npix = pixels.length;
+    $('ab-stats').innerHTML = [
+      [`${cells.filter(n => n > 0).length} / ${cells.length}`, '个“像素 × 能力”小格有题'],
+      [`${pixels.filter(a => ABS.every(k => a[k] > 0)).length} / ${npix}`, '个像素三类能力都有题'],
+      ...ABS.map(k => [`${pixels.filter(a => a[k] > 0).length} / ${npix}`, `个像素有${ABILITY[k]}题`])
+    ].map(([v, k]) => `<div><b>${v}</b><span>${k}</span></div>`).join('');
+    const shade = n => n >= 10 ? 'deep' : n > 0 ? 'has' : 'zero';
+    const cell = (s, a) => a === null
+      ? `<span class="abpx na" title="${SCALE_LABEL[s]}：这个尺度上做不出题">—</span>`
+      : `<span class="abpx">${ABS.map(k => `<i class="${shade(a[k])}" title="${SCALE_LABEL[s]} · ${ABILITY[k]} ${a[k]} 道">${a[k] || ''}</i>`).join('')}</span>`;
+    $('ab-rows').innerHTML = DATA.c.map(d => `<div class="sd-dom"><h3><i class="sw" style="background:var(--d-${d.id})"></i>${esc(d.full)}</h3>` +
+      d.c.map(o => `<div class="abrow"><button type="button" class="lid" data-locate="${o.id}" title="在旭日图中定位 ${o.id}">${o.id}</button>` +
+        `<span class="abname">${esc(o.name)}</span><span class="abgrid">${o.abilities.map(([s, a]) => cell(s, a)).join('')}</span></div>`).join('') +
+      '</div>').join('');
+    $('ab-rows').addEventListener('click', e => { const b = e.target.closest('[data-locate]'); if (b) locate(b.dataset.locate); });
   }
 })();
