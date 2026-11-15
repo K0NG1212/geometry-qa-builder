@@ -46,6 +46,7 @@ SCOPE = {
     'salt_bridge': 'ATOM 片段逐行照抄；盐桥按题面给出的侧链 O–N ≤ 4.0 Å 几何判据；不看质子化与静电能。',
     'crosslink_design': 'ATOM 片段逐行照抄；交联按题面给出的 NZ–NZ 上限与朝向判据；刚性几何，不计柔性与反应活性。',
     'molecule': '单一构象（QM7-X 为 DFTB3+MBD 优化几何，SAMPL9 为挑战赛提供的 3D 结构）；坐标原样；成键按共价半径规则。',
+    'bond_rotation': '单一构象（QM7-X 的 DFTB3+MBD 优化几何）；坐标原样；成键按共价半径规则；只绕一根键做刚性扭转，不计位阻与扭转能。',
     'rotational': '单一构象的刚性转子（QM7-X 为 DFTB3+MBD 优化几何，SAMPL9 为挑战赛提供的 3D 结构）；坐标原样；同位素质量与常数见题干；不含振动平均与离心畸变。',
     'crystal': '常规晶胞按 CIF 全部对称操作展开（task_families/cell.py）；周期晶体；衍射题为运动学模型与原子序数权重。',
 }
@@ -699,8 +700,26 @@ def isotopologue_design(root, m):
                        candidates=rows, scope=SCOPE['rotational'])
 
 
+def bond_rotation_design(root, m):
+    """One proposal per pair of named heavy atoms at least four bonds apart that has two competing rotatable bonds
+    between them and a stated contact target separating them (task_families/torsion_design.candidate_sets); at most
+    torsion_design.PER_MOLECULE per molecule, option sets never repeated within a molecule. QM7-X molecules only."""
+    from task_families import torsion_design
+    if not m['molecule'].startswith('QM7X-'):        # QM7-X only (spec 1): one source, one attribution, neutral molecules
+        return
+    elements, points = kit.parse_xyz((ROOT / 'docs' / m['asset']).read_text(encoding='utf-8-sig'))
+    try:
+        sets = torsion_design.candidate_sets(elements, points, m['charge'], m['molecule'])
+    except (KeyError, ValueError):        # an element or charge state the naming rules do not cover
+        return
+    for a, b, target, bonds in sets:
+        yield dict(molecule_base(m, 'bond_rotation_design', 'TOR-%d-%d' % (a + 1, b + 1)), ends=[a + 1, b + 1],
+                   target=target, bonds=[[x + 1, y + 1] for x, y in bonds], scope=SCOPE['bond_rotation'])
+
+
 MOLECULE_ENUMERATORS = dict(named_bond_distance=named_bond_distance, named_bond_angle=named_bond_angle, extent_choice_v2=extent_choice_v2,
-                            rotational_line=rotational_line, isotopologue_design=isotopologue_design)
+                            rotational_line=rotational_line, isotopologue_design=isotopologue_design,
+                            bond_rotation_design=bond_rotation_design)
 
 
 # ------------------------------------------------------------------ large assemblies and scattering
@@ -1061,4 +1080,7 @@ def signature(spec):
         sig['centre_row'] = spec['centre_row']
     if spec.get('pairs'):
         sig['pairs'] = sorted(sorted(p) for p in spec['pairs'])
+    if spec.get('bonds'):                      # bond_rotation_design: one atom pair, one candidate bond set
+        sig['ends'] = sorted(spec['ends'])
+        sig['bonds'] = sorted(sorted(b) for b in spec['bonds'])
     return json.dumps(sig, sort_keys=True)

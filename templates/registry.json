@@ -2414,6 +2414,59 @@
       "independent_checker": "checkers/crosslink.py:crosslink_design"
     },
     {
+      "id": "bond_rotation_design",
+      "name": "单键旋转设计",
+      "ability": "design",
+      "status": "pilot",
+      "priority": 2,
+      "concept": "给一个 QM7-X 分子的优化几何、两个相隔 ≥ 4 根键的重原子 A、B 和接触目标 T（2.8–4.0 Å）：只绕一根键做刚性扭转（键长、键角与其余二面角不变，不计位阻），从 4 根候选键里选出唯一能把 A–B 拉近到 T 以内的那根。可旋转 = 不在环内且至少一端是 sp3 碳（题面写明）。",
+      "domains": [
+        "chemistry"
+      ],
+      "output": "choice",
+      "output_forms": [
+        "choice"
+      ],
+      "inputs": "分子 XYZ（QM7-X DFTB3+MBD 优化几何，原样）；题面给出 A、B 的行号与化学名、目标 T、可旋转规则。",
+      "physical_conditions": "单一构象；刚性扭转模型，不计位阻、扭转能垒与构象能量。",
+      "input_scale": "分子最大原子间距",
+      "reasoning_scale": "A–B 当前距离（0.33–1 nm）",
+      "scale_cells": [
+        "0.1-1"
+      ],
+      "scale_limits": "只用 QM7-X 中性分子（≤ 7 个重原子）；A、B 为有化学名的重原子，相隔 ≥ 4 根键；选项只含环键、按规则可旋转的单键和无歧义的无环 C=C/C=N/N=N 双键，共轭单键与酰胺 C–N 不出现在选项里。",
+      "source_basis": "QM7-X（Hoja et al., Sci. Data 8, 43 (2021)，CC BY 4.0）；本地分片 5000/7000/8000（S7 下载，md5 已核）",
+      "answer_method": "对每根候选键：判是否可旋转（不在环内、至少一端 sp3 碳）；删去该键看 A、B 是否分处两侧；A 或 B 在轴上则距离不变；否则 B 绕轴转一圈，A–B 最近距离 = √(Δh² + (r_A − r_B)²)（h 为沿轴投影，r 为到轴距离）。答案最近距离 ≤ T − 0.3 Å；其余可旋转键（含不变的）≥ T + 0.3 Å；当前 |AB| ≥ T + 0.5 Å；至少另有一根位于 A、B 之间的可旋转键（几何判断必需）。规格见 templates/family-specs/bond_rotation_design.md。",
+      "distractor_mechanisms": [
+        "insufficient_rotation",
+        "axis_bond",
+        "ring_bond",
+        "double_bond",
+        "off_path_bond"
+      ],
+      "four_choice_validation": "四根不同的重原子键，恰好一根可达目标；必含一根「在 A、B 之间、可旋转但够不着」的键；至少两个错误选项来自可信度 ≥ 2 的误读；同一分子的选项组不重复（防 U1）。",
+      "engine_families": [
+        "bond_rotation_design"
+      ],
+      "legacy_families": [],
+      "legacy_qa": [],
+      "code": [
+        "task_families/torsion_design.py",
+        "checkers/torsion_design.py",
+        "enumerators.py"
+      ],
+      "tests": [
+        "tests/test_torsion_design.py"
+      ],
+      "builder_modules": "无（族引擎新族，2026-11-15）。",
+      "principle": "绕单键的刚性扭转：一侧原子绕键轴转动，轴上原子不动；可旋转性由成环与键级决定（构象分析基础）。",
+      "validation": "独立检查器 checkers/torsion_design.py 用不同方法（Tarjan 求桥判环键、Rodrigues 转角数值扫描求最近距离）；与生成器同一作者（claude-opus-5-5，同一会话），未由另一模型重写。探针（--no-publish，2026-11-15）：121/121 一致。",
+      "limits": "刚性扭转模型：只绕一根键转，不计位阻、扭转能垒与构象能量；「可旋转」按题面规则；单一构象（DFTB3+MBD 优化几何）。",
+      "gap": "全在化学 · 设计（叶子 C2b 构象与能量景观）：121 道、58 个 QM7-X 分子（其中 40 个为本族新登记），每分子 ≤ 4 道；单族格内上限 50。",
+      "template_review": "待审（L1/L2 由跨厂商审查组判）。",
+      "independent_checker": "checkers/torsion_design.py:bond_rotation_design"
+    },
+    {
       "id": "vortex_geometry",
       "name": "超导涡旋晶格几何（间距 / 密度）",
       "ability": "perception",

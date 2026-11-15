@@ -283,6 +283,7 @@ from . import salt_bridge as _salt_bridge
 from . import crosslink as _crosslink
 from . import linkage as _linkage
 from . import stacking as _stacking
+from . import torsion_design as _torsion_design
 
 CHECKERS = {
     'stereo_relationship': _stereo.stereo_relationship,
@@ -320,4 +321,5 @@ CHECKERS = {
     **_crosslink.CHECKERS,
     **_linkage.CHECKERS,
     **_stacking.CHECKERS,
+    **_torsion_design.CHECKERS,
 }

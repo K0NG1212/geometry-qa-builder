@@ -34,6 +34,15 @@
    "sizeDefinition": "输入与推理均为 S0 全部原子最大间距（整分子构象比较）。",
    "attribution": "QM7-X（Hoja et al., Sci. Data 2021），CC BY 4.0。"
   },
+  "bond_rotation_design": {
+   "domain": "chemistry",
+   "scale": "small_molecule",
+   "reasoning": "molecular",
+   "paper": "qm7x",
+   "learningObjective": "在刚性扭转模型下选出唯一能把两个指定原子拉近到目标距离内的那根单键：要同时判断可旋转性（成环、sp3 碳）、拓扑（键是否位于两原子之间、原子是否在转轴上）和几何（绕轴转动的最近距离）。",
+   "sizeDefinition": "输入：分子最大原子间距；推理：目标原子 A、B 的当前距离。",
+   "attribution": "QM7-X（Hoja et al., Sci. Data 2021），CC BY 4.0；几何坐标原样。"
+  },
   "stereo_relationship": {
    "domain": "chemistry",
    "scale": "small_molecule",

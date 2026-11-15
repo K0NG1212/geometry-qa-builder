@@ -2,6 +2,15 @@
 
 > 交接入口：[HANDOFF_2026-11-03.md](HANDOFF_2026-11-03.md)（现状、第 9 次组会定的四周排程、两个 agent 的分工、必读经验）；[HANDOFF_2026-10-24.md](HANDOFF_2026-10-24.md)（10-24 的现状与候选清单）；[HANDOFF_2026-10-21.md](HANDOFF_2026-10-21.md)（10-20 → 10-24 八条线的细节）；[HANDOFF_2026-10-19.md](HANDOFF_2026-10-19.md)（现状数字与待决事项）；[HANDOFF_2026-10-18.md](HANDOFF_2026-10-18.md)（证据题两族与子领域/旭日图）；[HANDOFF_2026-10-06.md](HANDOFF_2026-10-06.md)（协作方式与判断原则、批量选题规则、第六次会议记录）；[HANDOFF_2026-09-30.md](HANDOFF_2026-09-30.md)（来源路线、代码地图、流程与经验）；[HANDOFF_2026-09-24.md](HANDOFF_2026-09-24.md) 保留历史。
 
+## 化学 × 设计新族 `bond_rotation_design`「单键旋转设计」：写完，待 L1/L2（2026-11-15，Claude Code 写族会话，模型 claude-opus-5-5，分支 `claude/festive-pascal-d304ec`）
+
+- **为什么**：S10 选题后化学 × 设计只有 153 道，缺 47；现有族被来源上限与容量挡住。本族单独可供 50（族上限）。设计说明与放弃的两个候选（反式共平面消除位点 31 道、双齿螯合供体对 1 个分子）见 `D:\GeoBench-review\chem-design\design-note.md`。
+- **问什么**：QM7-X 分子、两个相隔 ≥ 4 根键的重原子 A、B、接触目标 T（2.8–4.0 Å）：只绕一根键刚性扭转，从 4 根候选键里选唯一能把 A–B 拉到 T 以内的。要同时判可旋转性（环、sp3 碳，题面规则）、拓扑（轴上原子不动、A/B 是否分处两侧）和几何（绕轴转动的最近距离）。规格 `templates/family-specs/bond_rotation_design.md`。
+- **代码**：`task_families/torsion_design.py`、`checkers/torsion_design.py`（同一作者，换算法：Tarjan 求桥、转角数值扫描；**不是**另一模型重写）、`enumerators.py`（ENUMERATORS、`signature` 加 `ends`/`bonds`）、`tests/test_torsion_design.py`；登记 registry、`checkers/families.py`、`task_families/__init__.py`、admission-map（domain chemistry）、subdomain-draft（族默认叶子 C2b）。
+- **新登记 40 个 QM7-X 分子**（`optgeom/` + `molecules/*.xyz` + `sources.json` 只增 + structures.json 追加 40 条）：原登记分子只能出 63 道。来自本地 5000/7000 分片，S7 的严格 DupMols 规则（任一 opt 结构在表里就整个不要），没有新下载。其它分子族也会枚举到它们。
+- **自检**：121 个提案 / 58 个分子，生成 121/121，独立检查器 121/121，全部落在化学 · 设计；按族轮换位置 A31 B30 C30 D30；`select_batch --dry-run --families bond_rotation_design` 选中 50、其余只被族上限挡；附件名为 `QM7X-<编号>.xyz`，telltale 为空；U1 近重复 0；`scales.reasoning_nm` 为 A–B 当前距离 / 10（0.33–1 nm）。试跑 `D:\GeoBench-review\chem-design\pilot-run-v01` 8/8，`verify_all` 8/8。
+- **审核包**：`D:\GeoBench-review\chem-design\bond_rotation_design-L1`、`-L2`（`tools/review.py agent-packet`）；Kimi 任务追加在 `kimi-queue.md` 末尾（Q9）。审核记录由指挥会话在两家返回后写。
+
 ## S8 合入 main：题库 946 → 1959；合入时修了 7 处；11-04 组会规模表冻结为历史（2026-11-14，指挥会话 Claude Code，模型 claude-opus-5-5）
 
 - **合入方式**：S8 工作区（基于 f2a17e3）的 2641 个改动文件按 `git status` 清单复制进 main（脚本 `D:\GeoBench-review\merge_s8.py`），复制前逐条断言：RUNBOOK、family_engine、stabilize_manifest、pin_positions、test_pinned_positions 与 main 字节相同；PROJECT_STATUS 只多了顶部一段；main 已有的 944 条 `pinned_position` 在 S8 清单里一条未变；未跟踪文件无撞名。
