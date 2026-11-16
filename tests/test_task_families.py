@@ -263,8 +263,12 @@ class MigratedFamilyTests(unittest.TestCase):
     def test_first_peak_skips_extinct_reflections(self):
         expect = {'FA-PEAK-NACL': '(1 1 1)', 'FA-PEAK-CSCL': '(1 0 0)', 'FA-PEAK-MGO': '(1 1 1)',
                   'FA-PEAK-SALEM2': '(1 1 0)', 'FA-PEAK-MOF5': '(1 1 1)'}
+        # Retiring the B-position MgO question must not remove this extinction regression.
+        # Exact baseline spec, used only here; never re-added to the production manifest.
+        retired_mgo = json.loads((ROOT / 'tests/fixtures/retired-first-peak-mgo-spec.json').read_text(encoding='utf-8'))
         for sid, hkl in expect.items():
-            built = crystal.build_first_peak(spec(sid), ROOT, SEED)
+            peak = dict(retired_mgo) if sid == 'FA-PEAK-MGO' else spec(sid)
+            built = crystal.build_first_peak(peak, ROOT, SEED)
             self.assertEqual(built['checks']['first_reflection'], hkl, sid)
         nacl = crystal.build_first_peak(spec('FA-PEAK-NACL'), ROOT, SEED)
         self.assertIn('(1 0 0)', nacl['checks']['skipped_extinct'])

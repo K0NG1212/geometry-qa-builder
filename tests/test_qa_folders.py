@@ -329,11 +329,13 @@ class AttachmentNameTests(unittest.TestCase):
         specs = {x['id']: x for x in MANIFEST['items']}
         build = {'disulfide_design': protein_design.build_disulfide, 'fret_design': protein_design.build_fret}
         for instance in sorted(self.FORMERLY_LEAKING):
-            spec = specs[instance]
             if instance in self.INSERTION_CODE_RESIDUE:
+                spec = json.loads((ROOT / 'tests/fixtures/withdrawn-insertion-code-spec.json').read_text(encoding='utf-8'))
+                self.assertEqual(spec['id'], instance)
                 with self.assertRaises(ValueError):
                     build[spec['family']](spec, ROOT, 'geobench-family-v1')
                 continue
+            spec = specs[instance]
             packet = build[spec['family']](spec, ROOT, 'geobench-family-v1')
             names = [i['name'] for i in packet['inputs']]
             self.assertEqual(names, ['%s-%s-design-excerpt.pdb' % (spec['pdb'], spec['chain'])], instance)

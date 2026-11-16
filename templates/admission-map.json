@@ -528,6 +528,60 @@
    "learningObjective": "按断键模型（计入周期映像）数出各组晶面每单位面积切断的键，推断最易解理的晶面；区分断键密度与面间距、原子密度直觉。",
    "sizeDefinition": "输入：晶胞边长；推理：答案晶面的面间距 d。",
    "attribution": "Crystallography Open Database（公有领域）。"
+  },
+  "polymorph_comparison": {
+   "domain": "materials",
+   "scale": "crystal",
+   "reasoning": "periodic",
+   "paper": "cod-materials-cell",
+   "learningObjective": "同一成分的两种晶体结构（不同空间群的两个相），题面不给相名，从结构推断宏观差别：质量密度之比 ρ₁/ρ₂（三位小数，同成分时等于单位体积原子数之比），或指定元素的平均第一配位层配位数怎么变（如石英 → 斯石英 Si「4 → 6」、蓝晶石 → 夕线石 Al「6 → 5」）。",
+   "sizeDefinition": "输入：晶胞边长；推理：晶胞边长（密度比）；第一配位层（配位数）",
+   "attribution": "Crystallography Open Database（公有领域）。"
+  },
+  "polyhedral_linkage": {
+   "domain": "materials",
+   "scale": "crystal",
+   "reasoning": "periodic",
+   "paper": "cod-materials-cell",
+   "learningObjective": "在无限周期晶体里，数一个指定阳离子的配位多面体与同种阳离子相邻多面体之间各有多少个共角、共边、共面（共用 1、2、≥ 3 个顶点）。多面体按 F1 的第一配位层规则。如金红石 TiO₆ 8 共角 + 2 共边，刚玉 AlO₆ 9 + 3 + 1 共面，钙钛矿 TiO₆ 6 共角。",
+   "sizeDefinition": "输入：晶胞边长；推理：第一配位层与相邻多面体（几 Å）",
+   "attribution": "Crystallography Open Database（公有领域）。"
+  },
+  "stacking_sequence": {
+   "domain": "materials",
+   "scale": "crystal",
+   "reasoning": "periodic",
+   "paper": "cod-materials-cell",
+   "learningObjective": "只看一种元素，沿六方 / 三方晶胞的 c 轴（每层一个原子的三角网）或立方晶胞的 [1 1 1]（面心立方子格），按层的面内位置标 A、B、C，判断堆垛序列：…AAAA…、…ABAB…（hcp、纤锌矿、2H 的金属层）、…ABCABC…（fcc、闪锌矿、3R）、…AABBAABB…（2H 的硫族层）、…AABBCCAABBCC…（3R 的硫族层）。",
+   "sizeDefinition": "输入：晶胞边长；推理：堆垛方向上的晶胞重复长度",
+   "attribution": "Crystallography Open Database（公有领域）。"
+  },
+  "salt_bridge": {
+   "domain": "biology",
+   "scale": "macromolecule",
+   "reasoning": "local_geometry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB（wwPDB，CC0）；ATOM 片段逐行照抄。",
+   "learningObjective": "蛋白链上 8 个残基的 ATOM 记录与 4 对候选酸性–碱性残基，按题面判据（侧链羧基 O 到侧链 N ≤ 4.0 Å，Barlow & Thornton 1983）认出唯一构成盐桥的一对。",
+   "sizeDefinition": "输入：残基间距（Å）；推理：候选残基对的 Cα–Cα 距离"
+  },
+  "crosslink_design": {
+   "domain": "biology",
+   "scale": "macromolecule",
+   "reasoning": "local_geometry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB（wwPDB，CC0）；ATOM 片段逐行照抄。",
+   "learningObjective": "蛋白链上 8 个赖氨酸的 ATOM 记录、一种 NHS 酯交联剂（DSG 7.7 Å、DSS 11.4 Å、BS(PEG)5 21.7 Å）：从 4 对候选赖氨酸里选出唯一可交联的一对——NZ–NZ ≤ 间隔臂 + 2 × 1.35 Å，且 NZ–NZ 短于 CA–CA（侧链相向）。",
+   "sizeDefinition": "输入：残基间距（Å）；推理：候选赖氨酸对的 CA–CA 距离"
+  },
+  "intercalation_choice": {
+   "domain": "materials",
+   "scale": "crystal",
+   "reasoning": "periodic",
+   "paper": "cod-materials-cell",
+   "learningObjective": "给定客体离子（Li⁺、Na⁺、K⁺、Cu⁺、Ag⁺、Mg²⁺），四个层状宿主里哪个的范德华间隙需要的刚性扩张最小：客体坐在间隙中面上余量最大的空穴（候选为原子投影与同面三原子质心），扩张使该处余量达到客体半径。不生成插层后结构（原则 9）。",
+   "sizeDefinition": "输入：晶胞边长；推理：答案宿主的层间距",
+   "attribution": "Crystallography Open Database（公有领域）。"
   }
  },
  "instances": [
@@ -1049,13 +1103,6 @@
    "action": "new",
    "catalog_id": "MNI016",
    "title": "CsCl · 首个衍射峰 2θ（四选一）"
-  },
-  {
-   "instance": "FA-PEAK-MGO",
-   "action": "supersede",
-   "catalog_id": "MNI017",
-   "title": "MgO · 首个衍射峰 2θ（四选一）",
-   "supersedes": "MNI004"
   },
   {
    "instance": "FA-PEAK-SALEM2",
@@ -2388,16 +2435,6 @@
    "learningObjective": "在 M1a（纯金属晶格）中确定Cu 原子的最近邻壳层的个数与距离；必须计入相邻晶胞映像。"
   },
   {
-   "instance": "FA-PEAK-CU",
-   "action": "new",
-   "catalog_id": "MNI039",
-   "title": "铜（面心立方） · 首个衍射峰（Cu Kα）",
-   "domain": "materials",
-   "attribution": "结构取自 Crystallography Open Database（公有领域）；坐标按 CIF 对称展开，未改动。",
-   "sizeDefinition": "推理：最大面间距 d（0.2–1.5 nm）。",
-   "learningObjective": "由 M1a（纯金属晶格）的全部原子坐标判断最先出现的非消光反射，再由布拉格定律求 2θ。"
-  },
-  {
    "instance": "FA-COORD-FE",
    "action": "new",
    "catalog_id": "MNP032",
@@ -2468,16 +2505,6 @@
    "learningObjective": "在 C3a（主族化合物）中确定B 原子的最近邻 B 壳层的个数与距离；必须计入相邻晶胞映像。"
   },
   {
-   "instance": "FA-PEAK-B5H9",
-   "action": "new",
-   "catalog_id": "CNI032",
-   "title": "五硼烷 B₅H₉ · 首个衍射峰（Cu Kα）",
-   "domain": "chemistry",
-   "attribution": "结构取自 Crystallography Open Database（公有领域）；坐标按 CIF 对称展开，未改动。",
-   "sizeDefinition": "推理：最大面间距 d（0.2–1.5 nm）。",
-   "learningObjective": "由 C3a（主族化合物）的全部原子坐标判断最先出现的非消光反射，再由布拉格定律求 2θ。"
-  },
-  {
    "instance": "FA-COORD-K2CUF4",
    "action": "new",
    "catalog_id": "CNP039",
@@ -2486,16 +2513,6 @@
    "attribution": "结构取自 Crystallography Open Database（公有领域）；坐标按 CIF 对称展开，未改动。",
    "sizeDefinition": "推理：最近邻距离（0.1–0.5 nm）。",
    "learningObjective": "在 C3b（过渡金属配合物）中确定Cu 周围最近的 F 壳层的个数与距离；必须计入相邻晶胞映像。"
-  },
-  {
-   "instance": "FA-PEAK-K2CUF4",
-   "action": "new",
-   "catalog_id": "CNI033",
-   "title": "K₂CuF₄ · 首个衍射峰（Cu Kα）",
-   "domain": "chemistry",
-   "attribution": "结构取自 Crystallography Open Database（公有领域）；坐标按 CIF 对称展开，未改动。",
-   "sizeDefinition": "推理：最大面间距 d（0.2–1.5 nm）。",
-   "learningObjective": "由 C3b（过渡金属配合物）的全部原子坐标判断最先出现的非消光反射，再由布拉格定律求 2θ。"
   },
   {
    "instance": "FA-COORD-MN2CO10",
@@ -2548,16 +2565,6 @@
    "learningObjective": "在 M5a（分子晶体与多晶型）中确定O 周围最近的 C 壳层的个数与距离；必须计入相邻晶胞映像。"
   },
   {
-   "instance": "FA-PEAK-PARA-II",
-   "action": "new",
-   "catalog_id": "MNI044",
-   "title": "对乙酰氨基酚 II 型 · 首个衍射峰（Cu Kα）",
-   "domain": "materials",
-   "attribution": "结构取自 Crystallography Open Database（公有领域）；坐标按 CIF 对称展开，未改动。",
-   "sizeDefinition": "推理：最大面间距 d（0.2–1.5 nm）。",
-   "learningObjective": "由 M5a（分子晶体与多晶型）的全部原子坐标判断最先出现的非消光反射，再由布拉格定律求 2θ。"
-  },
-  {
    "instance": "FA-COORD-PENTACENE",
    "action": "new",
    "catalog_id": "MNP037",
@@ -2566,16 +2573,6 @@
    "attribution": "结构取自 Crystallography Open Database（公有领域）；坐标按 CIF 对称展开，未改动。",
    "sizeDefinition": "推理：最近邻距离（0.1–0.5 nm）。",
    "learningObjective": "在 M5b（有机半导体）中确定C 原子的最近邻 C 壳层的个数与距离；必须计入相邻晶胞映像。"
-  },
-  {
-   "instance": "FA-PEAK-PENTACENE",
-   "action": "new",
-   "catalog_id": "MNI045",
-   "title": "并五苯 · 首个衍射峰（Cu Kα）",
-   "domain": "materials",
-   "attribution": "结构取自 Crystallography Open Database（公有领域）；坐标按 CIF 对称展开，未改动。",
-   "sizeDefinition": "推理：最大面间距 d（0.2–1.5 nm）。",
-   "learningObjective": "由 M5b（有机半导体）的全部原子坐标判断最先出现的非消光反射，再由布拉格定律求 2θ。"
   },
   {
    "instance": "FA-COORD-HAP",
@@ -2746,16 +2743,6 @@
    "attribution": "结构取自 RCSB PDB（wwPDB，CC0）；ATOM 记录逐行照抄，未改动坐标。",
    "sizeDefinition": "推理：候选残基对的 Cβ 间距（0.3–1 nm）。",
    "learningObjective": "在 B9a（抗体与抗原）的实测结构上二硫键工程位点选择。"
-  },
-  {
-   "instance": "EN-12E8-FD-25-1-11",
-   "action": "new",
-   "catalog_id": "BND021",
-   "title": "抗体 Fab 片段 12E8 · FRET 标记位点设计",
-   "domain": "biology",
-   "attribution": "结构取自 RCSB PDB（wwPDB，CC0）；ATOM 记录逐行照抄，未改动坐标。",
-   "sizeDefinition": "推理：候选残基对之间的距离（1–10 nm）。",
-   "learningObjective": "在 B9a（抗体与抗原）的实测结构上FRET 标记位点设计。"
   },
   {
    "instance": "EN-1HHK-TOR-2-PHI",
@@ -5204,12 +5191,6 @@
    "title": "9008506 · 晶体衍射消光判别（四选一）"
   },
   {
-   "instance": "EN-COD9017413-EXT",
-   "action": "new",
-   "catalog_id": "MNI053",
-   "title": "9017413 · 晶体衍射消光判别（四选一）"
-  },
-  {
    "instance": "EN-COD1527502-EXT",
    "action": "new",
    "catalog_id": "MNI054",
@@ -6140,12 +6121,6 @@
    "title": "QM7X-7044 · extent_choice_v2（四选一）"
   },
   {
-   "instance": "EN-COD9007496-PEAK-Co",
-   "action": "new",
-   "catalog_id": "MNI087",
-   "title": "9007496 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD1000028-PEAK-Cr",
    "action": "new",
    "catalog_id": "MNI088",
@@ -6228,12 +6203,6 @@
    "action": "new",
    "catalog_id": "MNP046",
    "title": "1547350 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD4118591-PEAK-Cr",
-   "action": "new",
-   "catalog_id": "MNI095",
-   "title": "4118591 · first_diffraction_peak（四选一）"
   },
   {
    "instance": "EN-COD1000028-COORD-Si-O",
@@ -6452,28 +6421,10 @@
    "title": "9007496 · first_diffraction_peak（四选一）"
   },
   {
-   "instance": "EN-COD9017413-COORD-C-Ca",
-   "action": "new",
-   "catalog_id": "MNP066",
-   "title": "9017413 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD9008802-PEAK-Cr",
-   "action": "new",
-   "catalog_id": "MNI113",
-   "title": "9008802 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD1547350-PEAK-Co",
    "action": "new",
    "catalog_id": "MNI114",
    "title": "1547350 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD1535012-PEAK-Cu",
-   "action": "new",
-   "catalog_id": "MNI115",
-   "title": "1535012 · first_diffraction_peak（四选一）"
   },
   {
    "instance": "EN-COD7241894-COORD-O-H",
@@ -6494,12 +6445,6 @@
    "title": "2300112 · 配位壳层（四选一）"
   },
   {
-   "instance": "EN-COD9008789-PEAK-Cr",
-   "action": "new",
-   "catalog_id": "MNI116",
-   "title": "9008789 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD1536825-PEAK-Co",
    "action": "new",
    "catalog_id": "MNI117",
@@ -6510,12 +6455,6 @@
    "action": "new",
    "catalog_id": "MNI118",
    "title": "7217892 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD1536825-PEAK-Cr",
-   "action": "new",
-   "catalog_id": "MNI119",
-   "title": "1536825 · first_diffraction_peak（四选一）"
   },
   {
    "instance": "EN-COD9011073-PEAK-Co",
@@ -6534,12 +6473,6 @@
    "action": "new",
    "catalog_id": "MNI122",
    "title": "1000053 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD1527502-PEAK-Cu",
-   "action": "new",
-   "catalog_id": "MNI123",
-   "title": "1527502 · first_diffraction_peak（四选一）"
   },
   {
    "instance": "EN-1AON-QDES-70",
@@ -7651,12 +7584,6 @@
    "title": "7241895 · 晶体衍射消光判别（四选一）"
   },
   {
-   "instance": "EN-COD9017412-EXT",
-   "action": "new",
-   "catalog_id": "MNI137",
-   "title": "9017412 · 晶体衍射消光判别（四选一）"
-  },
-  {
    "instance": "EN-9MMZ-SS-127",
    "action": "new",
    "catalog_id": "BNI111",
@@ -7708,22 +7635,10 @@
    "attribution": "QM7-X (Hoja et al., Sci. Data 2021) · CC BY 4.0；提供的几何坐标原样。"
   },
   {
-   "instance": "EN-COD2104122-PANG-O-Cr-13-MIN",
-   "action": "new",
-   "catalog_id": "MNP082",
-   "title": "2104122 · 配位多面体键角（四选一）"
-  },
-  {
    "instance": "EN-COD4329645-PANG-Fe-Se-1-MIN",
    "action": "new",
    "catalog_id": "MNP083",
    "title": "4329645 · 配位多面体键角（四选一）"
-  },
-  {
-   "instance": "EN-COD2104122-PANG-Cr-O-1-MAX",
-   "action": "new",
-   "catalog_id": "MNP084",
-   "title": "2104122 · 配位多面体键角（四选一）"
   },
   {
    "instance": "EN-9BKX-EXT",
@@ -7737,34 +7652,10 @@
    "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
   },
   {
-   "instance": "EN-COD9006318-COORD-Fe-O",
-   "action": "new",
-   "catalog_id": "MNP085",
-   "title": "9006318 · 配位壳层（四选一）"
-  },
-  {
    "instance": "EN-COD9009148-COORD-S-Mo",
    "action": "new",
    "catalog_id": "MNP086",
    "title": "9009148 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD4320508-COORD-O-O",
-   "action": "new",
-   "catalog_id": "MNP087",
-   "title": "4320508 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD9012193-COORD-W-Se",
-   "action": "new",
-   "catalog_id": "MNP088",
-   "title": "9012193 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD2104122-COORD-Cr-O",
-   "action": "new",
-   "catalog_id": "MNP089",
-   "title": "2104122 · 配位壳层（四选一）"
   },
   {
    "instance": "EN-COD9009148-COORD-S-S",
@@ -7773,40 +7664,10 @@
    "title": "9009148 · 配位壳层（四选一）"
   },
   {
-   "instance": "EN-COD1526507-COORD-B-Mg",
-   "action": "new",
-   "catalog_id": "MNP091",
-   "title": "1526507 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD2104122-COORD-Cr-Cr",
-   "action": "new",
-   "catalog_id": "MNP092",
-   "title": "2104122 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD2104122-COORD-O-O",
-   "action": "new",
-   "catalog_id": "MNP093",
-   "title": "2104122 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD9006318-COORD-O-Fe",
-   "action": "new",
-   "catalog_id": "MNP094",
-   "title": "9006318 · 配位壳层（四选一）"
-  },
-  {
    "instance": "EN-COD2016173-COORD-N-B",
    "action": "new",
    "catalog_id": "MNP095",
    "title": "2016173 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD1526507-COORD-B-B",
-   "action": "new",
-   "catalog_id": "MNP096",
-   "title": "1526507 · 配位壳层（四选一）"
   },
   {
    "instance": "EN-COD4329645-COORD-Se-Fe",
@@ -7827,82 +7688,16 @@
    "title": "9009148 · 配位壳层（四选一）"
   },
   {
-   "instance": "EN-COD2104122-COORD-O-Cr",
-   "action": "new",
-   "catalog_id": "MNP100",
-   "title": "2104122 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD1526507-COORD-Mg-Mg",
-   "action": "new",
-   "catalog_id": "MNP101",
-   "title": "1526507 · 配位壳层（四选一）"
-  },
-  {
    "instance": "EN-COD4329645-COORD-Fe-Fe",
    "action": "new",
    "catalog_id": "MNP102",
    "title": "4329645 · 配位壳层（四选一）"
   },
   {
-   "instance": "EN-COD4320508-COORD-Ni-O",
-   "action": "new",
-   "catalog_id": "MNP103",
-   "title": "4320508 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD4320508-COORD-Ni-Ni",
-   "action": "new",
-   "catalog_id": "MNP104",
-   "title": "4320508 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD4320508-COORD-O-Ni",
-   "action": "new",
-   "catalog_id": "MNP105",
-   "title": "4320508 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD9012594-COORD-C-C",
-   "action": "new",
-   "catalog_id": "MNP106",
-   "title": "9012594 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD9012193-COORD-Se-W",
-   "action": "new",
-   "catalog_id": "MNP107",
-   "title": "9012193 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD9006318-COORD-O-O",
-   "action": "new",
-   "catalog_id": "MNP108",
-   "title": "9006318 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD1526507-COORD-Mg-B",
-   "action": "new",
-   "catalog_id": "MNP109",
-   "title": "1526507 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD9012193-COORD-Se-Se",
-   "action": "new",
-   "catalog_id": "MNP110",
-   "title": "9012193 · 配位壳层（四选一）"
-  },
-  {
    "instance": "EN-COD2016173-COORD-B-N",
    "action": "new",
    "catalog_id": "MNP111",
    "title": "2016173 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD9006318-COORD-Fe-Fe",
-   "action": "new",
-   "catalog_id": "MNP112",
-   "title": "9006318 · 配位壳层（四选一）"
   },
   {
    "instance": "EN-COD4329645-COORD-Se-Se",
@@ -8222,12 +8017,6 @@
    "title": "7157735 · first_diffraction_peak（四选一）"
   },
   {
-   "instance": "EN-COD7157735-PEAK-Cu",
-   "action": "new",
-   "catalog_id": "MNI140",
-   "title": "7157735 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD7157735-PEAK-Cr",
    "action": "new",
    "catalog_id": "MNI141",
@@ -8246,39 +8035,9 @@
    "title": "4326299 · first_diffraction_peak（四选一）"
   },
   {
-   "instance": "EN-COD1552371-PEAK-Cu",
-   "action": "new",
-   "catalog_id": "MNI144",
-   "title": "1552371 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD1552371-PEAK-Cr",
-   "action": "new",
-   "catalog_id": "MNI145",
-   "title": "1552371 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD1552371-PEAK-Mo",
-   "action": "new",
-   "catalog_id": "MNI146",
-   "title": "1552371 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD4326299-PEAK-Cr",
    "action": "new",
    "catalog_id": "MNI147",
-   "title": "4326299 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD4326299-PEAK-Cu",
-   "action": "new",
-   "catalog_id": "MNI148",
-   "title": "4326299 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD4326299-PEAK-Mo",
-   "action": "new",
-   "catalog_id": "MNI149",
    "title": "4326299 · first_diffraction_peak（四选一）"
   },
   {
@@ -8333,18 +8092,6 @@
    "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
   },
   {
-   "instance": "EN-COD9015274-COORD-O-Si",
-   "action": "new",
-   "catalog_id": "MNP123",
-   "title": "9015274 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD9006482-COORD-O-Mg",
-   "action": "new",
-   "catalog_id": "MNP124",
-   "title": "9006482 · 配位壳层（四选一）"
-  },
-  {
    "instance": "EN-COD1543137-COORD-Sc-Sc",
    "action": "new",
    "catalog_id": "MNP125",
@@ -8355,18 +8102,6 @@
    "action": "new",
    "catalog_id": "MNP126",
    "title": "1543138 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD9008852-COORD-In-In",
-   "action": "new",
-   "catalog_id": "MNP127",
-   "title": "9008852 · 配位壳层（四选一）"
-  },
-  {
-   "instance": "EN-COD9015274-COORD-Si-Mg",
-   "action": "new",
-   "catalog_id": "MNP128",
-   "title": "9015274 · 配位壳层（四选一）"
   },
   {
    "instance": "EN-COD1543139-COORD-La-La",
@@ -8393,39 +8128,15 @@
    "title": "7241895 · first_diffraction_peak（四选一）"
   },
   {
-   "instance": "EN-COD7241895-PEAK-Cu",
-   "action": "new",
-   "catalog_id": "MNI155",
-   "title": "7241895 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD7241895-PEAK-Co",
    "action": "new",
    "catalog_id": "MNI156",
    "title": "7241895 · first_diffraction_peak（四选一）"
   },
   {
-   "instance": "EN-COD4115045-PEAK-Cu",
-   "action": "new",
-   "catalog_id": "MNI157",
-   "title": "4115045 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD4115045-PEAK-Co",
    "action": "new",
    "catalog_id": "MNI158",
-   "title": "4115045 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD4115045-PEAK-Mo",
-   "action": "new",
-   "catalog_id": "MNI159",
-   "title": "4115045 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD4115045-PEAK-Cr",
-   "action": "new",
-   "catalog_id": "MNI160",
    "title": "4115045 · first_diffraction_peak（四选一）"
   },
   {
@@ -8452,12 +8163,6 @@
    "title": "7101243 · first_diffraction_peak（四选一）"
   },
   {
-   "instance": "EN-COD7241894-PEAK-Co",
-   "action": "new",
-   "catalog_id": "MNI163",
-   "title": "7241894 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD7241894-PEAK-Cu",
    "action": "new",
    "catalog_id": "MNI164",
@@ -8473,12 +8178,6 @@
    "instance": "EN-COD7101243-PEAK-Cr",
    "action": "new",
    "catalog_id": "MNI166",
-   "title": "7101243 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD7101243-PEAK-Mo",
-   "action": "new",
-   "catalog_id": "MNI167",
    "title": "7101243 · first_diffraction_peak（四选一）"
   },
   {
@@ -8500,34 +8199,10 @@
    "title": "1521678 · first_diffraction_peak（四选一）"
   },
   {
-   "instance": "EN-COD1521678-PEAK-Cr",
-   "action": "new",
-   "catalog_id": "MNI171",
-   "title": "1521678 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD2103865-PEAK-Cr",
    "action": "new",
    "catalog_id": "MNI172",
    "title": "2103865 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD2103865-PEAK-Mo",
-   "action": "new",
-   "catalog_id": "MNI173",
-   "title": "2103865 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD2103865-PEAK-Co",
-   "action": "new",
-   "catalog_id": "MNI174",
-   "title": "2103865 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD1527502-PEAK-Mo",
-   "action": "new",
-   "catalog_id": "MNI175",
-   "title": "1527502 · first_diffraction_peak（四选一）"
   },
   {
    "instance": "EN-COD1527502-PEAK-Co",
@@ -8540,18 +8215,6 @@
    "action": "new",
    "catalog_id": "MNI177",
    "title": "4118591 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD4118591-PEAK-Mo",
-   "action": "new",
-   "catalog_id": "MNI178",
-   "title": "4118591 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD4320508-XD-ANODE-Mo",
-   "action": "new",
-   "catalog_id": "MND072",
-   "title": "4320508 · 衍射设计：选晶体、选谱线或定波长（四选一）"
   },
   {
    "instance": "EN-8TL7-QDES-70",
@@ -8587,18 +8250,6 @@
    "learningObjective": "为给定的等权沉积模型点集选择使取向平均散射强度首次降至目标的测量 q。"
   },
   {
-   "instance": "EN-COD4320508-XD-CRYSTAL-Cr",
-   "action": "new",
-   "catalog_id": "MND076",
-   "title": "4320508 · 衍射设计：选晶体、选谱线或定波长（四选一）"
-  },
-  {
-   "instance": "EN-COD4320508-XD-ANODE-Cu",
-   "action": "new",
-   "catalog_id": "MND077",
-   "title": "4320508 · 衍射设计：选晶体、选谱线或定波长（四选一）"
-  },
-  {
    "instance": "EN-COD9011580-XD-CRYSTAL-Cu",
    "action": "new",
    "catalog_id": "MND078",
@@ -8631,12 +8282,6 @@
    "action": "new",
    "catalog_id": "MND081",
    "title": "9011580 · 衍射设计：选晶体、选谱线或定波长（四选一）"
-  },
-  {
-   "instance": "EN-COD4320508-XD-ANODE-Cr",
-   "action": "new",
-   "catalog_id": "MND082",
-   "title": "4320508 · 衍射设计：选晶体、选谱线或定波长（四选一）"
   },
   {
    "instance": "EN-6JOB-QDES-70",
@@ -8854,33 +8499,9 @@
    "title": "1538281 · 衍射设计：选晶体、选谱线或定波长（四选一）"
   },
   {
-   "instance": "EN-COD9011580-PEAK-Cr",
-   "action": "new",
-   "catalog_id": "MNI179",
-   "title": "9011580 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD4329645-PEAK-Cr",
-   "action": "new",
-   "catalog_id": "MNI180",
-   "title": "4329645 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD2104122-PEAK-Cu",
-   "action": "new",
-   "catalog_id": "MNI181",
-   "title": "2104122 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD9009148-PEAK-Mo",
    "action": "new",
    "catalog_id": "MNI182",
-   "title": "9009148 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD9009148-PEAK-Cu",
-   "action": "new",
-   "catalog_id": "MNI183",
    "title": "9009148 · first_diffraction_peak（四选一）"
   },
   {
@@ -8890,22 +8511,10 @@
    "title": "9011580 · first_diffraction_peak（四选一）"
   },
   {
-   "instance": "EN-COD9012193-PEAK-Cr",
-   "action": "new",
-   "catalog_id": "MNI185",
-   "title": "9012193 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD9011580-PEAK-Co",
    "action": "new",
    "catalog_id": "MNI186",
    "title": "9011580 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD2016173-PEAK-Mo",
-   "action": "new",
-   "catalog_id": "MNI187",
-   "title": "2016173 · first_diffraction_peak（四选一）"
   },
   {
    "instance": "EN-COD2016173-PEAK-Co",
@@ -8914,22 +8523,10 @@
    "title": "2016173 · first_diffraction_peak（四选一）"
   },
   {
-   "instance": "EN-COD4320508-PEAK-Cu",
-   "action": "new",
-   "catalog_id": "MNI189",
-   "title": "4320508 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD4329645-PEAK-Cu",
    "action": "new",
    "catalog_id": "MNI190",
    "title": "4329645 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD2016173-PEAK-Cu",
-   "action": "new",
-   "catalog_id": "MNI191",
-   "title": "2016173 · first_diffraction_peak（四选一）"
   },
   {
    "instance": "EN-COD9011580-PEAK-Mo",
@@ -8938,58 +8535,10 @@
    "title": "9011580 · first_diffraction_peak（四选一）"
   },
   {
-   "instance": "EN-COD1526507-PEAK-Cu",
-   "action": "new",
-   "catalog_id": "MNI193",
-   "title": "1526507 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD2104122-PEAK-Mo",
-   "action": "new",
-   "catalog_id": "MNI194",
-   "title": "2104122 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD4320508-PEAK-Cr",
-   "action": "new",
-   "catalog_id": "MNI195",
-   "title": "4320508 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD1526507-PEAK-Mo",
-   "action": "new",
-   "catalog_id": "MNI196",
-   "title": "1526507 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD2016173-PEAK-Cr",
    "action": "new",
    "catalog_id": "MNI197",
    "title": "2016173 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD9012193-PEAK-Mo",
-   "action": "new",
-   "catalog_id": "MNI198",
-   "title": "9012193 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD9012193-PEAK-Co",
-   "action": "new",
-   "catalog_id": "MNI199",
-   "title": "9012193 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD2104122-PEAK-Co",
-   "action": "new",
-   "catalog_id": "MNI200",
-   "title": "2104122 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD9012193-PEAK-Cu",
-   "action": "new",
-   "catalog_id": "MNI201",
-   "title": "9012193 · first_diffraction_peak（四选一）"
   },
   {
    "instance": "EN-COD9009148-PEAK-Cr",
@@ -8998,64 +8547,16 @@
    "title": "9009148 · first_diffraction_peak（四选一）"
   },
   {
-   "instance": "EN-COD4329645-PEAK-Mo",
-   "action": "new",
-   "catalog_id": "MNI203",
-   "title": "4329645 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD4320508-PEAK-Co",
-   "action": "new",
-   "catalog_id": "MNI204",
-   "title": "4320508 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD9009148-PEAK-Co",
    "action": "new",
    "catalog_id": "MNI205",
    "title": "9009148 · first_diffraction_peak（四选一）"
   },
   {
-   "instance": "EN-COD1526507-PEAK-Cr",
-   "action": "new",
-   "catalog_id": "MNI206",
-   "title": "1526507 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD2104122-PEAK-Cr",
-   "action": "new",
-   "catalog_id": "MNI207",
-   "title": "2104122 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD1526507-PEAK-Co",
-   "action": "new",
-   "catalog_id": "MNI208",
-   "title": "1526507 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD4329645-PEAK-Co",
-   "action": "new",
-   "catalog_id": "MNI209",
-   "title": "4329645 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD9006318-EXT",
-   "action": "new",
-   "catalog_id": "MNI210",
-   "title": "9006318 · 晶体衍射消光判别（四选一）"
-  },
-  {
    "instance": "EN-COD9009148-EXT",
    "action": "new",
    "catalog_id": "MNI211",
    "title": "9009148 · 晶体衍射消光判别（四选一）"
-  },
-  {
-   "instance": "EN-COD9012193-EXT",
-   "action": "new",
-   "catalog_id": "MNI212",
-   "title": "9012193 · 晶体衍射消光判别（四选一）"
   },
   {
    "instance": "EN-COD4329645-EXT",
@@ -9068,18 +8569,6 @@
    "action": "new",
    "catalog_id": "MNI214",
    "title": "9011580 · 晶体衍射消光判别（四选一）"
-  },
-  {
-   "instance": "EN-COD2104122-EXT",
-   "action": "new",
-   "catalog_id": "MNI215",
-   "title": "2104122 · 晶体衍射消光判别（四选一）"
-  },
-  {
-   "instance": "EN-COD9012594-EXT",
-   "action": "new",
-   "catalog_id": "MNI216",
-   "title": "9012594 · 晶体衍射消光判别（四选一）"
   },
   {
    "instance": "EN-COD2016173-EXT",
@@ -9116,12 +8605,6 @@
    "action": "new",
    "catalog_id": "MNI222",
    "title": "9009146 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD1523423-PEAK-Mo",
-   "action": "new",
-   "catalog_id": "MNI223",
-   "title": "1523423 · first_diffraction_peak（四选一）"
   },
   {
    "instance": "EN-8WUC-EXT",
@@ -9465,18 +8948,6 @@
    "learningObjective": "在给定的沉积模型约简点集中测定最大点对间距，区分它与包围盒跨度或半径。"
   },
   {
-   "instance": "EN-COD2003066-EXT",
-   "action": "new",
-   "catalog_id": "MNI224",
-   "title": "2003066 · 晶体衍射消光判别（四选一）"
-  },
-  {
-   "instance": "EN-COD9015274-EXT",
-   "action": "new",
-   "catalog_id": "MNI225",
-   "title": "9015274 · 晶体衍射消光判别（四选一）"
-  },
-  {
    "instance": "EN-COD4127358-EXT",
    "action": "new",
    "catalog_id": "MNI226",
@@ -9489,22 +8960,10 @@
    "title": "1543140 · 晶体衍射消光判别（四选一）"
   },
   {
-   "instance": "EN-COD9011267-EXT",
-   "action": "new",
-   "catalog_id": "MNI228",
-   "title": "9011267 · 晶体衍射消光判别（四选一）"
-  },
-  {
    "instance": "EN-COD1543137-EXT",
    "action": "new",
    "catalog_id": "MNI229",
    "title": "1543137 · 晶体衍射消光判别（四选一）"
-  },
-  {
-   "instance": "EN-COD9011664-EXT",
-   "action": "new",
-   "catalog_id": "MNI230",
-   "title": "9011664 · 晶体衍射消光判别（四选一）"
   },
   {
    "instance": "EN-COD1544263-EXT",
@@ -9703,12 +9162,6 @@
    "title": "1001457 · 成键网络维度（四选一）"
   },
   {
-   "instance": "EN-COD4100395-NDIM-SUB-Cl-H-O",
-   "action": "new",
-   "catalog_id": "MNP157",
-   "title": "4100395 · 成键网络维度（四选一）"
-  },
-  {
    "instance": "EN-COD2310355-NDIM-ALL",
    "action": "new",
    "catalog_id": "MNP158",
@@ -9823,40 +9276,10 @@
    "title": "1524640 · 成键网络维度（四选一）"
   },
   {
-   "instance": "EN-COD1534648-NDIM-ALL",
-   "action": "new",
-   "catalog_id": "MNP177",
-   "title": "1534648 · 成键网络维度（四选一）"
-  },
-  {
    "instance": "EN-COD9011577-NDIM-ALL",
    "action": "new",
    "catalog_id": "MNP178",
    "title": "9011577 · 成键网络维度（四选一）"
-  },
-  {
-   "instance": "EN-COD4123005-NDIM-SUB-As-Fe",
-   "action": "new",
-   "catalog_id": "MNP179",
-   "title": "4123005 · 成键网络维度（四选一）"
-  },
-  {
-   "instance": "EN-COD4107570-NDIM-SUB-As-La-O",
-   "action": "new",
-   "catalog_id": "MNP180",
-   "title": "4107570 · 成键网络维度（四选一）"
-  },
-  {
-   "instance": "EN-COD4100395-NDIM-SUB-Cl-H-O-Zn",
-   "action": "new",
-   "catalog_id": "MNP181",
-   "title": "4100395 · 成键网络维度（四选一）"
-  },
-  {
-   "instance": "EN-COD9016374-NDIM-SUB-As-Sr",
-   "action": "new",
-   "catalog_id": "MNP182",
-   "title": "9016374 · 成键网络维度（四选一）"
   },
   {
    "instance": "EN-COD1538299-NDIM-ALL",
@@ -9869,12 +9292,6 @@
    "action": "new",
    "catalog_id": "MNP184",
    "title": "9000139 · 成键网络维度（四选一）"
-  },
-  {
-   "instance": "EN-COD1001457-NDIM-SUB-Cu-O",
-   "action": "new",
-   "catalog_id": "MNP185",
-   "title": "1001457 · 成键网络维度（四选一）"
   },
   {
    "instance": "EN-COD2310355-PANG-Te-W-2-MIN",
@@ -9983,12 +9400,6 @@
    "action": "new",
    "catalog_id": "BND145",
    "title": "4RVX · FRET 标记位点设计（四选一）"
-  },
-  {
-   "instance": "EN-COD1529926-EPI-100",
-   "action": "new",
-   "catalog_id": "MND105",
-   "title": "1529926 · 外延衬底匹配（四选一）"
   },
   {
    "instance": "EN-1WBK-FD-25-37-93",
@@ -10369,12 +9780,6 @@
    "title": "1507756 · 成键网络维度（四选一）"
   },
   {
-   "instance": "EN-COD1529926-EPI-010",
-   "action": "new",
-   "catalog_id": "MND107",
-   "title": "1529926 · 外延衬底匹配（四选一）"
-  },
-  {
    "instance": "EN-COD9001573-NDIM-ALL",
    "action": "new",
    "catalog_id": "MNP214",
@@ -10753,12 +10158,6 @@
    "title": "7108304 · 配位壳层（四选一）"
   },
   {
-   "instance": "EN-COD9017412-NDIM-SUB-C-O",
-   "action": "new",
-   "catalog_id": "MNP221",
-   "title": "9017412 · 成键网络维度（四选一）"
-  },
-  {
    "instance": "EN-COD2310687-NDIM-ALL",
    "action": "new",
    "catalog_id": "MNP222",
@@ -10795,12 +10194,6 @@
    "title": "1503581 · 成键网络维度（四选一）"
   },
   {
-   "instance": "EN-COD9011267-NDIM-ALL",
-   "action": "new",
-   "catalog_id": "MNP228",
-   "title": "9011267 · 成键网络维度（四选一）"
-  },
-  {
    "instance": "EN-COD9014501-NDIM-ALL",
    "action": "new",
    "catalog_id": "MNP229",
@@ -10811,18 +10204,6 @@
    "action": "new",
    "catalog_id": "MNP230",
    "title": "4127358 · 成键网络维度（四选一）"
-  },
-  {
-   "instance": "EN-COD9017412-NDIM-ALL",
-   "action": "new",
-   "catalog_id": "MNP231",
-   "title": "9017412 · 成键网络维度（四选一）"
-  },
-  {
-   "instance": "EN-COD9017413-NDIM-ALL",
-   "action": "new",
-   "catalog_id": "MNP232",
-   "title": "9017413 · 成键网络维度（四选一）"
   },
   {
    "instance": "EN-COD9004137-NDIM-ALL",
@@ -10921,12 +10302,6 @@
    "title": "7206075 · 取代位点的离子选择（四选一）"
   },
   {
-   "instance": "EN-COD1534648-EPI-110",
-   "action": "new",
-   "catalog_id": "MND113",
-   "title": "1534648 · 外延衬底匹配（四选一）"
-  },
-  {
    "instance": "EN-COD1011330-EPI-111",
    "action": "new",
    "catalog_id": "MND114",
@@ -10937,12 +10312,6 @@
    "action": "new",
    "catalog_id": "MND115",
    "title": "9013496 · 外延衬底匹配（四选一）"
-  },
-  {
-   "instance": "EN-COD4123005-EPI-110",
-   "action": "new",
-   "catalog_id": "MND116",
-   "title": "4123005 · 外延衬底匹配（四选一）"
   },
   {
    "instance": "EN-COD2310355-EPI-110",
@@ -10967,12 +10336,6 @@
    "action": "new",
    "catalog_id": "MND120",
    "title": "9000139 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD1010912-EPI-011",
-   "action": "new",
-   "catalog_id": "MND121",
-   "title": "1010912 · 外延衬底匹配（四选一）"
   },
   {
    "instance": "EN-COD4107570-EPI-101",
@@ -11069,12 +10432,6 @@
    "action": "new",
    "catalog_id": "MND137",
    "title": "9014297 · 外延衬底匹配（四选一）"
-  },
-  {
-   "instance": "EN-COD1000022-EPI-110",
-   "action": "new",
-   "catalog_id": "MND138",
-   "title": "1000022 · 外延衬底匹配（四选一）"
   },
   {
    "instance": "EN-COD1001090-SUB-Bi-1-Q3",
@@ -11275,18 +10632,6 @@
    "title": "9001578 · 外延衬底匹配（四选一）"
   },
   {
-   "instance": "EN-COD9008517-EPI-001",
-   "action": "new",
-   "catalog_id": "MND172",
-   "title": "9008517 · 外延衬底匹配（四选一）"
-  },
-  {
-   "instance": "EN-COD9008517-EPI-010",
-   "action": "new",
-   "catalog_id": "MND173",
-   "title": "9008517 · 外延衬底匹配（四选一）"
-  },
-  {
    "instance": "EN-COD9014297-SUB-Mg-1-Q2",
    "action": "new",
    "catalog_id": "MND174",
@@ -11371,12 +10716,6 @@
    "title": "1508503 · 取代位点的离子选择（四选一）"
   },
   {
-   "instance": "EN-COD1507756-EPI-101",
-   "action": "new",
-   "catalog_id": "MND188",
-   "title": "1507756 · 外延衬底匹配（四选一）"
-  },
-  {
    "instance": "EN-COD9003985-SUB-Al-1-Q2",
    "action": "new",
    "catalog_id": "MND189",
@@ -11413,22 +10752,10 @@
    "title": "9009051 · 外延衬底匹配（四选一）"
   },
   {
-   "instance": "EN-COD1010924-EPI-110",
-   "action": "new",
-   "catalog_id": "MND195",
-   "title": "1010924 · 外延衬底匹配（四选一）"
-  },
-  {
    "instance": "EN-COD1001090-SUB-Fe-7-Q4",
    "action": "new",
    "catalog_id": "MND196",
    "title": "1001090 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD9003985-EPI-010",
-   "action": "new",
-   "catalog_id": "MND197",
-   "title": "9003985 · 外延衬底匹配（四选一）"
   },
   {
    "instance": "EN-COD1000022-SUB-Ti-17-Q3",
@@ -11453,12 +10780,6 @@
    "action": "new",
    "catalog_id": "MND201",
    "title": "9005809 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD1008755-EPI-001",
-   "action": "new",
-   "catalog_id": "MND202",
-   "title": "1008755 · 外延衬底匹配（四选一）"
   },
   {
    "instance": "EN-COD1011148-SUB-Cu-1-Q4",
@@ -11659,12 +10980,6 @@
    "title": "9013970 · 衍射设计：选晶体、选谱线或定波长（四选一）"
   },
   {
-   "instance": "EN-COD1008628-XD-CRYSTAL-Cr",
-   "action": "new",
-   "catalog_id": "MND236",
-   "title": "1008628 · 衍射设计：选晶体、选谱线或定波长（四选一）"
-  },
-  {
    "instance": "EN-COD1537803-XD-ANODE-Cu",
    "action": "new",
    "catalog_id": "MND237",
@@ -11681,12 +10996,6 @@
    "action": "new",
    "catalog_id": "MND239",
    "title": "1524803 · 衍射设计：选晶体、选谱线或定波长（四选一）"
-  },
-  {
-   "instance": "EN-COD1008628-XD-CRYSTAL-Cu",
-   "action": "new",
-   "catalog_id": "MND240",
-   "title": "1008628 · 衍射设计：选晶体、选谱线或定波长（四选一）"
   },
   {
    "instance": "EN-COD9006662-XD-WAVE-35",
@@ -11803,58 +11112,10 @@
    "title": "2310687 · 取代位点的离子选择（四选一）"
   },
   {
-   "instance": "EN-COD2003066-SUB-Al-1-Q4",
-   "action": "new",
-   "catalog_id": "MND260",
-   "title": "2003066 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD9017412-SUB-Ca-39-Q3",
-   "action": "new",
-   "catalog_id": "MND261",
-   "title": "9017412 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD2003066-SUB-Al-1-Q3",
-   "action": "new",
-   "catalog_id": "MND262",
-   "title": "2003066 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD9017412-SUB-Ca-44-Q3",
-   "action": "new",
-   "catalog_id": "MND263",
-   "title": "9017412 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD9006482-SUB-Mg-1-Q2",
-   "action": "new",
-   "catalog_id": "MND264",
-   "title": "9006482 · 取代位点的离子选择（四选一）"
-  },
-  {
    "instance": "EN-COD9014501-SUB-Mg-1-Q2",
    "action": "new",
    "catalog_id": "MND265",
    "title": "9014501 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD9017412-SUB-Ca-42-Q3",
-   "action": "new",
-   "catalog_id": "MND266",
-   "title": "9017412 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD9017412-SUB-Ca-39-Q2",
-   "action": "new",
-   "catalog_id": "MND267",
-   "title": "9017412 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD2003066-SUB-Al-1-Q2",
-   "action": "new",
-   "catalog_id": "MND268",
-   "title": "2003066 · 取代位点的离子选择（四选一）"
   },
   {
    "instance": "EN-COD2310687-SUB-Ti-17-Q2",
@@ -11863,22 +11124,10 @@
    "title": "2310687 · 取代位点的离子选择（四选一）"
   },
   {
-   "instance": "EN-COD9006482-SUB-Mg-1-Q3",
-   "action": "new",
-   "catalog_id": "MND270",
-   "title": "9006482 · 取代位点的离子选择（四选一）"
-  },
-  {
    "instance": "EN-COD9014501-SUB-Mg-2-Q3",
    "action": "new",
    "catalog_id": "MND271",
    "title": "9014501 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD2003066-SUB-Y-137-Q2",
-   "action": "new",
-   "catalog_id": "MND272",
-   "title": "2003066 · 取代位点的离子选择（四选一）"
   },
   {
    "instance": "EN-COD9008084-SUB-Cr-1-Q4",
@@ -11897,30 +11146,6 @@
    "action": "new",
    "catalog_id": "MND275",
    "title": "9008084 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD9006318-SUB-Fe-27-Q2",
-   "action": "new",
-   "catalog_id": "MND276",
-   "title": "9006318 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD9006318-SUB-Fe-13-Q2",
-   "action": "new",
-   "catalog_id": "MND277",
-   "title": "9006318 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD9006318-SUB-Fe-13-Q3",
-   "action": "new",
-   "catalog_id": "MND278",
-   "title": "9006318 · 取代位点的离子选择（四选一）"
-  },
-  {
-   "instance": "EN-COD9006318-SUB-Fe-7-Q3",
-   "action": "new",
-   "catalog_id": "MND279",
-   "title": "9006318 · 取代位点的离子选择（四选一）"
   },
   {
    "instance": "EN-COD4320505-SUB-Ni-1-Q3",
@@ -11945,12 +11170,6 @@
    "action": "new",
    "catalog_id": "MND283",
    "title": "9011580 · 衍射设计：选晶体、选谱线或定波长（四选一）"
-  },
-  {
-   "instance": "EN-COD2104122-SUB-Cr-1-Q4",
-   "action": "new",
-   "catalog_id": "MND284",
-   "title": "2104122 · 取代位点的离子选择（四选一）"
   },
   {
    "instance": "EN-1SWD-FRET-36-105",
@@ -12175,12 +11394,6 @@
    "title": "1NAG · fret_efficiency（四选一）"
   },
   {
-   "instance": "EN-COD1529926-CLV-2",
-   "action": "new",
-   "catalog_id": "MNI236",
-   "title": "1529926 · 解理面（断键模型）（四选一）"
-  },
-  {
    "instance": "EN-5CGO-FRET-3-18",
    "action": "new",
    "catalog_id": "BNI162",
@@ -12341,12 +11554,6 @@
    "action": "new",
    "catalog_id": "MNI245",
    "title": "4112882 · 解理面（断键模型）（四选一）"
-  },
-  {
-   "instance": "EN-COD1010924-CLV-2",
-   "action": "new",
-   "catalog_id": "MNI246",
-   "title": "1010924 · 解理面（断键模型）（四选一）"
   },
   {
    "instance": "EN-COD7206075-CLV-0",
@@ -12521,12 +11728,6 @@
    "action": "new",
    "catalog_id": "MNI275",
    "title": "5910147 · 解理面（断键模型）（四选一）"
-  },
-  {
-   "instance": "EN-COD9001578-CLV-2",
-   "action": "new",
-   "catalog_id": "MNI276",
-   "title": "9001578 · 解理面（断键模型）（四选一）"
   },
   {
    "instance": "EN-COD1008755-CLV-1",
@@ -13117,12 +12318,6 @@
    "title": "9014501 · 解理面（断键模型）（四选一）"
   },
   {
-   "instance": "EN-COD9006482-CLV-1",
-   "action": "new",
-   "catalog_id": "MNI293",
-   "title": "9006482 · 解理面（断键模型）（四选一）"
-  },
-  {
    "instance": "EN-3P73-FD-75-32-211",
    "action": "new",
    "catalog_id": "BND203",
@@ -13181,12 +12376,6 @@
    "action": "new",
    "catalog_id": "BND212",
    "title": "5I32 · FRET 标记位点设计（四选一）"
-  },
-  {
-   "instance": "EN-3LZM-FD-25-68-86",
-   "action": "new",
-   "catalog_id": "BND213",
-   "title": "3LZM · FRET 标记位点设计（四选一）"
   },
   {
    "instance": "EN-1TFD-FD-25-149-292",
@@ -13417,12 +12606,6 @@
    "title": "1528948 · 解理面（断键模型）（四选一）"
   },
   {
-   "instance": "EN-COD1200018-CLV-2",
-   "action": "new",
-   "catalog_id": "MNI300",
-   "title": "1200018 · 解理面（断键模型）（四选一）"
-  },
-  {
    "instance": "EN-COD9000926-CLV-1",
    "action": "new",
    "catalog_id": "MNI301",
@@ -13469,12 +12652,6 @@
    "action": "new",
    "catalog_id": "MNI308",
    "title": "9007590 · 解理面（断键模型）（四选一）"
-  },
-  {
-   "instance": "EN-COD1534648-CLV-1",
-   "action": "new",
-   "catalog_id": "MNI309",
-   "title": "1534648 · 解理面（断键模型）（四选一）"
   },
   {
    "instance": "EN-COD9016374-CLV-0",
@@ -13595,12 +12772,6 @@
    "action": "new",
    "catalog_id": "MNI329",
    "title": "2310355 · 解理面（断键模型）（四选一）"
-  },
-  {
-   "instance": "EN-COD1534648-CLV-2",
-   "action": "new",
-   "catalog_id": "MNI330",
-   "title": "1534648 · 解理面（断键模型）（四选一）"
   },
   {
    "instance": "EN-COD9007536-CLV-0",
@@ -13759,58 +12930,10 @@
    "title": "9007496 · 解理面（断键模型）（四选一）"
   },
   {
-   "instance": "EN-COD9015274-CLV-2",
-   "action": "new",
-   "catalog_id": "MNI351",
-   "title": "9015274 · 解理面（断键模型）（四选一）"
-  },
-  {
    "instance": "EN-COD9007496-CLV-1",
    "action": "new",
    "catalog_id": "MNI352",
    "title": "9007496 · 解理面（断键模型）（四选一）"
-  },
-  {
-   "instance": "EN-COD9011664-EPI-110",
-   "action": "new",
-   "catalog_id": "MND285",
-   "title": "9011664 · 外延衬底匹配（四选一）"
-  },
-  {
-   "instance": "EN-COD9008852-EPI-110",
-   "action": "new",
-   "catalog_id": "MND286",
-   "title": "9008852 · 外延衬底匹配（四选一）"
-  },
-  {
-   "instance": "EN-COD9011664-EPI-010",
-   "action": "new",
-   "catalog_id": "MND287",
-   "title": "9011664 · 外延衬底匹配（四选一）"
-  },
-  {
-   "instance": "EN-COD9011664-EPI-001",
-   "action": "new",
-   "catalog_id": "MND288",
-   "title": "9011664 · 外延衬底匹配（四选一）"
-  },
-  {
-   "instance": "EN-COD9008852-EPI-111",
-   "action": "new",
-   "catalog_id": "MND289",
-   "title": "9008852 · 外延衬底匹配（四选一）"
-  },
-  {
-   "instance": "EN-COD9008852-EPI-001",
-   "action": "new",
-   "catalog_id": "MND290",
-   "title": "9008852 · 外延衬底匹配（四选一）"
-  },
-  {
-   "instance": "EN-COD9011664-EPI-101",
-   "action": "new",
-   "catalog_id": "MND291",
-   "title": "9011664 · 外延衬底匹配（四选一）"
   },
   {
    "instance": "EN-COD9008463-EPI-111",
@@ -13981,18 +13104,6 @@
    "title": "2105478 · 外延衬底匹配（四选一）"
   },
   {
-   "instance": "EN-COD9007815-EPI-111",
-   "action": "new",
-   "catalog_id": "MND298",
-   "title": "9007815 · 外延衬底匹配（四选一）"
-  },
-  {
-   "instance": "EN-COD9008326-EPI-110",
-   "action": "new",
-   "catalog_id": "MND299",
-   "title": "9008326 · 外延衬底匹配（四选一）"
-  },
-  {
    "instance": "EN-COD9008326-EPI-010",
    "action": "new",
    "catalog_id": "MND300",
@@ -14065,18 +13176,6 @@
    "title": "9007815 · first_diffraction_peak（四选一）"
   },
   {
-   "instance": "EN-COD9007815-PEAK-Cu",
-   "action": "new",
-   "catalog_id": "MNI364",
-   "title": "9007815 · first_diffraction_peak（四选一）"
-  },
-  {
-   "instance": "EN-COD9008326-PEAK-Mo",
-   "action": "new",
-   "catalog_id": "MNI365",
-   "title": "9008326 · first_diffraction_peak（四选一）"
-  },
-  {
    "instance": "EN-COD2105478-PEAK-Co",
    "action": "new",
    "catalog_id": "MNI366",
@@ -14101,16 +13200,1807 @@
    "title": "1537865 · 外延衬底匹配（四选一）"
   },
   {
-   "instance": "EN-COD1537865-EPI-110",
-   "action": "new",
-   "catalog_id": "MND304",
-   "title": "1537865 · 外延衬底匹配（四选一）"
-  },
-  {
    "instance": "EN-COD9013970-XD-ANODE-Cu",
    "action": "new",
    "catalog_id": "MND305",
    "title": "9013970 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9012192-STACK-S",
+   "action": "new",
+   "catalog_id": "MNP250",
+   "title": "9012192 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD2310945-STACK-Mo",
+   "action": "new",
+   "catalog_id": "MNP251",
+   "title": "2310945 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD1522909-STACK-Sn",
+   "action": "new",
+   "catalog_id": "MNP252",
+   "title": "1522909 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD2310945-STACK-Se",
+   "action": "new",
+   "catalog_id": "MNP253",
+   "title": "2310945 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD9012192-STACK-W",
+   "action": "new",
+   "catalog_id": "MNP254",
+   "title": "9012192 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD9009147-STACK-Mo",
+   "action": "new",
+   "catalog_id": "MNP255",
+   "title": "9009147 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD9009147-STACK-Te",
+   "action": "new",
+   "catalog_id": "MNP256",
+   "title": "9009147 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD2310945-COORD-Mo-Se",
+   "action": "new",
+   "catalog_id": "MNP257",
+   "title": "2310945 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1200018-COORD-C-C",
+   "action": "new",
+   "catalog_id": "MNP258",
+   "title": "1200018 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1522909-COORD-Sn-Sn",
+   "action": "new",
+   "catalog_id": "MNP259",
+   "title": "1522909 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1524640-COORD-Ce-In",
+   "action": "new",
+   "catalog_id": "MNP260",
+   "title": "1524640 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1524640-COORD-In-Co",
+   "action": "new",
+   "catalog_id": "MNP261",
+   "title": "1524640 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1522909-COORD-Sn-Mn",
+   "action": "new",
+   "catalog_id": "MNP262",
+   "title": "1522909 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1524640-COORD-Co-In",
+   "action": "new",
+   "catalog_id": "MNP263",
+   "title": "1524640 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9012192-COORD-S-S",
+   "action": "new",
+   "catalog_id": "MNP264",
+   "title": "9012192 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD2310945-COORD-Se-Mo",
+   "action": "new",
+   "catalog_id": "MNP265",
+   "title": "2310945 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9009147-COORD-Mo-Te",
+   "action": "new",
+   "catalog_id": "MNP266",
+   "title": "9009147 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1522909-COORD-Mn-Mn",
+   "action": "new",
+   "catalog_id": "MNP267",
+   "title": "1522909 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9009147-COORD-Te-Mo",
+   "action": "new",
+   "catalog_id": "MNP268",
+   "title": "9009147 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9012192-COORD-S-W",
+   "action": "new",
+   "catalog_id": "MNP269",
+   "title": "9012192 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9009147-COORD-Te-Te",
+   "action": "new",
+   "catalog_id": "MNP270",
+   "title": "9009147 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1522909-COORD-Mn-Sn",
+   "action": "new",
+   "catalog_id": "MNP271",
+   "title": "1522909 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD2310945-COORD-Se-Se",
+   "action": "new",
+   "catalog_id": "MNP272",
+   "title": "2310945 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9012192-COORD-W-S",
+   "action": "new",
+   "catalog_id": "MNP273",
+   "title": "9012192 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1541795-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP274",
+   "title": "1541795 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9012192-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP275",
+   "title": "9012192 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9012191-STACK-S",
+   "action": "new",
+   "catalog_id": "MNP276",
+   "title": "9012191 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD9012191-STACK-W",
+   "action": "new",
+   "catalog_id": "MNP277",
+   "title": "9012191 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD1537865-STACK-S",
+   "action": "new",
+   "catalog_id": "MNP278",
+   "title": "1537865 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD1011330-STACK-S",
+   "action": "new",
+   "catalog_id": "MNP279",
+   "title": "1011330 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD1528948-STACK-S",
+   "action": "new",
+   "catalog_id": "MNP280",
+   "title": "1528948 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD2310356-PANG-Te-Mo-6-MAX",
+   "action": "new",
+   "catalog_id": "MNP281",
+   "title": "2310356 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD2310356-PANG-Mo-Te-2-MAX",
+   "action": "new",
+   "catalog_id": "MNP282",
+   "title": "2310356 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD2310356-PANG-Mo-Te-1-MIN",
+   "action": "new",
+   "catalog_id": "MNP283",
+   "title": "2310356 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD2310356-PANG-Te-Mo-5-MIN",
+   "action": "new",
+   "catalog_id": "MNP284",
+   "title": "2310356 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD1010151-PANG-Cr-Br-19-MIN",
+   "action": "new",
+   "catalog_id": "MNP285",
+   "title": "1010151 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD1010062-STACK-I",
+   "action": "new",
+   "catalog_id": "MNP286",
+   "title": "1010062 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD9012064-STACK-Bi",
+   "action": "new",
+   "catalog_id": "MNP287",
+   "title": "9012064 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD9011965-STACK-Bi",
+   "action": "new",
+   "catalog_id": "MNP288",
+   "title": "9011965 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD9007590-STACK-Sb",
+   "action": "new",
+   "catalog_id": "MNP289",
+   "title": "9007590 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD9000139-STACK-Fe",
+   "action": "new",
+   "catalog_id": "MNP290",
+   "title": "9000139 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD9008997-STACK-B",
+   "action": "new",
+   "catalog_id": "MNP291",
+   "title": "9008997 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD1539310-STACK-Se",
+   "action": "new",
+   "catalog_id": "MNP292",
+   "title": "1539310 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD4100395-STACK-Cl",
+   "action": "new",
+   "catalog_id": "MNP293",
+   "title": "4100395 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD1535012-PANG-C-C-57-MIN",
+   "action": "new",
+   "catalog_id": "MNP294",
+   "title": "1535012 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD1535012-PANG-C-C-33-MIN",
+   "action": "new",
+   "catalog_id": "MNP295",
+   "title": "1535012 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD1011148-PANG-O-Cu-5-MIN",
+   "action": "new",
+   "catalog_id": "MNP296",
+   "title": "1011148 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD1011148-PANG-Cu-O-1-MIN",
+   "action": "new",
+   "catalog_id": "MNP297",
+   "title": "1011148 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD1544263-PANG-Al-Al-1-MIN",
+   "action": "new",
+   "catalog_id": "MNP298",
+   "title": "1544263 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD1544263-COORD-Al-Er",
+   "action": "new",
+   "catalog_id": "MNP299",
+   "title": "1544263 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1544263-COORD-V-Al",
+   "action": "new",
+   "catalog_id": "MNP300",
+   "title": "1544263 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1544263-COORD-Er-Al",
+   "action": "new",
+   "catalog_id": "MNP301",
+   "title": "1544263 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1544263-COORD-V-V",
+   "action": "new",
+   "catalog_id": "MNP302",
+   "title": "1544263 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD1543138-COORD-V-V",
+   "action": "new",
+   "catalog_id": "MNP303",
+   "title": "1543138 · 配位壳层（四选一）"
+  },
+  {
+   "instance": "EN-COD9013412-STACK-S",
+   "action": "new",
+   "catalog_id": "MNP304",
+   "title": "9013412 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD7234259-STACK-Ga",
+   "action": "new",
+   "catalog_id": "MNP305",
+   "title": "7234259 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD9008517-STACK-Ti",
+   "action": "new",
+   "catalog_id": "MNP306",
+   "title": "9008517 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD1515464-PANG-C-C-35-MIN",
+   "action": "new",
+   "catalog_id": "MNP307",
+   "title": "1515464 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD1529037-PANG-Al-O-3-MAX",
+   "action": "new",
+   "catalog_id": "MNP308",
+   "title": "1529037 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD1529037-PANG-Y-O-137-MIN",
+   "action": "new",
+   "catalog_id": "MNP309",
+   "title": "1529037 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD4004108-STACK-Al",
+   "action": "new",
+   "catalog_id": "MNP310",
+   "title": "4004108 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD5910147-STACK-Si",
+   "action": "new",
+   "catalog_id": "MNP311",
+   "title": "5910147 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD9004137-PANG-O-Ti-1-MAX",
+   "action": "new",
+   "catalog_id": "MNP312",
+   "title": "9004137 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD9004137-PANG-Ti-O-17-MAX",
+   "action": "new",
+   "catalog_id": "MNP313",
+   "title": "9004137 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD4127359-PANG-Pb-I-17-MIN",
+   "action": "new",
+   "catalog_id": "MNP314",
+   "title": "4127359 · 配位多面体键角（四选一）"
+  },
+  {
+   "instance": "EN-COD5910078-STACK-Mg",
+   "action": "new",
+   "catalog_id": "MNP315",
+   "title": "5910078 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD9008506-STACK-Mg",
+   "action": "new",
+   "catalog_id": "MNP316",
+   "title": "9008506 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD1000053-STACK-Mg",
+   "action": "new",
+   "catalog_id": "MNP317",
+   "title": "1000053 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD9007060-STACK-Ca",
+   "action": "new",
+   "catalog_id": "MNP318",
+   "title": "9007060 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD1508503-STACK-Al",
+   "action": "new",
+   "catalog_id": "MNP319",
+   "title": "1508503 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD1000053-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP320",
+   "title": "1000053 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD9008506-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP321",
+   "title": "9008506 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD1011242-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP322",
+   "title": "1011242 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD7129847-NDIM-ALL",
+   "action": "new",
+   "catalog_id": "MNP323",
+   "title": "7129847 · 成键网络维度（四选一）"
+  },
+  {
+   "instance": "EN-COD2300112-STACK-O",
+   "action": "new",
+   "catalog_id": "MNP324",
+   "title": "2300112 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-COD1547350-STACK-C",
+   "action": "new",
+   "catalog_id": "MNP325",
+   "title": "1547350 · 堆垛序列（四选一）"
+  },
+  {
+   "instance": "EN-6A6M-SB-628-650",
+   "action": "new",
+   "catalog_id": "BNP163",
+   "title": "6A6M · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-6A6M-SB-219-215",
+   "action": "new",
+   "catalog_id": "BNP164",
+   "title": "6A6M · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-4IKY-SB-463-323",
+   "action": "new",
+   "catalog_id": "BNP165",
+   "title": "4IKY · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-6A6M-SB-131-181",
+   "action": "new",
+   "catalog_id": "BNP167",
+   "title": "6A6M · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-3X1X-SB-121-124",
+   "action": "new",
+   "catalog_id": "BNP168",
+   "title": "3X1X · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-1O7Q-SB-276-102",
+   "action": "new",
+   "catalog_id": "BNP169",
+   "title": "1O7Q · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-8VTD-SB-195-149",
+   "action": "new",
+   "catalog_id": "BNP170",
+   "title": "8VTD · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-6A6M-SB-548-546",
+   "action": "new",
+   "catalog_id": "BNP171",
+   "title": "6A6M · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-3L8W-SB-31-14",
+   "action": "new",
+   "catalog_id": "BNP172",
+   "title": "3L8W · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-3L8W-SB-222-233",
+   "action": "new",
+   "catalog_id": "BNP173",
+   "title": "3L8W · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-1O7Q-SB-141-172",
+   "action": "new",
+   "catalog_id": "BNP174",
+   "title": "1O7Q · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-1IQC-SB-28-30",
+   "action": "new",
+   "catalog_id": "BNP175",
+   "title": "1IQC · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-5X4R-SB-306-308",
+   "action": "new",
+   "catalog_id": "BNP176",
+   "title": "5X4R · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-1IQC-SB-222-225",
+   "action": "new",
+   "catalog_id": "BNP177",
+   "title": "1IQC · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-8PB5-SB-18-24",
+   "action": "new",
+   "catalog_id": "BNP178",
+   "title": "8PB5 · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-8VTD-SB-82-61",
+   "action": "new",
+   "catalog_id": "BNP179",
+   "title": "8VTD · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-4IKY-SB-151-153",
+   "action": "new",
+   "catalog_id": "BNP180",
+   "title": "4IKY · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-5X4R-SB-249-141",
+   "action": "new",
+   "catalog_id": "BNP181",
+   "title": "5X4R · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-3L8W-SB-39-7",
+   "action": "new",
+   "catalog_id": "BNP182",
+   "title": "3L8W · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-1O7Q-SB-225-202",
+   "action": "new",
+   "catalog_id": "BNP183",
+   "title": "1O7Q · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-3L8W-SB-196-189",
+   "action": "new",
+   "catalog_id": "BNP184",
+   "title": "3L8W · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-4UXU-SB-121-59",
+   "action": "new",
+   "catalog_id": "BNP185",
+   "title": "4UXU · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-2XKI-SB-103-83",
+   "action": "new",
+   "catalog_id": "BNP186",
+   "title": "2XKI · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-1IQC-SB-171-155",
+   "action": "new",
+   "catalog_id": "BNP187",
+   "title": "1IQC · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-1O7Q-SB-96-94",
+   "action": "new",
+   "catalog_id": "BNP188",
+   "title": "1O7Q · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-8PB5-SB-256-252",
+   "action": "new",
+   "catalog_id": "BNP189",
+   "title": "8PB5 · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-6K0L-SB-504-571",
+   "action": "new",
+   "catalog_id": "BNP190",
+   "title": "6K0L · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-2PPN-SB-54-52",
+   "action": "new",
+   "catalog_id": "BNP191",
+   "title": "2PPN · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-7RPU-SB-73-76",
+   "action": "new",
+   "catalog_id": "BNP192",
+   "title": "7RPU · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-3G46-SB-20-16",
+   "action": "new",
+   "catalog_id": "BNP193",
+   "title": "3G46 · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-3G46-SB-64-67",
+   "action": "new",
+   "catalog_id": "BNP194",
+   "title": "3G46 · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-8PB5-SB-178-99",
+   "action": "new",
+   "catalog_id": "BNP195",
+   "title": "8PB5 · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-1IQC-SB-157-234",
+   "action": "new",
+   "catalog_id": "BNP196",
+   "title": "1IQC · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-4UXU-SB-115-113",
+   "action": "new",
+   "catalog_id": "BNP197",
+   "title": "4UXU · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-2XKI-SB-13-88",
+   "action": "new",
+   "catalog_id": "BNP198",
+   "title": "2XKI · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-4IKY-SB-35-36",
+   "action": "new",
+   "catalog_id": "BNP199",
+   "title": "4IKY · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-6K0L-SB-492-479",
+   "action": "new",
+   "catalog_id": "BNP200",
+   "title": "6K0L · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-5X4R-SB-174-181",
+   "action": "new",
+   "catalog_id": "BNP201",
+   "title": "5X4R · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-8VTD-SB-81-61",
+   "action": "new",
+   "catalog_id": "BNP202",
+   "title": "8VTD · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-4IKY-SB-53-56",
+   "action": "new",
+   "catalog_id": "BNP203",
+   "title": "4IKY · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-8PB5-SB-157-134",
+   "action": "new",
+   "catalog_id": "BNP204",
+   "title": "8PB5 · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-3X1X-SB-3-5",
+   "action": "new",
+   "catalog_id": "BNP205",
+   "title": "3X1X · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-4UXU-SB-12-8",
+   "action": "new",
+   "catalog_id": "BNP206",
+   "title": "4UXU · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-8VTD-SB-185-188",
+   "action": "new",
+   "catalog_id": "BNP207",
+   "title": "8VTD · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-3X1X-SB-54-41",
+   "action": "new",
+   "catalog_id": "BNP208",
+   "title": "3X1X · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-7RPU-SB-46-38",
+   "action": "new",
+   "catalog_id": "BNP209",
+   "title": "7RPU · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-6K0L-SB-518-4",
+   "action": "new",
+   "catalog_id": "BNP210",
+   "title": "6K0L · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-7RPU-SB-146-145",
+   "action": "new",
+   "catalog_id": "BNP211",
+   "title": "7RPU · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-4UXU-SB-140-210",
+   "action": "new",
+   "catalog_id": "BNP212",
+   "title": "4UXU · 盐桥识别（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6032-CONF-Geom-m6032-i1-c2-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND091",
+   "title": "QM7X-6032 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X4693-CONF-Geom-m4693-i1-c4-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND092",
+   "title": "QM7X-4693 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-QM7X6311-CONF-Geom-m6311-i1-c5-opt-min_energy",
+   "action": "new",
+   "catalog_id": "QND093",
+   "title": "QM7X-6311 · 构象设计选择（四选一）"
+  },
+  {
+   "instance": "EN-COD2310945-ICAL-Cu",
+   "action": "new",
+   "catalog_id": "MND306",
+   "title": "2310945 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9012192-ICAL-Cu",
+   "action": "new",
+   "catalog_id": "MND307",
+   "title": "9012192 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9012192-ICAL-Ag",
+   "action": "new",
+   "catalog_id": "MND308",
+   "title": "9012192 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9012192-ICAL-K",
+   "action": "new",
+   "catalog_id": "MND309",
+   "title": "9012192 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD2310945-ICAL-Ag",
+   "action": "new",
+   "catalog_id": "MND310",
+   "title": "2310945 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1200018-EPI-111",
+   "action": "new",
+   "catalog_id": "MND311",
+   "title": "1200018 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1522909-EPI-110",
+   "action": "new",
+   "catalog_id": "MND312",
+   "title": "1522909 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1522909-EPI-101",
+   "action": "new",
+   "catalog_id": "MND313",
+   "title": "1522909 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1524640-EPI-110",
+   "action": "new",
+   "catalog_id": "MND314",
+   "title": "1524640 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9009147-EPI-010",
+   "action": "new",
+   "catalog_id": "MND315",
+   "title": "9009147 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9009147-EPI-110",
+   "action": "new",
+   "catalog_id": "MND316",
+   "title": "9009147 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1524640-EPI-010",
+   "action": "new",
+   "catalog_id": "MND317",
+   "title": "1524640 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9012191-ICAL-Na",
+   "action": "new",
+   "catalog_id": "MND318",
+   "title": "9012191 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1011330-ICAL-Cu",
+   "action": "new",
+   "catalog_id": "MND319",
+   "title": "1011330 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1537865-ICAL-Ag",
+   "action": "new",
+   "catalog_id": "MND320",
+   "title": "1537865 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9012191-ICAL-Li",
+   "action": "new",
+   "catalog_id": "MND321",
+   "title": "9012191 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1011330-ICAL-Ag",
+   "action": "new",
+   "catalog_id": "MND322",
+   "title": "1011330 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1537865-ICAL-Cu",
+   "action": "new",
+   "catalog_id": "MND323",
+   "title": "1537865 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9012191-ICAL-K",
+   "action": "new",
+   "catalog_id": "MND324",
+   "title": "9012191 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1537865-ICAL-K",
+   "action": "new",
+   "catalog_id": "MND325",
+   "title": "1537865 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-3T8P-FD-50-3-7",
+   "action": "new",
+   "catalog_id": "CND073",
+   "title": "3T8P · FRET 标记位点设计（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-1JUC-FD-75-7-10",
+   "action": "new",
+   "catalog_id": "CND074",
+   "title": "1JUC · FRET 标记位点设计（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-1DCW-FD-75-2-7",
+   "action": "new",
+   "catalog_id": "CND075",
+   "title": "1DCW · FRET 标记位点设计（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-3T8P-FD-50-2-8",
+   "action": "new",
+   "catalog_id": "CND076",
+   "title": "3T8P · FRET 标记位点设计（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-1JUC-FD-25-2-7",
+   "action": "new",
+   "catalog_id": "CND077",
+   "title": "1JUC · FRET 标记位点设计（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-1JUC-FD-25-3-10",
+   "action": "new",
+   "catalog_id": "CND078",
+   "title": "1JUC · FRET 标记位点设计（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-COD1528948-EPI-111",
+   "action": "new",
+   "catalog_id": "MND326",
+   "title": "1528948 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1537675-EPI-001",
+   "action": "new",
+   "catalog_id": "MND327",
+   "title": "1537675 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1537675-EPI-010",
+   "action": "new",
+   "catalog_id": "MND328",
+   "title": "1537675 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1537675-EPI-011",
+   "action": "new",
+   "catalog_id": "MND329",
+   "title": "1537675 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1528948-EPI-010",
+   "action": "new",
+   "catalog_id": "MND330",
+   "title": "1528948 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1011330-EPI-001",
+   "action": "new",
+   "catalog_id": "MND331",
+   "title": "1011330 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9011965-ICAL-K",
+   "action": "new",
+   "catalog_id": "MND332",
+   "title": "9011965 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9012064-ICAL-Na",
+   "action": "new",
+   "catalog_id": "MND333",
+   "title": "9012064 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9011965-ICAL-Na",
+   "action": "new",
+   "catalog_id": "MND334",
+   "title": "9011965 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9012064-ICAL-Ag",
+   "action": "new",
+   "catalog_id": "MND335",
+   "title": "9012064 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9011965-ICAL-Li",
+   "action": "new",
+   "catalog_id": "MND336",
+   "title": "9011965 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9007590-ICAL-Na",
+   "action": "new",
+   "catalog_id": "MND337",
+   "title": "9007590 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9007590-ICAL-Cu",
+   "action": "new",
+   "catalog_id": "MND338",
+   "title": "9007590 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9007590-ICAL-Ag",
+   "action": "new",
+   "catalog_id": "MND339",
+   "title": "9007590 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9012064-ICAL-Cu",
+   "action": "new",
+   "catalog_id": "MND340",
+   "title": "9012064 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD4124624-ICAL-Ag",
+   "action": "new",
+   "catalog_id": "MND341",
+   "title": "4124624 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD4124624-ICAL-Li",
+   "action": "new",
+   "catalog_id": "MND342",
+   "title": "4124624 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD2105478-ICAL-Cu",
+   "action": "new",
+   "catalog_id": "MND343",
+   "title": "2105478 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD4124624-ICAL-Na",
+   "action": "new",
+   "catalog_id": "MND344",
+   "title": "4124624 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD2105478-ICAL-K",
+   "action": "new",
+   "catalog_id": "MND345",
+   "title": "2105478 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-2GWA-FD-75-6-9",
+   "action": "new",
+   "catalog_id": "CND079",
+   "title": "2GWA · FRET 标记位点设计（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-467D-FD-50-2-8",
+   "action": "new",
+   "catalog_id": "CND080",
+   "title": "467D · FRET 标记位点设计（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-2GWA-FD-75-3-7",
+   "action": "new",
+   "catalog_id": "CND081",
+   "title": "2GWA · FRET 标记位点设计（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-COD9009146-ICAL-K",
+   "action": "new",
+   "catalog_id": "MND346",
+   "title": "9009146 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9007815-ICAL-Mg",
+   "action": "new",
+   "catalog_id": "MND347",
+   "title": "9007815 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9007815-ICAL-Ag",
+   "action": "new",
+   "catalog_id": "MND348",
+   "title": "9007815 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9007815-ICAL-Na",
+   "action": "new",
+   "catalog_id": "MND349",
+   "title": "9007815 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1008628-XD-ANODE-Cu",
+   "action": "new",
+   "catalog_id": "MND350",
+   "title": "1008628 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD1008628-XD-WAVE-35",
+   "action": "new",
+   "catalog_id": "MND351",
+   "title": "1008628 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD4326299-XD-WAVE-35",
+   "action": "new",
+   "catalog_id": "MND352",
+   "title": "4326299 · 衍射设计：选晶体、选谱线或定波长（四选一）"
+  },
+  {
+   "instance": "EN-COD9009148-ICAL-Na",
+   "action": "new",
+   "catalog_id": "MND353",
+   "title": "9009148 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9009148-ICAL-Cu",
+   "action": "new",
+   "catalog_id": "MND354",
+   "title": "9009148 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9009148-ICAL-Ag",
+   "action": "new",
+   "catalog_id": "MND355",
+   "title": "9009148 · 插层宿主选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1527502-EPI-101",
+   "action": "new",
+   "catalog_id": "MND356",
+   "title": "1527502 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-6FHQ-DS-1958-1965",
+   "action": "new",
+   "catalog_id": "BND251",
+   "title": "6FHQ · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-6FHQ-DS-1950-1972",
+   "action": "new",
+   "catalog_id": "BND252",
+   "title": "6FHQ · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-4RVX-DS-22-83",
+   "action": "new",
+   "catalog_id": "BND253",
+   "title": "4RVX · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-4RVX-DS-14-65",
+   "action": "new",
+   "catalog_id": "BND254",
+   "title": "4RVX · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-1WBK-DS-62-75",
+   "action": "new",
+   "catalog_id": "BND255",
+   "title": "1WBK · 二硫键工程位点选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1543138-EXT",
+   "action": "new",
+   "catalog_id": "MNI368",
+   "title": "1543138 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1540676-POLY-5910147-DENS",
+   "action": "new",
+   "catalog_id": "MNI369",
+   "title": "1540676 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD1540676-POLY-1544731-DENS",
+   "action": "new",
+   "catalog_id": "MNI370",
+   "title": "1540676 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD1540676-POLY-5000035-DENS",
+   "action": "new",
+   "catalog_id": "MNI371",
+   "title": "1540676 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD9008463-EXT",
+   "action": "new",
+   "catalog_id": "MNI372",
+   "title": "9008463 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9008517-EXT",
+   "action": "new",
+   "catalog_id": "MNI373",
+   "title": "9008517 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1540676-EXT",
+   "action": "new",
+   "catalog_id": "MNI374",
+   "title": "1540676 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9013412-EXT",
+   "action": "new",
+   "catalog_id": "MNI375",
+   "title": "9013412 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD5910147-POLY-7108304-DENS",
+   "action": "new",
+   "catalog_id": "MNI376",
+   "title": "5910147 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD9006486-EXT",
+   "action": "new",
+   "catalog_id": "MNI377",
+   "title": "9006486 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD9004137-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI378",
+   "title": "9004137 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD4127359-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI379",
+   "title": "4127359 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD9004137-CLV-2",
+   "action": "new",
+   "catalog_id": "MNI380",
+   "title": "9004137 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD4127358-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI381",
+   "title": "4127358 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD4112882-POLY-5910147-DENS",
+   "action": "new",
+   "catalog_id": "MNI382",
+   "title": "4112882 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD4112882-POLY-5000035-DENS",
+   "action": "new",
+   "catalog_id": "MNI383",
+   "title": "4112882 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD5000035-CLV-0",
+   "action": "new",
+   "catalog_id": "MNI384",
+   "title": "5000035 · 解理面（断键模型）（四选一）"
+  },
+  {
+   "instance": "EN-COD1544731-POLY-5000035-DENS",
+   "action": "new",
+   "catalog_id": "MNI385",
+   "title": "1544731 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD1547350-POLY-2100187-DENS",
+   "action": "new",
+   "catalog_id": "MNI386",
+   "title": "1547350 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD1010912-POLY-2300612-DENS",
+   "action": "new",
+   "catalog_id": "MNI387",
+   "title": "1010912 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD1010912-POLY-9009051-DENS",
+   "action": "new",
+   "catalog_id": "MNI388",
+   "title": "1010912 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD9001573-POLY-9014501-DENS",
+   "action": "new",
+   "catalog_id": "MNI389",
+   "title": "9001573 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD7206075-POLY-9004137-DENS",
+   "action": "new",
+   "catalog_id": "MNI390",
+   "title": "7206075 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD7206075-POLY-9004141-DENS",
+   "action": "new",
+   "catalog_id": "MNI391",
+   "title": "7206075 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD1010924-POLY-9003985-DENS",
+   "action": "new",
+   "catalog_id": "MNI392",
+   "title": "1010924 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD1536825-POLY-7234259-DENS",
+   "action": "new",
+   "catalog_id": "MNI393",
+   "title": "1536825 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD2300612-POLY-9009051-DENS",
+   "action": "new",
+   "catalog_id": "MNI394",
+   "title": "2300612 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD1008755-POLY-1010924-DENS",
+   "action": "new",
+   "catalog_id": "MNI395",
+   "title": "1008755 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD1008755-POLY-9003985-DENS",
+   "action": "new",
+   "catalog_id": "MNI396",
+   "title": "1008755 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD9014297-POLY-9014501-DENS",
+   "action": "new",
+   "catalog_id": "MNI397",
+   "title": "9014297 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD2103883-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI398",
+   "title": "2103883 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2103883-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI399",
+   "title": "2103883 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2103883-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI400",
+   "title": "2103883 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7033936-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI401",
+   "title": "7033936 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1556577-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI402",
+   "title": "1556577 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD7033936-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI403",
+   "title": "7033936 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-1JUC-FRET-3-8",
+   "action": "new",
+   "catalog_id": "CNI091",
+   "title": "1JUC · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-1JUC-FRET-3-10",
+   "action": "new",
+   "catalog_id": "CNI092",
+   "title": "1JUC · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-1DCW-FRET-5-10",
+   "action": "new",
+   "catalog_id": "CNI093",
+   "title": "1DCW · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-3T8P-FRET-2-9",
+   "action": "new",
+   "catalog_id": "CNI094",
+   "title": "3T8P · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-3T8P-FRET-2-8",
+   "action": "new",
+   "catalog_id": "CNI095",
+   "title": "3T8P · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-1DCW-FRET-2-10",
+   "action": "new",
+   "catalog_id": "CNI096",
+   "title": "1DCW · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-1DCW-FRET-4-10",
+   "action": "new",
+   "catalog_id": "CNI097",
+   "title": "1DCW · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-1DCW-FRET-4-9",
+   "action": "new",
+   "catalog_id": "CNI098",
+   "title": "1DCW · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-3T8P-FRET-4-10",
+   "action": "new",
+   "catalog_id": "CNI099",
+   "title": "3T8P · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-3T8P-FRET-1-7",
+   "action": "new",
+   "catalog_id": "CNI100",
+   "title": "3T8P · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-1JUC-FRET-2-10",
+   "action": "new",
+   "catalog_id": "CNI101",
+   "title": "1JUC · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-1JUC-FRET-5-10",
+   "action": "new",
+   "catalog_id": "CNI102",
+   "title": "1JUC · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-467D-FRET-4-9",
+   "action": "new",
+   "catalog_id": "CNI103",
+   "title": "467D · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-2GWA-FRET-2-7",
+   "action": "new",
+   "catalog_id": "CNI104",
+   "title": "2GWA · fret_efficiency（四选一）",
+   "domain": "chemistry",
+   "paper": "pdb-bio-nm",
+   "attribution": "RCSB PDB (wwPDB, CC0)；核酸链 ATOM 记录原样摘录，指定原子作为虚拟 FRET 点探针；R0 为题设参数，不代表真实染料或实验 FRET 数据。"
+  },
+  {
+   "instance": "EN-4RVX-SS-48",
+   "action": "new",
+   "catalog_id": "BNI241",
+   "title": "4RVX · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-4RVX-SS-46",
+   "action": "new",
+   "catalog_id": "BNI242",
+   "title": "4RVX · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-1WBK-SS-56",
+   "action": "new",
+   "catalog_id": "BNI243",
+   "title": "1WBK · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-1WBK-SS-20",
+   "action": "new",
+   "catalog_id": "BNI244",
+   "title": "1WBK · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-1SWD-SS-74",
+   "action": "new",
+   "catalog_id": "BNI245",
+   "title": "1SWD · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-6M9B-SS-85",
+   "action": "new",
+   "catalog_id": "BNI246",
+   "title": "6M9B · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-1SWD-SS-20",
+   "action": "new",
+   "catalog_id": "BNI247",
+   "title": "1SWD · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-6M9B-SS-115",
+   "action": "new",
+   "catalog_id": "BNI248",
+   "title": "6M9B · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-6M9B-SS-36",
+   "action": "new",
+   "catalog_id": "BNI249",
+   "title": "6M9B · 由 φ/ψ 推断二级结构（HELIX/SHEET 为证据）（四选一）"
+  },
+  {
+   "instance": "EN-COD1200018-POLY-9008564-DENS",
+   "action": "new",
+   "catalog_id": "MNI404",
+   "title": "1200018 · 同质多晶比较（四选一）"
+  },
+  {
+   "instance": "EN-COD9008863-EPI-001",
+   "action": "new",
+   "catalog_id": "MND357",
+   "title": "9008863 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9002806-EPI-010",
+   "action": "new",
+   "catalog_id": "MND358",
+   "title": "9002806 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9008863-EPI-010",
+   "action": "new",
+   "catalog_id": "MND359",
+   "title": "9008863 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9008863-EPI-110",
+   "action": "new",
+   "catalog_id": "MND360",
+   "title": "9008863 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9002806-EPI-101",
+   "action": "new",
+   "catalog_id": "MND361",
+   "title": "9002806 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9002806-EPI-111",
+   "action": "new",
+   "catalog_id": "MND362",
+   "title": "9002806 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9008863-EPI-101",
+   "action": "new",
+   "catalog_id": "MND363",
+   "title": "9008863 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD1524640-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI405",
+   "title": "1524640 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9009147-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI406",
+   "title": "9009147 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1522909-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI407",
+   "title": "1522909 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1524640-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI408",
+   "title": "1524640 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1522909-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI409",
+   "title": "1522909 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD2310945-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI410",
+   "title": "2310945 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1524640-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI411",
+   "title": "1524640 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1524640-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI412",
+   "title": "1524640 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1200018-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI413",
+   "title": "1200018 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1541795-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI414",
+   "title": "1541795 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1522909-EXT",
+   "action": "new",
+   "catalog_id": "MNI415",
+   "title": "1522909 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1522909-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI416",
+   "title": "1522909 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9009147-PEAK-Cu",
+   "action": "new",
+   "catalog_id": "MNI417",
+   "title": "9009147 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1541795-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI418",
+   "title": "1541795 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1541795-PEAK-Mo",
+   "action": "new",
+   "catalog_id": "MNI419",
+   "title": "1541795 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1200018-PEAK-Co",
+   "action": "new",
+   "catalog_id": "MNI420",
+   "title": "1200018 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1541795-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI421",
+   "title": "1541795 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD1200018-PEAK-Cr",
+   "action": "new",
+   "catalog_id": "MNI422",
+   "title": "1200018 · first_diffraction_peak（四选一）"
+  },
+  {
+   "instance": "EN-COD9009147-EXT",
+   "action": "new",
+   "catalog_id": "MNI423",
+   "title": "9009147 · 晶体衍射消光判别（四选一）"
+  },
+  {
+   "instance": "EN-COD1529037-SUB-Y-137-Q3",
+   "action": "new",
+   "catalog_id": "MND364",
+   "title": "1529037 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9002806-SUB-Ti-17-Q2",
+   "action": "new",
+   "catalog_id": "MND365",
+   "title": "9002806 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1529037-SUB-Y-137-Q2",
+   "action": "new",
+   "catalog_id": "MND366",
+   "title": "1529037 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9002806-SUB-Ti-17-Q3",
+   "action": "new",
+   "catalog_id": "MND367",
+   "title": "9002806 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1529037-SUB-Al-1-Q3",
+   "action": "new",
+   "catalog_id": "MND368",
+   "title": "1529037 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD1529037-SUB-Al-3-Q2",
+   "action": "new",
+   "catalog_id": "MND369",
+   "title": "1529037 · 取代位点的离子选择（四选一）"
+  },
+  {
+   "instance": "EN-COD9008517-EPI-111",
+   "action": "new",
+   "catalog_id": "MND370",
+   "title": "9008517 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9013412-EPI-110",
+   "action": "new",
+   "catalog_id": "MND371",
+   "title": "9013412 · 外延衬底匹配（四选一）"
+  },
+  {
+   "instance": "EN-COD9013412-EPI-010",
+   "action": "new",
+   "catalog_id": "MND372",
+   "title": "9013412 · 外延衬底匹配（四选一）"
   }
  ],
  "retire": [
@@ -14554,6 +15444,1098 @@
    "date": "2026-11-12",
    "last_run": "family-pilot-v58",
    "reason": "所用晶体 COD 2107249 不是真实体相晶体（Verwey 超胞，列出的位点填不满晶胞），2026-11-12 登记进 templates/withdrawn-structures.json；用户同意下线。运动学消光的答案按文件里的对称操作算并没有错，但附件结构本身不可信。剪枝记录见 templates/pruned-instances.json 的 withdraw-2026-11-12。"
+  },
+  {
+   "catalog_id": "BND021",
+   "instance": "EN-12E8-FD-25-1-11",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision: Insertion-coded residue rejected by corrected generator."
+  },
+  {
+   "catalog_id": "MNI053",
+   "instance": "EN-COD9017413-EXT",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: CIF explicitly marks theoretical vaterite model."
+  },
+  {
+   "catalog_id": "MNP066",
+   "instance": "EN-COD9017413-COORD-C-Ca",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: CIF explicitly marks theoretical vaterite model."
+  },
+  {
+   "catalog_id": "MNI137",
+   "instance": "EN-COD9017412-EXT",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: CIF explicitly marks theoretical vaterite model."
+  },
+  {
+   "catalog_id": "MNP082",
+   "instance": "EN-COD2104122-PANG-O-Cr-13-MIN",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9008084."
+  },
+  {
+   "catalog_id": "MNP084",
+   "instance": "EN-COD2104122-PANG-Cr-O-1-MAX",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9008084."
+  },
+  {
+   "catalog_id": "MNP085",
+   "instance": "EN-COD9006318-COORD-Fe-O",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Idealized vacancy-ordered maghemite: CIF line 27 says Fe-oct sites 6 and 7 have zero occupancy in the real structure."
+  },
+  {
+   "catalog_id": "MNP087",
+   "instance": "EN-COD4320508-COORD-O-O",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 4320505."
+  },
+  {
+   "catalog_id": "MNP088",
+   "instance": "EN-COD9012193-COORD-W-Se",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9009146."
+  },
+  {
+   "catalog_id": "MNP089",
+   "instance": "EN-COD2104122-COORD-Cr-O",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9008084."
+  },
+  {
+   "catalog_id": "MNP091",
+   "instance": "EN-COD1526507-COORD-B-Mg",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1000026."
+  },
+  {
+   "catalog_id": "MNP092",
+   "instance": "EN-COD2104122-COORD-Cr-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9008084."
+  },
+  {
+   "catalog_id": "MNP093",
+   "instance": "EN-COD2104122-COORD-O-O",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9008084."
+  },
+  {
+   "catalog_id": "MNP094",
+   "instance": "EN-COD9006318-COORD-O-Fe",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Idealized vacancy-ordered maghemite: CIF line 27 says Fe-oct sites 6 and 7 have zero occupancy in the real structure."
+  },
+  {
+   "catalog_id": "MNP096",
+   "instance": "EN-COD1526507-COORD-B-B",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1000026."
+  },
+  {
+   "catalog_id": "MNP100",
+   "instance": "EN-COD2104122-COORD-O-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9008084."
+  },
+  {
+   "catalog_id": "MNP101",
+   "instance": "EN-COD1526507-COORD-Mg-Mg",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1000026."
+  },
+  {
+   "catalog_id": "MNP103",
+   "instance": "EN-COD4320508-COORD-Ni-O",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 4320505."
+  },
+  {
+   "catalog_id": "MNP104",
+   "instance": "EN-COD4320508-COORD-Ni-Ni",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 4320505."
+  },
+  {
+   "catalog_id": "MNP105",
+   "instance": "EN-COD4320508-COORD-O-Ni",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 4320505."
+  },
+  {
+   "catalog_id": "MNP106",
+   "instance": "EN-COD9012594-COORD-C-C",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: CIF explicitly describes theoretically calculated diamond-polytype coordinates."
+  },
+  {
+   "catalog_id": "MNP107",
+   "instance": "EN-COD9012193-COORD-Se-W",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9009146."
+  },
+  {
+   "catalog_id": "MNP108",
+   "instance": "EN-COD9006318-COORD-O-O",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Idealized vacancy-ordered maghemite: CIF line 27 says Fe-oct sites 6 and 7 have zero occupancy in the real structure."
+  },
+  {
+   "catalog_id": "MNP109",
+   "instance": "EN-COD1526507-COORD-Mg-B",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1000026."
+  },
+  {
+   "catalog_id": "MNP110",
+   "instance": "EN-COD9012193-COORD-Se-Se",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9009146."
+  },
+  {
+   "catalog_id": "MNP112",
+   "instance": "EN-COD9006318-COORD-Fe-Fe",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Idealized vacancy-ordered maghemite: CIF line 27 says Fe-oct sites 6 and 7 have zero occupancy in the real structure."
+  },
+  {
+   "catalog_id": "MNP123",
+   "instance": "EN-COD9015274-COORD-O-Si",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9014501."
+  },
+  {
+   "catalog_id": "MNP124",
+   "instance": "EN-COD9006482-COORD-O-Mg",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9006483."
+  },
+  {
+   "catalog_id": "MNP127",
+   "instance": "EN-COD9008852-COORD-In-In",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1538801."
+  },
+  {
+   "catalog_id": "MNP128",
+   "instance": "EN-COD9015274-COORD-Si-Mg",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9014501."
+  },
+  {
+   "catalog_id": "MND072",
+   "instance": "EN-COD4320508-XD-ANODE-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 4320505."
+  },
+  {
+   "catalog_id": "MND076",
+   "instance": "EN-COD4320508-XD-CRYSTAL-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 4320505."
+  },
+  {
+   "catalog_id": "MND077",
+   "instance": "EN-COD4320508-XD-ANODE-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 4320505."
+  },
+  {
+   "catalog_id": "MND082",
+   "instance": "EN-COD4320508-XD-ANODE-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 4320505."
+  },
+  {
+   "catalog_id": "MNI181",
+   "instance": "EN-COD2104122-PEAK-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9008084."
+  },
+  {
+   "catalog_id": "MNI185",
+   "instance": "EN-COD9012193-PEAK-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9009146."
+  },
+  {
+   "catalog_id": "MNI189",
+   "instance": "EN-COD4320508-PEAK-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 4320505."
+  },
+  {
+   "catalog_id": "MNI193",
+   "instance": "EN-COD1526507-PEAK-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1000026."
+  },
+  {
+   "catalog_id": "MNI194",
+   "instance": "EN-COD2104122-PEAK-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9008084."
+  },
+  {
+   "catalog_id": "MNI195",
+   "instance": "EN-COD4320508-PEAK-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 4320505."
+  },
+  {
+   "catalog_id": "MNI196",
+   "instance": "EN-COD1526507-PEAK-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1000026."
+  },
+  {
+   "catalog_id": "MNI198",
+   "instance": "EN-COD9012193-PEAK-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9009146."
+  },
+  {
+   "catalog_id": "MNI199",
+   "instance": "EN-COD9012193-PEAK-Co",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9009146."
+  },
+  {
+   "catalog_id": "MNI200",
+   "instance": "EN-COD2104122-PEAK-Co",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9008084."
+  },
+  {
+   "catalog_id": "MNI201",
+   "instance": "EN-COD9012193-PEAK-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9009146."
+  },
+  {
+   "catalog_id": "MNI204",
+   "instance": "EN-COD4320508-PEAK-Co",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 4320505."
+  },
+  {
+   "catalog_id": "MNI206",
+   "instance": "EN-COD1526507-PEAK-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1000026."
+  },
+  {
+   "catalog_id": "MNI207",
+   "instance": "EN-COD2104122-PEAK-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9008084."
+  },
+  {
+   "catalog_id": "MNI208",
+   "instance": "EN-COD1526507-PEAK-Co",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1000026."
+  },
+  {
+   "catalog_id": "MNI210",
+   "instance": "EN-COD9006318-EXT",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Idealized vacancy-ordered maghemite: CIF line 27 says Fe-oct sites 6 and 7 have zero occupancy in the real structure."
+  },
+  {
+   "catalog_id": "MNI212",
+   "instance": "EN-COD9012193-EXT",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9009146."
+  },
+  {
+   "catalog_id": "MNI215",
+   "instance": "EN-COD2104122-EXT",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9008084."
+  },
+  {
+   "catalog_id": "MNI216",
+   "instance": "EN-COD9012594-EXT",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: CIF explicitly describes theoretically calculated diamond-polytype coordinates."
+  },
+  {
+   "catalog_id": "MNI224",
+   "instance": "EN-COD2003066-EXT",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1529037."
+  },
+  {
+   "catalog_id": "MNI225",
+   "instance": "EN-COD9015274-EXT",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9014501."
+  },
+  {
+   "catalog_id": "MNI228",
+   "instance": "EN-COD9011267-EXT",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 5000181."
+  },
+  {
+   "catalog_id": "MNI230",
+   "instance": "EN-COD9011664-EXT",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Idealized CdSe internal coordinate model."
+  },
+  {
+   "catalog_id": "MNP157",
+   "instance": "EN-COD4100395-NDIM-SUB-Cl-H-O",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision: U1 near duplicate; retain MNP145."
+  },
+  {
+   "catalog_id": "MNP177",
+   "instance": "EN-COD1534648-NDIM-ALL",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Conservative withdrawal: measured coordinates not established; source is first-principles paper and CIF is low-precision transcription. Not proven theoretical."
+  },
+  {
+   "catalog_id": "MNP179",
+   "instance": "EN-COD4123005-NDIM-SUB-As-Fe",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision: U1 near duplicate; retain MNP155."
+  },
+  {
+   "catalog_id": "MNP180",
+   "instance": "EN-COD4107570-NDIM-SUB-As-La-O",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision: U1 near duplicate; retain MNP138."
+  },
+  {
+   "catalog_id": "MNP181",
+   "instance": "EN-COD4100395-NDIM-SUB-Cl-H-O-Zn",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision: U1 near duplicate; retain MNP145."
+  },
+  {
+   "catalog_id": "MNP182",
+   "instance": "EN-COD9016374-NDIM-SUB-As-Sr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision: U1 near duplicate; retain MNP165."
+  },
+  {
+   "catalog_id": "MNP185",
+   "instance": "EN-COD1001457-NDIM-SUB-Cu-O",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision: U1 near duplicate; retain MNP156."
+  },
+  {
+   "catalog_id": "MNP221",
+   "instance": "EN-COD9017412-NDIM-SUB-C-O",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: CIF explicitly marks theoretical vaterite model."
+  },
+  {
+   "catalog_id": "MNP228",
+   "instance": "EN-COD9011267-NDIM-ALL",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 5000181."
+  },
+  {
+   "catalog_id": "MNP231",
+   "instance": "EN-COD9017412-NDIM-ALL",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: CIF explicitly marks theoretical vaterite model."
+  },
+  {
+   "catalog_id": "MNP232",
+   "instance": "EN-COD9017413-NDIM-ALL",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: CIF explicitly marks theoretical vaterite model."
+  },
+  {
+   "catalog_id": "MND113",
+   "instance": "EN-COD1534648-EPI-110",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Conservative withdrawal: measured coordinates not established; source is first-principles paper and CIF is low-precision transcription. Not proven theoretical."
+  },
+  {
+   "catalog_id": "MND260",
+   "instance": "EN-COD2003066-SUB-Al-1-Q4",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1529037."
+  },
+  {
+   "catalog_id": "MND261",
+   "instance": "EN-COD9017412-SUB-Ca-39-Q3",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: CIF explicitly marks theoretical vaterite model."
+  },
+  {
+   "catalog_id": "MND262",
+   "instance": "EN-COD2003066-SUB-Al-1-Q3",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1529037."
+  },
+  {
+   "catalog_id": "MND263",
+   "instance": "EN-COD9017412-SUB-Ca-44-Q3",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: CIF explicitly marks theoretical vaterite model."
+  },
+  {
+   "catalog_id": "MND264",
+   "instance": "EN-COD9006482-SUB-Mg-1-Q2",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9006483."
+  },
+  {
+   "catalog_id": "MND266",
+   "instance": "EN-COD9017412-SUB-Ca-42-Q3",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: CIF explicitly marks theoretical vaterite model."
+  },
+  {
+   "catalog_id": "MND267",
+   "instance": "EN-COD9017412-SUB-Ca-39-Q2",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: CIF explicitly marks theoretical vaterite model."
+  },
+  {
+   "catalog_id": "MND268",
+   "instance": "EN-COD2003066-SUB-Al-1-Q2",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1529037."
+  },
+  {
+   "catalog_id": "MND270",
+   "instance": "EN-COD9006482-SUB-Mg-1-Q3",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9006483."
+  },
+  {
+   "catalog_id": "MND272",
+   "instance": "EN-COD2003066-SUB-Y-137-Q2",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1529037."
+  },
+  {
+   "catalog_id": "MND276",
+   "instance": "EN-COD9006318-SUB-Fe-27-Q2",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Idealized vacancy-ordered maghemite: CIF line 27 says Fe-oct sites 6 and 7 have zero occupancy in the real structure."
+  },
+  {
+   "catalog_id": "MND277",
+   "instance": "EN-COD9006318-SUB-Fe-13-Q2",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Idealized vacancy-ordered maghemite: CIF line 27 says Fe-oct sites 6 and 7 have zero occupancy in the real structure."
+  },
+  {
+   "catalog_id": "MND278",
+   "instance": "EN-COD9006318-SUB-Fe-13-Q3",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Idealized vacancy-ordered maghemite: CIF line 27 says Fe-oct sites 6 and 7 have zero occupancy in the real structure."
+  },
+  {
+   "catalog_id": "MND279",
+   "instance": "EN-COD9006318-SUB-Fe-7-Q3",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Idealized vacancy-ordered maghemite: CIF line 27 says Fe-oct sites 6 and 7 have zero occupancy in the real structure."
+  },
+  {
+   "catalog_id": "MND284",
+   "instance": "EN-COD2104122-SUB-Cr-1-Q4",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9008084."
+  },
+  {
+   "catalog_id": "MNI236",
+   "instance": "EN-COD1529926-CLV-2",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision: Attachment filename leaks the correct Miller index (CLV-2)."
+  },
+  {
+   "catalog_id": "MNI246",
+   "instance": "EN-COD1010924-CLV-2",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision: Attachment filename leaks the correct Miller index (CLV-2)."
+  },
+  {
+   "catalog_id": "MNI276",
+   "instance": "EN-COD9001578-CLV-2",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision: Attachment filename leaks the correct Miller index (CLV-2)."
+  },
+  {
+   "catalog_id": "MNI293",
+   "instance": "EN-COD9006482-CLV-1",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9006483."
+  },
+  {
+   "catalog_id": "BND213",
+   "instance": "EN-3LZM-FD-25-68-86",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "Duplicate PDB 3LZM; retain 2LZM (user decision)."
+  },
+  {
+   "catalog_id": "MNI300",
+   "instance": "EN-COD1200018-CLV-2",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision: Attachment filename leaks the correct Miller index (CLV-2)."
+  },
+  {
+   "catalog_id": "MNI309",
+   "instance": "EN-COD1534648-CLV-1",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Conservative withdrawal: measured coordinates not established; source is first-principles paper and CIF is low-precision transcription. Not proven theoretical."
+  },
+  {
+   "catalog_id": "MNI330",
+   "instance": "EN-COD1534648-CLV-2",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Conservative withdrawal: measured coordinates not established; source is first-principles paper and CIF is low-precision transcription. Not proven theoretical."
+  },
+  {
+   "catalog_id": "MNI351",
+   "instance": "EN-COD9015274-CLV-2",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 9014501."
+  },
+  {
+   "catalog_id": "MND285",
+   "instance": "EN-COD9011664-EPI-110",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Idealized CdSe internal coordinate model."
+  },
+  {
+   "catalog_id": "MND286",
+   "instance": "EN-COD9008852-EPI-110",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1538801."
+  },
+  {
+   "catalog_id": "MND287",
+   "instance": "EN-COD9011664-EPI-010",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Idealized CdSe internal coordinate model."
+  },
+  {
+   "catalog_id": "MND288",
+   "instance": "EN-COD9011664-EPI-001",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Idealized CdSe internal coordinate model."
+  },
+  {
+   "catalog_id": "MND289",
+   "instance": "EN-COD9008852-EPI-111",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1538801."
+  },
+  {
+   "catalog_id": "MND290",
+   "instance": "EN-COD9008852-EPI-001",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: duplicate measured structure; retain COD 1538801."
+  },
+  {
+   "catalog_id": "MND291",
+   "instance": "EN-COD9011664-EPI-101",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 user decision 2026-11-14: Idealized CdSe internal coordinate model."
+  },
+  {
+   "catalog_id": "MND105",
+   "instance": "EN-COD1529926-EPI-100",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 2104122. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND107",
+   "instance": "EN-COD1529926-EPI-010",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 2104122. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND116",
+   "instance": "EN-COD4123005-EPI-110",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 9012193. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND121",
+   "instance": "EN-COD1010912-EPI-011",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 2104122. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND138",
+   "instance": "EN-COD1000022-EPI-110",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 9015274. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND172",
+   "instance": "EN-COD9008517-EPI-001",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 1526507, 4320508. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND173",
+   "instance": "EN-COD9008517-EPI-010",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 9006482. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND188",
+   "instance": "EN-COD1507756-EPI-101",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 1534648. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND195",
+   "instance": "EN-COD1010924-EPI-110",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 9015274. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND197",
+   "instance": "EN-COD9003985-EPI-010",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 9015274. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND202",
+   "instance": "EN-COD1008755-EPI-001",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 1534648. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND236",
+   "instance": "EN-COD1008628-XD-CRYSTAL-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 4320508. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND240",
+   "instance": "EN-COD1008628-XD-CRYSTAL-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 9008852. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND298",
+   "instance": "EN-COD9007815-EPI-111",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 9012193. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND299",
+   "instance": "EN-COD9008326-EPI-110",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 1526507. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MND304",
+   "instance": "EN-COD1537865-EPI-110",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step 1: design candidate references withdrawn structure(s) COD 9008852. Entire instance retired without changing question."
+  },
+  {
+   "catalog_id": "MNI045",
+   "instance": "FA-PEAK-PENTACENE",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI044",
+   "instance": "FA-PEAK-PARA-II",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI017",
+   "instance": "FA-PEAK-MGO",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "CNI033",
+   "instance": "FA-PEAK-K2CUF4",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI039",
+   "instance": "FA-PEAK-CU",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "CNI032",
+   "instance": "FA-PEAK-B5H9",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI179",
+   "instance": "EN-COD9011580-PEAK-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI183",
+   "instance": "EN-COD9009148-PEAK-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI113",
+   "instance": "EN-COD9008802-PEAK-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI116",
+   "instance": "EN-COD9008789-PEAK-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI365",
+   "instance": "EN-COD9008326-PEAK-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI364",
+   "instance": "EN-COD9007815-PEAK-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI087",
+   "instance": "EN-COD9007496-PEAK-Co",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI155",
+   "instance": "EN-COD7241895-PEAK-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI163",
+   "instance": "EN-COD7241894-PEAK-Co",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI140",
+   "instance": "EN-COD7157735-PEAK-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI167",
+   "instance": "EN-COD7101243-PEAK-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI203",
+   "instance": "EN-COD4329645-PEAK-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI180",
+   "instance": "EN-COD4329645-PEAK-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI209",
+   "instance": "EN-COD4329645-PEAK-Co",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI149",
+   "instance": "EN-COD4326299-PEAK-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI148",
+   "instance": "EN-COD4326299-PEAK-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI178",
+   "instance": "EN-COD4118591-PEAK-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI095",
+   "instance": "EN-COD4118591-PEAK-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI159",
+   "instance": "EN-COD4115045-PEAK-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI157",
+   "instance": "EN-COD4115045-PEAK-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI160",
+   "instance": "EN-COD4115045-PEAK-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI173",
+   "instance": "EN-COD2103865-PEAK-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI174",
+   "instance": "EN-COD2103865-PEAK-Co",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI187",
+   "instance": "EN-COD2016173-PEAK-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI191",
+   "instance": "EN-COD2016173-PEAK-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI146",
+   "instance": "EN-COD1552371-PEAK-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI144",
+   "instance": "EN-COD1552371-PEAK-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI145",
+   "instance": "EN-COD1552371-PEAK-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI119",
+   "instance": "EN-COD1536825-PEAK-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI115",
+   "instance": "EN-COD1535012-PEAK-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI175",
+   "instance": "EN-COD1527502-PEAK-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI123",
+   "instance": "EN-COD1527502-PEAK-Cu",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI223",
+   "instance": "EN-COD1523423-PEAK-Mo",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
+  },
+  {
+   "catalog_id": "MNI171",
+   "instance": "EN-COD1521678-PEAK-Cr",
+   "date": "2026-11-14",
+   "last_run": "s8-family-pilot-v66",
+   "reason": "S10 step2 answer-position: retire redundant-structure first_diffraction_peak B to satisfy max(4,0.15n) tolerance."
   }
  ]
 }

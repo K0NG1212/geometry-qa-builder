@@ -64,10 +64,20 @@ LINES = (('Cu', 1.54056), ('Mo', 0.7093), ('Co', 1.78897), ('Cr', 2.2897))
 
 
 def load_structures(root):
-    return json.loads((root / STRUCTURES).read_text(encoding='utf-8'))['structures']
+    skip = withdrawn_pdb(root)
+    return [s for s in json.loads((root / STRUCTURES).read_text(encoding='utf-8'))['structures']
+            if s['pdb'] not in skip]
 
 
 WITHDRAWN = 'templates/withdrawn-structures.json'
+
+
+def withdrawn_pdb(root):
+    path = root / WITHDRAWN
+    if not path.exists():
+        return set()
+    data = json.loads(path.read_text(encoding='utf-8'))
+    return {s['pdb'] for group in ('structures', 'assemblies') for s in data.get(group, [])}
 
 
 def withdrawn_crystals(root):
@@ -710,7 +720,9 @@ Q_TARGETS = (0.3, 0.5, 0.7)
 
 
 def load_assemblies(root):
-    return json.loads((root / STRUCTURES).read_text(encoding='utf-8')).get('assemblies', [])
+    skip = withdrawn_pdb(root)
+    return [s for s in json.loads((root / STRUCTURES).read_text(encoding='utf-8')).get('assemblies', [])
+            if s['pdb'] not in skip]
 
 
 def assembly_points(p, component=None):

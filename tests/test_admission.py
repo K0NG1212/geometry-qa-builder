@@ -254,7 +254,7 @@ class FamilyHoldTests(unittest.TestCase):
         records = {q['id']: q for q in CATALOG['questions']}
         published = {t['id'] for t in WORKBENCH['teacher_answers']}
         retired = AMAP.get('retire_family', [])
-        self.assertEqual(len(retired), 57)   # 55 + MNI071, MNI077 (2026-11-12)
+        self.assertEqual(len(retired), 213)  # historical 57 + S10 withdrawals 156 (2026-11-14)
         for entry in retired:
             record = records[entry['catalog_id']]
             self.assertEqual(record['lifecycle'], 'archived', entry['catalog_id'])

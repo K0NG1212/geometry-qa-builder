@@ -59,8 +59,12 @@ class PhaseTests(unittest.TestCase):
             polymorph.check_pair(phase('9008564'), phase('9011073', 2))      # diamond / C60
 
     def test_same_space_group_is_one_phase(self):
+        # A withdrawn duplicate remains a negative fixture, never a production proposal.
+        import json
+        registered = json.loads((ROOT / 'templates/structures.json').read_text(encoding='utf-8'))['crystals']
+        duplicate = next(c for c in registered if c['cod'] == '4320508')
         with self.assertRaises(ValueError):
-            polymorph.check_pair(phase('4320505'), phase('4320508', 2))      # NiO twice
+            polymorph.check_pair(phase('4320505'), polymorph.Phase(ROOT, duplicate, 2))  # same NiO pair
 
     def test_unchanged_coordination_is_refused(self):
         with self.assertRaises(ValueError):

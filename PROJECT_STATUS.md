@@ -1,5 +1,54 @@
 # 当前交接状态
 
+## S10：撤下不可信与重复结构、下线已知问题题并补题（2026-11-14 批次；Codex，GPT-6.1 Sol，精确服务模型名 unknown）
+
+- **当前状态**：本批收尾已完成；单次16进程并行全量原记录含6个失败条目，5项已定向修复验证，剩余1项为用户确认保留的两族基线偏位。基线 `0b41e33`；仅在 s10 工作区操作，未做 Git 写操作或下载。
+- **题库**：1959 → 2091（退役 156，补入 288）；新题保持 `pending_human_audit`。最终运行 `s10-family-pilot-v04-pixel-subset`。
+- **12 格（领域 × 能力）**：不足 200 的格如实保留；未放宽检查或多样性上限。
+
+| 格子 | 本批前 | 本批后 |
+|---|---:|---:|
+| physics perception | 116 | 135 |
+| physics inference | 200 | 187 |
+| physics design | 134 | 171 |
+| chemistry perception | 200 | 200 |
+| chemistry inference | 152 | 159 |
+| chemistry design | 122 | 138 |
+| materials perception | 104 | 123 |
+| materials inference | 150 | 162 |
+| materials design | 210 | 198 |
+| biology perception | 128 | 177 |
+| biology inference | 209 | 209 |
+| biology design | 234 | 232 |
+
+- **撤下结构**：COD 9017412、9017413、9012594、1534648（实测依据不足，保守撤下，未声称已证明为计算结构）、9011664、9006318；重复登记 COD 2003066、1526507、9011267、2104122、9008852、9006482、9015274、4320508、9012193；PDB 3LZM。原始文件与来源记录保留。包括候选材料字段的引用均清理。COD 1523423 / MNI133、9002806 / 2310687、4124624 / 9009148、PDB 1SX4、3EBX 保留。
+- **退役题号**：BND021、MNI053、MNP066、MNI137、MNP082、MNP084、MNP085、MNP087、MNP088、MNP089、MNP091、MNP092、MNP093、MNP094、MNP096、MNP100、MNP101、MNP103、MNP104、MNP105、MNP106、MNP107、MNP108、MNP109、MNP110、MNP112、MNP123、MNP124、MNP127、MNP128、MND072、MND076、MND077、MND082、MNI181、MNI185、MNI189、MNI193、MNI194、MNI195、MNI196、MNI198、MNI199、MNI200、MNI201、MNI204、MNI206、MNI207、MNI208、MNI210、MNI212、MNI215、MNI216、MNI224、MNI225、MNI228、MNI230、MNP157、MNP177、MNP179、MNP180、MNP181、MNP182、MNP185、MNP221、MNP228、MNP231、MNP232、MND113、MND260、MND261、MND262、MND263、MND264、MND266、MND267、MND268、MND270、MND272、MND276、MND277、MND278、MND279、MND284、MNI236、MNI246、MNI276、MNI293、BND213、MNI300、MNI309、MNI330、MNI351、MND285、MND286、MND287、MND288、MND289、MND290、MND291、MND105、MND107、MND116、MND121、MND138、MND172、MND173、MND188、MND195、MND197、MND202、MND236、MND240、MND298、MND299、MND304、MNI045、MNI044、MNI017、CNI033、MNI039、CNI032、MNI179、MNI183、MNI113、MNI116、MNI365、MNI364、MNI087、MNI155、MNI163、MNI140、MNI167、MNI203、MNI180、MNI209、MNI149、MNI148、MNI178、MNI095、MNI159、MNI157、MNI160、MNI173、MNI174、MNI187、MNI191、MNI146、MNI144、MNI145、MNI119、MNI115、MNI175、MNI123、MNI223、MNI171。逐题原因见本机 `runs/s10-expected-changes.json`；除题目下线外不改旧题。
+- **本批剪枝与遗留**：polyhedral_linkage 54 条、polymorph_comparison 配位数分支 8 条缺失 reasoning_nm（共 62 条），按 2026-11-15 指挥会话决定剪除；本批未改生成器、检查器或 tools/prune_manifest.py，生成器修复留到下一批。
+- **新题 U1 剪枝**：intercalation_choice 新候选有 18 对同族近似重复（题面重合≥0.9、附件哈希与四个选项相同）；剪去 15 条新实例，保留 34 条及全部来源，位置 A9/B8/C8/D9。未下线旧题、未放宽 U1 或测试；实际最终入库前再核 U1=0。
+- **有意义像素剪枝与遗留**：EN-5X4R-SB-326-335（临时编号 BNP166，salt_bridge，5X4R 病毒蛋白，reasoning 0.63nm）落在 B6c→B6 的非有意义尺度0.1–1nm；2026-11-16 用户决定移出本批清单，不计入新题。子领域草案未改；B6 是否纳入此尺度留给用户与导师。入库前新增按 tools/subdomain_map.py 的 Tree.question / scale_of 规则检查的控制门。最终发布为原生 v04 已完成生成/导出/复核的可追溯成员子集，原始运行和哈希均保留，未重跑生成；目录由入库工具从本批基线重建，未手改 catalog。
+- **crosslink_design 本批 0 条**：869 条提案全部落在 biology design；选题前该格已持有 232 道，超过 200 上限，全部被格子上限挡住。探针样本 666 条全部生成并独立复算通过；不是生成器或检查器失败。
+- **补入按族**：cleavage_plane +5；conformer_target_selection +3；coordination_shell +22；diffraction_design +3；disulfide_design +5；epitaxy_match +24；first_diffraction_peak +23；fret_design +9；fret_efficiency +14；intercalation_choice +34；kinematic_extinction +8；network_dimensionality +6；polyhedron_angle +16；polymorph_comparison +20；salt_bridge +49；secondary_structure +9；stacking_sequence +32；substitution_site +6。已有 L1/L2 approved 记录已核对；本次程序复核不冒称新的独立专家审查。
+- **检查**：结构闸门 FAIL 0 / WARN 0 / INFO 2；PDB 撤下、插入码拒绝、NDIM 选题与容量的定向检查通过。旧白名单不包括 S10 的撤下表、代码与必要测试修改，① 的这些标记保留并逐路径解释；未改白名单。本批收尾已完成；单次16进程并行全量原记录含6个失败条目，5项已定向修复验证，剩余1项为用户确认保留的两族基线偏位。
+  五条闸门：① FAIL 17 / WARN 0；② FAIL 0 / WARN 0；③ FAIL 0 / WARN 0；④ FAIL 0 / WARN 0；⑤ FAIL 0 / WARN 0。② 逐题变化见 `runs/s10-expected-changes.json`；③ 2091 个实例，重新跑了 2091 个。
+  tests：并行跑法（16 workers；各 tests/test_*.py 模块分别 discover；仅此一次全量）; launcher exit 0; Ran 919 tests in 89 modules, wall 6918s; failures 6。 实际失败 6；失败模块 test_license、test_admission、test_polymorph、test_task_families。
+  links：launcher exit 0; links found 21957: internal 16391 (broken 0), fragment resolved by the page itself 7, external 5559。
+- **容量探针**：`s10-enum-v01`，checker_pass / checker_checked / accepted = 26521 / 26521 / 26521。位置未达标族：first_diffraction_peak、polyhedron_angle、layer_gap、named_bond_distance、assembly_extent、assembly_rg、guinier_intensity、stereo_relationship；原因及目标位置、回退与拒绝计数在本机 `runs/s10-capacity-imbalance.json`；2026-11-15 经指挥会话授权，`PublishedCapacityTests` 改为显式原因字典并逐项断言机制证据；`AnswerPositionTests` 与生产容差不变。
+- **答案位置逐族核算**：按 `max(abs(count[label]-n/4)) <= max(4,0.15*n)` 检查全部 44 个族；超限族为 assembly_extent、capsid_architecture，详见本机 `runs/s10-all-family-positions.json`。
+  `assembly_extent`：基线 {'A': 2, 'B': 24, 'C': 15, 'D': 14}；本批后 {'A': 2, 'B': 24, 'C': 15, 'D': 14}；最大偏离 11.75，容差 8.25。2026-11-15 用户明确决定保留这两族旧题并照常入库，作为基线遗留，不改 `test_no_family_leans_on_one_position`；本批两族新增均为 0。本批若新增只许 assembly_extent 的 A/C/D、capsid_architecture 的 B/D。
+  `capsid_architecture`：基线 {'A': 14, 'B': 6, 'C': 15, 'D': 1}；本批后 {'A': 14, 'B': 6, 'C': 15, 'D': 1}；最大偏离 8.0，容差 5.4。2026-11-15 用户明确决定保留这两族旧题并照常入库，作为基线遗留，不改 `test_no_family_leans_on_one_position`；本批两族新增均为 0。本批若新增只许 assembly_extent 的 A/C/D、capsid_architecture 的 B/D。
+  `first_diffraction_peak`：本批后 {'A': 41, 'B': 15, 'C': 43, 'D': 11}；n=110，最大偏离 16.5，容差 16.5，达标。
+- **授权统计与派生文件**：来源 37 个，clear 30、recheck 6；发布物计数 {'upstream_coordinates': 2049, 'our_text': 42}。batch-plan、source-coverage、license-audit、system、卡片、审核队列与审核表已重建。11-04 规模表保持冻结。
+- **许可审计缓存**：本工作区无 inputs；49 张卡片、来源记录和规则逐字节与基线0b41e33核对未变，复用2026-11-14已有原文比对/出版方声明；未在本批重读或下载原文。缓存来源另列 docs/data/license-audit-cache.json，原标准审计结构保持兼容，16 张待改写卡和6项复核、1项许可决定仍保留。
+- **并行报告后的定向修复**：原始并行日志保留，不重跑全量。许可3项失败源于无inputs重算抹去旧核验，已按哈希匹配缓存恢复；许可模块28项通过（2跳过）。多晶型负例从已过滤生产列表读取撤下COD4320508导致KeyError，改为仅从原登记表读取同一NiO负例，原ValueError断言保留且1项通过；系统页面4项通过。未修改生成器、检查器或测试阈值。
+- **最终MgO回归修复**：并行原报告最后一项失败源于已退役MNI004/FA-PEAK-MGO不再在生产清单；仅以基线原spec冻结为测试夹具，五种晶体反射期望与NaCl消光/Bragg断言全部保留，定向1项通过。原始全量报告6项失败中的5项已修复验证；位置测试基线遗留1项保留，未重跑全量。
+- **收尾结构检查**：`--baseline HEAD`，FAIL 0 / WARN 0 / INFO 2；未联网。
+- **本地逐题核查包**：`runs/s10-qa-folders`，导出 2091 道；重算 2091、一致 2091、失败 0（无）。工作区无 inputs，未复制论文全文或下载文件；不覆盖共享 QA 目录。
+- **本地界面预览**：已用本机已安装 Chrome 离屏渲染及 DOM 交互核对四个新族工作台、四选项/评分反馈、附件链接HTTP200、目录2091→生物664→重置2091；桌面和390px手机的4张截图已实际目视复核，工作台可读、选项按钮完整、页面无横向溢出。CUA/node环境故障后采用此备用方式，未下载安装工具。
+- **下一步**：交指挥会话审查本批变更；后续另批处理两族基线位置偏位、62条推理尺度缺失与B6尺度定义。未提交、未推送、未发布，不声称线上已更新。
+
+- **并行全量最终结果**：919个测试、89个模块、6918秒；原始失败条目6个（4个模块），原始日志保留。许可3项与多晶型负例1项及MgO消光回归1项已修复并定向通过；剩余位置测试按用户决定保留，两个超限族计数见上。没有再次跑全量，也不声称全量通过。最慢模块：test_task_families 6825s, test_enumeration 6457s, test_checkers 1655s, test_qa_folders 573s, test_polymorph 295s, test_noncubic 259s, test_intercalation 250s, test_datasources 250s。
+
+
 > 交接入口：[HANDOFF_2026-11-03.md](HANDOFF_2026-11-03.md)（现状、第 9 次组会定的四周排程、两个 agent 的分工、必读经验）；[HANDOFF_2026-10-24.md](HANDOFF_2026-10-24.md)（10-24 的现状与候选清单）；[HANDOFF_2026-10-21.md](HANDOFF_2026-10-21.md)（10-20 → 10-24 八条线的细节）；[HANDOFF_2026-10-19.md](HANDOFF_2026-10-19.md)（现状数字与待决事项）；[HANDOFF_2026-10-18.md](HANDOFF_2026-10-18.md)（证据题两族与子领域/旭日图）；[HANDOFF_2026-10-06.md](HANDOFF_2026-10-06.md)（协作方式与判断原则、批量选题规则、第六次会议记录）；[HANDOFF_2026-09-30.md](HANDOFF_2026-09-30.md)（来源路线、代码地图、流程与经验）；[HANDOFF_2026-09-24.md](HANDOFF_2026-09-24.md) 保留历史。
 
 ## S8 合入 main：题库 946 → 1959；合入时修了 7 处；11-04 组会规模表冻结为历史（2026-11-14，指挥会话 Claude Code，模型 claude-opus-5-5）
