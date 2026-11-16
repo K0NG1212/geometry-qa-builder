@@ -3,7 +3,7 @@
  "date": "2026-11-16",
  "summary": {
   "scope": "selection",
-  "units_all_active": 70,
+  "units_all_active": 71,
   "units": 37,
   "families": 37,
   "legacy_units": 0,
@@ -38,8 +38,8 @@
   "l3_steady_state_sample": 117,
   "model_calls": 0,
   "reviews_recorded": {
-   "L1": 16,
-   "L2": 16,
+   "L1": 19,
+   "L2": 17,
    "L3": 0
   }
  },
@@ -416,7 +416,7 @@
      "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
      "checkers/epitaxy.py": "b4b38457efb405a119a00aa1628ccc68f8e49ba4fd70bffefde475e93fef212b",
      "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9",
-     "checkers/families.py": "6d75e8f8b04b3fd2aa40ccf6ecd0f6ed03fb4e724d686f98edc7d38d782d0f12",
+     "checkers/families.py": "df0da11ee1abdc58830e88fc0ad11c18e3531229682cc519447990fd143521f1",
      "checkers/hbonds.py": "31403a45307cefac4c850430d1e6db93eaadf15c898a0d15822e7941a386ed0f",
      "checkers/hostguest.py": "d6c8fb867e6d313c84cce0e6e3fa51e3497a11e4a0e9f826095a804dd5a46654",
      "checkers/intercalation.py": "372af2a437409670b8b20810f39e93a37edfa4c3ef2640afe464dd36ef7d1abf",
@@ -438,7 +438,8 @@
      "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625",
      "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
      "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
-     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc"
+     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc",
+     "checkers/torsion_design.py": "d718e365f6b343505928474ecde6ebbf28d770b2a12f3a9653375f11d4c88dee"
     }
    },
    "L1": "pending",
@@ -921,7 +922,7 @@
      "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
      "checkers/epitaxy.py": "b4b38457efb405a119a00aa1628ccc68f8e49ba4fd70bffefde475e93fef212b",
      "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9",
-     "checkers/families.py": "6d75e8f8b04b3fd2aa40ccf6ecd0f6ed03fb4e724d686f98edc7d38d782d0f12",
+     "checkers/families.py": "df0da11ee1abdc58830e88fc0ad11c18e3531229682cc519447990fd143521f1",
      "checkers/hbonds.py": "31403a45307cefac4c850430d1e6db93eaadf15c898a0d15822e7941a386ed0f",
      "checkers/hostguest.py": "d6c8fb867e6d313c84cce0e6e3fa51e3497a11e4a0e9f826095a804dd5a46654",
      "checkers/intercalation.py": "372af2a437409670b8b20810f39e93a37edfa4c3ef2640afe464dd36ef7d1abf",
@@ -943,7 +944,8 @@
      "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625",
      "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
      "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
-     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc"
+     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc",
+     "checkers/torsion_design.py": "d718e365f6b343505928474ecde6ebbf28d770b2a12f3a9653375f11d4c88dee"
     }
    },
    "L1": "pending",
@@ -2331,7 +2333,7 @@
      "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
      "checkers/epitaxy.py": "b4b38457efb405a119a00aa1628ccc68f8e49ba4fd70bffefde475e93fef212b",
      "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9",
-     "checkers/families.py": "6d75e8f8b04b3fd2aa40ccf6ecd0f6ed03fb4e724d686f98edc7d38d782d0f12",
+     "checkers/families.py": "df0da11ee1abdc58830e88fc0ad11c18e3531229682cc519447990fd143521f1",
      "checkers/hbonds.py": "31403a45307cefac4c850430d1e6db93eaadf15c898a0d15822e7941a386ed0f",
      "checkers/hostguest.py": "d6c8fb867e6d313c84cce0e6e3fa51e3497a11e4a0e9f826095a804dd5a46654",
      "checkers/intercalation.py": "372af2a437409670b8b20810f39e93a37edfa4c3ef2640afe464dd36ef7d1abf",
@@ -2353,7 +2355,8 @@
      "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625",
      "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
      "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
-     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc"
+     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc",
+     "checkers/torsion_design.py": "d718e365f6b343505928474ecde6ebbf28d770b2a12f3a9653375f11d4c88dee"
     }
    },
    "L1": "pending",
@@ -2679,7 +2682,7 @@
      "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
      "checkers/epitaxy.py": "b4b38457efb405a119a00aa1628ccc68f8e49ba4fd70bffefde475e93fef212b",
      "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9",
-     "checkers/families.py": "6d75e8f8b04b3fd2aa40ccf6ecd0f6ed03fb4e724d686f98edc7d38d782d0f12",
+     "checkers/families.py": "df0da11ee1abdc58830e88fc0ad11c18e3531229682cc519447990fd143521f1",
      "checkers/hbonds.py": "31403a45307cefac4c850430d1e6db93eaadf15c898a0d15822e7941a386ed0f",
      "checkers/hostguest.py": "d6c8fb867e6d313c84cce0e6e3fa51e3497a11e4a0e9f826095a804dd5a46654",
      "checkers/intercalation.py": "372af2a437409670b8b20810f39e93a37edfa4c3ef2640afe464dd36ef7d1abf",
@@ -2701,7 +2704,8 @@
      "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625",
      "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
      "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
-     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc"
+     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc",
+     "checkers/torsion_design.py": "d718e365f6b343505928474ecde6ebbf28d770b2a12f3a9653375f11d4c88dee"
     }
    },
    "L1": "pending",
@@ -3813,7 +3817,7 @@
      "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
      "checkers/epitaxy.py": "b4b38457efb405a119a00aa1628ccc68f8e49ba4fd70bffefde475e93fef212b",
      "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9",
-     "checkers/families.py": "6d75e8f8b04b3fd2aa40ccf6ecd0f6ed03fb4e724d686f98edc7d38d782d0f12",
+     "checkers/families.py": "df0da11ee1abdc58830e88fc0ad11c18e3531229682cc519447990fd143521f1",
      "checkers/hbonds.py": "31403a45307cefac4c850430d1e6db93eaadf15c898a0d15822e7941a386ed0f",
      "checkers/hostguest.py": "d6c8fb867e6d313c84cce0e6e3fa51e3497a11e4a0e9f826095a804dd5a46654",
      "checkers/intercalation.py": "372af2a437409670b8b20810f39e93a37edfa4c3ef2640afe464dd36ef7d1abf",
@@ -3835,7 +3839,8 @@
      "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625",
      "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
      "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
-     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc"
+     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc",
+     "checkers/torsion_design.py": "d718e365f6b343505928474ecde6ebbf28d770b2a12f3a9653375f11d4c88dee"
     }
    },
    "L1": "pending",
@@ -3989,7 +3994,7 @@
      "checkers/design_extra.py": "0d42baeb6018399150e5e6f85a3b805b533388ba28d7198deb1cd22f4ba2a02d",
      "checkers/epitaxy.py": "b4b38457efb405a119a00aa1628ccc68f8e49ba4fd70bffefde475e93fef212b",
      "checkers/evidence.py": "577fb0a912b4b122cdbbc22390bf575ff1d036f522ababed9a3a40b22e128ee9",
-     "checkers/families.py": "6d75e8f8b04b3fd2aa40ccf6ecd0f6ed03fb4e724d686f98edc7d38d782d0f12",
+     "checkers/families.py": "df0da11ee1abdc58830e88fc0ad11c18e3531229682cc519447990fd143521f1",
      "checkers/hbonds.py": "31403a45307cefac4c850430d1e6db93eaadf15c898a0d15822e7941a386ed0f",
      "checkers/hostguest.py": "d6c8fb867e6d313c84cce0e6e3fa51e3497a11e4a0e9f826095a804dd5a46654",
      "checkers/intercalation.py": "372af2a437409670b8b20810f39e93a37edfa4c3ef2640afe464dd36ef7d1abf",
@@ -4011,7 +4016,8 @@
      "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625",
      "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
      "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
-     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc"
+     "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc",
+     "checkers/torsion_design.py": "d718e365f6b343505928474ecde6ebbf28d770b2a12f3a9653375f11d4c88dee"
     }
    },
    "L1": "pending",
