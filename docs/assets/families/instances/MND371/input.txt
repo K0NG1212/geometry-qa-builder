@@ -1,0 +1,64 @@
+Table 1 lists every atom of one conventional cell of the film crystal Wurtzite (ZnS) (S Zn, COD 9013412); tables 2–5 list every atom of one conventional cell of four candidate substrate crystals (cell parameters in the first line of each table). The film is to be grown with its (1 1 0) plane on the substrate surface. Each option names a substrate table and the plane of that substrate used as the surface (Miller indices of its conventional cell). For each crystal use its true translational periodicity: every lattice translation of the structure, including centring translations. The surface mesh of a plane is its two-dimensional lattice of translations, in reduced form (the two shortest non-parallel translations in the plane; mesh angle taken between 60° and 90°). A film mesh and a substrate mesh are compatible only if their mesh angles differ by at most 2°; their mismatch is then the larger of |s₁ − f₁|/f₁ and |s₂ − f₂|/f₂, where f₁ ≤ f₂ and s₁ ≤ s₂ are the two mesh lengths of film and substrate. Meshes are compared one to one (no supercells), and the film may be rotated within the plane. Which substrate surface gives the smallest mismatch?
+
+选项：
+A. Table 5: MnSi (Mn Si, COD 9013970), (1 1 1)
+B. Table 4: ε-GaSe (Ga Se, COD 2105478), (1 1 0)
+C. Table 2: Barium yttrium copper oxide (YBa2Cu3O7) (Ba2 Cu3 O7 Y, COD 1001457), (0 0 1)
+D. Table 3: Berndtite (SnS2) (S2 Sn, COD 1011330), (1 1 0)
+
+附件：EN-COD9013412-EPI-110-film.txt、EN-COD9013412-EPI-110-substrate-2.txt、EN-COD9013412-EPI-110-substrate-3.txt、EN-COD9013412-EPI-110-substrate-4.txt、EN-COD9013412-EPI-110-substrate-5.txt（均为本题完整输入）。范围：常规晶胞按 CIF 全部对称操作展开（task_families/cell.py）；周期晶体；衍射题为运动学模型与原子序数权重。 只回答一个字母 A、B、C 或 D。
+
+===== EN-COD9013412-EPI-110-film.txt =====
+Wurtzite (ZnS) (S Zn, COD 9013412); cell a = 3.81800 b = 3.81800 c = 6.26000 angstrom, alpha = 90.000 beta = 90.000 gamma = 120.000 degree; 4 atoms; element x y z (fractional)
+S 0.33333333 0.66666667 0.37500000
+S 0.66666667 0.33333333 0.87500000
+Zn 0.33333333 0.66666667 0.00000000
+Zn 0.66666667 0.33333333 0.50000000
+
+
+===== EN-COD9013412-EPI-110-substrate-2.txt =====
+Barium yttrium copper oxide (YBa2Cu3O7) (Ba2 Cu3 O7 Y, COD 1001457); cell a = 3.82060 b = 3.88510 c = 11.67570 angstrom, alpha = 90.000 beta = 90.000 gamma = 90.000 degree; 13 atoms; element x y z (fractional)
+Ba 0.50000000 0.50000000 0.18410000
+Ba 0.50000000 0.50000000 0.81590000
+Cu 0.00000000 0.00000000 0.00000000
+Cu 0.00000000 0.00000000 0.35490000
+Cu 0.00000000 0.00000000 0.64510000
+O 0.00000000 0.00000000 0.15810000
+O 0.00000000 0.00000000 0.84190000
+O 0.00000000 0.50000000 0.00000000
+O 0.00000000 0.50000000 0.37770000
+O 0.00000000 0.50000000 0.62230000
+O 0.50000000 0.00000000 0.37790000
+O 0.50000000 0.00000000 0.62210000
+Y 0.50000000 0.50000000 0.50000000
+
+
+===== EN-COD9013412-EPI-110-substrate-3.txt =====
+Berndtite (SnS2) (S2 Sn, COD 1011330); cell a = 3.62000 b = 3.62000 c = 5.85000 angstrom, alpha = 90.000 beta = 90.000 gamma = 120.000 degree; 3 atoms; element x y z (fractional)
+S 0.33333333 0.66666667 0.25000000
+S 0.66666667 0.33333333 0.75000000
+Sn 0.00000000 0.00000000 0.00000000
+
+
+===== EN-COD9013412-EPI-110-substrate-4.txt =====
+ε-GaSe (Ga Se, COD 2105478); cell a = 3.74300 b = 3.74300 c = 15.91900 angstrom, alpha = 90.000 beta = 90.000 gamma = 120.000 degree; 8 atoms; element x y z (fractional)
+Ga 0.00000000 0.00000000 0.07500000
+Ga 0.00000000 0.00000000 0.92500000
+Ga 0.33333333 0.66666667 0.42500000
+Ga 0.33333333 0.66666667 0.57500000
+Se 0.00000000 0.00000000 0.35000000
+Se 0.00000000 0.00000000 0.65000000
+Se 0.66666667 0.33333333 0.15000000
+Se 0.66666667 0.33333333 0.85000000
+
+
+===== EN-COD9013412-EPI-110-substrate-5.txt =====
+MnSi (Mn Si, COD 9013970); cell a = 4.55590 b = 4.55590 c = 4.55590 angstrom, alpha = 90.000 beta = 90.000 gamma = 90.000 degree; 8 atoms; element x y z (fractional)
+Mn 0.13950000 0.13950000 0.13950000
+Mn 0.36050000 0.86050000 0.63950000
+Mn 0.63950000 0.36050000 0.86050000
+Mn 0.86050000 0.63950000 0.36050000
+Si 0.15260000 0.34740000 0.65260000
+Si 0.34740000 0.65260000 0.15260000
+Si 0.65260000 0.15260000 0.34740000
+Si 0.84740000 0.84740000 0.84740000

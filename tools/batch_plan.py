@@ -140,7 +140,8 @@ def max_flow(cells, caps, held_source=None):
         edge('S', ('c', cell), max(0, c['target'] - sum(held.values())))
         for (fam, src), avail in c['pairs'].items():
             have = held.get((fam, src), 0)
-            n = int(min(avail - have, caps['max_per_family_source'] - have))
+            pair_cap = min(caps['max_per_family_source'], 1) if fam == 'network_dimensionality' else caps['max_per_family_source']
+            n = int(min(avail - have, pair_cap - have))
             if n <= 0:
                 continue
             if ('f', cell, fam) not in graph[('c', cell)]:
@@ -252,7 +253,8 @@ def plan(rule=None):
                 rule={k: rule[k] for k in ('target_total', 'cell_axes', 'cell', 'global', 'admission', 'rationale',
                                            'pending_advisor')},
                 note='Pools combine active questions and enumeration estimates (which overlap); caps only bind new '
-                     'questions. reachable is each cell on its own; reachable_joint shares structures across cells.')
+                     'questions. New network_dimensionality questions have a family-source cap of one per crystal. '
+                     'reachable is each cell on its own; reachable_joint shares structures across cells.')
 
 
 def main():

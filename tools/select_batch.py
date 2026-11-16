@@ -14,6 +14,7 @@ count what the manifest already holds:
   * max_family_share       0.25  one family holds at most a quarter of a cell's target (50)
   * max_per_family_source  4     one structure answers at most four questions of the same family
   * max_per_source         15    one structure answers at most fifteen questions in all
+  * network_dimensionality      at most one per crystal; an already-held subnet blocks further additions
 Caps only bind additions: a family or structure already above a cap keeps its questions and gets no more.
 Order is deterministic (SHA-256 of the signature) and greedy: the cells furthest below target first, then the
 scarcest structure (one with no questions yet before one that has some), then the family the structure has never
@@ -111,6 +112,8 @@ def select(fresh, held, caps, limit=0, priority=lambda source: 0):
             blocked['归不进格子'] += 1
         elif held.cell[cell] >= caps['cell_target']:
             blocked['格子已满 %d' % caps['cell_target']] += 1
+        elif family == 'network_dimensionality' and held.pair[(family, source)] >= 1:
+            blocked['NDIM 每晶体最多一道'] += 1
         elif held.pair[(family, source)] >= caps['max_per_family_source']:
             blocked['族×来源上限 %d' % caps['max_per_family_source']] += 1
         elif held.source[source] >= caps['max_per_source']:
@@ -202,6 +205,7 @@ def main():
             kind='batch_selection', date=args.date, rule='templates/batch-selection-rule.json',
             rule_version=rule['version'], caps=OrderedDict(caps),
             note='tools/select_batch.py 选出的批次：离目标最远的格子先选，同格内没题的结构先上，确定性顺序；'
+                 'network_dimensionality 每晶体最多一道新题，已有同族题时不再增加；'
                  '选中只是进清单，是否成题由 family_engine 判定，入库另走 admit。',
             candidates=len(fresh), chosen=len(chosen), blocked=OrderedDict(blocked.most_common()),
             by_cell=OrderedDict(sorted(Counter(spec['_cell'] for spec in chosen).items())),

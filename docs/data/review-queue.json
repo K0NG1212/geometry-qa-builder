@@ -1,21 +1,21 @@
 {
  "kind": "review_queue",
- "date": "2026-11-14",
+ "date": "2026-11-16",
  "summary": {
   "scope": "selection",
   "units_all_active": 70,
-  "units": 34,
-  "families": 34,
+  "units": 37,
+  "families": 37,
   "legacy_units": 0,
   "L1": {
-   "pending": 28,
-   "approved": 6,
+   "pending": 29,
+   "approved": 8,
    "revise": 0,
    "stale": 0
   },
   "L2": {
-   "pending": 28,
-   "approved": 6,
+   "pending": 29,
+   "approved": 8,
    "revise": 0,
    "stale": 0
   },
@@ -27,14 +27,14 @@
   },
   "stages": {
    "not-verified": 0,
-   "L0": 123,
-   "L1+L2": 10,
+   "L0": 120,
+   "L1+L2": 13,
    "L3": 0,
    "formal": 0
   },
   "next_l3_batch": "l3-batch-001",
   "l3_sample": 133,
-  "l3_strata": 89,
+  "l3_strata": 91,
   "l3_steady_state_sample": 117,
   "model_calls": 0,
   "reviews_recorded": {
@@ -98,7 +98,7 @@
    },
    "L1": "pending",
    "L2": "pending",
-   "instances": 10,
+   "instances": 9,
    "L1_record": null,
    "L2_record": null,
    "card": {
@@ -948,7 +948,7 @@
    },
    "L1": "pending",
    "L2": "pending",
-   "instances": 1,
+   "instances": 2,
    "L1_record": null,
    "L2_record": null,
    "card": {
@@ -974,8 +974,8 @@
     },
     "samples": [
      {
-      "instance": "EN-QM7X7047-CONF-Geom-m7047-i1-c2-opt-max_dipole",
-      "question": "S0 is a conformer of a neutral C3H8O3S molecule. You may change it only by rotating about single bonds: the same atoms in the same order, the same bonds and the same configuration at every stereocentre. Goal: obtain the largest total dipole-moment magnitude (PBE0+MBD, at the supplied geometries). All four candidates A–D satisfy the allowed modification. Which candidate best meets the goal?",
+      "instance": "EN-QM7X4693-CONF-Geom-m4693-i1-c4-opt-min_energy",
+      "question": "S0 is a conformer of a neutral C5H11NO molecule. You may change it only by rotating about single bonds: the same atoms in the same order, the same bonds and the same configuration at every stereocentre. Goal: obtain the lowest total PBE0+MBD energy (single-point energies at the supplied geometries). All four candidates A–D satisfy the allowed modification. Which candidate best meets the goal?",
       "options": [
        {
         "label": "A",
@@ -1005,29 +1005,29 @@
       "audit": [
        {
         "label": "A",
-        "rule": "Geom-m7047-i1-c5-opt",
-        "reason": "满足约束，但目标值比正确项差 0.1383 e·Å（计算证据，非实验）。"
+        "rule": "Geom-m4693-i1-c5-opt",
+        "reason": "满足约束，但目标值比正确项差 0.2466 eV（计算证据，非实验）。"
        },
        {
         "label": "B",
-        "rule": "Geom-m7047-i1-c1-opt",
-        "reason": "满足约束，但目标值比正确项差 0.1002 e·Å（计算证据，非实验）。"
+        "rule": "Geom-m4693-i1-c3-opt",
+        "reason": "满足约束，但目标值比正确项差 0.1256 eV（计算证据，非实验）。"
        },
        {
         "label": "C",
-        "rule": "Geom-m7047-i1-c3-opt",
-        "reason": "满足约束且目标值唯一最优（领先第二名 0.1002 e·Å）。"
+        "rule": "Geom-m4693-i1-c1-opt",
+        "reason": "满足约束且目标值唯一最优（领先第二名 0.1256 eV）。"
        },
        {
         "label": "D",
-        "rule": "Geom-m7047-i1-c4-opt",
-        "reason": "满足约束，但目标值比正确项差 0.1157 e·Å（计算证据，非实验）。"
+        "rule": "Geom-m4693-i1-c2-opt",
+        "reason": "满足约束，但目标值比正确项差 0.1281 eV（计算证据，非实验）。"
        }
       ]
      },
      {
-      "instance": "EN-QM7X4001-CONF-Geom-m4001-i1-c8-opt-min_energy",
-      "question": "S0 is a conformer of a neutral C6H12O molecule. You may change it only by rotating about single bonds: the same atoms in the same order, the same bonds and the same configuration at every stereocentre. Goal: obtain the lowest total PBE0+MBD energy (single-point energies at the supplied geometries). All four candidates A–D satisfy the allowed modification. Which candidate best meets the goal?",
+      "instance": "EN-QM7X6311-CONF-Geom-m6311-i1-c5-opt-min_energy",
+      "question": "S0 is a conformer of a neutral C4H7NO2 molecule. You may change it only by rotating about single bonds: the same atoms in the same order, the same bonds and the same configuration at every stereocentre. Goal: obtain the lowest total PBE0+MBD energy (single-point energies at the supplied geometries). All four candidates A–D satisfy the allowed modification. Which candidate best meets the goal?",
       "options": [
        {
         "label": "A",
@@ -1053,27 +1053,27 @@
        "candidate_C.xyz",
        "candidate_D.xyz"
       ],
-      "correct_label": "C",
+      "correct_label": "A",
       "audit": [
        {
         "label": "A",
-        "rule": "Geom-m4001-i1-c12-opt",
-        "reason": "满足约束，但目标值比正确项差 0.1690 eV（计算证据，非实验）。"
+        "rule": "Geom-m6311-i1-c1-opt",
+        "reason": "满足约束且目标值唯一最优（领先第二名 0.0623 eV）。"
        },
        {
         "label": "B",
-        "rule": "Geom-m4001-i1-c7-opt",
-        "reason": "满足约束，但目标值比正确项差 0.0724 eV（计算证据，非实验）。"
+        "rule": "Geom-m6311-i1-c4-opt",
+        "reason": "满足约束，但目标值比正确项差 0.2758 eV（计算证据，非实验）。"
        },
        {
         "label": "C",
-        "rule": "Geom-m4001-i1-c6-opt",
-        "reason": "满足约束且目标值唯一最优（领先第二名 0.0724 eV）。"
+        "rule": "Geom-m6311-i1-c2-opt",
+        "reason": "满足约束，但目标值比正确项差 0.2143 eV（计算证据，非实验）。"
        },
        {
         "label": "D",
-        "rule": "Geom-m4001-i1-c9-opt",
-        "reason": "满足约束，但目标值比正确项差 0.1001 eV（计算证据，非实验）。"
+        "rule": "Geom-m6311-i1-c3-opt",
+        "reason": "满足约束，但目标值比正确项差 0.0623 eV（计算证据，非实验）。"
        }
       ]
      }
@@ -1133,40 +1133,40 @@
     },
     "samples": [
      {
-      "instance": "EN-COD1526507-COORD-B-Mg",
-      "question": "The table lists every atom of one conventional cell (cell parameters in the first line of the table) of Mg B2 (B2 Mg, COD 1526507). Treat the crystal as infinite and periodic. Around the B atom at fractional (0.3333, 0.6667, 0.5000), how many Mg atoms lie at the shortest B–Mg distance (atoms within 0.001 Å of it count as the same distance), and what is that distance? Distances are rounded to 0.001 Å.",
+      "instance": "EN-COD4100395-COORD-Cl-H",
+      "question": "The table lists every atom of one conventional cell (cell parameters in the first line of the table) of Herbertsmithite (ZnCu3(OH)6Cl2) (Cl2 Cu3 H6 O6 Zn, COD 4100395). Treat the crystal as infinite and periodic. Around the Cl atom at fractional (0.0000, 0.0000, 0.3052), how many H atoms lie at the shortest Cl–H distance (atoms within 0.001 Å of it count as the same distance), and what is that distance? Distances are rounded to 0.001 Å.",
       "options": [
        {
         "label": "A",
-        "value": "3 at 1.780 Å"
+        "value": "3 at 2.297 Å"
        },
        {
         "label": "B",
-        "value": "6 at 2.501 Å"
+        "value": "3 at 4.024 Å"
        },
        {
         "label": "C",
-        "value": "1 at 2.501 Å"
+        "value": "1 at 2.297 Å"
        },
        {
         "label": "D",
-        "value": "6 at 3.969 Å"
+        "value": "6 at 3.519 Å"
        }
       ],
       "inputs": [
-       "EN-COD1526507-COORD-B-Mg-cell.txt"
+       "EN-COD4100395-COORD-Cl-H-cell.txt"
       ],
-      "correct_label": "B",
+      "correct_label": "A",
       "audit": [
        {
         "label": "A",
-        "rule": "same_species_shell",
-        "reason": "数成与中心同种元素的最近壳层。"
+        "rule": "correct",
+        "reason": "含周期映像的最近壳层：3 个，距离 2.2966 Å。"
        },
        {
         "label": "B",
-        "rule": "correct",
-        "reason": "含周期映像的最近壳层：6 个，距离 2.5010 Å。"
+        "rule": "same_species_shell",
+        "reason": "数成与中心同种元素的最近壳层。"
        },
        {
         "label": "C",
@@ -1875,7 +1875,7 @@
    },
    "L1": "approved",
    "L2": "approved",
-   "instances": 3,
+   "instances": 2,
    "L1_record": {
     "reviewer": "agent panel: kimi-k2-thinking, gpt-6.1-sol",
     "date": "2026-11-12",
@@ -1910,58 +1910,6 @@
      "template_review": "2026-11-12 用户 L1 通过（含 S4 后的新样题：NaCl (001) → BaFe₂As₂ (001)、Cr₂O₃ (1 0 1) → 赤铁矿 (1 0 1)、GaN (1 1 1) → NiO (1 1 1)）；衬底不收紧。"
     },
     "samples": [
-     {
-      "instance": "EN-COD1001457-EPI-100",
-      "question": "Table 1 lists every atom of one conventional cell of the film crystal Barium yttrium copper oxide (YBa2Cu3O7) (Ba2 Cu3 O7 Y, COD 1001457); tables 2–5 list every atom of one conventional cell of four candidate substrate crystals (cell parameters in the first line of each table). The film is to be grown with its (1 0 0) plane on the substrate surface. Each option names a substrate table and the plane of that substrate used as the surface (Miller indices of its conventional cell). For each crystal use its true translational periodicity: every lattice translation of the structure, including centring translations. The surface mesh of a plane is its two-dimensional lattice of translations, in reduced form (the two shortest non-parallel translations in the plane; mesh angle taken between 60° and 90°). A film mesh and a substrate mesh are compatible only if their mesh angles differ by at most 2°; their mismatch is then the larger of |s₁ − f₁|/f₁ and |s₂ − f₂|/f₂, where f₁ ≤ f₂ and s₁ ≤ s₂ are the two mesh lengths of film and substrate. Meshes are compared one to one (no supercells), and the film may be rotated within the plane. Which substrate surface gives the smallest mismatch?",
-      "options": [
-       {
-        "label": "A",
-        "value": "Table 3: SnSe (Se Sn, COD 1537675), (0 0 1)"
-       },
-       {
-        "label": "B",
-        "value": "Table 2: Perovskite (CaTiO3) (Ca O3 Ti, COD 1000022), (1 1 0)"
-       },
-       {
-        "label": "C",
-        "value": "Table 5: SrFe2As2 (As2 Fe2 Sr, COD 9016374), (0 1 0)"
-       },
-       {
-        "label": "D",
-        "value": "Table 4: Wurtzite (ZnS) (S Zn, COD 9013412), (0 0 1)"
-       }
-      ],
-      "inputs": [
-       "EN-COD1001457-EPI-100-film.txt",
-       "EN-COD1001457-EPI-100-substrate-2.txt",
-       "EN-COD1001457-EPI-100-substrate-3.txt",
-       "EN-COD1001457-EPI-100-substrate-4.txt",
-       "EN-COD1001457-EPI-100-substrate-5.txt"
-      ],
-      "correct_label": "C",
-      "audit": [
-       {
-        "label": "A",
-        "rule": "runner_up",
-        "reason": "失配 7.74%，比答案大。"
-       },
-       {
-        "label": "B",
-        "rule": "d_spacing_match",
-        "reason": "拿晶面间距 d 当面内周期来比时它最好（0.12%）。"
-       },
-       {
-        "label": "C",
-        "rule": "correct",
-        "reason": "真实平移格网格 3.9243 / 12.3644 Å、90.00°，失配 5.90%，最小。"
-       },
-       {
-        "label": "D",
-        "rule": "bulk_lattice_parameter",
-        "reason": "不看晶面，直接比体相晶格常数 a时它最好（0.07%）。"
-       }
-      ]
-     },
      {
       "instance": "EN-COD4123005-EPI-010",
       "question": "Table 1 lists every atom of one conventional cell of the film crystal Barium iron arsenide (BaFe2As2) (As2 Ba Fe2, COD 4123005); tables 2–5 list every atom of one conventional cell of four candidate substrate crystals (cell parameters in the first line of each table). The film is to be grown with its (0 1 0) plane on the substrate surface. Each option names a substrate table and the plane of that substrate used as the surface (Miller indices of its conventional cell). For each crystal use its true translational periodicity: every lattice translation of the structure, including centring translations. The surface mesh of a plane is its two-dimensional lattice of translations, in reduced form (the two shortest non-parallel translations in the plane; mesh angle taken between 60° and 90°). A film mesh and a substrate mesh are compatible only if their mesh angles differ by at most 2°; their mismatch is then the larger of |s₁ − f₁|/f₁ and |s₂ − f₂|/f₂, where f₁ ≤ f₂ and s₁ ≤ s₂ are the two mesh lengths of film and substrate. Meshes are compared one to one (no supercells), and the film may be rotated within the plane. Which substrate surface gives the smallest mismatch?",
@@ -2011,6 +1959,58 @@
         "label": "D",
         "rule": "conventional_cell_mesh",
         "reason": "忘了带心平移，用常规晶胞的面内格子算网格时它最好（0.93%）。"
+       }
+      ]
+     },
+     {
+      "instance": "EN-COD5910147-EPI-101",
+      "question": "Table 1 lists every atom of one conventional cell of the film crystal β-tridymite (SiO2) (O2 Si, COD 5910147); tables 2–5 list every atom of one conventional cell of four candidate substrate crystals (cell parameters in the first line of each table). The film is to be grown with its (1 0 1) plane on the substrate surface. Each option names a substrate table and the plane of that substrate used as the surface (Miller indices of its conventional cell). For each crystal use its true translational periodicity: every lattice translation of the structure, including centring translations. The surface mesh of a plane is its two-dimensional lattice of translations, in reduced form (the two shortest non-parallel translations in the plane; mesh angle taken between 60° and 90°). A film mesh and a substrate mesh are compatible only if their mesh angles differ by at most 2°; their mismatch is then the larger of |s₁ − f₁|/f₁ and |s₂ − f₂|/f₂, where f₁ ≤ f₂ and s₁ ≤ s₂ are the two mesh lengths of film and substrate. Meshes are compared one to one (no supercells), and the film may be rotated within the plane. Which substrate surface gives the smallest mismatch?",
+      "options": [
+       {
+        "label": "A",
+        "value": "Table 4: Hematite (Fe2O3) (Fe2 O3, COD 9000139), (0 0 1)"
+       },
+       {
+        "label": "B",
+        "value": "Table 3: MgZn2 (Mg Zn2, COD 5910078), (0 1 1)"
+       },
+       {
+        "label": "C",
+        "value": "Table 5: silicon (Si, COD 9008565), (0 1 1)"
+       },
+       {
+        "label": "D",
+        "value": "Table 2: aragonite (CaCO3, COD 2100187), (0 1 1)"
+       }
+      ],
+      "inputs": [
+       "EN-COD5910147-EPI-101-film.txt",
+       "EN-COD5910147-EPI-101-substrate-2.txt",
+       "EN-COD5910147-EPI-101-substrate-3.txt",
+       "EN-COD5910147-EPI-101-substrate-4.txt",
+       "EN-COD5910147-EPI-101-substrate-5.txt"
+      ],
+      "correct_label": "B",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "bulk_lattice_parameter",
+        "reason": "不看晶面，直接比体相晶格常数 a时它最好（0.16%）。"
+       },
+       {
+        "label": "B",
+        "rule": "correct",
+        "reason": "真实平移格网格 5.1500 / 9.9213 Å、74.96°，失配 2.95%，最小。"
+       },
+       {
+        "label": "C",
+        "rule": "d_spacing_match",
+        "reason": "拿晶面间距 d 当面内周期来比时它最好（0.23%）。"
+       },
+       {
+        "label": "D",
+        "rule": "ignore_mesh_angle",
+        "reason": "只比两条边长，不管网格角是否相容时它最好（1.93%）。"
        }
       ]
      }
@@ -2358,7 +2358,7 @@
    },
    "L1": "pending",
    "L2": "pending",
-   "instances": 13,
+   "instances": 12,
    "L1_record": null,
    "L2_record": null,
    "card": {
@@ -2518,7 +2518,7 @@
    },
    "L1": "pending",
    "L2": "pending",
-   "instances": 4,
+   "instances": 2,
    "L1_record": null,
    "L2_record": null,
    "card": {
@@ -2551,96 +2551,44 @@
     },
     "samples": [
      {
-      "instance": "EN-COD9008326-PEAK-Cr",
-      "question": "The table lists every atom of one conventional cell (cell parameters in the first line of the table) of LiFeAs (As Fe Li, COD 9008326). Use the kinematic structure factor with atomic numbers as angle-independent weights (As = 33, Fe = 26, Li = 3). For radiation of wavelength 2.28970 Å and first-order Bragg diffraction, at what angle 2θ does the lowest-angle reflection with non-zero intensity appear?",
+      "instance": "EN-COD1524640-PEAK-Cu",
+      "question": "The table lists every atom of one conventional cell (cell parameters in the first line of the table) of CeCoIn5 (Ce Co In5, COD 1524640). Use the kinematic structure factor with atomic numbers as angle-independent weights (Ce = 58, Co = 27, In = 49). For radiation of wavelength 1.54056 Å and first-order Bragg diffraction, at what angle 2θ does the lowest-angle reflection with non-zero intensity appear?",
       "options": [
        {
         "label": "A",
-        "value": "10.39",
+        "value": "11.73",
         "unit": "degree"
        },
        {
         "label": "B",
-        "value": "20.78",
+        "value": "19.28",
         "unit": "degree"
        },
        {
         "label": "C",
-        "value": "35.30",
+        "value": "23.58",
         "unit": "degree"
        },
        {
         "label": "D",
-        "value": "74.66",
+        "value": "39.12",
         "unit": "degree"
        }
       ],
       "inputs": [
-       "EN-COD9008326-PEAK-Cr-cell.txt"
+       "EN-COD1524640-PEAK-Cu-cell.txt"
       ],
-      "correct_label": "B",
+      "correct_label": "A",
       "audit": [
        {
         "label": "A",
-        "rule": "theta_not_two_theta",
-        "reason": "报告了 θ 而非 2θ。"
+        "rule": "correct",
+        "reason": "第一个 |F|≠0 的反射 (0 0 1)，d = 7.54000 Å，2θ = 2 arcsin(λ/2d)。"
        },
        {
         "label": "B",
-        "rule": "correct",
-        "reason": "第一个 |F|≠0 的反射 (0 0 1)，d = 6.34900 Å，2θ = 2 arcsin(λ/2d)。"
-       },
-       {
-        "label": "C",
         "rule": "cubic_d_formula",
         "reason": "对非立方晶胞套用立方公式 d = a/√(h²+k²+l²)（忽略 b、c 与晶胞角）。"
-       },
-       {
-        "label": "D",
-        "rule": "strongest_not_first",
-        "reason": "把最强的反射 (0 2 0) 当作第一个峰（混淆了强度与出现角度）。"
-       }
-      ]
-     },
-     {
-      "instance": "FA-PEAK-B5H9",
-      "question": "The table lists every atom of one conventional cell (cell parameters in the first line of the table) of pentaborane (B5H9, COD 1521678). Use the kinematic structure factor with atomic numbers as angle-independent weights (B = 5, H = 1). For radiation of wavelength 1.54060 Å and first-order Bragg diffraction, at what angle 2θ does the lowest-angle reflection with non-zero intensity appear?",
-      "options": [
-       {
-        "label": "A",
-        "value": "4.33",
-        "unit": "degree"
-       },
-       {
-        "label": "B",
-        "value": "8.66",
-        "unit": "degree"
-       },
-       {
-        "label": "C",
-        "value": "17.37",
-        "unit": "degree"
-       },
-       {
-        "label": "D",
-        "value": "21.61",
-        "unit": "degree"
-       }
-      ],
-      "inputs": [
-       "FA-PEAK-B5H9-cell.txt"
-      ],
-      "correct_label": "B",
-      "audit": [
-       {
-        "label": "A",
-        "rule": "theta_not_two_theta",
-        "reason": "报告了 θ 而非 2θ。"
-       },
-       {
-        "label": "B",
-        "rule": "correct",
-        "reason": "第一个 |F|≠0 的反射 (0 1 0)，d = 10.20100 Å，2θ = 2 arcsin(λ/2d)。"
        },
        {
         "label": "C",
@@ -2650,7 +2598,59 @@
        {
         "label": "D",
         "rule": "strongest_not_first",
-        "reason": "把最强的反射 (1 -1 -2) 当作第一个峰（混淆了强度与出现角度）。"
+        "reason": "把最强的反射 (0 2 0) 当作第一个峰（混淆了强度与出现角度）。"
+       }
+      ]
+     },
+     {
+      "instance": "FA-PEAK-MOF5",
+      "question": "The table lists every atom of one conventional cubic cell of MOF-5 (Zn4O(BDC)3, COD 1516287). Use the kinematic structure factor with atomic numbers as angle-independent weights (C = 6, H = 1, O = 8, Zn = 30). For radiation of wavelength 1.54060 Å and first-order Bragg diffraction, at what angle 2θ does the lowest-angle reflection with non-zero intensity appear?",
+      "options": [
+       {
+        "label": "A",
+        "value": "2.96",
+        "unit": "degree"
+       },
+       {
+        "label": "B",
+        "value": "3.42",
+        "unit": "degree"
+       },
+       {
+        "label": "C",
+        "value": "4.84",
+        "unit": "degree"
+       },
+       {
+        "label": "D",
+        "value": "5.92",
+        "unit": "degree"
+       }
+      ],
+      "inputs": [
+       "FA-PEAK-MOF5-cell.txt"
+      ],
+      "correct_label": "D",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "theta_not_two_theta",
+        "reason": "报告了 θ 而非 2θ。"
+       },
+       {
+        "label": "B",
+        "rule": "assumed_lattice_rule:P",
+        "reason": "按简单立方晶格规则判断，得到 (1 0 0)；与实际坐标算出的结构因子不符。"
+       },
+       {
+        "label": "C",
+        "rule": "assumed_lattice_rule:I",
+        "reason": "按体心晶格规则判断，得到 (1 1 0)；与实际坐标算出的结构因子不符。"
+       },
+       {
+        "label": "D",
+        "rule": "correct",
+        "reason": "第一个 |F|≠0 的反射 (1 1 1)，d = 14.90990 Å，2θ = 2 arcsin(λ/2d)。"
        }
       ]
      }
@@ -2894,54 +2894,6 @@
     },
     "samples": [
      {
-      "instance": "EN-2GWA-FD-75-5-10",
-      "question": "The excerpt contains the ATOM records of the 7 nucleotides involved, from chain A of PDB entry 2GWA (Crystal Structure of a Complex Formed Between the DNA Holliday Junction and a Bis-Acridine Molecule. (X-ray, 1.75 Å)), copied unchanged (angstrom). You will attach a donor and an acceptor dye to one of the four candidate pairs; treat each dye as a point at the P atom of its nucleotide, with Förster radius R0 = 3.0 nm and the standard point-dipole Förster law. You want a steady-state FRET efficiency as close as possible to 0.75. Which pair should you label?",
-      "options": [
-       {
-        "label": "A",
-        "value": "Dc2–Dg9"
-       },
-       {
-        "label": "B",
-        "value": "Dt5–Da10"
-       },
-       {
-        "label": "C",
-        "value": "Dc2–Da6"
-       },
-       {
-        "label": "D",
-        "value": "Dg3–Dc7"
-       }
-      ],
-      "inputs": [
-       "2GWA-A-design-excerpt.pdb"
-      ],
-      "correct_label": "B",
-      "audit": [
-       {
-        "label": "A",
-        "rule": "complement",
-        "reason": "把效率算成 1 − E时它最接近目标（0.695）。"
-       },
-       {
-        "label": "B",
-        "rule": "correct",
-        "reason": "r = 2.48 nm，E = 0.760，最接近目标。"
-       },
-       {
-        "label": "C",
-        "rule": "farther_from_target",
-        "reason": "r = 2.15 nm，E = 0.881，离目标更远。"
-       },
-       {
-        "label": "D",
-        "rule": "inverse_square",
-        "reason": "把 r⁶ 写成 r²时它最接近目标（0.672）。"
-       }
-      ]
-     },
-     {
       "instance": "EN-3E07-FD-50-49-80",
       "question": "The excerpt contains the ATOM records of the 8 residues involved, from chain A of PDB entry 3E07 (Crystal structure of spatzle cystine knot (X-RAY DIFFRACTION, 2.40 Å)), copied unchanged (angstrom). You will attach a donor and an acceptor dye to one of the four candidate pairs; treat each dye as a point at the CA atom of its residue, with Förster radius R0 = 4.0 nm and the standard point-dipole Förster law. You want a steady-state FRET efficiency as close as possible to 0.50. Which pair should you label?",
       "options": [
@@ -2988,6 +2940,54 @@
         "reason": "r = 1.44 nm，E = 0.998，离目标更远。"
        }
       ]
+     },
+     {
+      "instance": "EN-3WGE-FD-50-207-282",
+      "question": "The excerpt contains the ATOM records of the 8 residues involved, from chain A of PDB entry 3WGE (Crystal structure of ERp46 Trx2 (X-RAY DIFFRACTION, 0.95 Å)), copied unchanged (angstrom). You will attach a donor and an acceptor dye to one of the four candidate pairs; treat each dye as a point at the CA atom of its residue, with Förster radius R0 = 2.0 nm and the standard point-dipole Förster law. You want a steady-state FRET efficiency as close as possible to 0.50. Which pair should you label?",
+      "options": [
+       {
+        "label": "A",
+        "value": "Asp207–Asp282"
+       },
+       {
+        "label": "B",
+        "value": "Glu235–Gly279"
+       },
+       {
+        "label": "C",
+        "value": "Gly186–Thr248"
+       },
+       {
+        "label": "D",
+        "value": "Ser187–Gln205"
+       }
+      ],
+      "inputs": [
+       "3WGE-A-design-excerpt.pdb"
+      ],
+      "correct_label": "A",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "correct",
+        "reason": "r = 2.01 nm，E = 0.492，最接近目标。"
+       },
+       {
+        "label": "B",
+        "rule": "farther_from_target",
+        "reason": "r = 2.24 nm，E = 0.334，离目标更远。"
+       },
+       {
+        "label": "C",
+        "rule": "farther_from_target",
+        "reason": "r = 1.68 nm，E = 0.739，离目标更远。"
+       },
+       {
+        "label": "D",
+        "rule": "farther_from_target",
+        "reason": "r = 2.29 nm，E = 0.309，离目标更远。"
+       }
+      ]
      }
     ]
    }
@@ -3014,7 +3014,7 @@
    },
    "L1": "pending",
    "L2": "pending",
-   "instances": 2,
+   "instances": 3,
    "L1_record": null,
    "L2_record": null,
    "card": {
@@ -3045,6 +3045,58 @@
      "template_review": "本轮迁移新建，待人工审核。"
     },
     "samples": [
+     {
+      "instance": "EN-1DCW-FRET-5-10",
+      "question": "The excerpt contains the ATOM records of chain A of PDB entry 1DCW (STRUCTURE OF A FOUR-WAY JUNCTION IN AN INVERTED REPEAT SEQUENCE. (X-ray, 2.10 Å)), copied unchanged. Model a FRET donor as a point at atom C1' of nucleotide Dt5 and an acceptor as a point at atom C1' of nucleotide Dg10. Assume a Förster radius R0 = 2.50 nm (orientation and spectral factors already included). What transfer efficiency does the Förster model predict?",
+      "options": [
+       {
+        "label": "A",
+        "value": "0.279",
+        "unit": ""
+       },
+       {
+        "label": "B",
+        "value": "0.515",
+        "unit": ""
+       },
+       {
+        "label": "C",
+        "value": "0.721",
+        "unit": ""
+       },
+       {
+        "label": "D",
+        "value": "0.890",
+        "unit": ""
+       }
+      ],
+      "inputs": [
+       "1DCW-chainA.pdb"
+      ],
+      "correct_label": "C",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "complement",
+        "reason": "报告了 1−E（供体保留的比例）。"
+       },
+       {
+        "label": "B",
+        "rule": "path_length_distance",
+        "reason": "用沿链骨架标记原子（C1'）的路径长度代替空间直线距离。"
+       },
+       {
+        "label": "C",
+        "rule": "correct",
+        "reason": "r = 2.1333 nm（直线距离），E = 1/(1+(r/R0)^6)。"
+       },
+       {
+        "label": "D",
+        "rule": "closest_atom_pair",
+        "reason": "用两残基间最近的重原子对距离（1.765 nm）代替指定标记原子的间距。"
+       }
+      ]
+     },
      {
       "instance": "EN-1IX9-FRET-22-104",
       "question": "The excerpt contains the ATOM records of chain A of PDB entry 1IX9 (Crystal Structure of the E. coli Manganase(III) superoxide dismutase mutant Y174F at 0.90 angstroms resolution. (X-RAY DIFFRACTION, 0.90 Å)), copied unchanged. Model a FRET donor as a point at atom CA of Thr22 and an acceptor as a point at atom CA of Arg104. Assume a Förster radius R0 = 4.00 nm (orientation and spectral factors already included). What transfer efficiency does the Förster model predict?",
@@ -3094,58 +3146,6 @@
         "label": "D",
         "rule": "closest_atom_pair",
         "reason": "用两残基间最近的重原子对距离（3.259 nm）代替指定标记原子的间距。"
-       }
-      ]
-     },
-     {
-      "instance": "EN-467D-FRET-1-7",
-      "question": "The excerpt contains the ATOM records of chain A of PDB entry 467D (The structure of a decamer forming a four-way junction (X-ray, 2.16 Å)), copied unchanged. Model a FRET donor as a point at atom C1' of nucleotide Dc1 and an acceptor as a point at atom C1' of nucleotide Dc7. Assume a Förster radius R0 = 4.00 nm (orientation and spectral factors already included). What transfer efficiency does the Förster model predict?",
-      "options": [
-       {
-        "label": "A",
-        "value": "0.075",
-        "unit": ""
-       },
-       {
-        "label": "B",
-        "value": "0.500",
-        "unit": ""
-       },
-       {
-        "label": "C",
-        "value": "0.747",
-        "unit": ""
-       },
-       {
-        "label": "D",
-        "value": "0.925",
-        "unit": ""
-       }
-      ],
-      "inputs": [
-       "467D-chainA.pdb"
-      ],
-      "correct_label": "D",
-      "audit": [
-       {
-        "label": "A",
-        "rule": "complement",
-        "reason": "报告了 1−E（供体保留的比例）。"
-       },
-       {
-        "label": "B",
-        "rule": "r_equals_R0_default",
-        "reason": "未计算距离，默认 r≈R0，直接取 E=0.5。"
-       },
-       {
-        "label": "C",
-        "rule": "path_length_distance",
-        "reason": "用沿链骨架标记原子（C1'）的路径长度代替空间直线距离。"
-       },
-       {
-        "label": "D",
-        "rule": "correct",
-        "reason": "r = 2.6302 nm（直线距离），E = 1/(1+(r/R0)^6)。"
        }
       ]
      }
@@ -3474,6 +3474,176 @@
    }
   },
   {
+   "unit": "intercalation_choice",
+   "kind": "family",
+   "ability": "design",
+   "registry_id": "intercalation_choice",
+   "generator": "task_families/intercalation.py",
+   "checker": "checkers/intercalation.py",
+   "checker_function": "intercalation_choice",
+   "bindings": {
+    "L1": {
+     "registry_row": "9c4b3124bd1158c31bd68c7d8c3c545f4cfe2a843c7480aefec6de97469e289e",
+     "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+     "task_families/cleavage.py": "e16ce6ce1571dd6d619446f35d9a0b7d61cf4cbf5182a0dab643c612dc88fe1b",
+     "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+     "task_families/intercalation.py": "5576926b3982842d63bee2b1273e5bf3f1c14b7c615026830ec527bd517c4a7f",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+     "task_families/layers.py": "69d887656803adf44efdabb1e1ba342f61dff48364a6f3e8f7a7f073091ec8dd",
+     "task_families/polyhedra.py": "7cb8a8b635cad76abab11c66b4f2b6008fd3b7c66f404b7284c55914553d8013"
+    },
+    "L2": {
+     "checkers/cells.py": "32f8883449688764b630f784426bc067c5b23b09e54bbd1d4b6693e0f06fe285",
+     "checkers/cleavage.py": "8fd10289ed8e34d0ee2f24b5e8e914f35adb2d76023db3938074e0853bcbbfe4",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/intercalation.py": "372af2a437409670b8b20810f39e93a37edfa4c3ef2640afe464dd36ef7d1abf",
+     "checkers/layers.py": "e57cd390feb943980de267281a5f3846a331decb2fd82ca376b4e1719f5908bf"
+    }
+   },
+   "L1": "approved",
+   "L2": "approved",
+   "instances": 1,
+   "L1_record": {
+    "reviewer": "agent panel: kimi-k2-thinking, gpt-6.1-sol",
+    "date": "2026-11-12",
+    "decision": "approved"
+   },
+   "L2_record": {
+    "reviewer": "agent panel: unknown (Kimi Work agent), gpt-6.1-sol",
+    "date": "2026-11-14",
+    "decision": "approved"
+   },
+   "card": {
+    "template": {
+     "name": "插层宿主选择",
+     "concept": "给定客体离子（Li⁺、Na⁺、K⁺、Cu⁺、Ag⁺、Mg²⁺），四个层状宿主里哪个的范德华间隙需要的刚性扩张最小：客体坐在间隙中面上余量最大的空穴（候选为原子投影与同面三原子质心），扩张使该处余量达到客体半径。不生成插层后结构（原则 9）。",
+     "inputs": "四张常规晶胞全部原子分数坐标表；客体与阴离子的 Shannon 半径（题面给出）。",
+     "physical_conditions": "刚性层、硬球、位点固定在中面。",
+     "reasoning_scale": "答案宿主的层间距",
+     "scale_limits": "宿主须为 F3 意义下沿 (0 0 1) 唯一堆叠的层状无机晶体，间隙面全为 S/Se/Te 且平整（面与同层下一原子层位 ≥ 1.0 Å；1T′-MoTe₂、Td-WTe₂ 不取）；四种不同化合物。",
+     "source_basis": "COD；Shannon (1976) 离子半径",
+     "answer_method": "同 F3 定层与间隙；候选位点取中面上原子投影与同面三原子质心，余量 = min(到面原子距离 − 离子半径)，取最大者为位点；扩张 Δ = max(0, max_i 2(√((r_G + r_i)² − h_i²) − v_i))；答案 Δ 最小且领先 ≥ 0.10 Å。规格见 templates/family-specs/intercalation_choice.md。",
+     "distractor_mechanisms": [
+      "largest_gap",
+      "largest_interlayer_spacing",
+      "vertical_only",
+      "largest_lattice_c",
+      "runner_up",
+      "larger_expansion"
+     ],
+     "four_choice_validation": "四个宿主（表号按 COD 排），恰好一个扩张最小且领先 ≥ 0.10 Å；至少一个错误选项由登记误读选出。",
+     "principle": "插层位点的硬球几何（Whittingham 1978）；Shannon 离子半径。",
+     "validation": "独立检查器 checkers/intercalation.py 由另一个模型（sonnet）只按规格写成。核对：TiS₂ 插 Li⁺ 需扩张 0.55 Å，与 LiTiS₂ 实测 c 轴 +0.49 Å 同量级。",
+     "limits": "刚性层硬球模型；不计层滑移、电荷转移与客体极化；扩张量是几何下限。",
+     "template_review": "规格已批（2026-11-12：位点模型、间隙面须平整）；L1 未做。"
+    },
+    "samples": [
+     {
+      "instance": "EN-COD9012064-ICAL-Cu",
+      "question": "Tables 1–4 list every atom of one conventional cell of four layered host crystals (cell parameters in the first line of each table). Treat each crystal as infinite and periodic. The shortest distance of an atom is its distance to the nearest other atom; the first-shell elements of an atom are the elements whose nearest atom lies within 0.001 Å of its shortest distance. Two atoms are bonded if, for at least one of them, the other atom's element is one of its first-shell elements and their distance is at most 1.2 times its shortest distance. In every host the layers are stacked along the (0 0 1) planes: a plane of this family can lie between two layers without crossing any bond, and the van der Waals gap lies between the outermost atomic planes (the gap faces) of two adjacent layers. A Cu⁺ ion (radius 0.77 Å) is to be placed on the mid-plane of the gap, at the candidate site with the largest clearance. Candidate sites are the points of the mid-plane directly above or below any atom, and the centroids of any three atoms of one gap face whose pairwise distances parallel to the planes are all at most 1.2 times the shortest such distance between atoms of that face. The clearance of a point is the smallest value, over the atoms of both gap faces, of its distance to the atom minus the atom's ionic radius (S²⁻ 1.84 Å, Te²⁻ 2.21 Å). The layers then move apart rigidly along the normal, keeping the site on the mid-plane; the expansion is the smallest increase of the gap width that makes the clearance at the site at least 0.77 Å. Which host needs the smallest expansion?",
+      "options": [
+       {
+        "label": "A",
+        "value": "Table 3: Mo S2 (Mo S2, COD 9009148)"
+       },
+       {
+        "label": "B",
+        "value": "Table 1: 2H-TaS2 (S2 Ta, COD 9007815)"
+       },
+       {
+        "label": "C",
+        "value": "Table 4: Tellurobismuthite (Bi2Te3) (Bi2 Te3, COD 9012064)"
+       },
+       {
+        "label": "D",
+        "value": "Table 2: 2H-MoTe2 (Mo Te2, COD 9009147)"
+       }
+      ],
+      "inputs": [
+       "EN-COD9012064-ICAL-Cu-host-1.txt",
+       "EN-COD9012064-ICAL-Cu-host-2.txt",
+       "EN-COD9012064-ICAL-Cu-host-3.txt",
+       "EN-COD9012064-ICAL-Cu-host-4.txt"
+      ],
+      "correct_label": "C",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "vertical_only",
+        "reason": "只算正对的两个面原子（比 g − 2r）时它排第一（-0.611 Å）；实际需扩张 0.664 Å。"
+       },
+       {
+        "label": "B",
+        "rule": "runner_up",
+        "reason": "需扩张 0.618 Å，比答案多。"
+       },
+       {
+        "label": "C",
+        "rule": "correct",
+        "reason": "空穴余量 0.646 Å，需扩张 0.505 Å，最小。"
+       },
+       {
+        "label": "D",
+        "rule": "largest_gap",
+        "reason": "选范德华间隙最宽的宿主时它排第一（3.382 Å）；实际需扩张 0.979 Å。"
+       }
+      ]
+     },
+     {
+      "instance": "EN-COD1011330-ICAL-Ag",
+      "question": "Tables 1–4 list every atom of one conventional cell of four layered host crystals (cell parameters in the first line of each table). Treat each crystal as infinite and periodic. The shortest distance of an atom is its distance to the nearest other atom; the first-shell elements of an atom are the elements whose nearest atom lies within 0.001 Å of its shortest distance. Two atoms are bonded if, for at least one of them, the other atom's element is one of its first-shell elements and their distance is at most 1.2 times its shortest distance. In every host the layers are stacked along the (0 0 1) planes: a plane of this family can lie between two layers without crossing any bond, and the van der Waals gap lies between the outermost atomic planes (the gap faces) of two adjacent layers. A Ag⁺ ion (radius 1.15 Å) is to be placed on the mid-plane of the gap, at the candidate site with the largest clearance. Candidate sites are the points of the mid-plane directly above or below any atom, and the centroids of any three atoms of one gap face whose pairwise distances parallel to the planes are all at most 1.2 times the shortest such distance between atoms of that face. The clearance of a point is the smallest value, over the atoms of both gap faces, of its distance to the atom minus the atom's ionic radius (S²⁻ 1.84 Å, Te²⁻ 2.21 Å). The layers then move apart rigidly along the normal, keeping the site on the mid-plane; the expansion is the smallest increase of the gap width that makes the clearance at the site at least 1.15 Å. Which host needs the smallest expansion?",
+      "options": [
+       {
+        "label": "A",
+        "value": "Table 1: Berndtite (SnS2) (S2 Sn, COD 1011330)"
+       },
+       {
+        "label": "B",
+        "value": "Table 2: Tellurantimony (Sb2Te3) (Sb2 Te3, COD 9007590)"
+       },
+       {
+        "label": "C",
+        "value": "Table 3: 2H-MoTe2 (Mo Te2, COD 9009147)"
+       },
+       {
+        "label": "D",
+        "value": "Table 4: Mo S2 (Mo S2, COD 9009148)"
+       }
+      ],
+      "inputs": [
+       "EN-COD1011330-ICAL-Ag-host-1.txt",
+       "EN-COD1011330-ICAL-Ag-host-2.txt",
+       "EN-COD1011330-ICAL-Ag-host-3.txt",
+       "EN-COD1011330-ICAL-Ag-host-4.txt"
+      ],
+      "correct_label": "A",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "correct",
+        "reason": "空穴余量 0.711 Å，需扩张 1.351 Å，最小。"
+       },
+       {
+        "label": "B",
+        "rule": "largest_interlayer_spacing",
+        "reason": "选层间距最大的宿主时它排第一（10.153 Å）；实际需扩张 1.763 Å。"
+       },
+       {
+        "label": "C",
+        "rule": "largest_gap",
+        "reason": "选范德华间隙最宽的宿主时它排第一（3.382 Å）；实际需扩张 1.971 Å。"
+       },
+       {
+        "label": "D",
+        "rule": "vertical_only",
+        "reason": "只算正对的两个面原子（比 g − 2r）时它排第一（-0.611 Å）；实际需扩张 1.669 Å。"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
    "unit": "isotopologue_design",
    "kind": "family",
    "ability": "design",
@@ -3495,7 +3665,7 @@
    },
    "L1": "pending",
    "L2": "pending",
-   "instances": 4,
+   "instances": 3,
    "L1_record": null,
    "L2_record": null,
    "card": {
@@ -3570,50 +3740,50 @@
       ]
      },
      {
-      "instance": "EN-QM7X-7044-ISO-101-8-9-12-13",
-      "question": "The supplied XYZ is the DFTB3+MBD-optimized geometry of QM7-X molecule 7044 (C3H6O3S, 13 atoms, angstrom); rows are counted from 1 after the two header lines. Model conditions: a rigid rotor at exactly the supplied geometry (no vibrational averaging, no centrifugal distortion); masses of the most abundant isotopes: C 12.000000 u, H 1.007825 u, O 15.994915 u, S 31.972071 u; rotational constants A ≥ B ≥ C are h/(8π²I) with I_a ≤ I_b ≤ I_c the principal moments of inertia about the centre of mass; h = 6.62607015×10⁻³⁴ J s, 1 u = 1.66053906660×10⁻²⁷ kg. You will record the rotational spectrum of one singly deuterated isotopologue: exactly one of the hydrogen atoms H8, H9, H12, H13 (rows counted from 1 after the two XYZ header lines) is replaced by deuterium, D 2.014102 u, at the same position. Candidates: H8 is bonded to C1, the methyl carbon (CH3); H9 is bonded to C1, the methyl carbon (CH3); H12 is bonded to C3, the alkene carbon (C=C); H13 is bonded to O7, the sulfonic acid hydroxyl oxygen (S–OH). You want the largest change in the frequency of the J_KaKc = 1_01 ← 0_00 transition relative to the parent molecule (largest absolute shift). Exactly one candidate gives the largest shift. Which hydrogen should be substituted?",
+      "instance": "EN-SAMPL9-WP6-G10-ISO-110-22-27-29-31",
+      "question": "The supplied XYZ is guest G10 (trimethyl-[[4-[(trimethylammonio)methyl]phenyl]methyl]ammonium) of the SAMPL9 WP6 host–guest challenge, one 3D structure (42 atoms, angstrom); rows are counted from 1 after the two header lines. Model conditions: a rigid rotor at exactly the supplied geometry (no vibrational averaging, no centrifugal distortion); masses of the most abundant isotopes: C 12.000000 u, H 1.007825 u, N 14.003074 u; rotational constants A ≥ B ≥ C are h/(8π²I) with I_a ≤ I_b ≤ I_c the principal moments of inertia about the centre of mass; h = 6.62607015×10⁻³⁴ J s, 1 u = 1.66053906660×10⁻²⁷ kg. You will record the rotational spectrum of one singly deuterated isotopologue: exactly one of the hydrogen atoms H22, H27, H29, H31 (rows counted from 1 after the two XYZ header lines) is replaced by deuterium, D 2.014102 u, at the same position. Candidates: H22 is bonded to C7, the methyl carbon (CH3); H27 is bonded to C9, the methyl carbon (CH3); H29 is bonded to C9, the methyl carbon (CH3); H31 is bonded to C10, the methyl carbon (CH3). You want the largest change in the frequency of the J_KaKc = 1_10 ← 0_00 transition relative to the parent molecule (largest absolute shift). Exactly one candidate gives the largest shift. Which hydrogen should be substituted?",
       "options": [
        {
         "label": "A",
-        "value": "H13 (row 13)"
+        "value": "H31 (row 31)"
        },
        {
         "label": "B",
-        "value": "H9 (row 9)"
+        "value": "H27 (row 27)"
        },
        {
         "label": "C",
-        "value": "H8 (row 8)"
+        "value": "H29 (row 29)"
        },
        {
         "label": "D",
-        "value": "H12 (row 12)"
+        "value": "H22 (row 22)"
        }
       ],
       "inputs": [
-       "QM7X-7044.xyz"
+       "WP6-G10.xyz"
       ],
       "correct_label": "C",
       "audit": [
        {
         "label": "A",
-        "rule": "best_for_other_line:110",
-        "reason": "对 1_10 ← 0_00 跃迁位移最大（-126.07 MHz），看错了谱线。"
+        "rule": "smaller_shift",
+        "reason": "谱线位移 -7.62 MHz，小于正确项。"
        },
        {
         "label": "B",
-        "rule": "smaller_shift",
-        "reason": "谱线位移 -66.78 MHz，小于正确项。"
+        "rule": "best_for_other_line:101",
+        "reason": "对 1_01 ← 0_00 跃迁位移最大（-6.21 MHz），看错了谱线。"
        },
        {
         "label": "C",
         "rule": "correct",
-        "reason": "取代后 1_01 ← 0_00 位移 -131.96 MHz，最大（第二名 -66.78 MHz）。"
+        "reason": "取代后 1_10 ← 0_00 位移 -10.36 MHz，最大（第二名 -7.62 MHz）。"
        },
        {
         "label": "D",
-        "rule": "best_for_other_line:111",
-        "reason": "对 1_11 ← 0_00 跃迁位移最大（-134.49 MHz），看错了谱线。"
+        "rule": "smaller_shift",
+        "reason": "谱线位移 -7.26 MHz，小于正确项。"
        }
       ]
      }
@@ -3791,182 +3961,6 @@
         "label": "D",
         "rule": "allowed_generic",
         "reason": "普通允许反射，非零。"
-       }
-      ]
-     }
-    ]
-   }
-  },
-  {
-   "unit": "layer_gap",
-   "kind": "family",
-   "ability": "perception",
-   "registry_id": "layer_gap",
-   "generator": "task_families/layers.py",
-   "checker": "checkers/layers.py",
-   "checker_function": "layer_gap",
-   "bindings": {
-    "L1": {
-     "registry_row": "99e0c0995afd861695c7faf303548ee854a4bd13e3040c8ec4b70bcd5fac81eb",
-     "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
-     "task_families/cleavage.py": "e16ce6ce1571dd6d619446f35d9a0b7d61cf4cbf5182a0dab643c612dc88fe1b",
-     "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
-     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
-     "task_families/layers.py": "69d887656803adf44efdabb1e1ba342f61dff48364a6f3e8f7a7f073091ec8dd",
-     "task_families/polyhedra.py": "7cb8a8b635cad76abab11c66b4f2b6008fd3b7c66f404b7284c55914553d8013"
-    },
-    "L2": {
-     "checkers/cells.py": "32f8883449688764b630f784426bc067c5b23b09e54bbd1d4b6693e0f06fe285",
-     "checkers/cleavage.py": "8fd10289ed8e34d0ee2f24b5e8e914f35adb2d76023db3938074e0853bcbbfe4",
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
-     "checkers/layers.py": "e57cd390feb943980de267281a5f3846a331decb2fd82ca376b4e1719f5908bf"
-    }
-   },
-   "L1": "approved",
-   "L2": "approved",
-   "instances": 2,
-   "L1_record": {
-    "reviewer": "agent panel: kimi-k2-thinking, gpt-6.1-sol",
-    "date": "2026-11-12",
-    "decision": "approved"
-   },
-   "L2_record": {
-    "reviewer": "agent panel: kimi-k2-thinking, gpt-6.1-sol",
-    "date": "2026-11-12",
-    "decision": "approved"
-   },
-   "card": {
-    "template": {
-     "name": "层间距与范德华间隙",
-     "concept": "层状晶体沿唯一堆叠面（有不切断任何键的切口、d 最大的晶面族）读出范德华间隙宽度、单层厚度或层间重复距离之一；键与无键切口沿用 cleavage_plane 的断键模型。",
-     "inputs": "常规晶胞全部原子分数坐标表（六参数表头）；堆叠面 (h k l)。",
-     "physical_conditions": "周期边界；完全占位；理想晶胞。",
-     "reasoning_scale": "层间重复距离",
-     "scale_limits": "只取无机晶体；晶胞 ≤ 120 个原子；堆叠面唯一、各间隙同宽、各层同厚（容差 0.01 Å）；单原子层不问厚度。",
-     "source_basis": "COD",
-     "answer_method": "层位 u = h·x + k·y + l·z，相邻层位间中点处无键跨过者为无键间隙（n 个）；间隙 = 两端层位差 × d，层厚 = 一层内层位跨度 × d，层间距 = d / n。规格见 templates/family-specs/layer_gap.md（已批）。",
-     "distractor_mechanisms": [
-      "lattice_parameter",
-      "ignore_layers_per_cell",
-      "gap_thickness_swap",
-      "shortest_contact_across_gap",
-      "centre_plane_spacing",
-      "half_thickness",
-      "spacing_as_thickness",
-      "gap_as_spacing",
-      "thickness_as_spacing",
-      "half_gap",
-      "two_layer_repeat",
-      "adjacent_plane_spacing"
-     ],
-     "four_choice_validation": "四个距离选项（0.01 Å），恰好一项在正确值 ±0.005 Å 内，其余相差 > 0.10 Å、彼此 > 0.05 Å；答案位次按批内目标（strict_rank）。",
-     "principle": "断键模型的层划分 + 沿法向的层位差。",
-     "validation": "独立检查器 checkers/layers.py 由另一个模型（sonnet）只按规格写成。",
-     "limits": "层的划分依赖几何键定义（层间有离子成键的不算层状）；理想晶胞；不含层间滑移与堆垛层错。",
-     "template_review": "规格已批（2026-11-12）；L1 未做。"
-    },
-    "samples": [
-     {
-      "instance": "EN-COD2310356-LGAP-layer_thickness",
-      "question": "The table lists every atom of one conventional cell (cell parameters in the first line of the table) of 1T'-MoTe2 (Mo Te2, COD 2310356). Treat the crystal as infinite and periodic. The shortest distance of an atom is its distance to the nearest other atom; the first-shell elements of an atom are the elements whose nearest atom lies within 0.001 Å of its shortest distance. Two atoms are bonded if, for at least one of them, the other atom's element is one of its first-shell elements and their distance is at most 1.2 times its shortest distance. The crystal is layered along the (0 0 1) planes (Miller indices of this conventional cell): a plane of this family can lie between two layers without crossing any bond, and a layer is the slab of atoms between two such bond-free gaps. Measure along the normal to these planes. What is the thickness of one layer, that is, the distance between its two outermost atomic planes? Distances are rounded to 0.01 Å.",
-      "options": [
-       {
-        "label": "A",
-        "value": "0.61",
-        "unit": "angstrom"
-       },
-       {
-        "label": "B",
-        "value": "2.05",
-        "unit": "angstrom"
-       },
-       {
-        "label": "C",
-        "value": "2.81",
-        "unit": "angstrom"
-       },
-       {
-        "label": "D",
-        "value": "4.10",
-        "unit": "angstrom"
-       }
-      ],
-      "inputs": [
-       "EN-COD2310356-LGAP-layer_thickness-cell.txt"
-      ],
-      "correct_label": "D",
-      "audit": [
-       {
-        "label": "A",
-        "rule": "adjacent_plane_spacing",
-        "reason": "把相邻两个原子面（间隙面到同层下一个原子面）的距离 0.610 Å 当成了层厚。"
-       },
-       {
-        "label": "B",
-        "rule": "half_thickness",
-        "reason": "只量了中心面到表面（半层）。"
-       },
-       {
-        "label": "C",
-        "rule": "gap_thickness_swap",
-        "reason": "报了范德华间隙。"
-       },
-       {
-        "label": "D",
-        "rule": "correct",
-        "reason": "沿 (0 0 1) 法向：d = 13.8276 Å，每周期 2 层；间隙 2.8070 Å，层厚 4.1040 Å，层间距 6.9138 Å。"
-       }
-      ]
-     },
-     {
-      "instance": "EN-COD9007590-LGAP-gap",
-      "question": "The table lists every atom of one conventional cell (cell parameters in the first line of the table) of Tellurantimony (Sb2Te3) (Sb2 Te3, COD 9007590). Treat the crystal as infinite and periodic. The shortest distance of an atom is its distance to the nearest other atom; the first-shell elements of an atom are the elements whose nearest atom lies within 0.001 Å of its shortest distance. Two atoms are bonded if, for at least one of them, the other atom's element is one of its first-shell elements and their distance is at most 1.2 times its shortest distance. The crystal is layered along the (0 0 1) planes (Miller indices of this conventional cell): a plane of this family can lie between two layers without crossing any bond, and a layer is the slab of atoms between two such bond-free gaps. Measure along the normal to these planes. What is the width of the van der Waals gap, that is, the distance between the outermost atomic planes of two adjacent layers? Distances are rounded to 0.01 Å.",
-      "options": [
-       {
-        "label": "A",
-        "value": "1.41",
-        "unit": "angstrom"
-       },
-       {
-        "label": "B",
-        "value": "2.81",
-        "unit": "angstrom"
-       },
-       {
-        "label": "C",
-        "value": "7.34",
-        "unit": "angstrom"
-       },
-       {
-        "label": "D",
-        "value": "30.46",
-        "unit": "angstrom"
-       }
-      ],
-      "inputs": [
-       "EN-COD9007590-LGAP-gap-cell.txt"
-      ],
-      "correct_label": "B",
-      "audit": [
-       {
-        "label": "A",
-        "rule": "half_gap",
-        "reason": "从间隙中线量到一侧表面（半个间隙）。"
-       },
-       {
-        "label": "B",
-        "rule": "correct",
-        "reason": "沿 (0 0 1) 法向：d = 30.4580 Å，每周期 3 层；间隙 2.8103 Å，层厚 7.3424 Å，层间距 10.1527 Å。"
-       },
-       {
-        "label": "C",
-        "rule": "gap_thickness_swap",
-        "reason": "报了单层厚度。"
-       },
-       {
-        "label": "D",
-        "rule": "ignore_layers_per_cell",
-        "reason": "用一个周期 d = 30.458 Å（含 3 层）当层间距。"
        }
       ]
      }
@@ -4178,7 +4172,7 @@
    },
    "L1": "pending",
    "L2": "pending",
-   "instances": 5,
+   "instances": 4,
    "L1_record": null,
    "L2_record": null,
    "card": {
@@ -4542,22 +4536,22 @@
     },
     "samples": [
      {
-      "instance": "EN-COD2310355-PANG-Te-W-2-MIN",
-      "question": "The table lists every atom of one conventional cell (cell parameters in the first line of the table) of Td-WTe2 (Te2 W, COD 2310355). Treat the crystal as infinite and periodic. Take the Te atom at fractional (0.1998, 0.5000, 0.6400) as the centre. Its coordination polyhedron consists of every W atom, periodic images included, whose distance from the centre is at most 1.2 times the shortest Te–W distance. What is the smallest W–Te–W angle between two vertices of this polyhedron? Angles are rounded to 0.1°.",
+      "instance": "EN-COD2310356-PANG-Te-Mo-5-MIN",
+      "question": "The table lists every atom of one conventional cell (cell parameters in the first line of the table) of 1T'-MoTe2 (Mo Te2, COD 2310356). Treat the crystal as infinite and periodic. Take the Te atom at fractional (0.0563, 0.2500, 0.3955) as the centre. Its coordination polyhedron consists of every Mo atom, periodic images included, whose distance from the centre is at most 1.2 times the shortest Te–Mo distance. What is the smallest Mo–Te–Mo angle between two vertices of this polyhedron? Angles are rounded to 0.1°.",
       "options": [
        {
         "label": "A",
-        "value": "63.6",
+        "value": "45.0",
         "unit": "degree"
        },
        {
         "label": "B",
-        "value": "80.4",
+        "value": "76.9",
         "unit": "degree"
        },
        {
         "label": "C",
-        "value": "91.5",
+        "value": "102.8",
         "unit": "degree"
        },
        {
@@ -4567,24 +4561,24 @@
        }
       ],
       "inputs": [
-       "EN-COD2310355-PANG-Te-W-2-MIN-cell.txt"
+       "EN-COD2310356-PANG-Te-Mo-5-MIN-cell.txt"
       ],
-      "correct_label": "A",
+      "correct_label": "B",
       "audit": [
        {
         "label": "A",
-        "rule": "correct",
-        "reason": "3 个 W（含周期像，≤ 1.2 × 2.7079 Å）构成的多面体里，最小的 W–Te–W 角。"
+        "rule": "overextended_polyhedron",
+        "reason": "把断层后面 4.097 Å 那一组也算进多面体（共 4 个顶点）。"
        },
        {
         "label": "B",
-        "rule": "incomplete_pair_search",
-        "reason": "没把所有顶点对都比一遍，取到的是次一类的角。"
+        "rule": "correct",
+        "reason": "3 个 Mo（含周期像，≤ 1.2 × 2.7888 Å）构成的多面体里，最小的 Mo–Te–Mo 角。"
        },
        {
         "label": "C",
-        "rule": "fractional_as_cartesian",
-        "reason": "把分数坐标差直接当直角坐标算角，忽略了晶胞边长与夹角。"
+        "rule": "incomplete_pair_search",
+        "reason": "没把所有顶点对都比一遍，取到的是次一类的角。"
        },
        {
         "label": "D",
@@ -4642,6 +4636,155 @@
         "label": "D",
         "rule": "regular_polyhedron_angle",
         "reason": "直接报了正八面体的最小角 90.00°，没有从坐标读出畸变。"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "unit": "reaction_mechanism_choice",
+   "kind": "family",
+   "ability": "inference",
+   "registry_id": "reaction_mechanism_choice",
+   "generator": "task_families/reaction_path.py",
+   "checker": "checkers/reaction_path.py",
+   "checker_function": "reaction_mechanism_choice",
+   "bindings": {
+    "L1": {
+     "registry_row": "0bccbe3071e285fe936a8f4ed5c4a95636eb4177012c50df5896ffcfa80616d9",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+     "task_families/reaction_path.py": "0667b4fbc08c412ab41cd30bde5d5c2bf819d4f0b86883db151c0b023cc9f236"
+    },
+    "L2": {
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/reaction_path.py": "2f8063c5f1a835d9919586a6af5304d2d35f5ae133c0141dc3624199bf3fd66f"
+    }
+   },
+   "L1": "pending",
+   "L2": "pending",
+   "instances": 1,
+   "L1_record": null,
+   "L2_record": null,
+   "card": {
+    "template": {
+     "name": "过渡态几何 → 反应机理（偶氮苯顺反异构）",
+     "concept": "给出一个已发表的过渡态与该分子的两个极小点，按题干印出的分类规则从几何判断它对应哪种运动：先数有几个 C–N=N 角张开到 160° 以上，只有都未张开时才看两环相对 N=N 是共面还是扭转。",
+     "inputs": "三个 XYZ（过渡态 + 两个极小点，附件名不透露哪个是顺式）；分类规则与阈值印在题干里。",
+     "physical_conditions": "omega-B97x/6-31G(d) 的势能面驻点与路径，按原数据集；题干写明理论级别。",
+     "reasoning_scale": "C–N=N–C 四原子片段（约 0.25–0.30 nm）",
+     "scale_limits": "尺度取决定判据的 C–N=N–C 片段，不取整个分子。",
+     "source_basis": "Landscape17（CC BY 4.0）发表的偶氮苯动力学转变网络：2 个极小点、4 个过渡态与 4 条最陡下降路径（608 帧），omega-B97x/6-31G(d)，每个过渡态经 Hessian 验证只有一个负特征值。资产由 tools/build_reaction_assets.py 从本地副本（inputs/landscape17/，不入库）转出，只去掉力列；源文件与资产双哈希见 docs/assets/families/reaction/sources.json。",
+     "answer_method": "代码按分类规则算出描述符，逐条比对四个机理的预期，恰好一个存活且必须是题卡结论。",
+     "distractor_mechanisms": [
+      "rotation_about_nn（绕 N=N 旋转：需两角未张开且两环扭转 60°–120°）",
+      "concerted_inversion（两个氮同时反转：需两角同时张开）",
+      "no_configuration_change（平面结构、两角都弯曲，实为苯环绕 C–N 转动）"
+     ],
+     "four_choice_validation": "四个机理各自对两个描述符给出完整预期；恰好一个存活；独立检查器重算并重做排除。",
+     "principle": "把机理放回它的几何判据上：几何量决定，不靠记忆已知结论。",
+     "validation": "独立检查器（checkers/reaction_path.py:reaction_mechanism_choice）读取哈希核对的题卡，核对三个附件与资产一致，从题干文本中重新解析三个阈值，用余弦定理与轴向正交框（Decimal）重算角与二面角（出题端用点积与平面法向量、浮点），重做排除并要求唯一存活者即题卡结论。",
+     "limits": "C–N=N–C 二面角在某个 C–N=N 角接近 180° 时病态（定义其中一个平面的三原子趋于共线），因此分类规则先看角、再看二面角，并在有角张开时把二面角判为未定义。 另外：Landscape17 只给驻点与路径，不给机理名称；\"反转/旋转/协同反转\"是偶氮苯文献的习惯叫法，答案完全由题干的分类规则作用于已发表坐标得出，不依赖未引用的论断。这些名称用得是否恰当、四个候选是否该是这四个，须 L1 对照原数据集与文献核对。",
+     "template_review": "2026-10-19 新建（填 C5a 反应路径与过渡态），待 L1/L2 人工审核。"
+    },
+    "samples": [
+     {
+      "instance": "FA-RXN-MECH-TS01",
+      "question": "Azobenzene, C6H5-N=N-C6H5, has two distinct configurations about its N=N bond, cis and trans. The structures below are stationary points of its potential energy surface at omega-B97x/6-31G(d), taken from a published kinetic transition network in which every minimum and every transition state was located and verified by Hessian analysis. The attached transition-state.xyz is the transition state under study; minimum-A.xyz and minimum-B.xyz are the two distinct minima of this molecule in the published network, one cis and one trans, attached for reference in no stated order (rows counted from 1 after the two XYZ header lines; the fragment is C6 (row 6) - N13 (row 13) = N14 (row 14) - C15 (row 15)). Classification convention for this question, applied to the C-N=N-C fragment: first count how many of the two C-N=N angles exceed 160 degrees. If one or both do, the C-N=N-C dihedral is treated as undefined, because a C-N=N angle near 180 degrees makes the three atoms of one of its planes collinear and the dihedral numerically unstable. If neither does, the two rings count as coplanar when the dihedral is within 20 degrees of 0 or of 180, and as twisted when it lies between 60 and 120 degrees. Which of the following describes this transition state?",
+      "options": [
+       {
+        "label": "A",
+        "value": "It interconverts the two configurations by rotation about the N=N bond: the two rings twist out of a common plane while both C-N=N angles stay bent."
+       },
+       {
+        "label": "B",
+        "value": "It does not interconvert the two configurations at all: it is a planar structure in which both C-N=N angles stay bent, so the motion is a rotation of one phenyl ring about its C-N bond."
+       },
+       {
+        "label": "C",
+        "value": "It interconverts the two configurations by inversion at one nitrogen: the C-N=N angle at that nitrogen opens towards 180 degrees within the plane of the fragment, while the other nitrogen keeps its bent geometry."
+       },
+       {
+        "label": "D",
+        "value": "It interconverts the two configurations by concerted inversion at both nitrogens: both C-N=N angles open towards 180 degrees at the same time."
+       }
+      ],
+      "inputs": [
+       "transition-state.xyz",
+       "minimum-A.xyz",
+       "minimum-B.xyz"
+      ],
+      "correct_label": "C",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "rotation_about_nn",
+        "reason": "与测得的 near_linear_count、ring_plane 矛盾：需要两个角都未张开、而且两环相对 N=N 扭转到 60°-120° 之间。（分类规则（题干给出）；结构见 Landscape17/azobenzene/Conformations/coordsts_0_1.xyz（数据集按文件名记为连接极小点 0 与 1））"
+       },
+       {
+        "label": "B",
+        "rule": "no_configuration_change",
+        "reason": "与测得的 near_linear_count、ring_plane 矛盾：需要两个角都未张开、而且两环共面。（分类规则（题干给出）；结构见 Landscape17/azobenzene/Conformations/coordsts_0_1.xyz（数据集按文件名记为连接极小点 0 与 1））"
+       },
+       {
+        "label": "C",
+        "rule": "correct",
+        "reason": "按题干的分类规则，测得的几何只与这一条相符（两个 C–N=N 角为 115.941° 与 179.228°（超过 160° 的有 1 个），C–N=N–C 二面角 180.000°，判为 undefined）；依据 分类规则（题干给出）；结构见 Landscape17/azobenzene/Conformations/coordsts_0_1.xyz（数据集按文件名记为连接极小点 0 与 1）。"
+       },
+       {
+        "label": "D",
+        "rule": "concerted_inversion",
+        "reason": "与测得的 near_linear_count 矛盾：需要两个 C–N=N 角同时张开到 160° 以上。（分类规则（题干给出）；结构见 Landscape17/azobenzene/Conformations/coordsts_0_1.xyz（数据集按文件名记为连接极小点 0 与 1））"
+       }
+      ]
+     },
+     {
+      "instance": "FA-RXN-MECH-TS002",
+      "question": "Azobenzene, C6H5-N=N-C6H5, has two distinct configurations about its N=N bond, cis and trans. The structures below are stationary points of its potential energy surface at omega-B97x/6-31G(d), taken from a published kinetic transition network in which every minimum and every transition state was located and verified by Hessian analysis. The attached transition-state.xyz is the transition state under study; minimum-A.xyz and minimum-B.xyz are the two distinct minima of this molecule in the published network, one cis and one trans, attached for reference in no stated order (rows counted from 1 after the two XYZ header lines; the fragment is C6 (row 6) - N13 (row 13) = N14 (row 14) - C15 (row 15)). Classification convention for this question, applied to the C-N=N-C fragment: first count how many of the two C-N=N angles exceed 160 degrees. If one or both do, the C-N=N-C dihedral is treated as undefined, because a C-N=N angle near 180 degrees makes the three atoms of one of its planes collinear and the dihedral numerically unstable. If neither does, the two rings count as coplanar when the dihedral is within 20 degrees of 0 or of 180, and as twisted when it lies between 60 and 120 degrees. Which of the following describes this transition state?",
+      "options": [
+       {
+        "label": "A",
+        "value": "It does not interconvert the two configurations at all: it is a planar structure in which both C-N=N angles stay bent, so the motion is a rotation of one phenyl ring about its C-N bond."
+       },
+       {
+        "label": "B",
+        "value": "It interconverts the two configurations by rotation about the N=N bond: the two rings twist out of a common plane while both C-N=N angles stay bent."
+       },
+       {
+        "label": "C",
+        "value": "It interconverts the two configurations by inversion at one nitrogen: the C-N=N angle at that nitrogen opens towards 180 degrees within the plane of the fragment, while the other nitrogen keeps its bent geometry."
+       },
+       {
+        "label": "D",
+        "value": "It interconverts the two configurations by concerted inversion at both nitrogens: both C-N=N angles open towards 180 degrees at the same time."
+       }
+      ],
+      "inputs": [
+       "transition-state.xyz",
+       "minimum-A.xyz",
+       "minimum-B.xyz"
+      ],
+      "correct_label": "A",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "correct",
+        "reason": "按题干的分类规则，测得的几何只与这一条相符（两个 C–N=N 角为 120.546° 与 120.546°（超过 160° 的有 0 个），C–N=N–C 二面角 0.007°，判为 planar）；依据 分类规则（题干给出）；结构见 Landscape17/azobenzene/Conformations/coordsts_0_0_2.xyz（数据集按文件名记为连接极小点 0 与它自身）。"
+       },
+       {
+        "label": "B",
+        "rule": "rotation_about_nn",
+        "reason": "与测得的 ring_plane 矛盾：需要两个角都未张开、而且两环相对 N=N 扭转到 60°-120° 之间。（分类规则（题干给出）；结构见 Landscape17/azobenzene/Conformations/coordsts_0_0_2.xyz（数据集按文件名记为连接极小点 0 与它自身））"
+       },
+       {
+        "label": "C",
+        "rule": "inversion_at_one_nitrogen",
+        "reason": "与测得的 near_linear_count、ring_plane 矛盾：只有一个 C–N=N 角张开到 160° 以上时才成立。（分类规则（题干给出）；结构见 Landscape17/azobenzene/Conformations/coordsts_0_0_2.xyz（数据集按文件名记为连接极小点 0 与它自身））"
+       },
+       {
+        "label": "D",
+        "rule": "concerted_inversion",
+        "reason": "与测得的 near_linear_count、ring_plane 矛盾：需要两个 C–N=N 角同时张开到 160° 以上。（分类规则（题干给出）；结构见 Landscape17/azobenzene/Conformations/coordsts_0_0_2.xyz（数据集按文件名记为连接极小点 0 与它自身））"
        }
       ]
      }
@@ -4804,6 +4947,164 @@
         "label": "D",
         "rule": "other_J1_level:110",
         "reason": "能级标号对错：算成 1_10 ← 0_00 跃迁（A + B）。"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "unit": "salt_bridge",
+   "kind": "family",
+   "ability": "perception",
+   "registry_id": "salt_bridge",
+   "generator": "task_families/salt_bridge.py",
+   "checker": "checkers/salt_bridge.py",
+   "checker_function": "salt_bridge",
+   "bindings": {
+    "L1": {
+     "registry_row": "60479e0f4e6f878a6bb43493518cd5e08720bac951e7d45eb8681530adaa7164",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+     "task_families/local_geometry.py": "665e26a336196774810b484a5c628e4edeba0065a411a4f4965a5e3f86f34e60",
+     "task_families/protein_design.py": "8c87b2ef8e77b72fe8391eac9d661141ecb7b15caa63aba9decea96a8b968f5c",
+     "task_families/salt_bridge.py": "a4e16231b714b1a797faf3a81a2cae6fa12aa5b9c889e1c8da7c6323f0a99734"
+    },
+    "L2": {
+     "checkers/cells.py": "32f8883449688764b630f784426bc067c5b23b09e54bbd1d4b6693e0f06fe285",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/migrated.py": "f1cf6f20bca7ad81fd3b5ee5c6749084a090a32dd40b0a394768995a6e3a42eb",
+     "checkers/salt_bridge.py": "f6e03ffb1dfeefe12b6c6f332b63ccc42a8d4a7e21d067f51e792a37f17141cb"
+    }
+   },
+   "L1": "approved",
+   "L2": "approved",
+   "instances": 3,
+   "L1_record": {
+    "reviewer": "agent panel: unknown (Kimi Work agent), gpt-6.1-sol",
+    "date": "2026-11-14",
+    "decision": "approved"
+   },
+   "L2_record": {
+    "reviewer": "agent panel: unknown (Kimi Work agent), gpt-6.1-sol",
+    "date": "2026-11-14",
+    "decision": "approved"
+   },
+   "card": {
+    "template": {
+     "name": "盐桥识别",
+     "concept": "蛋白链上 8 个残基的 ATOM 记录与 4 对候选酸性–碱性残基，按题面判据（侧链羧基 O 到侧链 N ≤ 4.0 Å，Barlow & Thornton 1983）认出唯一构成盐桥的一对。",
+     "inputs": "8 个残基的 ATOM 记录（PDB 原样照抄）；题面给出判据与原子名。",
+     "physical_conditions": "晶体结构单一构象；几何判据。",
+     "reasoning_scale": "候选残基对的 Cα–Cα 距离",
+     "scale_limits": "只用编号 ≥ 1、无替代构象、无插入码的残基（fix-protein-residues 规则）。",
+     "source_basis": "RCSB PDB（wwPDB，CC0）",
+     "answer_method": "逐对求侧链羧基 O（Asp OD1/OD2、Glu OE1/OE2）到侧链 N（Lys NZ、Arg NE/NH1/NH2）的最短距离，≤ 4.0 Å 为盐桥。答案 ≤ 3.8 Å，其余 ≥ 4.3 Å。规格见 templates/family-specs/salt_bridge.md。",
+     "distractor_mechanisms": [
+      "calpha_closer",
+      "backbone_atoms",
+      "loose_cutoff",
+      "no_contact"
+     ],
+     "four_choice_validation": "四对共 8 个不同残基，恰好一对构成盐桥；至少两个错误选项来自登记的误读。",
+     "principle": "盐桥的几何判据（Barlow & Thornton 1983；Kumar & Nussinov 2002）。",
+     "validation": "独立检查器 checkers/salt_bridge.py 由另一个模型（sonnet）只按规格写成。探针 probe-salt_bridge-v01：503/503 一致。",
+     "limits": "只看 O–N 距离，不看质子化状态、溶剂暴露与静电能；单一构象；His 不算碱性残基。",
+     "template_review": "待审（L1 由跨厂商审查组判）。"
+    },
+    "samples": [
+     {
+      "instance": "EN-3L8W-SB-222-233",
+      "question": "The excerpt contains the ATOM records of the 8 residues involved, from chain A of PDB entry 3L8W (Urate oxidase from aspergillus flavus complexed with xanthin (X-RAY DIFFRACTION, 1.00 Å)), copied unchanged (angstrom). A salt bridge is a pair of an acidic residue (Asp or Glu) and a basic residue (Lys or Arg) in which at least one side-chain carboxylate oxygen (Asp OD1 or OD2, Glu OE1 or OE2) lies within 4.0 Å of at least one side-chain nitrogen (Lys NZ, Arg NE, NH1 or NH2). Exactly one of the four candidate pairs forms a salt bridge. Which pair is it?",
+      "options": [
+       {
+        "label": "A",
+        "value": "Glu249–Lys143"
+       },
+       {
+        "label": "B",
+        "value": "Asp141–Lys189"
+       },
+       {
+        "label": "C",
+        "value": "Asp222–Lys233"
+       },
+       {
+        "label": "D",
+        "value": "Asp11–Lys255"
+       }
+      ],
+      "inputs": [
+       "3L8W-A-design-excerpt.pdb"
+      ],
+      "correct_label": "C",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "loose_cutoff",
+        "reason": "截断放宽到 5.0 Å：侧链 O–N 最短 4.61 Å。"
+       },
+       {
+        "label": "B",
+        "rule": "calpha_closer",
+        "reason": "只看 Cα 远近：Cα–Cα 7.39 Å 比答案的 8.87 Å 还近，但侧链 O–N 最短 8.85 Å。"
+       },
+       {
+        "label": "C",
+        "rule": "correct",
+        "reason": "侧链 O–N 最短 2.71 Å ≤ 4.0 Å（Cα–Cα 8.87 Å）。"
+       },
+       {
+        "label": "D",
+        "rule": "no_contact",
+        "reason": "侧链 O–N 最短 23.36 Å，远超 4.0 Å。"
+       }
+      ]
+     },
+     {
+      "instance": "EN-6K0L-SB-504-571",
+      "question": "The excerpt contains the ATOM records of the 8 residues involved, from chain A of PDB entry 6K0L (The crystal structure of simian CD163 SRCR5 (X-RAY DIFFRACTION, 1.58 Å)), copied unchanged (angstrom). A salt bridge is a pair of an acidic residue (Asp or Glu) and a basic residue (Lys or Arg) in which at least one side-chain carboxylate oxygen (Asp OD1 or OD2, Glu OE1 or OE2) lies within 4.0 Å of at least one side-chain nitrogen (Lys NZ, Arg NE, NH1 or NH2). Exactly one of the four candidate pairs forms a salt bridge. Which pair is it?",
+      "options": [
+       {
+        "label": "A",
+        "value": "Glu535–Arg490"
+       },
+       {
+        "label": "B",
+        "value": "Glu544–Arg562"
+       },
+       {
+        "label": "C",
+        "value": "Glu2–Arg4"
+       },
+       {
+        "label": "D",
+        "value": "Asp504–Arg571"
+       }
+      ],
+      "inputs": [
+       "6K0L-A-design-excerpt.pdb"
+      ],
+      "correct_label": "D",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "backbone_atoms",
+        "reason": "把主链原子也算进来：任一 O 到任一 N 最短 3.57 Å ≤ 4.0 Å，但侧链 O–N 最短 8.45 Å。"
+       },
+       {
+        "label": "B",
+        "rule": "loose_cutoff",
+        "reason": "截断放宽到 5.0 Å：侧链 O–N 最短 4.41 Å。"
+       },
+       {
+        "label": "C",
+        "rule": "calpha_closer",
+        "reason": "只看 Cα 远近：Cα–Cα 5.38 Å 比答案的 5.61 Å 还近，但侧链 O–N 最短 10.50 Å。"
+       },
+       {
+        "label": "D",
+        "rule": "correct",
+        "reason": "侧链 O–N 最短 2.78 Å ≤ 4.0 Å（Cα–Cα 5.61 Å）。"
        }
       ]
      }
@@ -5112,6 +5413,166 @@
         "label": "D",
         "rule": "second_nearest_reference",
         "reason": "次近的参考构象（距离 42°，正确者 19°）；两者易混。"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "unit": "stacking_sequence",
+   "kind": "family",
+   "ability": "perception",
+   "registry_id": "stacking_sequence",
+   "generator": "task_families/stacking.py",
+   "checker": "checkers/stacking.py",
+   "checker_function": "stacking_sequence",
+   "bindings": {
+    "L1": {
+     "registry_row": "f696545fc356b99ab6c8dfc24354aea6d4e131dff5d408f6eb3825c2c4014a60",
+     "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+     "task_families/epitaxy.py": "03b6c3b94e84d582dc2ad2ee47430ec1d7a1e47ed44ca15464f94a9dd680e62e",
+     "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+     "task_families/polyhedra.py": "7cb8a8b635cad76abab11c66b4f2b6008fd3b7c66f404b7284c55914553d8013",
+     "task_families/stacking.py": "0ffa6b5b9a505b938faf3868c1ed6b10f7715be916d6cc140f6c20639ca61740"
+    },
+    "L2": {
+     "checkers/cells.py": "32f8883449688764b630f784426bc067c5b23b09e54bbd1d4b6693e0f06fe285",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/stacking.py": "46ef7bbc37b2d5dba4cc7938df83060d864c696ceb2d5406dd650879972c6a3a"
+    }
+   },
+   "L1": "approved",
+   "L2": "approved",
+   "instances": 2,
+   "L1_record": {
+    "reviewer": "agent panel: unknown (Kimi Work agent), gpt-6.1-sol",
+    "date": "2026-11-14",
+    "decision": "approved"
+   },
+   "L2_record": {
+    "reviewer": "agent panel: unknown (Kimi Work agent), gpt-6.1-sol",
+    "date": "2026-11-14",
+    "decision": "approved"
+   },
+   "card": {
+    "template": {
+     "name": "堆垛序列",
+     "concept": "只看一种元素，沿六方 / 三方晶胞的 c 轴（每层一个原子的三角网）或立方晶胞的 [1 1 1]（面心立方子格），按层的面内位置标 A、B、C，判断堆垛序列：…AAAA…、…ABAB…（hcp、纤锌矿、2H 的金属层）、…ABCABC…（fcc、闪锌矿、3R）、…AABBAABB…（2H 的硫族层）、…AABBCCAABBCC…（3R 的硫族层）。",
+     "inputs": "一张常规晶胞全部原子分数坐标表（六参数表头）；题面给出元素与堆垛方向。",
+     "physical_conditions": "理想晶胞坐标、完全占位。",
+     "reasoning_scale": "堆垛方向上的晶胞重复长度",
+     "scale_limits": "晶胞 ≤ 120 个原子；只处理六方 / 三方沿 c 且每层一个原子、立方的面心立方子格。",
+     "source_basis": "COD",
+     "answer_method": "按 z 分层（容差 0.001），以最低层为 A，其余层相对平移 (0,0)/(1/3,2/3)/(2/3,1/3) 记 A/B/C；立方面心子格沿 [111] 为 ABC；取最短重复单元并规范化（按出现顺序重标、循环移位与逆序取最小）。同型晶体只留一道。规格见 templates/family-specs/stacking_sequence.md。",
+     "distractor_mechanisms": [
+      "two_three_layer_confused",
+      "cell_axis_as_stacking",
+      "single_layer",
+      "pairs_merged",
+      "other_sequence"
+     ],
+     "four_choice_validation": "四个不同的堆垛串，恰好一个按定义算出；至少两个错误选项来自登记的误读。",
+     "principle": "密堆积与层状多型的堆垛描述（ABC 记号）。",
+     "validation": "独立检查器 checkers/stacking.py 由另一个模型（sonnet）只按规格写成。探针 probe-stacking_sequence-v01：45/45 一致。",
+     "limits": "只处理两类晶胞；多原子层与非密堆层不在定义内。",
+     "template_review": "待审（L1 由跨厂商审查组判）。"
+    },
+    "samples": [
+     {
+      "instance": "EN-COD5910078-STACK-Mg",
+      "question": "The table lists every atom of one conventional cell of MgZn2 (COD 5910078) (cell parameters in the first line of the table). Treat the crystal as infinite and periodic, and consider only the Mg atoms. Along the c axis they form flat layers. Give every layer a letter by its position within the layer plane: layers at the same position get the same letter, and A, B and C are the three positions of a close-packed triangular net. Which sequence describes how the Mg layers are stacked along this direction?",
+      "options": [
+       {
+        "label": "A",
+        "value": "…AAAA…"
+       },
+       {
+        "label": "B",
+        "value": "…AABBAABB…"
+       },
+       {
+        "label": "C",
+        "value": "…ABAB…"
+       },
+       {
+        "label": "D",
+        "value": "…AABBCCAABBCC…"
+       }
+      ],
+      "inputs": [
+       "EN-COD5910078-STACK-Mg-cell.txt"
+      ],
+      "correct_label": "B",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "single_layer",
+        "reason": "只看一层，以为每层都一样，得 …AAAA…。"
+       },
+       {
+        "label": "B",
+        "rule": "correct",
+        "reason": "按题面规则逐层定字母，最短重复单元 AABB。"
+       },
+       {
+        "label": "C",
+        "rule": "pairs_merged",
+        "reason": "把位置相同的相邻两层当成一层（或反过来把每层数成两层），得 …ABAB…。"
+       },
+       {
+        "label": "D",
+        "rule": "two_three_layer_confused",
+        "reason": "把 2H 和 3R（hcp 和 fcc）混为一谈，得 …AABBCCAABBCC…。"
+       }
+      ]
+     },
+     {
+      "instance": "EN-COD9009147-STACK-Te",
+      "question": "The table lists every atom of one conventional cell of MoTe2 (COD 9009147) (cell parameters in the first line of the table). Treat the crystal as infinite and periodic, and consider only the Te atoms. Along the c axis they form flat layers. Give every layer a letter by its position within the layer plane: layers at the same position get the same letter, and A, B and C are the three positions of a close-packed triangular net. Which sequence describes how the Te layers are stacked along this direction?",
+      "options": [
+       {
+        "label": "A",
+        "value": "…AABBCCAABBCC…"
+       },
+       {
+        "label": "B",
+        "value": "…ABAB…"
+       },
+       {
+        "label": "C",
+        "value": "…AABBAABB…"
+       },
+       {
+        "label": "D",
+        "value": "…AAAA…"
+       }
+      ],
+      "inputs": [
+       "EN-COD9009147-STACK-Te-cell.txt"
+      ],
+      "correct_label": "C",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "two_three_layer_confused",
+        "reason": "把 2H 和 3R（hcp 和 fcc）混为一谈，得 …AABBCCAABBCC…。"
+       },
+       {
+        "label": "B",
+        "rule": "pairs_merged",
+        "reason": "把位置相同的相邻两层当成一层（或反过来把每层数成两层），得 …ABAB…。"
+       },
+       {
+        "label": "C",
+        "rule": "correct",
+        "reason": "按题面规则逐层定字母，最短重复单元 AABB。"
+       },
+       {
+        "label": "D",
+        "rule": "single_layer",
+        "reason": "只看一层，以为每层都一样，得 …AAAA…。"
        }
       ]
      }
@@ -5586,12 +6047,11 @@
    "unit": "assembly_extent",
    "source": "pdb-bio-nm",
    "cell": "biology 1-10",
-   "size": 2,
-   "sample": 2,
+   "size": 1,
+   "sample": 1,
    "rule": "first batch: all",
    "ids": [
-    "BNP137",
-    "BNP159"
+    "BNP137"
    ]
   },
   {
@@ -5751,11 +6211,12 @@
    "unit": "conformer_target_selection",
    "source": "qm7x",
    "cell": "quantum 0.1-1",
-   "size": 1,
-   "sample": 1,
+   "size": 2,
+   "sample": 2,
    "rule": "first batch: all",
    "ids": [
-    "QND088"
+    "QND092",
+    "QND093"
    ]
   },
   {
@@ -5779,7 +6240,7 @@
    "sample": 1,
    "rule": "first batch: all",
    "ids": [
-    "MNP091"
+    "MNP190"
    ]
   },
   {
@@ -5908,11 +6369,10 @@
    "unit": "epitaxy_match",
    "source": "cod-materials-cell",
    "cell": "materials 1-10",
-   "size": 2,
-   "sample": 2,
+   "size": 1,
+   "sample": 1,
    "rule": "first batch: all",
    "ids": [
-    "MND130",
     "MND133"
    ]
   },
@@ -6193,11 +6653,10 @@
    "unit": "extent_choice_v2",
    "source": "pdb-bio-nm",
    "cell": "biology 1-10",
-   "size": 2,
-   "sample": 2,
+   "size": 1,
+   "sample": 1,
    "rule": "first batch: all",
    "ids": [
-    "BNP041",
     "BNP042"
    ]
   },
@@ -6226,30 +6685,6 @@
    ]
   },
   {
-   "stratum": "first_diffraction_peak | cod-materials-cell | chemistry 0.1-1",
-   "unit": "first_diffraction_peak",
-   "source": "cod-materials-cell",
-   "cell": "chemistry 0.1-1",
-   "size": 1,
-   "sample": 1,
-   "rule": "first batch: all",
-   "ids": [
-    "CNI033"
-   ]
-  },
-  {
-   "stratum": "first_diffraction_peak | cod-materials-cell | chemistry 1-10",
-   "unit": "first_diffraction_peak",
-   "source": "cod-materials-cell",
-   "cell": "chemistry 1-10",
-   "size": 1,
-   "sample": 1,
-   "rule": "first batch: all",
-   "ids": [
-    "CNI032"
-   ]
-  },
-  {
    "stratum": "first_diffraction_peak | cod-materials-cell | materials 0.1-1",
    "unit": "first_diffraction_peak",
    "source": "cod-materials-cell",
@@ -6258,7 +6693,7 @@
    "sample": 1,
    "rule": "first batch: all",
    "ids": [
-    "MNI362"
+    "MNI412"
    ]
   },
   {
@@ -6309,7 +6744,7 @@
    "rule": "first batch: all",
    "ids": [
     "CND049",
-    "CND050"
+    "CND080"
    ]
   },
   {
@@ -6329,11 +6764,12 @@
    "unit": "fret_efficiency",
    "source": "pdb-bio-nm",
    "cell": "chemistry 1-10",
-   "size": 1,
-   "sample": 1,
+   "size": 2,
+   "sample": 2,
    "rule": "first batch: all",
    "ids": [
-    "CNI061"
+    "CNI093",
+    "CNI099"
    ]
   },
   {
@@ -6374,16 +6810,27 @@
    ]
   },
   {
+   "stratum": "intercalation_choice | cod-materials-cell | materials 1-10",
+   "unit": "intercalation_choice",
+   "source": "cod-materials-cell",
+   "cell": "materials 1-10",
+   "size": 1,
+   "sample": 1,
+   "rule": "first batch: all",
+   "ids": [
+    "MND340"
+   ]
+  },
+  {
    "stratum": "isotopologue_design | qm7x | quantum 0.1-1",
    "unit": "isotopologue_design",
    "source": "qm7x",
    "cell": "quantum 0.1-1",
-   "size": 2,
-   "sample": 2,
+   "size": 1,
+   "sample": 1,
    "rule": "first batch: all",
    "ids": [
-    "QND029",
-    "QND055"
+    "QND029"
    ]
   },
   {
@@ -6420,30 +6867,6 @@
    "rule": "first batch: all",
    "ids": [
     "MNI340"
-   ]
-  },
-  {
-   "stratum": "layer_gap | cod-materials-cell | materials 0.1-1",
-   "unit": "layer_gap",
-   "source": "cod-materials-cell",
-   "cell": "materials 0.1-1",
-   "size": 1,
-   "sample": 1,
-   "rule": "first batch: all",
-   "ids": [
-    "MNP246"
-   ]
-  },
-  {
-   "stratum": "layer_gap | cod-materials-cell | materials 1-10",
-   "unit": "layer_gap",
-   "source": "cod-materials-cell",
-   "cell": "materials 1-10",
-   "size": 1,
-   "sample": 1,
-   "rule": "first batch: all",
-   "ids": [
-    "MNP142"
    ]
   },
   {
@@ -6487,12 +6910,11 @@
    "unit": "named_bond_distance",
    "source": "pdb-bio-nm",
    "cell": "biology 0.1-1",
-   "size": 2,
-   "sample": 2,
+   "size": 1,
+   "sample": 1,
    "rule": "first batch: all",
    "ids": [
-    "BNP038",
-    "BNP039"
+    "BNP038"
    ]
   },
   {
@@ -6541,7 +6963,19 @@
    "sample": 1,
    "rule": "first batch: all",
    "ids": [
-    "MNP186"
+    "MNP284"
+   ]
+  },
+  {
+   "stratum": "reaction_mechanism_choice | paper-landscape17-azobenzene | chemistry 0.1-1",
+   "unit": "reaction_mechanism_choice",
+   "source": "paper-landscape17-azobenzene",
+   "cell": "chemistry 0.1-1",
+   "size": 1,
+   "sample": 1,
+   "rule": "first batch: all",
+   "ids": [
+    "CNI035"
    ]
   },
   {
@@ -6566,6 +7000,31 @@
    "rule": "first batch: all",
    "ids": [
     "CNI046"
+   ]
+  },
+  {
+   "stratum": "salt_bridge | pdb-bio-nm | biology 0.1-1",
+   "unit": "salt_bridge",
+   "source": "pdb-bio-nm",
+   "cell": "biology 0.1-1",
+   "size": 1,
+   "sample": 1,
+   "rule": "first batch: all",
+   "ids": [
+    "BNP190"
+   ]
+  },
+  {
+   "stratum": "salt_bridge | pdb-bio-nm | biology 1-10",
+   "unit": "salt_bridge",
+   "source": "pdb-bio-nm",
+   "cell": "biology 1-10",
+   "size": 2,
+   "sample": 2,
+   "rule": "first batch: all",
+   "ids": [
+    "BNP173",
+    "BNP195"
    ]
   },
   {
@@ -6658,6 +7117,30 @@
    ]
   },
   {
+   "stratum": "stacking_sequence | cod-materials-cell | materials 0.1-1",
+   "unit": "stacking_sequence",
+   "source": "cod-materials-cell",
+   "cell": "materials 0.1-1",
+   "size": 1,
+   "sample": 1,
+   "rule": "first batch: all",
+   "ids": [
+    "MNP315"
+   ]
+  },
+  {
+   "stratum": "stacking_sequence | cod-materials-cell | materials 1-10",
+   "unit": "stacking_sequence",
+   "source": "cod-materials-cell",
+   "cell": "materials 1-10",
+   "size": 1,
+   "sample": 1,
+   "rule": "first batch: all",
+   "ids": [
+    "MNP256"
+   ]
+  },
+  {
    "stratum": "stereo_design_selection | qm7x | chemistry 0.1-1",
    "unit": "stereo_design_selection",
    "source": "qm7x",
@@ -6715,8 +7198,6 @@
   "BNP036": "L0",
   "BNI033": "L0",
   "BNP038": "L0",
-  "BNP039": "L0",
-  "BNP041": "L0",
   "BNP042": "L0",
   "CNP029": "L0",
   "QNI023": "L0",
@@ -6750,15 +7231,13 @@
   "BNI046": "L0",
   "BNI047": "L0",
   "BNI048": "L0",
-  "CNI032": "L0",
   "CNP039": "L0",
-  "CNI033": "L0",
   "MND014": "L0",
   "CNP044": "L0",
+  "CNI035": "L0",
   "BND024": "L0",
   "CND021": "L0",
   "QND029": "L0",
-  "QND055": "L0",
   "QND063": "L0",
   "QND067": "L0",
   "MND017": "L0",
@@ -6787,7 +7266,6 @@
   "QNP154": "L0",
   "BNI110": "L0",
   "QNP163": "L0",
-  "MNP091": "L0",
   "MNP122": "L0",
   "MND073": "L0",
   "MND074": "L0",
@@ -6802,32 +7280,37 @@
   "MND090": "L0",
   "MND092": "L0",
   "BNP137": "L0",
-  "BNP159": "L0",
   "BND134": "L0",
-  "MNP142": "L1+L2",
   "MNP148": "L1+L2",
   "MNP184": "L1+L2",
-  "MNP186": "L1+L2",
+  "MNP190": "L0",
   "BND151": "L0",
   "BND164": "L0",
   "CND049": "L0",
-  "CND050": "L0",
   "CND061": "L0",
   "MND123": "L1+L2",
-  "MND130": "L1+L2",
   "MND133": "L1+L2",
   "MND168": "L1+L2",
-  "CNI061": "L0",
   "CNI083": "L0",
   "BNI202": "L0",
   "BNI219": "L0",
   "BND217": "L0",
   "MNI304": "L1+L2",
   "MNI340": "L0",
-  "MNP246": "L1+L2",
-  "QND088": "L0",
   "BND246": "L0",
-  "MNI362": "L0"
+  "MNP256": "L1+L2",
+  "MNP284": "L1+L2",
+  "MNP315": "L1+L2",
+  "BNP173": "L1+L2",
+  "BNP190": "L1+L2",
+  "BNP195": "L1+L2",
+  "QND092": "L0",
+  "QND093": "L0",
+  "MND340": "L1+L2",
+  "CND080": "L0",
+  "CNI093": "L0",
+  "CNI099": "L0",
+  "MNI412": "L0"
  },
  "forms": {
   "MNP013": {
@@ -6909,14 +7392,6 @@
   "BNP038": {
    "form": "family",
    "instance": "FA-DIST-6LYZ-SS30"
-  },
-  "BNP039": {
-   "form": "family",
-   "instance": "FA-DIST-1CRN-SS16"
-  },
-  "BNP041": {
-   "form": "family",
-   "instance": "FC-BNP002-1CRN"
   },
   "BNP042": {
    "form": "family",
@@ -7050,17 +7525,9 @@
    "form": "family",
    "instance": "FA-EVE-RAS-DOMAIN"
   },
-  "CNI032": {
-   "form": "family",
-   "instance": "FA-PEAK-B5H9"
-  },
   "CNP039": {
    "form": "family",
    "instance": "FA-COORD-K2CUF4"
-  },
-  "CNI033": {
-   "form": "family",
-   "instance": "FA-PEAK-K2CUF4"
   },
   "MND014": {
    "form": "family",
@@ -7069,6 +7536,10 @@
   "CNP044": {
    "form": "family",
    "instance": "FA-RXN-TS01-NN"
+  },
+  "CNI035": {
+   "form": "family",
+   "instance": "FA-RXN-MECH-TS01"
   },
   "BND024": {
    "form": "family",
@@ -7081,10 +7552,6 @@
   "QND029": {
    "form": "family",
    "instance": "EN-QM7X-7038-ISO-110-8-9-12-13"
-  },
-  "QND055": {
-   "form": "family",
-   "instance": "EN-QM7X-7044-ISO-101-8-9-12-13"
   },
   "QND063": {
    "form": "family",
@@ -7198,10 +7665,6 @@
    "form": "family",
    "instance": "EN-9BKX-EXT"
   },
-  "MNP091": {
-   "form": "family",
-   "instance": "EN-COD1526507-COORD-B-Mg"
-  },
   "MNP122": {
    "form": "family",
    "instance": "EN-6JOB-EXT"
@@ -7258,17 +7721,9 @@
    "form": "family",
    "instance": "EN-3PFI-EXT"
   },
-  "BNP159": {
-   "form": "family",
-   "instance": "EN-9I3K-EXT"
-  },
   "BND134": {
    "form": "family",
    "instance": "EN-6KS6-QDES-50"
-  },
-  "MNP142": {
-   "form": "family",
-   "instance": "EN-COD9007590-LGAP-gap"
   },
   "MNP148": {
    "form": "family",
@@ -7278,9 +7733,9 @@
    "form": "family",
    "instance": "EN-COD9000139-NDIM-ALL"
   },
-  "MNP186": {
+  "MNP190": {
    "form": "family",
-   "instance": "EN-COD2310355-PANG-Te-W-2-MIN"
+   "instance": "EN-COD4100395-COORD-Cl-H"
   },
   "BND151": {
    "form": "family",
@@ -7294,10 +7749,6 @@
    "form": "family",
    "instance": "EN-467D-FD-75-2-9"
   },
-  "CND050": {
-   "form": "family",
-   "instance": "EN-2GWA-FD-75-5-10"
-  },
   "CND061": {
    "form": "family",
    "instance": "EN-QM7X6035-SDES-6043"
@@ -7306,10 +7757,6 @@
    "form": "family",
    "instance": "EN-COD1008628-SUB-Fe-1-Q3"
   },
-  "MND130": {
-   "form": "family",
-   "instance": "EN-COD1001457-EPI-100"
-  },
   "MND133": {
    "form": "family",
    "instance": "EN-COD4123005-EPI-010"
@@ -7317,10 +7764,6 @@
   "MND168": {
    "form": "family",
    "instance": "EN-COD5910147-EPI-101"
-  },
-  "CNI061": {
-   "form": "family",
-   "instance": "EN-467D-FRET-1-7"
   },
   "CNI083": {
    "form": "family",
@@ -7346,21 +7789,61 @@
    "form": "family",
    "instance": "EN-COD1539310-EXT"
   },
-  "MNP246": {
-   "form": "family",
-   "instance": "EN-COD2310356-LGAP-layer_thickness"
-  },
-  "QND088": {
-   "form": "family",
-   "instance": "EN-QM7X7047-CONF-Geom-m7047-i1-c2-opt-max_dipole"
-  },
   "BND246": {
    "form": "family",
    "instance": "EN-5OQZ-DS-9-16"
   },
-  "MNI362": {
+  "MNP256": {
    "form": "family",
-   "instance": "EN-COD9008326-PEAK-Cr"
+   "instance": "EN-COD9009147-STACK-Te"
+  },
+  "MNP284": {
+   "form": "family",
+   "instance": "EN-COD2310356-PANG-Te-Mo-5-MIN"
+  },
+  "MNP315": {
+   "form": "family",
+   "instance": "EN-COD5910078-STACK-Mg"
+  },
+  "BNP173": {
+   "form": "family",
+   "instance": "EN-3L8W-SB-222-233"
+  },
+  "BNP190": {
+   "form": "family",
+   "instance": "EN-6K0L-SB-504-571"
+  },
+  "BNP195": {
+   "form": "family",
+   "instance": "EN-8PB5-SB-178-99"
+  },
+  "QND092": {
+   "form": "family",
+   "instance": "EN-QM7X4693-CONF-Geom-m4693-i1-c4-opt-min_energy"
+  },
+  "QND093": {
+   "form": "family",
+   "instance": "EN-QM7X6311-CONF-Geom-m6311-i1-c5-opt-min_energy"
+  },
+  "MND340": {
+   "form": "family",
+   "instance": "EN-COD9012064-ICAL-Cu"
+  },
+  "CND080": {
+   "form": "family",
+   "instance": "EN-467D-FD-50-2-8"
+  },
+  "CNI093": {
+   "form": "family",
+   "instance": "EN-1DCW-FRET-5-10"
+  },
+  "CNI099": {
+   "form": "family",
+   "instance": "EN-3T8P-FRET-4-10"
+  },
+  "MNI412": {
+   "form": "family",
+   "instance": "EN-COD1524640-PEAK-Cu"
   }
  },
  "note": "Tooling only: no L1/L2/L3 review has been run yet. Records are written by tools/review.py with a named human reviewer. Scope: the 160 selection (proposal pending the professor); reserve questions are reviewed later."

@@ -66,6 +66,14 @@ class SourceKeyTests(unittest.TestCase):
 class FlowTests(unittest.TestCase):
     CAPS = dict(max_per_source=3, max_per_family_source=2)
 
+    def test_ndim_capacity_counts_crystals_instead_of_subnets(self):
+        pairs = {('network_dimensionality', 's1'): 10, ('network_dimensionality', 's2'): 10}
+        total, _, _, _ = batch_plan.max_flow({'c': self.cell(pairs)}, self.CAPS)
+        self.assertEqual(total, 2)
+        total, _, _, _ = batch_plan.max_flow(
+            {'c': self.cell(pairs, held={('network_dimensionality', 's1'): 2})}, self.CAPS, Counter({'s1': 2}))
+        self.assertEqual(total, 3)  # keep the two existing items, only one from the other crystal
+
     def cell(self, pairs, target=100, family_cap=5, held=None):
         return dict(target=target, family_cap=family_cap, pairs=pairs, held=held or {})
 
@@ -101,6 +109,18 @@ class FlowTests(unittest.TestCase):
 
 class SelectTests(unittest.TestCase):
     CAPS = dict(cell_target=4, max_per_family_in_cell=2, max_per_family_source=1, max_per_source=2)
+
+    def test_ndim_only_one_subnet_per_crystal_even_across_cells(self):
+        caps = dict(cell_target=200, max_per_family_in_cell=50, max_per_family_source=4, max_per_source=15)
+        rows = self.rows([('a', 'network_dimensionality', 's1'),
+                          ('b', 'network_dimensionality', 's1'),
+                          ('a', 'network_dimensionality', 's2')])
+        held = select_batch.Held()
+        chosen, blocked = select_batch.select(rows, held, caps)
+        self.assertEqual(len(chosen), 2)
+        self.assertEqual(blocked['NDIM 每晶体最多一道'], 1)
+        chosen, _ = select_batch.select(self.rows([('c', 'network_dimensionality', 's1')]), held, caps)
+        self.assertEqual(chosen, [])
 
     def rows(self, specs):
         return [(cell, fam, src, (fam, src, i), dict(id='%s-%s-%d' % (fam, src, i), family=fam))
