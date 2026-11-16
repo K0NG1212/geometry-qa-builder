@@ -144,7 +144,8 @@ class Phase:
         return self.n / self.volume
 
     def coordination(self, X):
-        """(partner, [per-atom (cn, shortest_only, overextended, in_cell)]) or a ValueError (spec 5.6)."""
+        """(partner, [per-atom (cn, shortest_only, overextended, in_cell, span)]) or a ValueError (spec 5.6); span is
+        the largest distance in angstrom between the atom and its polyhedron vertices (the reasoning scale)."""
         if X in self._cn:
             if isinstance(self._cn[X], ValueError):
                 raise self._cn[X]
@@ -172,7 +173,8 @@ class Phase:
                         if env['next'] is not None else None)
                 inside = neighbours(self.cell, self.rows, i, partner, float('inf'), images=False)
                 own = sum(1 for x in inside if x[0] <= FACTOR * inside[0][0]) if inside else 0
-                per.append((len(env['vertices']), shortest, wide, own))
+                span = kit.dmax([self.cell.cart(self.rows[i][1])] + [x[1] for x in env['vertices']])
+                per.append((len(env['vertices']), shortest, wide, own, span))
             self._cn[X] = (partner, per)
         except ValueError as err:
             self._cn[X] = err
@@ -326,8 +328,9 @@ def build(spec, root, seed):
                 option_audit=audit, excluded_candidates=[], rank=None,
                 checks=dict(ask=ask, centre=X, partner=P, cn_1=[x[0] for x in c1], cn_2=[x[0] for x in c2],
                             mean_1=round(a, 6), mean_2=round(b, 6), **phases, limits=LIMITS),
-                scales=dict(input_nm=max(p1.cell.longest, p2.cell.longest) / 10, reasoning_nm=None,
-                            reasoning_definition='第一配位层（几 Å）'),
+                scales=dict(input_nm=max(p1.cell.longest, p2.cell.longest) / 10,
+                            reasoning_nm=max(x[4] for x in c1 + c2) / 10,
+                            reasoning_definition='两相全部 %s 原子与其第一配位层顶点的最大间距' % X),
                 input_hashes=hashes)
 
 
