@@ -2,7 +2,8 @@
 
   python tools/batch_plan.py            # -> docs/data/batch-plan.json
 
-Rule v0.2 (2026-11-11): the reporting cells are the four domains of the subdomain tree x the three abilities, 200
+Rule v0.2 (2026-11-11; v0.3 of 2026-11-16 adds selection rules for tools/select_batch.py and the pixel regression
+list below, and leaves the cells alone): the reporting cells are the four domains of the subdomain tree x the three abilities, 200
 questions each (2400 in all), floor 100. A question's domain is the domain of the subdomain leaf it is assigned to
 (tools/subdomain_map.Tree, the same assignment the sunburst page uses); its ability is the one its family declares.
 
@@ -181,10 +182,15 @@ def max_flow(cells, caps, held_source=None):
 
 
 def pixel_coverage(floor):
+    """Pixel counts against the floor, and the regression check of rule v0.3 (2026-11-15): meaningful pixels that
+    have enumeration capacity but hold fewer than the floor. tools/select_batch.py fills these first; any left after a
+    batch are listed in its log and in PROJECT_STATUS with the reason (not a failure)."""
     pixels = [p for p in read('docs/data/subdomain-map.json')['pixels'] if p['meaningful']]
     return dict(meaningful=len(pixels), at_floor=sum(p['questions'] >= floor for p in pixels),
                 below_floor=sum(0 < p['questions'] < floor for p in pixels),
-                empty=sum(p['questions'] == 0 for p in pixels))
+                empty=sum(p['questions'] == 0 for p in pixels),
+                below_floor_with_capacity=['%s %s' % (p['l1'], p['scale']) for p in pixels
+                                           if p['enumerated_estimate'] > 0 and p['questions'] < floor])
 
 
 def plan(rule=None):
@@ -250,8 +256,9 @@ def plan(rule=None):
         pixels=pixel_coverage(rg['pixel_floor']))
     return dict(kind='batch_plan', rule_version=rule['version'], status=rule['status'], status_note=rule['status_note'],
                 enumeration_run=read('docs/data/enumeration-capacity.json')['run'], summary=summary, cells=cells,
-                rule={k: rule[k] for k in ('target_total', 'cell_axes', 'cell', 'global', 'admission', 'rationale',
-                                           'pending_advisor')},
+                rule={k: rule[k] for k in ('target_total', 'cell_axes', 'cell', 'global', 'pixel_priority',
+                                           'empty_small_cell_exception', 'conclusion_quota', 'admission', 'rationale',
+                                           'pending_advisor') if k in rule},
                 note='Pools combine active questions and enumeration estimates (which overlap); caps only bind new '
                      'questions. New network_dimensionality questions have a family-source cap of one per crystal. '
                      'reachable is each cell on its own; reachable_joint shares structures across cells.')
