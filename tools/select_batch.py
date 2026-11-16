@@ -22,14 +22,20 @@ been used for. Nothing is admitted to the catalog here -- that is still family_e
 tools/admit_family_instances.py.
 
 Rule v0.3 (2026-11-16) adds three rules on top, all inside the cell order above:
-  * pixel floor (user 11-15)    within a cell, candidates of a meaningful pixel (level-1 sub-domain x reasoning scale)
-                                that held fewer than pixel_floor (10) questions go first, thinnest pixel first, until
-                                the pixel reaches the floor; then the normal order resumes. No cap is relaxed.
-  * empty small cell (11-16)    a candidate of a meaningful pixel x ability small cell that held nothing may pass the
-                                cell target (200), until that small cell holds empty_small_cell_fill (10); every other
-                                cap still applies. Picks that used this are listed as exceptions.
+  * pixel floor (user 11-15/16) within a cell, candidates of a meaningful pixel (level-1 sub-domain x reasoning scale)
+                                that held fewer than pixel_floor (10) questions go first, thinnest pixel first, and may
+                                pass the cell target (200) and the family-in-cell cap (50) until the pixel reaches the
+                                floor; then the normal order and all caps resume.
+  * empty small cell (11-16)    a candidate of a meaningful pixel x ability small cell that held nothing goes first
+                                and may pass the cell target and the family-in-cell cap, until that small cell holds
+                                empty_small_cell_fill (10).
+    Under both, family x source (4), source (15) and NDIM (one per crystal) always bind; picks that passed a cap are
+    listed as exceptions, the two kinds apart.
   * conclusion quota (11-16)    for a family registered in conclusion_quota (family -> spec field), new picks are equal
                                 per value of that field, as many as the scarcest value allows after the caps.
+  * restore_pruned (11-16)      pruned instances listed in the rule re-enter as candidates (templates/pruned-instances.json
+                                is otherwise final); the log lists each with its prune record and what happened to it.
+                                tools/check_handoff.py accepts exactly these back in the manifest.
 A proposal's pixel is predicted before it is generated: its leaf by Tree.capacity (as for its cell), its scale from
 the enumeration-capacity sample of the same family and structure (most frequent scale), else of the family, else
 the family's single registered scale. The generated question's reasoning_nm decides the pixel it is reported in.
@@ -231,8 +237,9 @@ def select(fresh, held, caps, limit=0, priority=lambda source: 0, quota_fields=N
 
     pixel is the candidate's predicted meaningful pixel or None. caps may carry pixel_floor (rule 1) and
     empty_small_cell_fill (rule 2); 0 or missing turns that rule off. quota_fields {family: spec field} is rule 3.
-    Picks carry _cell, _pixel and, where the cell target was passed under rule 2, _exception.
-    trace (a dict, optional) receives per-pixel turn-away reasons and the conclusion quotas.
+    Picks carry _cell, _pixel and, where rule 1 or 2 let them pass the cell target or the family-in-cell cap,
+    _exception = {kind: 'small' | 'pixel', key: small cell or pixel, waived: [caps passed]}.
+    trace (a dict, optional) receives per-pixel and per-id turn-away reasons and the conclusion quotas.
 
     Returns (chosen specs, Counter of reasons a candidate was turned away).
     """
@@ -250,6 +257,7 @@ def select(fresh, held, caps, limit=0, priority=lambda source: 0, quota_fields=N
     held.__dict__.update(trial.__dict__)
     if trace is not None:
         trace['pixel_blocked'] = info['pixel_blocked']
+        trace['blocked_by_id'] = info['by_id']
         trace['quota'] = OrderedDict((f, OrderedDict(
             field=field, limit=k, candidates=OrderedDict(sorted(values.items(), key=lambda kv: str(kv[0]))),
             chosen=OrderedDict(sorted(info['quota'][f].items(), key=lambda kv: str(kv[0])))))
@@ -288,20 +296,25 @@ def _greedy(rows, held, caps, limit, priority, limits):
         groups[bucket(r)].append(r)
 
     chosen, blocked = [], Counter()
-    pixel_blocked = defaultdict(Counter)
+    pixel_blocked, by_id = defaultdict(Counter), {}
     quota = defaultdict(Counter)
 
     def turn_away(r, why):
         blocked[why] += 1
+        by_id[r[4].get('id')] = why
         if r[5] is not None:
             pixel_blocked[r[5]][why] += 1
 
     def attempt(r):
         cell, family, source, signature, spec, pixel = r
-        waived = held.cell[cell] >= target and empty_cell_open(r) if cell is not None else False
         if cell is None:
             return turn_away(r, '归不进格子')
-        if held.cell[cell] >= target and not waived:
+        # Rules 1 and 2 (user 11-16): an empty small cell, else a thin pixel, may pass the cell target and the
+        # family-in-cell cap until it reaches its fill; family x source, source and NDIM always bind.
+        kind = 'small' if empty_cell_open(r) else 'pixel' if thin_open(r) else None
+        over_cell = held.cell[cell] >= target
+        over_family = held.family[(cell, family)] >= caps['max_per_family_in_cell']
+        if over_cell and not kind:
             return turn_away(r, '格子已满 %d' % target)
         if family == 'network_dimensionality' and held.pair[(family, source)] >= 1:
             return turn_away(r, 'NDIM 每晶体最多一道')
@@ -309,7 +322,7 @@ def _greedy(rows, held, caps, limit, priority, limits):
             return turn_away(r, '族×来源上限 %d' % caps['max_per_family_source'])
         if held.source[source] >= caps['max_per_source']:
             return turn_away(r, '来源上限 %d' % caps['max_per_source'])
-        if held.family[(cell, family)] >= caps['max_per_family_in_cell']:
+        if over_family and not kind:
             return turn_away(r, '格内单族上限 %d' % caps['max_per_family_in_cell'])
         if signature in held.signatures:
             return turn_away(r, '与已选重复')
@@ -322,8 +335,11 @@ def _greedy(rows, held, caps, limit, priority, limits):
             quota[family][spec.get(field)] += 1
         held.add(cell, family, source, signature, pixel)
         pick = dict(spec, _cell=cell, _pixel=pixel)
+        waived = [c for c, over in (('格子 %d' % target, over_cell),
+                                    ('格内单族 %d' % caps['max_per_family_in_cell'], over_family)) if over]
         if waived:
-            pick['_exception'] = '%s %s' % small(r)
+            pick['_exception'] = OrderedDict(kind=kind, key='%s %s' % small(r) if kind == 'small' else pixel,
+                                             waived=waived)
         chosen.append(pick)
 
     for b in sorted(groups):
@@ -343,7 +359,7 @@ def _greedy(rows, held, caps, limit, priority, limits):
             if limit and len(chosen) >= limit:
                 break
             attempt(r)
-    return chosen, blocked, dict(pixel_blocked=pixel_blocked, quota=quota)
+    return chosen, blocked, dict(pixel_blocked=pixel_blocked, by_id=by_id, quota=quota)
 
 
 def main():
@@ -356,6 +372,8 @@ def main():
     parser.add_argument('--limit', type=int, default=0, help='最多选这么多道（0 表示不限）')
     parser.add_argument('--date', default=datetime.date.today().isoformat(), help='批次记录日期')
     parser.add_argument('--batch', default='', help='同日补选批次后缀，避免覆盖先前的选题记录')
+    parser.add_argument('--restore-pruned', default='',
+                        help='试放回这些剪除实例（逗号分隔，只限 --dry-run）；正式放回要登记在规则文件 restore_pruned 里')
     args = parser.parse_args()
     datetime.date.fromisoformat(args.date)
     record = ROOT / ('templates/batch-selection-%s%s.json' %
@@ -366,6 +384,12 @@ def main():
         parser.error('要么 --dry-run，要么 --write')
 
     rule = read(RULE)
+    registered = restore_ids_of(rule)
+    trial = [i for i in args.restore_pruned.split(',') if i]
+    if args.write and set(trial) - registered:
+        parser.error('--write 只放回规则文件 restore_pruned 里登记的剪除实例（交接检查只认那里）：%s'
+                     % ', '.join(sorted(set(trial) - registered)))
+    restore = registered | set(trial)
     caps = caps_of(rule)
     quota_fields = quota_fields_of(rule)
     tree = subdomain_map.Tree(subdomain_map.read(subdomain_map.TAXONOMY))
@@ -373,10 +397,10 @@ def main():
     manifest = read(MANIFEST)
     held = held_from_manifest(manifest['items'], tree, read(CATALOG)['questions'], pixels)
     taken_ids = {item['id'] for item in manifest['items']}
-    # Pruning is persistent: a rejected proposal must not re-enter on the next top-up.
-    if PRUNED.exists():
-        for batch in read(PRUNED).get('batches', {}).values():
-            taken_ids.update(batch.get('ids', {}))
+    # Pruning is persistent: a rejected proposal must not re-enter on the next top-up -- unless the rule's
+    # restore_pruned list (a user decision) gives it back; it then competes like any other candidate.
+    pruned = pruned_index(read(PRUNED)) if PRUNED.exists() else {}
+    taken_ids.update(i for i in pruned if i not in restore)
 
     if args.families:
         families = args.families.split(',')
@@ -409,7 +433,10 @@ def main():
     for domain in rule['cell_axes']['domains']:
         for ability in rule['cell_axes']['abilities']:
             cell = cell_key(domain, ability)
-            print('  %-22s %3d → %3d' % (cell, before[cell], held.cell[cell]))
+            over = sum(1 for spec in chosen if spec['_cell'] == cell and spec.get('_exception')
+                       and spec['_exception']['waived'][0].startswith('格子'))
+            print('  %-22s %3d → %3d%s' % (cell, before[cell], held.cell[cell],
+                                         '  （其中 %d 道是突破 %d 的例外）' % (over, caps['cell_target']) if over else ''))
     by_family = Counter((spec['_cell'], spec['family']) for spec in chosen)
     print('\n按族：')
     for (cell, family), count in sorted(by_family.items(), key=lambda x: (x[0][0], -x[1])):
@@ -422,6 +449,9 @@ def main():
 
     report = pixel_report(pixels, caps, before_pixel, held.pixel, before_small, held.small, fresh, chosen, trace)
     print('\n' + '\n'.join(report['lines']))
+    restored = restore_report(restore, registered, pruned, {item['id'] for item in manifest['items']}, fresh, chosen,
+                              trace)
+    print('\n' + '\n'.join(restored['lines']))
 
     if args.write and chosen:
         manifest['items'].extend(OrderedDict((k, v) for k, v in spec.items() if not k.startswith('_')) for spec in chosen)
@@ -438,10 +468,57 @@ def main():
             by_cell=OrderedDict(sorted(Counter(spec['_cell'] for spec in chosen).items())),
             by_family=OrderedDict(sorted(Counter(spec['family'] for spec in chosen).items())),
             by_pixel=report['by_pixel'], pixels_below_floor=report['below_floor'],
-            exceptions=report['exceptions'], conclusion_quota=trace.get('quota', {}),
+            exceptions=report['exceptions'], restored_pruned=restored['rows'],
+            conclusion_quota=trace.get('quota', {}),
             ids=[spec['id'] for spec in chosen]), ensure_ascii=False, indent=1) + '\n').encode('utf-8'))
         print('\n已写入 %s（清单现在 %d 条）和 %s' % (MANIFEST.relative_to(ROOT).as_posix(), len(manifest['items']),
                                              record.relative_to(ROOT).as_posix()))
+
+
+def pruned_index(record):
+    """{instance id: (prune batch, reason)} over templates/pruned-instances.json."""
+    out = {}
+    for name, batch in record.get('batches', {}).items():
+        ids = batch.get('ids', {})
+        for i in ids:
+            out[i] = (name, ids[i] if isinstance(ids, dict) else '')
+    return out
+
+
+def restore_ids_of(rule):
+    """Pruned instances the rule gives back (restore_pruned, user decision 2026-11-16)."""
+    return set(rule.get('restore_pruned', {}).get('ids', {}))
+
+
+def restore_report(restore, registered, pruned, manifest_ids, fresh, chosen, trace):
+    """Log section 「放回的剪除实例」: where each restored id was pruned and what happened to it in this batch."""
+    proposed = {r[4]['id']: r for r in fresh}
+    picked = {spec['id']: spec for spec in chosen}
+    rows, lines = [], ['放回的剪除实例（规则文件 restore_pruned 登记 %d 条，本次另试 %d 条）：' % (
+        len(registered), len(restore - registered))]
+    for i in sorted(restore):
+        batch, reason = pruned.get(i, ('', ''))
+        if i in manifest_ids:
+            outcome = '已在实例清单里'
+        elif i not in pruned:
+            outcome = '不在剪除记录里（不用放回）'
+        elif i not in proposed:
+            outcome = '本次枚举没有这个提案（族没枚举，或签名与清单里已有的重复）'
+        elif i in picked:
+            outcome = '选中' + ('（%s例外）' % dict(small='空小格', pixel='薄像素')[picked[i]['_exception']['kind']]
+                              if picked[i].get('_exception') else '')
+        else:
+            outcome = '挡下：%s' % trace.get('blocked_by_id', {}).get(i, '未轮到（--limit）')
+        row = OrderedDict(id=i, registered=i in registered, pruned_in=batch, pruned_reason=reason,
+                          cell=proposed[i][0] if i in proposed else None,
+                          pixel=proposed[i][5] if i in proposed else None, outcome=outcome)
+        rows.append(row)
+        lines.append('    %-18s %s  原剪除：%s（%s）  %s / %s  → %s' % (
+            i, '登记' if row['registered'] else '试放', batch or '—', reason or '—', row['cell'] or '—',
+            row['pixel'] or '—', outcome))
+    if not restore:
+        lines.append('    无')
+    return dict(lines=lines, rows=rows)
 
 
 def below_floor(pixels, counts, floor):
@@ -496,20 +573,29 @@ def pixel_report(pixels, caps, before, after, before_small, after_small, fresh, 
     for p in thin:
         lines.append('    %-12s %-16s %3d  %s' % (p, name(p), after[p], why(p)))
 
-    exceptions = [OrderedDict(id=spec['id'], family=spec['family'], cell=spec['_cell'], small_cell=spec['_exception'],
-                              source=canonical_source(spec)) for spec in chosen if spec.get('_exception')]
-    lines.append('\n例外清单（空的「像素 × 能力」小格突破格子 %d，每小格补到 %d 道）：%d 道'
-                 % (caps['cell_target'], caps.get('empty_small_cell_fill', 0), len(exceptions)))
-    groups = OrderedDict()
-    for e in exceptions:
-        groups.setdefault(e['small_cell'], []).append(e)
-    for small, group in sorted(groups.items()):
-        p, ability = small.rsplit(' ', 1)
-        srcs = Counter((e['family'], e['source']) for e in group)
-        lines.append('    %-22s %d → %d  %s' % (small, before_small[(p, ability)], after_small[(p, ability)],
-                                               '，'.join('%s %s×%d' % (f, s, n) for (f, s), n in sorted(srcs.items()))))
-        for e in group:
-            lines.append('      %s' % e['id'])
+    exceptions = [OrderedDict(id=spec['id'], family=spec['family'], cell=spec['_cell'], source=canonical_source(spec),
+                              **spec['_exception']) for spec in chosen if spec.get('_exception')]
+    over = Counter(e['cell'] for e in exceptions if any(w.startswith('格子') for w in e['waived']))
+    lines.append('\n例外清单（规则 1、2 突破格子 %d 或格内单族 %d；族 × 来源、来源、NDIM 照旧）：%d 道，其中超出格子 %d 的 %d 道%s'
+                 % (caps['cell_target'], caps['max_per_family_in_cell'], len(exceptions), caps['cell_target'],
+                    sum(over.values()), '（%s）' % '，'.join('%s %d' % kv for kv in sorted(over.items())) if over else ''))
+    small_count = lambda k: (before_small[tuple(k.rsplit(' ', 1))], after_small[tuple(k.rsplit(' ', 1))])
+    for kind, title, count in (
+            ('small', '空小格例外（选前为 0 的「像素 × 能力」小格，每小格补到 %d 道）' % caps.get('empty_small_cell_fill', 0),
+             small_count),
+            ('pixel', '薄像素例外（选前不到 %d 道的像素，补到 %d 道）' % (floor, floor), lambda k: (before[k], after[k]))):
+        mine = [e for e in exceptions if e['kind'] == kind]
+        lines.append('  %s：%d 道' % (title, len(mine)))
+        groups = OrderedDict()
+        for e in mine:
+            groups.setdefault(e['key'], []).append(e)
+        for key, group in sorted(groups.items()):
+            srcs = Counter((e['family'], e['source']) for e in group)
+            waived = Counter(w for e in group for w in e['waived'])
+            lines.append('    %-22s %d → %d  突破：%s' % ((key,) + count(key) + (
+                '、'.join('%s ×%d' % kv for kv in sorted(waived.items())),)))
+            lines.append('      %s' % '，'.join('%s %s×%d' % (f, src, n) for (f, src), n in sorted(srcs.items())))
+            lines.append('      %s' % ' '.join(e['id'] for e in group))
     empty_open = sorted({(r[5], ability_of(r[0])) for r in fresh if r[5] is not None and r[0] is not None
                          and before_small[(r[5], ability_of(r[0]))] == 0})
     still = [s for s in empty_open if after_small[s] == 0]

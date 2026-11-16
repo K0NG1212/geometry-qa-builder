@@ -181,6 +181,14 @@ class RuleV03Tests(unittest.TestCase):
         self.assertEqual(mirror['field'], 'category')        # enumerators.disulfide_design_mirror (branch 505f04)
         self.assertEqual(mirror['values'], ['pass', 'ca_out', 'cb_out', 'both_out'])
 
+    def test_the_restored_pruned_instances_are_the_nine_guinier_proposals_and_are_pruned(self):
+        ids = select_batch.restore_ids_of(RULE)
+        self.assertEqual(ids, {'EN-%s-GUIN-%s' % (s, q) for s in ('6JOB', '7DQO', '9BKX') for q in ('05', '09', '12')})
+        pruned = select_batch.pruned_index(json.loads((ROOT / 'templates/pruned-instances.json').read_text(encoding='utf-8')))
+        self.assertLessEqual(ids, set(pruned))                 # each one names a real prune record
+        for i in ids:
+            self.assertIn(pruned[i][0], RULE['restore_pruned']['ids'][i])
+
     def test_caps_carry_the_rules_and_the_old_caps_are_unchanged(self):
         caps = select_batch.caps_of(RULE)
         self.assertEqual(caps, dict(cell_target=200, max_per_family_in_cell=50, max_per_family_source=4,
@@ -221,7 +229,8 @@ def held_with(cells=(), pixels=()):
 
 
 class PixelFloorTests(unittest.TestCase):
-    """Rule 1 (user 11-15): inside the cell order, thin pixels first until they reach the floor; no cap relaxed."""
+    """Rule 1 (user 11-15, caps 11-16): inside the cell order, thin pixels first until they reach the floor; until then
+    they may pass the cell target and the family-in-cell cap, never family x source, source or NDIM."""
     CAPS = dict(cell_target=100, max_per_family_in_cell=100, max_per_family_source=10, max_per_source=100,
                 pixel_floor=3)
     A = 'chemistry inference'
@@ -268,20 +277,39 @@ class PixelFloorTests(unittest.TestCase):
         chosen, _ = select_batch.select(rows, held, self.CAPS, limit=1)
         self.assertEqual(chosen[0]['_cell'], 'a inference')
 
-    def test_no_cap_is_relaxed_for_a_thin_pixel(self):
-        caps = dict(self.CAPS, max_per_family_source=1, max_per_source=2, max_per_family_in_cell=3)
+    def test_a_thin_pixel_passes_the_cell_target_and_the_family_cap_up_to_the_floor(self):
+        caps = dict(self.CAPS, max_per_family_in_cell=2)
+        held = held_with(cells=[(self.A, 79)], pixels=[(self.A, 'C6 0.1-1', 1), (self.A, 'C1 0.1-1', 20)])  # full
+        rows = rows6([(self.A, 'f1', 't%d' % i, 'C6 0.1-1') for i in range(5)] +       # one family: 2 is its cap
+                     [(self.A, 'f2', 'u1', 'C1 0.1-1')])                              # thick pixel: no exception
+        chosen, blocked = select_batch.select(rows, held, caps)
+        self.assertEqual([s['_pixel'] for s in chosen], ['C6 0.1-1'] * 2)              # 1 -> 3, the floor
+        self.assertEqual(held.pixel['C6 0.1-1'], 3)
+        self.assertEqual([s['_exception']['kind'] for s in chosen], ['pixel', 'pixel'])
+        self.assertEqual(chosen[0]['_exception']['waived'], ['格子 100'])
+        self.assertEqual(blocked['格子已满 100'], 4)                                  # 3 past the floor + the thick one
+        held = held_with(pixels=[(self.A, 'C6 0.1-1', 1)])
+        held.add(self.A, 'f1', 'old1')
+        held.add(self.A, 'f1', 'old2')                                                  # f1 at its cap, cell open
+        chosen, _ = select_batch.select(rows[:5], held, caps)
+        self.assertEqual(len(chosen), 2)
+        self.assertEqual(chosen[0]['_exception']['waived'], ['格内单族 2'])
+
+    def test_family_source_source_and_ndim_still_bind_for_a_thin_pixel(self):
+        caps = dict(self.CAPS, max_per_family_source=1, max_per_source=2, cell_target=1, max_per_family_in_cell=1)
+        held = held_with(cells=[(self.A, 1)])
         rows = rows6([(self.A, 'f1', 's1', 'C6 0.1-1')] * 2 +                                  # family x source 1
                      [(self.A, f, 's2', 'C6 0.1-1') for f in ('f2', 'f3', 'f5')] +              # source 2
-                     [(self.A, 'f4', 't%d' % i, 'C6 0.1-1') for i in range(5)])                 # family in cell 3
-        chosen, blocked = select_batch.select(rows, select_batch.Held(), dict(caps, pixel_floor=50))
-        self.assertEqual(Counter(s['_pixel'] for s in chosen), Counter({'C6 0.1-1': 6}))      # floor 50 not reached
-        self.assertEqual(Counter(s['family'] for s in chosen)['f1'], 1)
-        self.assertEqual(Counter(s['family'] for s in chosen)['f4'], 3)
-        self.assertEqual(Counter(r[2] for r in rows if r[4]['id'] in {s['id'] for s in chosen})['s2'], 2)
-        self.assertEqual((blocked['族×来源上限 1'], blocked['来源上限 2'], blocked['格内单族上限 3']), (1, 1, 2))
-        full = held_with(cells=[(self.A, 100)])
-        chosen, blocked = select_batch.select(rows6([(self.A, 'f1', 's9', 'C6 0.1-1')]), full,
-                                              dict(self.CAPS, pixel_floor=50))
+                     [(self.A, 'network_dimensionality', 'c1', 'C6 0.1-1')] * 2)                # NDIM
+        chosen, blocked = select_batch.select(rows, held, dict(caps, pixel_floor=50))
+        self.assertEqual(len(chosen), 4)                                                        # 1 + 2 + 1
+        self.assertTrue(all(s['_exception']['kind'] == 'pixel' for s in chosen))
+        self.assertEqual((blocked['族×来源上限 1'], blocked['来源上限 2'], blocked['NDIM 每晶体最多一道']), (1, 1, 1))
+        self.assertEqual(blocked['格子已满 1'] + blocked['格内单族上限 1'], 0)
+
+    def test_a_pixel_at_the_floor_before_the_batch_gets_no_exception(self):
+        held = held_with(cells=[(self.A, 100)], pixels=[(self.A, 'C6 0.1-1', 3)])
+        chosen, blocked = select_batch.select(rows6([(self.A, 'f1', 's9', 'C6 0.1-1')]), held, self.CAPS)
         self.assertEqual((chosen, blocked['格子已满 100']), ([], 1))
 
     def test_the_regression_list_names_pixels_with_capacity_below_the_floor(self):
@@ -293,8 +321,8 @@ class PixelFloorTests(unittest.TestCase):
 
 
 class EmptySmallCellTests(unittest.TestCase):
-    """Rule 2 (user 11-16): a candidate that fills an empty pixel x ability small cell may pass the cell target, up to
-    `fill` per small cell; every other cap stays."""
+    """Rule 2 (user 11-16): a candidate that fills an empty pixel x ability small cell may pass the cell target and the
+    family-in-cell cap, up to `fill` per small cell; family x source, source and NDIM stay."""
     CAPS = dict(cell_target=4, max_per_family_in_cell=3, max_per_family_source=1, max_per_source=2,
                 pixel_floor=0, empty_small_cell_fill=2)
     BIO = 'biology inference'
@@ -310,8 +338,9 @@ class EmptySmallCellTests(unittest.TestCase):
         chosen, blocked = select_batch.select(rows, held, self.CAPS)
         self.assertEqual(sorted(s['id'] for s in chosen),
                          ['guinier_intensity-6JOB-0', 'guinier_intensity-7DQO-1'])
-        self.assertTrue(all(s['_exception'] == 'B3 10-100 inference' for s in chosen))
+        self.assertTrue(all(s['_exception']['key'] == 'B3 10-100 inference' for s in chosen))
         self.assertEqual(held.cell[self.BIO], 6)
+        self.assertEqual({s['_exception']['kind'] for s in chosen}, {'small'})
         self.assertEqual(held.small[('B3 10-100', 'inference')], 2)
         self.assertEqual(blocked['格子已满 4'], 1)                           # the B1 candidate: no exception
 
@@ -321,7 +350,7 @@ class EmptySmallCellTests(unittest.TestCase):
         self.assertEqual(len(chosen), 2)
         self.assertEqual(blocked['格子已满 4'], 3)
 
-    def test_other_caps_still_bind(self):
+    def test_family_source_source_and_ndim_still_bind_the_family_cap_does_not(self):
         caps = dict(self.CAPS, empty_small_cell_fill=10)
         held = self.full()
         held.add(self.BIO, 'f3', 'x', pixel='B1 0.1-1')
@@ -332,13 +361,15 @@ class EmptySmallCellTests(unittest.TestCase):
                      [(self.BIO, 'f3', 't1', 'B3 10-100')] +                                      # family in cell
                      [(self.BIO, 'network_dimensionality', 'c1', 'B3 10-100')] * 2)               # NDIM
         chosen, blocked = select_batch.select(rows, held, caps)
-        self.assertEqual(len(chosen), 4)
-        self.assertTrue(all(s['_exception'] == 'B3 10-100 inference' for s in chosen))
+        self.assertEqual(len(chosen), 5)
+        self.assertTrue(all(s['_exception']['key'] == 'B3 10-100 inference' for s in chosen))
         fams = Counter(s['family'] for s in chosen)
-        self.assertEqual((fams['f1'], fams['f3'], fams['network_dimensionality']), (1, 0, 1))
+        self.assertEqual((fams['f1'], fams['f3'], fams['network_dimensionality']), (1, 1, 1))   # f3 over its cap
+        f3 = next(s for s in chosen if s['family'] == 'f3')
+        self.assertEqual(f3['_exception']['waived'], ['格子 4', '格内单族 3'])
         self.assertEqual(blocked['族×来源上限 1'], 1)
         self.assertEqual(blocked['来源上限 2'], 1)
-        self.assertEqual(blocked['格内单族上限 3'], 1)
+        self.assertEqual(blocked['格内单族上限 3'], 0)
         self.assertEqual(blocked['NDIM 每晶体最多一道'], 1)
 
     def test_a_small_cell_that_held_a_question_gets_no_exception(self):
@@ -360,6 +391,47 @@ class EmptySmallCellTests(unittest.TestCase):
     def test_an_open_cell_picks_without_marking_an_exception(self):
         chosen, _ = select_batch.select(rows6([(self.BIO, 'f1', 's1', 'B3 10-100')]), select_batch.Held(), self.CAPS)
         self.assertNotIn('_exception', chosen[0])
+
+    def test_a_candidate_under_both_rules_counts_as_an_empty_small_cell(self):
+        rows = rows6([(self.BIO, 'f1', 's1', 'B3 10-100')])
+        chosen, _ = select_batch.select(rows, self.full(), dict(self.CAPS, pixel_floor=10))
+        self.assertEqual(chosen[0]['_exception']['kind'], 'small')
+
+
+class RestorePrunedTests(unittest.TestCase):
+    """restore_pruned (user 11-16): listed pruned instances come back as candidates and are logged one by one."""
+    PRUNED = dict(batches={'pilot-v56': dict(ids={'EN-6JOB-GUIN-05': 'rank'}),
+                           'stabilize-11-08': dict(ids={'EN-6JOB-GUIN-09': 'rank', 'EN-OTHER': 'x'})})
+
+    def test_the_index_names_batch_and_reason(self):
+        index = select_batch.pruned_index(self.PRUNED)
+        self.assertEqual(index['EN-6JOB-GUIN-09'], ('stabilize-11-08', 'rank'))
+        self.assertEqual(len(index), 3)
+
+    def test_the_log_says_what_happened_to_each(self):
+        caps = dict(cell_target=10, max_per_family_in_cell=10, max_per_family_source=1, max_per_source=10)
+        rows = [('biology inference', 'guinier_intensity', '6JOB', ('g', 5), dict(id='EN-6JOB-GUIN-05', family='g'),
+                 'B3 10-100'),
+                ('biology inference', 'guinier_intensity', '6JOB', ('g', 9), dict(id='EN-6JOB-GUIN-09', family='g'),
+                 'B3 10-100')]
+        trace = {}
+        chosen, _ = select_batch.select(rows, select_batch.Held(), caps, trace=trace)
+        pruned = select_batch.pruned_index(self.PRUNED)
+        out = select_batch.restore_report({'EN-6JOB-GUIN-05', 'EN-6JOB-GUIN-09', 'EN-GONE', 'EN-IN'},
+                                          {'EN-6JOB-GUIN-05', 'EN-6JOB-GUIN-09'}, pruned, {'EN-IN'}, rows, chosen, trace)
+        got = {r['id']: r['outcome'] for r in out['rows']}
+        self.assertEqual(sum(o.startswith('选中') for o in got.values()), 1)
+        self.assertEqual(sum(o.startswith('挡下：族×来源上限 1') for o in got.values()), 1)
+        self.assertEqual(got['EN-IN'], '已在实例清单里')
+        self.assertTrue(got['EN-GONE'].startswith('不在剪除记录里'))
+        row = next(r for r in out['rows'] if r['id'] == 'EN-6JOB-GUIN-09')
+        self.assertEqual((row['pruned_in'], row['registered'], row['pixel']), ('stabilize-11-08', True, 'B3 10-100'))
+
+    def test_the_handoff_check_accepts_exactly_the_restored_ids(self):
+        import check_handoff
+        manifest = ['EN-6JOB-GUIN-05', 'EN-OTHER', 'EN-NEW']
+        self.assertEqual(check_handoff.pruned_back(self.PRUNED, manifest), ['EN-6JOB-GUIN-05', 'EN-OTHER'])
+        self.assertEqual(check_handoff.pruned_back(self.PRUNED, manifest, {'EN-6JOB-GUIN-05': ''}), ['EN-OTHER'])
 
 
 class ConclusionQuotaTests(unittest.TestCase):

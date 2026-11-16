@@ -259,8 +259,18 @@ def check_independent(run_dir, saved_path, repo, reverify=True, sample=0):
 
 # ---------------------------------------------------------------- 4 counts agree
 
-def check_counts(run_dir, repo, catalog, admission, manifest, workbench, capacity, pruned, plan_now, plan_committed):
-    """Pure over the loaded files, so a test can break one at a time."""
+def pruned_back(pruned, manifest_ids, restored=()):
+    """Pruned instances that are in the manifest again, other than those the selection rule restores
+    (templates/batch-selection-rule.json restore_pruned, user decision 2026-11-16)."""
+    pruned_ids = set()
+    for batch in pruned.get('batches', {}).values():
+        pruned_ids |= set(batch.get('ids', {}))
+    return sorted((pruned_ids & set(manifest_ids)) - set(restored))
+
+
+def check_counts(run_dir, repo, catalog, admission, manifest, workbench, capacity, pruned, plan_now, plan_committed,
+                 restored=()):
+    """Pure over the loaded files, so a test can break one at a time. restored: the rule's restore_pruned ids."""
     out, run = [], Path(run_dir)
     sha = lambda b: hashlib.sha256(b).hexdigest()
     load = lambda n: json.loads((run / n).read_text(encoding='utf-8'))
@@ -306,11 +316,10 @@ def check_counts(run_dir, repo, catalog, admission, manifest, workbench, capacit
         if q is None or q.get('lifecycle') != 'archived' or q.get('familyInstance') != entry['instance'] or entry['instance'] in ids:
             bad('retire_family', '退役登记 %s（%s）与目录对不上：目录里要有这一条、已归档、实例相同，且这一批运行里不能再出现'
                 % (entry['catalog_id'], entry['instance']))
-    pruned_ids = set()
-    for batch in pruned.get('batches', {}).values():
-        pruned_ids |= set(batch.get('ids', {}))
-    if pruned_ids & set(mids):
-        bad('pruned_in_manifest', '剪枝记录里的 %d 条又回到了实例清单里' % len(pruned_ids & set(mids)))
+    back = pruned_back(pruned, mids, restored)
+    if back:
+        bad('pruned_in_manifest', '剪枝记录里的 %d 条又回到了实例清单里（规则文件 restore_pruned 没有登记）：%s'
+            % (len(back), ', '.join(back[:5])))
 
     totals = capacity['totals']
     for key in ('proposals', 'sampled', 'accepted', 'estimated_admissible'):
@@ -410,7 +419,8 @@ def main():
         findings += check_counts(new_dir, work, rd('docs/data/catalog.json'), rd('templates/admission-map.json'),
                                  rd('templates/family-manifest.json'), rd('docs/data/family-workbench.json'),
                                  rd('docs/data/enumeration-capacity.json'), rd('templates/pruned-instances.json'),
-                                 batch_plan.plan(), rd('docs/data/batch-plan.json'))
+                                 batch_plan.plan(), rd('docs/data/batch-plan.json'),
+                                 rd('templates/batch-selection-rule.json').get('restore_pruned', {}).get('ids', {}))
         notes[4] = '清单、运行、工作台、目录、入库表、容量文件、差距分析'
     if 5 in wanted:
         findings += check_line_endings(changes, head.blob, work.blob)
