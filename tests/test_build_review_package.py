@@ -56,6 +56,9 @@ class ReviewPackageTests(unittest.TestCase):
         make_question(qa, 'BNI901', 'PMC1.xml', xml(CC_BY), 'CC BY 4.0')                  # open access: keep
         make_question(qa, 'BNI902', 'PMC2.xml', xml(MANUSCRIPT), 'PMC author manuscript')  # not CC: excerpt
         make_question(qa, 'BNI903', 'PMC3.xml', xml(MANUSCRIPT), 'CC BY 4.0')              # audit says CC BY, copy silent
+        make_question(qa, 'BNI999', 'PMC9.xml', xml(MANUSCRIPT), 'CC BY 4.0')              # retired: not in the index
+        (qa / 'index.json').write_text(json.dumps(dict(questions=[dict(id=i, folder=i) for i in
+                                                                 ('BNI901', 'BNI902', 'BNI903')])), encoding='utf-8')
         catalog = dict(questions=[dict(id='BNI901', paper='p-open', reasoningSizeNm=2.0),
                                   dict(id='BNI902', paper='p-ms', reasoningSizeNm=2.0),
                                   dict(id='BNI903', paper='p-silent', reasoningSizeNm=2.0)])
@@ -108,6 +111,11 @@ class ReviewPackageTests(unittest.TestCase):
         self.assertEqual(self.paper('BNI903')['treatment'], 'excerpt')
         self.assertIn('不明确', self.paper('BNI903')['basis'])
         self.assertFalse((self.out / 'BNI903' / 'source' / 'PMC3.xml').exists())
+
+    def test_folders_outside_index_are_left_out(self):
+        self.assertEqual(self.manifest['questions'], 3)
+        self.assertFalse((self.out / 'BNI999').exists())
+        self.assertTrue((self.qa / 'BNI999').exists())
 
     def test_input_tree_untouched(self):
         for qid, name in (('BNI901', 'PMC1.xml'), ('BNI902', 'PMC2.xml'), ('BNI903', 'PMC3.xml')):

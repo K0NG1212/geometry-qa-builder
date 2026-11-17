@@ -191,8 +191,14 @@ def excerpt_md(qid, info, paper_path, licence, basis):
     """EXCERPT.md: what the question uses from a paper that may not be redistributed, quoted and located."""
     from review_system import sources
     orig, loc = info.get('originality') or {}, info.get('locator') or {}
-    links = orig.get('links') or []
+    links = [m.group(0) for u in orig.get('links') or [] for m in [re.match(r'https?://[^\s；;，,（(）)]+', u)] if m]
     doi = next((u for u in links if 'doi.org' in u), None)
+    if not doi:
+        m = re.search(r'doi:\s*(10\.[^\s,;；，)）]+)', loc.get('paper') or orig.get('citation') or '')
+        doi = 'https://doi.org/' + m.group(1) if m else None
+    if not doi:                                            # arXiv's own DOI for the preprint
+        m = next((re.search(r'arxiv\.org/abs/(\d{4}\.\d{4,5})', u) for u in links if 'arxiv.org/abs/' in u), None)
+        doi = 'https://doi.org/10.48550/arXiv.%s（arXiv 预印本）' % m.group(1) if m else None
     lines = ['# %s · 原文摘录' % qid, '',
              '这篇论文的许可不允许再分发全文，所以本文件夹**不附全文**，只逐字摘录题目实际用到的原文句子，'
              '并标明位置，供核对题目不是编造的。完整原文请经下面的 DOI 或链接自行访问。', '',
@@ -740,6 +746,15 @@ def tree_stats(out):
 # ----------------------------------------------------------------------------------------------- main
 
 def question_ids(qa_root):
+    """The questions index.json lists. Folders of retired questions can linger in the tree (the exporter leaves
+    them for a person to decide), so a folder that is not in the index is never packaged."""
+    index = qa_root / 'index.json'
+    if index.exists():
+        ids = sorted(q['folder'] for q in read_json(index)['questions'])
+        missing = [i for i in ids if not (qa_root / i / 'info.json').exists()]
+        if missing:
+            raise SystemExit('index.json 列出但文件夹缺失：%s' % ', '.join(missing[:20]))
+        return ids
     return sorted(p.name for p in qa_root.iterdir()
                   if p.is_dir() and p.name != TOOLKIT and (p / 'info.json').exists())
 
