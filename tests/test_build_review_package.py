@@ -62,7 +62,10 @@ class ReviewPackageTests(unittest.TestCase):
         row = lambda s, lic: dict(source=s, license=lic, license_label=lic, confirmation='publisher_copy', verdict='clear')
         audit = dict(rows=[row('p-open', 'CC-BY-4.0'), row('p-ms', 'author-manuscript'), row('p-silent', 'CC-BY-4.0')])
         cls.out = base / 'pkg' / 'GeoBench-review-test'
-        cls.manifest = pkg.build(qa, cls.out, catalog=catalog, audit=audit, tree=None, today='2026-11-17', sample=2)
+        errors = base / pkg.ERRORS
+        errors.write_text('# 错误类型\n', encoding='utf-8')
+        cls.manifest = pkg.build(qa, cls.out, catalog=catalog, audit=audit, tree=None, today='2026-11-17', sample=2,
+                                 extras=[errors])
         cls.qa = qa
 
     @classmethod
@@ -112,9 +115,11 @@ class ReviewPackageTests(unittest.TestCase):
             self.assertFalse((self.qa / qid / 'source' / 'EXCERPT.md').exists())
 
     def test_top_level_files(self):
-        for name in ('README.md', '审核总表.xlsx', '论文许可处理表.md', pkg.MARKER):
+        for name in ('README.md', '审核总表.xlsx', '论文许可处理表.md', pkg.MARKER, pkg.ERRORS):
             self.assertTrue((self.out / name).exists(), name)
-        self.assertTrue((self.out.parent / 'UPLOAD.md').exists())
+        upload = (self.out.parent / 'UPLOAD.md').read_text(encoding='utf-8')
+        self.assertIn('private', upload)
+        self.assertIn('已在包的根目录里', upload)
         readme = (self.out / 'README.md').read_text(encoding='utf-8')
         self.assertTrue(readme.startswith('---\n'))
         self.assertIn('非公开发布', readme)

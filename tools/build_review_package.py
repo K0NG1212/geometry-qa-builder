@@ -38,6 +38,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 TOOLKIT = '_toolkit'
 MARKER = 'PACKAGE_MANIFEST.json'
 SEED = 20261117
+ERRORS = '出题常见错误一览.md'
 SAMPLE = 150
 PAPER_KINDS = ('measured_values_from_paper_no_coordinates', 'evidence_from_paper_no_coordinates')
 # Licences that allow anyone to redistribute the work as it is. Everything else is treated as "no".
@@ -654,7 +655,7 @@ python recompute.py
     return NL.join(yaml) + body
 
 
-def upload_md(out, stats):
+def upload_md(out, stats, has_errors=False):
     name = out.name
     return '''# 上传审核包到 Hugging Face（私有数据集）
 
@@ -684,7 +685,7 @@ huggingface-cli repo create geobench-review-2026-11 --repo-type dataset --privat
 
 ## 3. 上传
 
-上传前确认 `出题常见错误一览.md` 已放进包的根目录（另一个会话产出）。
+{errors}
 
 ```bash
 huggingface-cli upload <你的用户名>/geobench-review-2026-11 "{path}" . --repo-type dataset --private --commit-message "审核包 2026-11"
@@ -719,7 +720,9 @@ huggingface-cli upload-large-folder <你的用户名>/geobench-review-2026-11 "{
 
 包根目录的 `README.md` 开头已有卡片的 YAML 头：标注私有、`not-for-training`，许可写 `other` 并汇总了各来源许可，
 关闭了数据集预览（`viewer: false`）。
-'''.format(path=str(out).replace('/', '\\'), n=stats['questions'], files=stats['files'], size=human(stats['bytes']))
+'''.format(path=str(out).replace('/', '\\'), n=stats['questions'], files=stats['files'], size=human(stats['bytes']),
+           errors=('`%s` 已在包的根目录里。' % ERRORS if has_errors else
+                   '上传前把 `%s`（另一个会话产出）复制进包的根目录，README 第 6 节链接到它。' % ERRORS))
 
 
 def human(n):
@@ -742,7 +745,7 @@ def question_ids(qa_root):
 
 
 def build(qa_root, out, papers_root=None, force=False, catalog=None, audit=None, tree='repo', today=None,
-          upload_notes=True, sample=SAMPLE, seed=SEED):
+          upload_notes=True, sample=SAMPLE, seed=SEED, extras=()):
     qa_root, out = Path(qa_root), Path(out)
     if out.exists():
         if not force:
@@ -761,6 +764,8 @@ def build(qa_root, out, papers_root=None, force=False, catalog=None, audit=None,
         shutil.copytree(qa_root / qid, out / qid)
     if (qa_root / TOOLKIT).exists():
         shutil.copytree(qa_root / TOOLKIT, out / TOOLKIT)
+    for extra in extras:                                  # top-level documents made elsewhere, copied as they are
+        shutil.copy2(extra, out / Path(extra).name)
     if (qa_root / 'index.json').exists():
         shutil.copy2(qa_root / 'index.json', out / 'index.json')
 
@@ -790,13 +795,14 @@ def build(qa_root, out, papers_root=None, force=False, catalog=None, audit=None,
                     papers=papers, paper_groups=[dict(source=g['source'], paper=g['paper'], license=g['license'],
                                                       treatment=g['treatment'], ids=g['ids']) for g in groups],
                     leftover_paper_files=leftovers,
+                    extras=[Path(e).name for e in extras],
                     note='质量核查副本，不是发给被测模型的版本；内部审核用，非公开发布。')
     write_json(out / MARKER, manifest)
     stats.update(tree_stats(out))
     manifest['files'], manifest['bytes'] = stats['files'], stats['bytes']
     write_json(out / MARKER, manifest)
     if upload_notes:
-        write_text(out.parent / 'UPLOAD.md', upload_md(out, stats))
+        write_text(out.parent / 'UPLOAD.md', upload_md(out, stats, (out / ERRORS).exists()))
     return manifest
 
 
@@ -808,8 +814,10 @@ def main(argv=None):
     ap.add_argument('--force', action='store_true', help='rebuild an existing package made by this script')
     ap.add_argument('--sample', type=int, default=SAMPLE)
     ap.add_argument('--seed', type=int, default=SEED)
+    ap.add_argument('--extra', action='append', default=[], help='a top-level file to copy into the package, e.g. %s' % ERRORS)
     args = ap.parse_args(argv)
-    m = build(args.qa, args.out, papers_root=args.papers_root, force=args.force, sample=args.sample, seed=args.seed)
+    m = build(args.qa, args.out, papers_root=args.papers_root, force=args.force, sample=args.sample, seed=args.seed,
+              extras=args.extra)
     treat = collections.Counter(p['treatment'] for p in m['papers'])
     print('questions %d; files %d; %s; papers %s; sample %d in %d strata; leftover paper files %d'
           % (m['questions'], m['files'], human(m['bytes']), dict(treat), m['sample']['size'], m['sample']['strata'],
