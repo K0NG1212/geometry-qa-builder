@@ -556,7 +556,8 @@ def readme(stats, papers, picked, n_strata, licence_counts):
             '#   其余论文只附逐字摘录（标明位置与 DOI），版权归原出版方；题目文字、答案与代码的许可尚未确定。',
             'license: other',
             'license_name: mixed-internal-review',
-            'license_link: 论文许可处理表.md',
+            # HuggingFace rejects a non-https license_link (the 2026-11-17 upload failed on a relative path);
+            # the per-paper licence table is listed in the README body instead.
             'language:',
             '- zh',
             '- en',
