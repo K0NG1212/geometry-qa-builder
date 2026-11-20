@@ -131,7 +131,7 @@ class PublishedCapacityTests(unittest.TestCase):
         'assembly_extent': 'rank_fallback',
         'polyhedron_angle': 'strict_rank',
         'layer_gap': 'strict_rank',
-        'named_bond_distance': 'strict_rank',
+        # 2026-11-18 S11 探针：新增 QM7-X 分子后位置已均衡，移出例外
         'assembly_rg': 'strict_rank',
         'guinier_intensity': 'strict_rank',
         'stereo_relationship': 'fixed_categories',

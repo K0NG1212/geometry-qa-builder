@@ -181,13 +181,20 @@ class RuleV03Tests(unittest.TestCase):
         self.assertEqual(mirror['field'], 'category')        # enumerators.disulfide_design_mirror (branch 505f04)
         self.assertEqual(mirror['values'], ['pass', 'ca_out', 'cb_out', 'both_out'])
 
-    def test_the_restored_pruned_instances_are_the_nine_guinier_proposals_and_are_pruned(self):
+    def test_restored_pruned_instances_are_nine_guinier_and_62_s10_proposals(self):
         ids = select_batch.restore_ids_of(RULE)
-        self.assertEqual(ids, {'EN-%s-GUIN-%s' % (s, q) for s in ('6JOB', '7DQO', '9BKX') for q in ('05', '09', '12')})
+        guinier = {'EN-%s-GUIN-%s' % (s, q) for s in ('6JOB', '7DQO', '9BKX') for q in ('05', '09', '12')}
+        history = json.loads((ROOT / 'templates/pruned-instances.json').read_text(encoding='utf-8'))
+        restored_s10 = set(history['batches']['s10-prune-v01-missing-reasoning-scale']['ids'])
+        self.assertEqual(len(restored_s10), 62)
+        self.assertEqual(ids, guinier | restored_s10)
         pruned = select_batch.pruned_index(json.loads((ROOT / 'templates/pruned-instances.json').read_text(encoding='utf-8')))
         self.assertLessEqual(ids, set(pruned))                 # each one names a real prune record
         for i in ids:
-            self.assertIn(pruned[i][0], RULE['restore_pruned']['ids'][i])
+            # Re-pruning in S11 must not erase the historical batch named by the restoration.
+            original = [name for name, batch in history['batches'].items()
+                        if i in batch.get('ids', {}) and name in RULE['restore_pruned']['ids'][i]]
+            self.assertTrue(original, i)
 
     def test_caps_carry_the_rules_and_the_old_caps_are_unchanged(self):
         caps = select_batch.caps_of(RULE)

@@ -3,35 +3,33 @@
  "rule_version": "0.3.0",
  "status": "provisional",
  "status_note": "2026-11-11 用户确认（每格 200、合计 2400、论文题约 20%），待导师确认；2026-11-15/16 用户加三条选题规则（像素下限、空小格例外、结论等量）与剪除实例放回，由 tools/select_batch.py 执行。改动只改本文件并重跑 tools/batch_plan.py。",
- "enumeration_run": "s10-enum-v01",
+ "enumeration_run": "s11-enum-v01",
  "summary": {
   "target": 2400,
-  "held": 2091,
-  "reachable_each_cell": 2403,
-  "reachable_joint": 2402,
-  "cells_full": 3,
-  "cells_reachable": 6,
-  "cells_short": 3,
+  "held": 2295,
+  "reachable_each_cell": 2451,
+  "reachable_joint": 2451,
+  "cells_full": 5,
+  "cells_reachable": 5,
+  "cells_short": 2,
   "cells_below_floor": 0,
-  "gap_to_target": 350,
-  "unreachable": 38,
+  "gap_to_target": 177,
+  "unreachable": 21,
   "paper_questions": 58,
-  "paper_share": 0.028,
+  "paper_share": 0.025,
   "paper_share_target": 0.2,
   "paper_questions_at_target": 480,
   "pixels": {
    "meaningful": 81,
-   "at_floor": 48,
-   "below_floor": 15,
-   "empty": 18,
+   "at_floor": 52,
+   "below_floor": 13,
+   "empty": 16,
    "below_floor_with_capacity": [
     "P4 10-100",
     "C6 0.1-1",
-    "M3 1-10",
-    "M4 0.1-1",
+    "M7 1-10",
+    "M8 1-10",
     "B3 10-100",
-    "B6 1-10",
-    "B7 0.1-1",
     "B7 10-100",
     "B8 1-10",
     "B9 10-100"
@@ -45,28 +43,28 @@
    "ability": "perception",
    "target": 200,
    "floor": 100,
-   "held": 135,
-   "held_families": 6,
+   "held": 161,
+   "held_families": 7,
    "held_substantial_families": 3,
    "reachable": 200,
    "reachable_joint": 200,
-   "gap_to_target": 65,
+   "gap_to_target": 39,
    "unreachable": 0,
    "families_in_pool": 8,
    "sources_in_pool": 61,
    "pool": {
-    "held": 135,
-    "enumerated": 459
+    "held": 161,
+    "enumerated": 421
    },
    "family_flow": {
     "coordination_shell": 50,
+    "network_dimensionality": 50,
     "polyhedron_angle": 50,
-    "network_dimensionality": 45,
-    "layer_gap": 27,
-    "stacking_sequence": 27,
+    "stacking_sequence": 22,
+    "polyhedral_linkage": 17,
+    "layer_gap": 10,
     "assembly_extent": 1,
-    "assembly_rg": 0,
-    "polyhedral_linkage": 0
+    "assembly_rg": 0
    },
    "over_family_cap": {},
    "status": "reachable",
@@ -78,24 +76,24 @@
    "ability": "inference",
    "target": 200,
    "floor": 100,
-   "held": 187,
+   "held": 193,
    "held_families": 7,
    "held_substantial_families": 4,
    "reachable": 200,
    "reachable_joint": 200,
-   "gap_to_target": 13,
+   "gap_to_target": 7,
    "unreachable": 0,
    "families_in_pool": 8,
-   "sources_in_pool": 196,
+   "sources_in_pool": 234,
    "pool": {
-    "held": 187,
-    "enumerated": 523
+    "held": 193,
+    "enumerated": 601
    },
    "family_flow": {
     "rotational_line": 58,
-    "first_diffraction_peak": 50,
-    "cleavage_plane": 43,
-    "kinematic_extinction": 35,
+    "first_diffraction_peak": 47,
+    "cleavage_plane": 41,
+    "kinematic_extinction": 40,
     "evidence_elimination": 7,
     "evidence_quantity": 6,
     "polymorph_comparison": 1,
@@ -113,25 +111,25 @@
    "ability": "design",
    "target": 200,
    "floor": 100,
-   "held": 171,
+   "held": 182,
    "held_families": 5,
    "held_substantial_families": 4,
    "reachable": 200,
    "reachable_joint": 200,
-   "gap_to_target": 29,
+   "gap_to_target": 18,
    "unreachable": 0,
    "families_in_pool": 6,
-   "sources_in_pool": 174,
+   "sources_in_pool": 214,
    "pool": {
-    "held": 171,
-    "enumerated": 1568
+    "held": 182,
+    "enumerated": 2103
    },
    "family_flow": {
     "isotopologue_design": 60,
     "epitaxy_match": 50,
-    "intercalation_choice": 50,
+    "intercalation_choice": 49,
     "substitution_site": 34,
-    "diffraction_design": 3,
+    "diffraction_design": 4,
     "scattering_q_design": 3
    },
    "over_family_cap": {
@@ -146,36 +144,36 @@
    "ability": "perception",
    "target": 200,
    "floor": 100,
-   "held": 200,
-   "held_families": 8,
+   "held": 217,
+   "held_families": 9,
    "held_substantial_families": 3,
-   "reachable": 200,
-   "reachable_joint": 200,
+   "reachable": 217,
+   "reachable_joint": 217,
    "gap_to_target": 0,
    "unreachable": 0,
    "families_in_pool": 13,
-   "sources_in_pool": 178,
+   "sources_in_pool": 218,
    "pool": {
-    "held": 200,
-    "enumerated": 4164
+    "held": 217,
+    "enumerated": 4660
    },
    "family_flow": {
     "named_bond_angle": 60,
-    "extent_choice_v2": 54,
+    "extent_choice_v2": 55,
     "named_bond_distance": 53,
+    "network_dimensionality": 16,
     "stereo_relationship": 14,
     "coordination_shell": 11,
     "assembly_extent": 3,
     "hbond_geometry": 3,
     "assembly_rg": 2,
     "backbone_torsion": 0,
-    "network_dimensionality": 0,
     "polyhedral_linkage": 0,
     "polyhedron_angle": 0,
     "salt_bridge": 0
    },
    "over_family_cap": {
-    "extent_choice_v2": 54,
+    "extent_choice_v2": 55,
     "named_bond_angle": 60,
     "named_bond_distance": 53
    },
@@ -190,18 +188,18 @@
    "ability": "inference",
    "target": 200,
    "floor": 100,
-   "held": 159,
+   "held": 167,
    "held_families": 14,
    "held_substantial_families": 4,
    "reachable": 194,
    "reachable_joint": 194,
-   "gap_to_target": 41,
+   "gap_to_target": 33,
    "unreachable": 6,
    "families_in_pool": 14,
    "sources_in_pool": 76,
    "pool": {
-    "held": 159,
-    "enumerated": 896
+    "held": 167,
+    "enumerated": 885
    },
    "family_flow": {
     "first_diffraction_peak": 50,
@@ -231,24 +229,25 @@
    "ability": "design",
    "target": 200,
    "floor": 100,
-   "held": 138,
-   "held_families": 9,
-   "held_substantial_families": 4,
-   "reachable": 172,
-   "reachable_joint": 171,
-   "gap_to_target": 62,
-   "unreachable": 28,
-   "families_in_pool": 10,
-   "sources_in_pool": 81,
+   "held": 189,
+   "held_families": 10,
+   "held_substantial_families": 5,
+   "reachable": 200,
+   "reachable_joint": 200,
+   "gap_to_target": 11,
+   "unreachable": 0,
+   "families_in_pool": 11,
+   "sources_in_pool": 123,
    "pool": {
-    "held": 138,
-    "enumerated": 245
+    "held": 189,
+    "enumerated": 344
    },
    "family_flow": {
-    "conformer_target_selection": 39,
-    "fret_design": 38,
-    "stereo_design_selection": 26,
-    "disulfide_design": 24,
+    "bond_rotation_design": 50,
+    "fret_design": 33,
+    "stereo_design_selection": 25,
+    "conformer_target_selection": 24,
+    "disulfide_design": 23,
     "scattering_q_design": 16,
     "design_choice": 11,
     "diffraction_design": 8,
@@ -257,10 +256,8 @@
     "reaction_geometry_target": 2
    },
    "over_family_cap": {},
-   "status": "short",
-   "gaps": [
-    "现有结构与枚举器最多到 172 / 200，差 28"
-   ]
+   "status": "reachable",
+   "gaps": []
   },
   {
    "cell": "materials perception",
@@ -268,25 +265,25 @@
    "ability": "perception",
    "target": 200,
    "floor": 100,
-   "held": 123,
-   "held_families": 5,
-   "held_substantial_families": 2,
+   "held": 159,
+   "held_families": 6,
+   "held_substantial_families": 3,
    "reachable": 200,
    "reachable_joint": 200,
-   "gap_to_target": 77,
+   "gap_to_target": 41,
    "unreachable": 0,
    "families_in_pool": 6,
    "sources_in_pool": 80,
    "pool": {
-    "held": 123,
-    "enumerated": 621
+    "held": 159,
+    "enumerated": 612
    },
    "family_flow": {
     "coordination_shell": 50,
     "network_dimensionality": 50,
     "polyhedron_angle": 50,
-    "stacking_sequence": 24,
-    "polyhedral_linkage": 23,
+    "polyhedral_linkage": 35,
+    "stacking_sequence": 12,
     "extent_choice_v2": 3
    },
    "over_family_cap": {},
@@ -299,31 +296,31 @@
    "ability": "inference",
    "target": 200,
    "floor": 100,
-   "held": 162,
+   "held": 172,
    "held_families": 6,
-   "held_substantial_families": 3,
-   "reachable": 196,
-   "reachable_joint": 196,
-   "gap_to_target": 38,
-   "unreachable": 4,
+   "held_substantial_families": 4,
+   "reachable": 185,
+   "reachable_joint": 185,
+   "gap_to_target": 28,
+   "unreachable": 15,
    "families_in_pool": 6,
    "sources_in_pool": 78,
    "pool": {
-    "held": 162,
-    "enumerated": 350
+    "held": 172,
+    "enumerated": 324
    },
    "family_flow": {
     "cleavage_plane": 50,
     "first_diffraction_peak": 50,
     "kinematic_extinction": 50,
-    "polymorph_comparison": 44,
+    "polymorph_comparison": 33,
     "evidence_elimination": 1,
     "evidence_quantity": 1
    },
    "over_family_cap": {},
    "status": "short",
    "gaps": [
-    "现有结构与枚举器最多到 196 / 200，差 4"
+    "现有结构与枚举器最多到 185 / 200，差 15"
    ]
   },
   {
@@ -332,29 +329,29 @@
    "ability": "design",
    "target": 200,
    "floor": 100,
-   "held": 198,
+   "held": 202,
    "held_families": 4,
    "held_substantial_families": 3,
-   "reachable": 200,
-   "reachable_joint": 200,
-   "gap_to_target": 2,
+   "reachable": 202,
+   "reachable_joint": 202,
+   "gap_to_target": 0,
    "unreachable": 0,
    "families_in_pool": 4,
    "sources_in_pool": 81,
    "pool": {
-    "held": 198,
-    "enumerated": 391
+    "held": 202,
+    "enumerated": 375
    },
    "family_flow": {
-    "diffraction_design": 107,
+    "diffraction_design": 108,
     "substitution_site": 46,
-    "epitaxy_match": 44,
+    "epitaxy_match": 45,
     "design_choice": 3
    },
    "over_family_cap": {
-    "diffraction_design": 107
+    "diffraction_design": 108
    },
-   "status": "reachable",
+   "status": "full",
    "gaps": [
     "做满后有分量的族（≥ 20 道）3 个，需 ≥ 4"
    ]
@@ -365,33 +362,36 @@
    "ability": "perception",
    "target": 200,
    "floor": 100,
-   "held": 177,
+   "held": 203,
    "held_families": 6,
    "held_substantial_families": 3,
-   "reachable": 200,
-   "reachable_joint": 200,
-   "gap_to_target": 23,
+   "reachable": 203,
+   "reachable_joint": 203,
+   "gap_to_target": 0,
    "unreachable": 0,
    "families_in_pool": 6,
    "sources_in_pool": 217,
    "pool": {
-    "held": 177,
-    "enumerated": 42175
+    "held": 203,
+    "enumerated": 42126
    },
    "family_flow": {
-    "backbone_torsion": 60,
-    "assembly_extent": 51,
-    "salt_bridge": 49,
-    "assembly_rg": 34,
+    "salt_bridge": 69,
+    "backbone_torsion": 62,
+    "assembly_extent": 55,
+    "assembly_rg": 11,
     "extent_choice_v2": 3,
     "named_bond_distance": 3
    },
    "over_family_cap": {
-    "assembly_extent": 51,
-    "backbone_torsion": 60
+    "assembly_extent": 55,
+    "backbone_torsion": 62,
+    "salt_bridge": 69
    },
-   "status": "reachable",
-   "gaps": []
+   "status": "full",
+   "gaps": [
+    "做满后有分量的族（≥ 20 道）3 个，需 ≥ 4"
+   ]
   },
   {
    "cell": "biology inference",
@@ -436,30 +436,30 @@
    "ability": "design",
    "target": 200,
    "floor": 100,
-   "held": 232,
+   "held": 241,
    "held_families": 4,
    "held_substantial_families": 3,
-   "reachable": 232,
-   "reachable_joint": 232,
+   "reachable": 241,
+   "reachable_joint": 241,
    "gap_to_target": 0,
    "unreachable": 0,
    "families_in_pool": 5,
    "sources_in_pool": 219,
    "pool": {
-    "held": 232,
+    "held": 241,
     "enumerated": 8020
    },
    "family_flow": {
-    "disulfide_design": 92,
+    "disulfide_design": 94,
     "fret_design": 74,
-    "scattering_q_design": 65,
+    "scattering_q_design": 72,
     "design_choice": 1,
     "crosslink_design": 0
    },
    "over_family_cap": {
-    "disulfide_design": 92,
+    "disulfide_design": 94,
     "fret_design": 74,
-    "scattering_q_design": 65
+    "scattering_q_design": 72
    },
    "status": "full",
    "gaps": [

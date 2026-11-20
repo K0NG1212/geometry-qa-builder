@@ -15,7 +15,7 @@ TEMPLATE = ('{CONTEXT} You want to bring atom A ({A}) to within {T} Å of atom B
             'molecule about exactly one bond: every bond length, every bond angle and every other torsion angle stay as '
             'in the supplied geometry, any rotation angle from 0 to 360° is allowed, and steric clashes are ignored. '
             'Treat a bond as rotatable only when it is not part of any ring and at least one of its two atoms is an sp3 '
-            'carbon (a carbon atom with four bonded neighbours); bonded atoms follow the covalent-radius rule. Exactly '
+            'carbon (a carbon atom with four bonded neighbours); bonded atoms follow the covalent-radius criterion. Exactly '
             'one of the four candidate bonds can achieve the goal. Which bond should you rotate?')
 TARGETS = {'2.8', '3.0', '3.2', '3.4', '3.6', '3.8', '4.0'}
 RADII = {'H': 0.31, 'C': 0.76, 'N': 0.71, 'O': 0.66, 'S': 1.05, 'Cl': 1.02}     # angstrom; spec 4 (x 1.2)
@@ -157,7 +157,10 @@ def bond_rotation_design(packet, key):
     need(len(paths) == 1, 'Key must name exactly one molecule asset')
     [path] = paths.values()
     need(path.name == inp['name'], 'Attachment name differs from the asset')
-    need(path.read_bytes().decode('utf-8-sig') == inp['text'], 'Attachment differs from the asset')
+    # Independently normalize only the source comment; all coordinate text must match.
+    expected_lines = path.read_bytes().decode('utf-8-sig').splitlines(keepends=True)
+    expected_lines[1] = re.sub(r', conformer Geom-[^,\r\n]+', '', expected_lines[1])
+    need(''.join(expected_lines) == inp['text'], 'Attachment differs from the comment-anonymized asset')
 
     atoms = _xyz(inp['text'])
     adj = _adjacency(atoms)
