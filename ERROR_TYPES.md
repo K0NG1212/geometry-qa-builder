@@ -10,11 +10,11 @@
 
 | 由谁挡住 | 类型数 | 生成时剪除（实例） | 入库后下线（题） | 标记（题次，可重叠） | 审核 revise（次） |
 |---|---:|---:|---:|---:|---:|
-| 自动流程（生成器前提、独立检查器、入库闸门、测试、机器审计） | 21 | 1513 | 51 | 900 | 0 |
+| 自动流程（生成器前提、独立检查器、入库闸门、测试、机器审计） | 21 | 1660 | 51 | 900 | 0 |
 | 跨厂商审核（Kimi + Codex：L1/L2 审核包、Kimi 结构审计） | 7 | 0 | 105 | 0 | 23 |
 | 会话审计或人工检查（指挥会话、族会话、格式检查、专项筛查） | 6 | 1 | 45 | 33 | 0 |
 | 规则变更（用户决定，整族或整类退出，不是逐题错误） | 1 | 0 | 55 | 0 | 0 |
-| **合计** | 35 | 1514 | 256 | 933 | 23 |
+| **合计** | 35 | 1661 | 256 | 933 | 23 |
 
 ## 总表（按阶段）
 
@@ -25,24 +25,24 @@
 | 结构选取 | S3 | 重复登记的结构 | 下线 73 题；10 结构 | Kimi 结构审计（withdraw-plan.md）列出候选重复对 | 撤下结构、下线、剪枝 | 跨厂商审核 |
 | 结构选取 | S4 | 撤下表未被读取器执行 | 1 结构 | S10 批次会话（Codex）在撤下 3LZM 时核对读取器代码发现（runs/s10-progress.md 第 11 行） | 改生成器 | 会话/人工 |
 | 结构选取 | S5 | 本项目自生成坐标（论文参数模型） | 下线 55 题；18 族 | 导师第 6 次组会提问“换一套坐标结果会不会不一样” | 改规则、下线 | 规则变更 |
-| 实例生成 | G1 | 目标答案位置不可达 | 剪 774 实例 | task_families/kit.py 的位置约束（strict_rank）在生成时拒绝 | 剪枝 | 自动 |
-| 实例生成 | G2 | 答案由对称性直接决定 | 剪 124 实例 | polyhedron_angle 等族生成器的规格前提（离对称固定角 ≥ 1°），独立检查器复核 | 剪枝 | 自动 |
-| 实例生成 | G3 | 配位数越界 | 剪 91 实例 | 配位多面体类族的规格前提 CN 3–12 | 剪枝 | 自动 |
-| 实例生成 | G4 | 配位多面体边界模糊 | 剪 19 实例 | 规格前提：(1.15, 1.30)·d₁ 区间内不得有配体，检查器独立复核 | 剪枝 | 自动 |
-| 实例生成 | G5 | 干扰项数量不足 | 剪 31 实例 | 族生成器的选项构造检查 | 剪枝 | 自动 |
-| 实例生成 | G6 | 干扰项缺少登记误读依据 | 剪 52 实例 | 族规格的“至少 N 个错项由登记误读选出”条款，生成器执行、检查器复核 | 剪枝 | 自动 |
-| 实例生成 | G7 | 唯一答案余量不足 | 剪 144 实例 | 各族规格的余量条款（winning margin、runner-up、可辨反射等），生成器执行、检查器复核 | 剪枝 | 自动 |
+| 实例生成 | G1 | 目标答案位置不可达 | 剪 815 实例 | task_families/kit.py 的位置约束（strict_rank）在生成时拒绝 | 剪枝 | 自动 |
+| 实例生成 | G2 | 答案由对称性直接决定 | 剪 142 实例 | polyhedron_angle 等族生成器的规格前提（离对称固定角 ≥ 1°），独立检查器复核 | 剪枝 | 自动 |
+| 实例生成 | G3 | 配位数越界 | 剪 115 实例 | 配位多面体类族的规格前提 CN 3–12 | 剪枝 | 自动 |
+| 实例生成 | G4 | 配位多面体边界模糊 | 剪 24 实例 | 规格前提：(1.15, 1.30)·d₁ 区间内不得有配体，检查器独立复核 | 剪枝 | 自动 |
+| 实例生成 | G5 | 干扰项数量不足 | 剪 32 实例 | 族生成器的选项构造检查 | 剪枝 | 自动 |
+| 实例生成 | G6 | 干扰项缺少登记误读依据 | 剪 54 实例 | 族规格的“至少 N 个错项由登记误读选出”条款，生成器执行、检查器复核 | 剪枝 | 自动 |
+| 实例生成 | G7 | 唯一答案余量不足 | 剪 159 实例 | 各族规格的余量条款（winning margin、runner-up、可辨反射等），生成器执行、检查器复核 | 剪枝 | 自动 |
 | 实例生成 | G8 | 数值落在取整或判据边界 | 剪 10 实例 | 规格的边界条款（离取整边界 ≥ 1e-6、离 2° 限 ≥ 0.01° 等） | 剪枝 | 自动 |
-| 实例生成 | G9 | 二级结构记录与二面角不符 | 剪 50 实例 | secondary_structure 生成器用两种来源互相核对 | 剪枝 | 自动 |
+| 实例生成 | G9 | 二级结构记录与二面角不符 | 剪 56 实例 | secondary_structure 生成器用两种来源互相核对 | 剪枝 | 自动 |
 | 实例生成 | G10 | 立体异构标签与几何或能量不符 | 剪 35 实例 | 立体类族生成器按几何重新判定候选关系并与数据集标签比对 | 剪枝 | 自动 |
-| 实例生成 | G11 | 残基窗口缺失或有替代构象 | 剪 27 实例 | 蛋白类族生成器摘录残基窗口时检查 | 剪枝 | 自动 |
+| 实例生成 | G11 | 残基窗口缺失或有替代构象 | 剪 28 实例 | 蛋白类族生成器摘录残基窗口时检查 | 剪枝 | 自动 |
 | 实例生成 | G12 | 结构不满足题型前提 | 剪 30 实例 | 族生成器的适用性检查 | 剪枝 | 自动 |
 | 实例生成 | G13 | 推理尺度越出申报窗口 | 剪 2 实例 | 生成时的尺度窗口检查 | 剪枝 | 自动 |
 | 实例生成 | G14 | 推理尺度缺失（reasoning_nm 为 None） | 剪 62 实例 | S10 生成时的尺度检查暴露（L1/L2 审核与族测试都没发现，HANDOFF_2026-11-15 §5 第 4 条） | 剪枝、改生成器 | 自动 |
 | 独立检查 | C1 | 生成器与独立检查器不一致（PDB 残基编号） | 剪 1 实例；下线 1 题；探针不一致 15 处 | 容量探针里独立检查器与生成器逐条比对（test_enumeration.PublishedCapacityTests） | 改生成器、剪枝、下线 | 自动 |
 | 选题 | P1 | 落在非有意义像素 | 剪 1 实例 | 入库前按 tools/subdomain_map.py 的 Tree.question / scale_of 规则检查 | 剪枝、改规则 | 自动 |
-| 入库 | A1 | 近似重复题（U1） | 剪 15 实例；下线 7 题 | review_system/audit.py 的 U1 检查（tests/test_audit.WholeBankTests） | 剪枝、下线、改规则 | 自动 |
-| 入库 | A2 | 答案位置族级偏斜 | 剪 43 实例；下线 40 题 | tests/test_admission.AnswerPositionTests（abs(count − n/4) ≤ max(4, 0.15n)） | 剪枝、下线 | 自动 |
+| 入库 | A1 | 近似重复题（U1） | 剪 25 实例；下线 7 题 | review_system/audit.py 的 U1 检查（tests/test_audit.WholeBankTests） | 剪枝、下线、改规则 | 自动 |
+| 入库 | A2 | 答案位置族级偏斜 | 剪 67 实例；下线 40 题 | tests/test_admission.AnswerPositionTests（abs(count − n/4) ≤ max(4, 0.15n)） | 剪枝、下线 | 自动 |
 | 入库 | A3 | 附件名或题面泄露答案 | 剪 2 实例；下线 4 题；标记 179 题 | tests/test_qa_folders.AttachmentNameTests | 下线、剪枝、仅标记 | 自动 |
 | 审核 | R1 | 检查器未复核规格写明的前提 | revise 8 次 | L2 审核（Kimi + Codex）逐条对照规格前提与检查器代码，并构造反例 | 改检查器 | 跨厂商审核 |
 | 审核 | R2 | 附件完整性校验不严 | revise 7 次 | L2 审核构造删行、复制行、混链反例实测 | 改检查器 | 跨厂商审核 |
@@ -166,7 +166,7 @@ COD 条目是表面重构模型，或列出的位点填不满晶胞（展开后�
 
   | 计数 | 数 | 出处 |
   |---|---:|---|
-  | 生成时剪除（实例） | 774 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
+  | 生成时剪除（实例） | 815 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
   | 入库后下线（题） | 0 | templates/admission-map.json → retire_family[]（实例在剪枝表中归入本类） |
   | 结构 | 未统计 | 未统计：剪枝表与下线表按实例/题号记录，未逐条映射到结构编号 |
 
@@ -185,7 +185,7 @@ COD 条目是表面重构模型，或列出的位点填不满晶胞（展开后�
 
   | 计数 | 数 | 出处 |
   |---|---:|---|
-  | 生成时剪除（实例） | 124 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
+  | 生成时剪除（实例） | 142 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
   | 入库后下线（题） | 0 | templates/admission-map.json → retire_family[]（实例在剪枝表中归入本类） |
   | 结构 | 未统计 | 未统计：剪枝表与下线表按实例/题号记录，未逐条映射到结构编号 |
 
@@ -204,7 +204,7 @@ COD 条目是表面重构模型，或列出的位点填不满晶胞（展开后�
 
   | 计数 | 数 | 出处 |
   |---|---:|---|
-  | 生成时剪除（实例） | 91 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
+  | 生成时剪除（实例） | 115 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
   | 入库后下线（题） | 0 | templates/admission-map.json → retire_family[]（实例在剪枝表中归入本类） |
   | 结构 | 未统计 | 未统计：剪枝表与下线表按实例/题号记录，未逐条映射到结构编号 |
 
@@ -223,7 +223,7 @@ COD 条目是表面重构模型，或列出的位点填不满晶胞（展开后�
 
   | 计数 | 数 | 出处 |
   |---|---:|---|
-  | 生成时剪除（实例） | 19 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
+  | 生成时剪除（实例） | 24 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
   | 入库后下线（题） | 0 | templates/admission-map.json → retire_family[]（实例在剪枝表中归入本类） |
   | 结构 | 未统计 | 未统计：剪枝表与下线表按实例/题号记录，未逐条映射到结构编号 |
 
@@ -242,7 +242,7 @@ COD 条目是表面重构模型，或列出的位点填不满晶胞（展开后�
 
   | 计数 | 数 | 出处 |
   |---|---:|---|
-  | 生成时剪除（实例） | 31 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
+  | 生成时剪除（实例） | 32 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
   | 入库后下线（题） | 0 | templates/admission-map.json → retire_family[]（实例在剪枝表中归入本类） |
   | 结构 | 未统计 | 未统计：剪枝表与下线表按实例/题号记录，未逐条映射到结构编号 |
 
@@ -261,7 +261,7 @@ COD 条目是表面重构模型，或列出的位点填不满晶胞（展开后�
 
   | 计数 | 数 | 出处 |
   |---|---:|---|
-  | 生成时剪除（实例） | 52 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
+  | 生成时剪除（实例） | 54 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
   | 入库后下线（题） | 0 | templates/admission-map.json → retire_family[]（实例在剪枝表中归入本类） |
   | 结构 | 未统计 | 未统计：剪枝表与下线表按实例/题号记录，未逐条映射到结构编号 |
 
@@ -280,7 +280,7 @@ COD 条目是表面重构模型，或列出的位点填不满晶胞（展开后�
 
   | 计数 | 数 | 出处 |
   |---|---:|---|
-  | 生成时剪除（实例） | 144 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
+  | 生成时剪除（实例） | 159 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
   | 入库后下线（题） | 0 | templates/admission-map.json → retire_family[]（实例在剪枝表中归入本类） |
   | 结构 | 未统计 | 未统计：剪枝表与下线表按实例/题号记录，未逐条映射到结构编号 |
 
@@ -318,7 +318,7 @@ PDB 文件的 HELIX/SHEET 记录与按 φ/ψ 算出的构象类别不一致（�
 
   | 计数 | 数 | 出处 |
   |---|---:|---|
-  | 生成时剪除（实例） | 50 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
+  | 生成时剪除（实例） | 56 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
   | 入库后下线（题） | 0 | templates/admission-map.json → retire_family[]（实例在剪枝表中归入本类） |
   | 结构 | 未统计 | 未统计：剪枝表与下线表按实例/题号记录，未逐条映射到结构编号 |
 
@@ -356,7 +356,7 @@ QM7-X 给的立体异构关系与按几何判定的不一致，或对映体最�
 
   | 计数 | 数 | 出处 |
   |---|---:|---|
-  | 生成时剪除（实例） | 27 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
+  | 生成时剪除（实例） | 28 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
   | 入库后下线（题） | 0 | templates/admission-map.json → retire_family[]（实例在剪枝表中归入本类） |
   | 结构 | 未统计 | 未统计：剪枝表与下线表按实例/题号记录，未逐条映射到结构编号 |
 
@@ -476,7 +476,7 @@ QM7-X 给的立体异构关系与按几何判定的不一致，或对映体最�
 
   | 计数 | 数 | 出处 |
   |---|---:|---|
-  | 生成时剪除（实例） | 15 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
+  | 生成时剪除（实例） | 25 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
   | 入库后下线（题） | 7 | templates/admission-map.json → retire_family[]（实例在剪枝表中归入本类）；docs/data/catalog.json → questions[lifecycle=archived].lifecycleReason（不在 retire_family 的旧题，按原因归类） |
   | 结构 | 未统计 | 未统计：剪枝表与下线表按实例/题号记录，未逐条映射到结构编号 |
 
@@ -495,7 +495,7 @@ QM7-X 给的立体异构关系与按几何判定的不一致，或对映体最�
 
   | 计数 | 数 | 出处 |
   |---|---:|---|
-  | 生成时剪除（实例） | 43 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
+  | 生成时剪除（实例） | 67 | templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance） |
   | 入库后下线（题） | 40 | templates/admission-map.json → retire_family[]（实例在剪枝表中归入本类） |
   | 结构 | 未统计 | 未统计：剪枝表与下线表按实例/题号记录，未逐条映射到结构编号 |
 
@@ -763,7 +763,7 @@ QM7-X 给的立体异构关系与按几何判定的不一致，或对映体最�
 
 ## 对账
 
-- 剪枝表全部 1727 条实例记录，归类 1727 条，未归类 0 条。
+- 剪枝表全部 1874 条实例记录，归类 1874 条，未归类 0 条。
 - catalog 归档 275 题 = retire_family 213 + 旧题按错误归档 43 + 非错误归档 早期几何计算流程测试记录 3、被题型族新版本取代（supersede），旧记录保留追溯 15、与已有模板重叠的历史测试记录 1；未归类 0。
 - catalog 待修订/待重构 33 题，归类 33 题。
 - 跨厂商审核：124 份结论、62 个审核包、18 个族；Codex (GPT-6.1 Sol) approved 41，Codex (GPT-6.1 Sol) revise 21，Kimi (kimi-k2-thinking) approved 60，Kimi (kimi-k2-thinking) revise 2。Codex 审核日志行：approved 23，revise 13。
@@ -772,13 +772,13 @@ QM7-X 给的立体异构关系与按几何判定的不一致，或对映体最�
 
 | 由谁挡住 | 类型 | 生成时剪除（实例） | 入库后下线（题） | 审核 revise（次） |
 |---|---|---:|---:|---:|
-| 自动流程 | G1、G2、G3、G4、G5、G6、G7、G8、G9、G10、G11、G12、G13、G14、C1、P1、A1、A2、A3、T1、T2 | 1513 | 51 | — |
+| 自动流程 | G1、G2、G3、G4、G5、G6、G7、G8、G9、G10、G11、G12、G13、G14、C1、P1、A1、A2、A3、T1、T2 | 1660 | 51 | — |
 | 跨厂商审核 | S1、S3、R1、R2、R3、R4、R5 | 0 | 105 | 23 |
 | 会话或人工检查 | S2、S4、E1、E2、E3、E4 | 1 | 45 | — |
 | 规则变更 | S5 | 0 | 55 | — |
-| 合计 | | 1514 | 256 | 23 |
+| 合计 | | 1661 | 256 | 23 |
 
-1. **入库前挡住的远多于入库后发现的。** 剪枝表记录的 1727 条实例里，1514 条在生成时就被挡下、从未入库（87.7%），其中 1513 条由自动流程（族生成器的前提检查、独立检查器、入库前闸门）挡下。最大的一类 G1「目标答案位置不可达」774 条（占剪除的 51.1%）是为消除位置捷径（T1）而钉定答案位置的代价，不是题目错误；论文里应和真正的错误分开报。
+1. **入库前挡住的远多于入库后发现的。** 剪枝表记录的 1874 条实例里，1661 条在生成时就被挡下、从未入库（88.6%），其中 1660 条由自动流程（族生成器的前提检查、独立检查器、入库前闸门）挡下。最大的一类 G1「目标答案位置不可达」815 条（占剪除的 49.1%）是为消除位置捷径（T1）而钉定答案位置的代价，不是题目错误；论文里应和真正的错误分开报。
 2. **入库后才发现、事后下线的共 256 题**：自动流程 51 题、跨厂商审核 105 题、会话或人工检查 45 题、规则变更 55 题。自动流程事后下线的是 C1（1）、A1（6）、A2（40）、A3（4）——这些在当批的生成与检查里没拦住，是合入后的全量测试（答案位置、附件名、U1 近似重复）或修正后的生成器重跑才暴露的，应如实写成“事后发现”，而不是“生成时挡住”。
 3. **跨厂商审核挡住的主要是“检查器自身的缺口”。** L1/L2 审核共 23 次 revise（Codex (GPT-6.1 Sol) 21，Kimi (kimi-k2-thinking) 2），分属 R1–R5：检查器漏复核规格前提、附件完整性校验不严、配对记录未核对、输入物理量未核验、名称泄露答案。这些缺口在正常数据上检查器照样通过，只有审核者构造反例（删行、复制行、篡改配对题号、Z 加倍）才暴露，所以自动测试替代不了它。Kimi 的结构审计另找出理论模型与重复登记（S1、S3），撤下 16 个结构、下线 105 题。
 4. **两道防线互补。** G14「推理尺度缺失」62 条，L1/L2 审核与族测试都没发现，是 S10 生成时的尺度检查挡住的；反过来 R1–R4 的检查器缺口，自动测试永远测不出。

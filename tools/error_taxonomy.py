@@ -222,7 +222,9 @@ CATEGORIES = [
          handling_note='first_diffraction_peak 下线 40 道冗余结构的 B 答案题；assembly_extent 一批提案整批退出，等补“高估”干扰项规则；'
                        'assembly_extent、capsid_architecture 两族基线偏位按用户决定保留。',
          prune=[r'Answer position A not reachable', r'answer-position: retire redundant-structure',
-                r'Pre-admission position balance'], examples=['FA-PEAK-PENTACENE', 'EN-10PL-EXT']),
+                r'Pre-admission position balance', r'pre-admission answer position excess',
+                r'pre-admission baseline position protection', r'prune NEW first_diffraction_peak B'],
+         examples=['FA-PEAK-PENTACENE', 'EN-10PL-EXT']),
     dict(id='A3', zh='附件名或题面泄露答案', en='Answer leaked by attachment name or stem',
          definition='附件文件名带出正确选项（cleavage_plane 的“CLV-2”恰是答案晶面指数），或题面原样写出答案。',
          stage='入库', introduced='资产命名与题面模板', nature='item_design', bucket='auto',

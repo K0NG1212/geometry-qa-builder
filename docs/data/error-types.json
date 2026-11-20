@@ -4,12 +4,12 @@
  "generated_by": "tools/error_taxonomy.py",
  "note": "每个错误类型的数字都写明出处（文件 → 字段 → 筛选条件）；数不出来的写“未统计”和原因，不估算。instances_blocked = 生成时被自动挡住、从未入库；questions_retired = 入库后才发现、事后下线；questions_flagged = 被审计或筛查标出、尚未或无需下线的题（不同类型之间可能重叠，汇总里是题次）。summary 按记录的发现方式分桶：retire_family 的下线随类型的 caught_by，catalog 里旧题的归档（2026-10-13 格式检查）一律记入 session。",
  "inputs": {
-  "templates/pruned-instances.json": "76f473ac4c781e17",
+  "templates/pruned-instances.json": "66ce12f612f75afc",
   "templates/withdrawn-structures.json": "331dd72aa40c690e",
-  "templates/admission-map.json": "221394f8454073d1",
-  "docs/data/catalog.json": "5b973cd74e228105",
+  "templates/admission-map.json": "10a0263540e09661",
+  "docs/data/catalog.json": "0a204cf49a7af9fb",
   "reviews/audit-latest.json": "a9ca3ebd9d3b9444",
-  "PROJECT_STATUS.md": "410ec33e0b1b77e8",
+  "PROJECT_STATUS.md": "fbc837c465e84baf",
   "D:/GeoBench-review": "present"
  },
  "stages": [
@@ -356,7 +356,7 @@
    "handling_note": "这是答案位置均衡规则的代价，不是题目错误；剪下的实例记入剪枝表，避免再次提出。",
    "counts": {
     "instances_blocked": {
-     "value": 774,
+     "value": 815,
      "source": "templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance）"
     },
     "questions_retired": {
@@ -412,7 +412,7 @@
    "handling_note": "",
    "counts": {
     "instances_blocked": {
-     "value": 124,
+     "value": 142,
      "source": "templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance）"
     },
     "questions_retired": {
@@ -468,7 +468,7 @@
    "handling_note": "",
    "counts": {
     "instances_blocked": {
-     "value": 91,
+     "value": 115,
      "source": "templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance）"
     },
     "questions_retired": {
@@ -524,7 +524,7 @@
    "handling_note": "",
    "counts": {
     "instances_blocked": {
-     "value": 19,
+     "value": 24,
      "source": "templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance）"
     },
     "questions_retired": {
@@ -580,7 +580,7 @@
    "handling_note": "",
    "counts": {
     "instances_blocked": {
-     "value": 31,
+     "value": 32,
      "source": "templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance）"
     },
     "questions_retired": {
@@ -636,7 +636,7 @@
    "handling_note": "",
    "counts": {
     "instances_blocked": {
-     "value": 52,
+     "value": 54,
      "source": "templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance）"
     },
     "questions_retired": {
@@ -692,7 +692,7 @@
    "handling_note": "",
    "counts": {
     "instances_blocked": {
-     "value": 144,
+     "value": 159,
      "source": "templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance）"
     },
     "questions_retired": {
@@ -804,7 +804,7 @@
    "handling_note": "",
    "counts": {
     "instances_blocked": {
-     "value": 50,
+     "value": 56,
      "source": "templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance）"
     },
     "questions_retired": {
@@ -916,7 +916,7 @@
    "handling_note": "",
    "counts": {
     "instances_blocked": {
-     "value": 27,
+     "value": 28,
      "source": "templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance）"
     },
     "questions_retired": {
@@ -1261,7 +1261,7 @@
    "handling_note": "每组留编号最小的一道；规则改为同一晶体的 network_dimensionality 子网题最多一道（test_batch_plan 回归）。",
    "counts": {
     "instances_blocked": {
-     "value": 15,
+     "value": 25,
      "source": "templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance）"
     },
     "questions_retired": {
@@ -1320,7 +1320,7 @@
    "handling_note": "first_diffraction_peak 下线 40 道冗余结构的 B 答案题；assembly_extent 一批提案整批退出，等补“高估”干扰项规则；assembly_extent、capsid_architecture 两族基线偏位按用户决定保留。",
    "counts": {
     "instances_blocked": {
-     "value": 43,
+     "value": 67,
      "source": "templates/pruned-instances.json → batches.*.ids（原因归入本类，且实例不在 templates/admission-map.json → retire_family[].instance）"
     },
     "questions_retired": {
@@ -2088,7 +2088,7 @@
     "T1",
     "T2"
    ],
-   "instances_blocked": 1513,
+   "instances_blocked": 1660,
    "questions_retired": 51,
    "questions_flagged": 900,
    "review_revise_verdicts": 0
@@ -2135,7 +2135,7 @@
    "review_revise_verdicts": 0
   },
   "all": {
-   "instances_blocked": 1514,
+   "instances_blocked": 1661,
    "questions_retired": 256,
    "questions_flagged": 933,
    "review_revise_verdicts": 23
@@ -2159,8 +2159,8 @@
  },
  "reconciliation": {
   "pruned_entries": {
-   "total": 1727,
-   "classified": 1727,
+   "total": 1874,
+   "classified": 1874,
    "unclassified": 0,
    "source": "templates/pruned-instances.json → batches.*.ids（全部批次的全部实例）"
   },
