@@ -131,7 +131,7 @@ COD 条目是表面重构模型，或列出的位点填不满晶胞（展开后�
   | 结构 | 1 | templates/withdrawn-structures.json → structures[]（撤下表里的 PDB 条目，即该缺陷会漏过的结构） |
 
 - **例子**：
-  - `3LZM`：S10 user decision: duplicate measured T4 lysozyme structure and identical construct sequence; retain 2LZM.（templates/withdrawn-structures.json）
+  - `3LZM`：S10 user decision: duplicate measured T4 lysozyme structure and identical construct sequence; retain 2LZM.（templates/withdrawn-structures.json → structures[pdb=3LZM]）
 
 ### S5 本项目自生成坐标（论文参数模型）（Self-generated coordinates from paper parameters）
 

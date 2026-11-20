@@ -626,7 +626,9 @@ def build(review_root, previous=None):
                 if cid == 'S4' and 'pdb' not in e:
                     continue
                 if cid == 'S4' or classify_withdrawn(e['reason']) == cat['withdrawn']:
-                    pool.append(dict(id=key, note=e['reason'], source=WITHDRAWN))
+                    # a bare repo path reads as a docs/-relative link to tests/test_docs_links; name the record like the other sources
+                    field = 'crystals[cod=%s]' % key if 'cod' in e else 'structures[pdb=%s]' % key
+                    pool.append(dict(id=key, note=e['reason'], source=WITHDRAWN + ' → ' + field))
         for v in review_verdicts:
             text = '；'.join('%s：%s' % (q, r) for q, r in v['flags'][:1])
             pool.append(dict(id=v['packet'], note='%s %s revise。%s' % (v['vendor'], v['level'], text),
