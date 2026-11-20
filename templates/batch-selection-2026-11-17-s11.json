@@ -1,0 +1,1936 @@
+{
+ "kind": "batch_selection",
+ "date": "2026-11-17",
+ "rule": "templates/batch-selection-rule.json",
+ "rule_version": "0.3.0",
+ "caps": {
+  "cell_target": 200,
+  "max_per_family_in_cell": 50,
+  "max_per_family_source": 4,
+  "max_per_source": 15,
+  "pixel_floor": 10,
+  "empty_small_cell_fill": 10
+ },
+ "note": "tools/select_batch.py 选出的批次：离目标最远的格子先选；格内先补空的「像素 × 能力」小格（可突破格子目标，每小格补到 10 道），再补不到 10 道的像素（最薄的先），然后同格内没题的结构先上，确定性顺序；登记了结论配额的族按结论等量选；network_dimensionality 每晶体最多一道新题；像素按容量探针预测，成题后以 reasoning_nm 为准；选中只是进清单，是否成题由 family_engine 判定，入库另走 admit。",
+ "candidates": 84279,
+ "chosen": 351,
+ "blocked": {
+  "格子已满 200": 77775,
+  "格内单族上限 50": 3970,
+  "族×来源上限 4": 1202,
+  "来源上限 15": 952,
+  "与已选重复": 20,
+  "NDIM 每晶体最多一道": 9
+ },
+ "by_cell": {
+  "biology design": 9,
+  "biology inference": 6,
+  "biology perception": 29,
+  "chemistry design": 57,
+  "chemistry inference": 31,
+  "chemistry perception": 19,
+  "materials design": 4,
+  "materials inference": 16,
+  "materials perception": 77,
+  "physics design": 25,
+  "physics inference": 13,
+  "physics perception": 65
+ },
+ "by_family": {
+  "assembly_extent": 7,
+  "backbone_torsion": 2,
+  "bond_rotation_design": 50,
+  "cleavage_plane": 1,
+  "conformer_target_selection": 5,
+  "coordination_shell": 3,
+  "diffraction_design": 1,
+  "disulfide_design": 2,
+  "epitaxy_match": 15,
+  "extent_choice_v2": 1,
+  "first_diffraction_peak": 34,
+  "guinier_intensity": 9,
+  "intercalation_choice": 15,
+  "kinematic_extinction": 5,
+  "network_dimensionality": 21,
+  "polyhedral_linkage": 52,
+  "polyhedron_angle": 81,
+  "polymorph_comparison": 7,
+  "salt_bridge": 20,
+  "scattering_q_design": 7,
+  "secondary_structure": 10,
+  "stacking_sequence": 3
+ },
+ "by_pixel": {
+  "B9 10-100": [
+   0,
+   6
+  ],
+  "M7 1-10": [
+   0,
+   2
+  ],
+  "M8 1-10": [
+   3,
+   4
+  ],
+  "B8 1-10": [
+   4,
+   10
+  ],
+  "P4 10-100": [
+   4,
+   7
+  ],
+  "B7 0.1-1": [
+   6,
+   10
+  ],
+  "B7 10-100": [
+   6,
+   10
+  ],
+  "M3 1-10": [
+   6,
+   11
+  ],
+  "B3 10-100": [
+   7,
+   15
+  ],
+  "C6 0.1-1": [
+   8,
+   10
+  ],
+  "B6 1-10": [
+   9,
+   10
+  ],
+  "M4 0.1-1": [
+   9,
+   16
+  ],
+  "C1 1-10": [
+   10,
+   14
+  ],
+  "M8 0.1-1": [
+   12,
+   16
+  ],
+  "C3 0.1-1": [
+   15,
+   21
+  ],
+  "C7 0.1-1": [
+   15,
+   21
+  ],
+  "B7 1-10": [
+   16,
+   21
+  ],
+  "M5 1-10": [
+   16,
+   24
+  ],
+  "P1 1-10": [
+   16,
+   26
+  ],
+  "P2 1-10": [
+   16,
+   25
+  ],
+  "C6 1-10": [
+   17,
+   23
+  ],
+  "B5 1-10": [
+   18,
+   28
+  ],
+  "C3 1-10": [
+   21,
+   37
+  ],
+  "C4 1-10": [
+   21,
+   22
+  ],
+  "P5 1-10": [
+   23,
+   25
+  ],
+  "M2 1-10": [
+   25,
+   37
+  ],
+  "M5 0.1-1": [
+   32,
+   55
+  ],
+  "M1 0.1-1": [
+   46,
+   57
+  ],
+  "P1 0.1-1": [
+   54,
+   81
+  ],
+  "M3 0.1-1": [
+   57,
+   62
+  ],
+  "P3 1-10": [
+   66,
+   70
+  ],
+  "P2 0.1-1": [
+   73,
+   101
+  ],
+  "C2 0.1-1": [
+   76,
+   131
+  ],
+  "C4 0.1-1": [
+   84,
+   85
+  ],
+  "C1 0.1-1": [
+   122,
+   132
+  ],
+  "P3 0.1-1": [
+   123,
+   143
+  ],
+  "M2 0.1-1": [
+   217,
+   236
+  ]
+ },
+ "pixels_below_floor": {
+  "P4 10-100": 7,
+  "M7 1-10": 2,
+  "M8 1-10": 4,
+  "B9 10-100": 6
+ },
+ "exceptions": [
+  {
+   "id": "EN-1HJP-SB-127-123",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "1HJP",
+   "kind": "small",
+   "key": "B7 1-10 perception",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1HJP-SB-106-104",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "1HJP",
+   "kind": "small",
+   "key": "B7 1-10 perception",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1HJP-SB-74-77",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "1HJP",
+   "kind": "small",
+   "key": "B7 1-10 perception",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1HJP-EXT",
+   "family": "assembly_extent",
+   "cell": "biology perception",
+   "source": "1HJP",
+   "kind": "small",
+   "key": "B7 1-10 perception",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-9L8E-SB-51-34",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "9L8E",
+   "kind": "small",
+   "key": "B5 1-10 perception",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-7SNE-SB-11-13",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "7SNE",
+   "kind": "small",
+   "key": "B5 1-10 perception",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-7SNE-SB-61-57",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "7SNE",
+   "kind": "small",
+   "key": "B5 1-10 perception",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1VPI-SB-118-115",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "1VPI",
+   "kind": "small",
+   "key": "B5 1-10 perception",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1VPI-SB-131-36",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "1VPI",
+   "kind": "small",
+   "key": "B5 1-10 perception",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-7SNE-SB-109-117",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "7SNE",
+   "kind": "small",
+   "key": "B5 1-10 perception",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1XTC-SB-9-11",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "1XTC",
+   "kind": "small",
+   "key": "B5 1-10 perception",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-7SNE-SB-61-58",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "7SNE",
+   "kind": "small",
+   "key": "B5 1-10 perception",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1XTC-SB-43-46",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "1XTC",
+   "kind": "small",
+   "key": "B5 1-10 perception",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1VPI-SB-97-93",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "1VPI",
+   "kind": "small",
+   "key": "B5 1-10 perception",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-7K5W-EXT",
+   "family": "assembly_extent",
+   "cell": "biology perception",
+   "source": "7K5W",
+   "kind": "pixel",
+   "key": "B8 1-10",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-5W79-SB-397-493",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "5W79",
+   "kind": "pixel",
+   "key": "B8 1-10",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1IN6-SB-291-113",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "1IN6",
+   "kind": "pixel",
+   "key": "B8 1-10",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1IN6-SB-31-34",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "1IN6",
+   "kind": "pixel",
+   "key": "B8 1-10",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1IN7-SB-202-190",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "1IN7",
+   "kind": "pixel",
+   "key": "B8 1-10",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-5W79-SB-435-416",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "5W79",
+   "kind": "pixel",
+   "key": "B8 1-10",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-2PYO-EXT",
+   "family": "assembly_extent",
+   "cell": "biology perception",
+   "source": "2PYO",
+   "kind": "pixel",
+   "key": "B7 10-100",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1EQZ-EXT",
+   "family": "assembly_extent",
+   "cell": "biology perception",
+   "source": "1EQZ",
+   "kind": "pixel",
+   "key": "B7 10-100",
+   "waived": [
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1AOI-EXT",
+   "family": "assembly_extent",
+   "cell": "biology perception",
+   "source": "1AOI",
+   "kind": "pixel",
+   "key": "B7 10-100",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1HJP-TOR-40-PHI",
+   "family": "backbone_torsion",
+   "cell": "biology perception",
+   "source": "1HJP",
+   "kind": "pixel",
+   "key": "B7 0.1-1",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1HJP-TOR-22-PSI",
+   "family": "backbone_torsion",
+   "cell": "biology perception",
+   "source": "1HJP",
+   "kind": "pixel",
+   "key": "B7 0.1-1",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1NF4-EXT",
+   "family": "assembly_extent",
+   "cell": "biology perception",
+   "source": "1NF4",
+   "kind": "pixel",
+   "key": "B3 10-100",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-9X0K-EXT",
+   "family": "assembly_extent",
+   "cell": "biology perception",
+   "source": "9X0K",
+   "kind": "pixel",
+   "key": "B3 10-100",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-6CHX-SB-119-123",
+   "family": "salt_bridge",
+   "cell": "biology perception",
+   "source": "6CHX",
+   "kind": "pixel",
+   "key": "B6 1-10",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-7DQO-GUIN-12",
+   "family": "guinier_intensity",
+   "cell": "biology inference",
+   "source": "7DQO",
+   "kind": "small",
+   "key": "B3 10-100 inference",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-7DQO-GUIN-09",
+   "family": "guinier_intensity",
+   "cell": "biology inference",
+   "source": "7DQO",
+   "kind": "small",
+   "key": "B3 10-100 inference",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-7DQO-GUIN-05",
+   "family": "guinier_intensity",
+   "cell": "biology inference",
+   "source": "7DQO",
+   "kind": "small",
+   "key": "B3 10-100 inference",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-6JOB-GUIN-09",
+   "family": "guinier_intensity",
+   "cell": "biology inference",
+   "source": "6JOB",
+   "kind": "small",
+   "key": "B3 10-100 inference",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-6JOB-GUIN-12",
+   "family": "guinier_intensity",
+   "cell": "biology inference",
+   "source": "6JOB",
+   "kind": "small",
+   "key": "B3 10-100 inference",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-6JOB-GUIN-05",
+   "family": "guinier_intensity",
+   "cell": "biology inference",
+   "source": "6JOB",
+   "kind": "small",
+   "key": "B3 10-100 inference",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD2100187-EPI-100",
+   "family": "epitaxy_match",
+   "cell": "materials design",
+   "source": "2100187",
+   "kind": "small",
+   "key": "M8 0.1-1 design",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD2100187-EPI-110",
+   "family": "epitaxy_match",
+   "cell": "materials design",
+   "source": "2100187",
+   "kind": "small",
+   "key": "M8 0.1-1 design",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD1552371-NDIM-ALL",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "1552371",
+   "kind": "small",
+   "key": "C6 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD4115045-NDIM-ALL",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "4115045",
+   "kind": "small",
+   "key": "C6 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD7241895-NDIM-ALL",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "7241895",
+   "kind": "small",
+   "key": "C6 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD7157735-NDIM-ALL",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "7157735",
+   "kind": "small",
+   "key": "C6 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD7101243-NDIM-ALL",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "7101243",
+   "kind": "small",
+   "key": "C6 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD7241894-NDIM-ALL",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "7241894",
+   "kind": "small",
+   "key": "C6 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD2106540-NDIM-ALL",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "2106540",
+   "kind": "small",
+   "key": "C3 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD4344215-NDIM-ALL",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "4344215",
+   "kind": "small",
+   "key": "C3 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD7233775-NDIM-ALL",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "7233775",
+   "kind": "small",
+   "key": "C3 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD4316509-NDIM-ALL",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "4316509",
+   "kind": "small",
+   "key": "C3 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD2103883-NDIM-ALL",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "2103883",
+   "kind": "small",
+   "key": "C3 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD7033936-NDIM-ALL",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "7033936",
+   "kind": "small",
+   "key": "C3 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD1529926-NDIM-SUB-C-N",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "1529926",
+   "kind": "small",
+   "key": "C3 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD1521678-NDIM-ALL",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "1521678",
+   "kind": "small",
+   "key": "C3 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD2103865-NDIM-ALL",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "2103865",
+   "kind": "small",
+   "key": "C3 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD1527502-NDIM-SUB-Cu-F",
+   "family": "network_dimensionality",
+   "cell": "chemistry perception",
+   "source": "1527502",
+   "kind": "small",
+   "key": "C3 1-10 perception",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-SAMPL9-WP6-RG",
+   "family": "extent_choice_v2",
+   "cell": "chemistry perception",
+   "source": "SAMPL9-WP6",
+   "kind": "small",
+   "key": "C4 1-10 perception",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-COD1552371-PANG-C-C-11-MIN",
+   "family": "polyhedron_angle",
+   "cell": "chemistry perception",
+   "source": "1552371",
+   "kind": "pixel",
+   "key": "C6 0.1-1",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-COD1552371-PANG-C-C-13-MAX",
+   "family": "polyhedron_angle",
+   "cell": "chemistry perception",
+   "source": "1552371",
+   "kind": "pixel",
+   "key": "C6 0.1-1",
+   "waived": [
+    "格子 200"
+   ]
+  },
+  {
+   "id": "EN-12E8-QDES-70",
+   "family": "scattering_q_design",
+   "cell": "biology design",
+   "source": "12E8",
+   "kind": "small",
+   "key": "B9 10-100 design",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-12E8-QDES-30",
+   "family": "scattering_q_design",
+   "cell": "biology design",
+   "source": "12E8",
+   "kind": "small",
+   "key": "B9 10-100 design",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-12E8-QDES-50",
+   "family": "scattering_q_design",
+   "cell": "biology design",
+   "source": "12E8",
+   "kind": "small",
+   "key": "B9 10-100 design",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1HHK-QDES-30",
+   "family": "scattering_q_design",
+   "cell": "biology design",
+   "source": "1HHK",
+   "kind": "small",
+   "key": "B9 10-100 design",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1HHK-QDES-70",
+   "family": "scattering_q_design",
+   "cell": "biology design",
+   "source": "1HHK",
+   "kind": "small",
+   "key": "B9 10-100 design",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1HHK-QDES-50",
+   "family": "scattering_q_design",
+   "cell": "biology design",
+   "source": "1HHK",
+   "kind": "small",
+   "key": "B9 10-100 design",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1HJP-DS-180-198",
+   "family": "disulfide_design",
+   "cell": "biology design",
+   "source": "1HJP",
+   "kind": "small",
+   "key": "B7 0.1-1 design",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-1HJP-DS-13-16",
+   "family": "disulfide_design",
+   "cell": "biology design",
+   "source": "1HJP",
+   "kind": "small",
+   "key": "B7 0.1-1 design",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  },
+  {
+   "id": "EN-2PYO-QDES-30",
+   "family": "scattering_q_design",
+   "cell": "biology design",
+   "source": "2PYO",
+   "kind": "pixel",
+   "key": "B7 10-100",
+   "waived": [
+    "格子 200",
+    "格内单族 50"
+   ]
+  }
+ ],
+ "restored_pruned": [
+  {
+   "id": "EN-6JOB-GUIN-05",
+   "registered": true,
+   "pruned_in": "family-pilot-v56",
+   "pruned_reason": "Target answer rank not reachable with plausible distractors",
+   "cell": "biology inference",
+   "pixel": "B3 10-100",
+   "outcome": "选中（空小格例外）"
+  },
+  {
+   "id": "EN-6JOB-GUIN-09",
+   "registered": true,
+   "pruned_in": "stabilize-2026-11-08",
+   "pruned_reason": "Target answer rank not reachable with plausible distractors",
+   "cell": "biology inference",
+   "pixel": "B3 10-100",
+   "outcome": "选中（空小格例外）"
+  },
+  {
+   "id": "EN-6JOB-GUIN-12",
+   "registered": true,
+   "pruned_in": "stabilize-2026-11-08",
+   "pruned_reason": "Target answer rank not reachable with plausible distractors",
+   "cell": "biology inference",
+   "pixel": "B3 10-100",
+   "outcome": "选中（空小格例外）"
+  },
+  {
+   "id": "EN-7DQO-GUIN-05",
+   "registered": true,
+   "pruned_in": "stabilize-2026-11-04-v47",
+   "pruned_reason": "Target answer rank not reachable with plausible distractors",
+   "cell": "biology inference",
+   "pixel": "B3 10-100",
+   "outcome": "选中（空小格例外）"
+  },
+  {
+   "id": "EN-7DQO-GUIN-09",
+   "registered": true,
+   "pruned_in": "family-pilot-v47",
+   "pruned_reason": "Target answer rank not reachable with plausible distractors",
+   "cell": "biology inference",
+   "pixel": "B3 10-100",
+   "outcome": "选中（空小格例外）"
+  },
+  {
+   "id": "EN-7DQO-GUIN-12",
+   "registered": true,
+   "pruned_in": "family-pilot-v49",
+   "pruned_reason": "Target answer rank not reachable with plausible distractors",
+   "cell": "biology inference",
+   "pixel": "B3 10-100",
+   "outcome": "选中（空小格例外）"
+  },
+  {
+   "id": "EN-9BKX-GUIN-05",
+   "registered": true,
+   "pruned_in": "family-pilot-v56",
+   "pruned_reason": "Target answer rank not reachable with plausible distractors",
+   "cell": "physics inference",
+   "pixel": "P4 10-100",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-9BKX-GUIN-09",
+   "registered": true,
+   "pruned_in": "stabilize-2026-11-08",
+   "pruned_reason": "Target answer rank not reachable with plausible distractors",
+   "cell": "physics inference",
+   "pixel": "P4 10-100",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-9BKX-GUIN-12",
+   "registered": true,
+   "pruned_in": "stabilize-2026-11-08",
+   "pruned_reason": "Target answer rank not reachable with plausible distractors",
+   "cell": "physics inference",
+   "pixel": "P4 10-100",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1000022-LINK-Ti-17",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1000053-LINK-Mg-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1008755-LINK-Al-2",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1008755-POLY-9003985-CN-Al",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials inference",
+   "pixel": "M2 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1010062-LINK-Pb-3",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P3 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1010151-LINK-Cr-19",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1011148-LINK-Cu-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1011330-LINK-Sn-3",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P3 1-10",
+   "outcome": "挡下：格子已满 200"
+  },
+  {
+   "id": "EN-COD1100043-LINK-Zn-5",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M3 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1200018-POLY-9008564-CN-C",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics inference",
+   "pixel": "P3 0.1-1",
+   "outcome": "挡下：格子已满 200"
+  },
+  {
+   "id": "EN-COD1507756-LINK-Ba-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1507756-LINK-Ti-5",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1508503-LINK-Al-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1508503-LINK-La-7",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1526905-LINK-Ru-9",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P1 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1526905-LINK-Sr-11",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P1 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1530081-LINK-Mn-5",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1536825-POLY-7234259-CN-Ga",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials inference",
+   "pixel": "M3 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1537865-LINK-Ti-3",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P3 1-10",
+   "outcome": "挡下：格子已满 200"
+  },
+  {
+   "id": "EN-COD1539310-LINK-Nb-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P3 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1540676-POLY-1544731-CN-Si",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials inference",
+   "pixel": "M4 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1544731-LINK-Si-5",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M5 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1544731-POLY-4112882-CN-Si",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials inference",
+   "pixel": "M5 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1544731-POLY-5000035-CN-Si",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials inference",
+   "pixel": "M5 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1547350-LINK-Ca-7",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD1547350-POLY-2100187-CN-Ca",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials inference",
+   "pixel": "M2 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD2100187-LINK-Ca-5",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M8 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD2300112-LINK-Zn-3",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M3 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD2310356-LINK-Mo-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P3 1-10",
+   "outcome": "挡下：格子已满 200"
+  },
+  {
+   "id": "EN-COD2310687-LINK-Sr-13",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M7 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD2310687-LINK-Ti-17",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M7 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD2310945-LINK-Mo-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P3 1-10",
+   "outcome": "挡下：格子已满 200"
+  },
+  {
+   "id": "EN-COD4112882-LINK-Si-49",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M4 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD4127358-LINK-Cs-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M3 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD4127358-LINK-Pb-17",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M3 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD4127359-LINK-Pb-17",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M3 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD5000035-LINK-Si-7",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD7108304-LINK-Si-49",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M4 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD7206075-LINK-Ti-9",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD7234259-LINK-Ga-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M3 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9000139-LINK-Fe-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9000802-LINK-Si-33",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M5 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9001573-LINK-Mg-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9001578-LINK-Si-9",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M5 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9003985-LINK-Al-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9004137-LINK-Ti-17",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9007060-LINK-Ca-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9007536-LINK-Fe-5",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9007590-LINK-Sb-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P3 1-10",
+   "outcome": "挡下：格子已满 200"
+  },
+  {
+   "id": "EN-COD9008564-POLY-9011577-CN-C",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials inference",
+   "pixel": "M3 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9008789-LINK-Cs-2",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9008997-LINK-B-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P3 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9009147-LINK-Mo-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P3 1-10",
+   "outcome": "挡下：格子已满 200"
+  },
+  {
+   "id": "EN-COD9011965-LINK-Bi-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P3 1-10",
+   "outcome": "挡下：格子已满 200"
+  },
+  {
+   "id": "EN-COD9012064-LINK-Bi-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P3 1-10",
+   "outcome": "挡下：格子已满 200"
+  },
+  {
+   "id": "EN-COD9012191-LINK-W-5",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P3 0.1-1",
+   "outcome": "挡下：格子已满 200"
+  },
+  {
+   "id": "EN-COD9012192-LINK-W-7",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P3 0.1-1",
+   "outcome": "挡下：格子已满 200"
+  },
+  {
+   "id": "EN-COD9013412-LINK-Zn-3",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M3 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9014501-LINK-Mg-1",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9014501-LINK-Mg-5",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "materials perception",
+   "pixel": "M2 0.1-1",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9016374-LINK-Fe-5",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P1 1-10",
+   "outcome": "选中"
+  },
+  {
+   "id": "EN-COD9016374-LINK-Sr-9",
+   "registered": true,
+   "pruned_in": "s10-prune-v01-missing-reasoning-scale",
+   "pruned_reason": "推理尺度缺失（reasoning_nm=None）；2026-11-15 指挥会话决定本批剪除，生成器修复留到下一批",
+   "cell": "physics perception",
+   "pixel": "P1 1-10",
+   "outcome": "选中"
+  }
+ ],
+ "conclusion_quota": {},
+ "ids": [
+  "EN-COD2310687-LINK-Ti-17",
+  "EN-COD2310687-LINK-Sr-13",
+  "EN-COD2100187-LINK-Ca-5",
+  "EN-COD4127358-LINK-Pb-17",
+  "EN-COD4127358-LINK-Cs-1",
+  "EN-COD4127359-LINK-Pb-17",
+  "EN-COD9013412-LINK-Zn-3",
+  "EN-COD7108304-LINK-Si-49",
+  "EN-COD1503581-PANG-C-C-20-MIN",
+  "EN-COD1503581-PANG-C-C-33-MIN",
+  "EN-COD1503581-PANG-C-C-5-MIN",
+  "EN-COD1503581-PANG-C-C-14-MIN",
+  "EN-COD7243051-PANG-C-C-31-MIN",
+  "EN-COD7243051-PANG-C-C-29-MAX",
+  "EN-COD7243051-PANG-C-C-3-MIN",
+  "EN-COD7243051-PANG-C-C-29-MIN",
+  "EN-COD1507756-LINK-Ba-1",
+  "EN-COD1507756-LINK-Ti-5",
+  "EN-COD7234259-LINK-Ga-1",
+  "EN-COD2012157-PANG-C-C-8-MIN",
+  "EN-COD2012157-PANG-C-C-5-MIN",
+  "EN-COD2012157-PANG-C-C-12-MAX",
+  "EN-COD2012157-PANG-C-C-6-MAX",
+  "EN-COD5000181-PANG-C-C-12-MIN",
+  "EN-COD5000181-PANG-C-C-1-MIN",
+  "EN-COD5000181-PANG-C-C-5-MIN",
+  "EN-COD5000181-PANG-C-C-2-MIN",
+  "EN-COD1574067-PANG-Ti-O-5-MIN",
+  "EN-COD1543137-PANG-Sc-Al-161-MIN",
+  "EN-COD1543137-PANG-Al-V-5-MAX",
+  "EN-COD1543137-PANG-Sc-Al-161-MAX",
+  "EN-COD7108304-PANG-O-Si-9-MAX",
+  "EN-COD1507756-PANG-Ba-O-1-MAX",
+  "EN-COD7108304-PANG-O-Si-1-MAX",
+  "EN-COD7108304-PANG-Si-O-49-MIN",
+  "EN-COD1543139-PANG-Al-Al-7-MIN",
+  "EN-COD1574067-PANG-O-Ti-1-MAX",
+  "EN-COD9013496-PANG-Cu-Au-2-MAX",
+  "EN-COD1507756-PANG-O-Ti-4-MAX",
+  "EN-COD7108304-PANG-O-Si-2-MAX",
+  "EN-COD1543137-PANG-Al-Al-1-MAX",
+  "EN-COD1543139-PANG-V-Al-169-MAX",
+  "EN-COD9013496-PANG-Cu-Cu-2-MIN",
+  "EN-COD1538801-PANG-P-In-5-MIN",
+  "EN-COD1543139-PANG-La-Al-161-MAX",
+  "EN-COD1574067-PANG-Ti-O-5-MAX",
+  "EN-COD1543139-PANG-Al-Al-7-MAX",
+  "EN-COD1507756-PANG-O-Ti-2-MIN",
+  "EN-COD1574067-PANG-Sr-O-4-MIN",
+  "EN-COD9013496-PANG-Cu-Cu-2-MAX",
+  "EN-COD1507756-PANG-O-Ti-4-MIN",
+  "EN-COD1515464-PANG-C-C-15-MAX",
+  "EN-COD1515464-PANG-C-C-19-MAX",
+  "EN-COD9007060-LINK-Ca-1",
+  "EN-COD9008789-LINK-Cs-2",
+  "EN-COD9001578-LINK-Si-9",
+  "EN-COD1000053-LINK-Mg-1",
+  "EN-COD5000035-LINK-Si-7",
+  "EN-COD1508503-LINK-Al-1",
+  "EN-COD1508503-LINK-La-7",
+  "EN-COD4112882-LINK-Si-49",
+  "EN-COD9003985-LINK-Al-1",
+  "EN-COD2300112-LINK-Zn-3",
+  "EN-COD9000802-LINK-Si-33",
+  "EN-COD1544731-LINK-Si-5",
+  "EN-COD1100043-LINK-Zn-5",
+  "EN-COD1547350-LINK-Ca-7",
+  "EN-COD9004137-LINK-Ti-17",
+  "EN-COD9014501-LINK-Mg-5",
+  "EN-COD9001573-LINK-Mg-1",
+  "EN-COD1000022-LINK-Ti-17",
+  "EN-COD9014501-LINK-Mg-1",
+  "EN-COD7206075-LINK-Ti-9",
+  "EN-COD2300612-LINK-Zr-5",
+  "EN-COD1008755-LINK-Al-2",
+  "EN-COD1008755-LINK-Al-3",
+  "EN-COD1008755-LINK-Al-4",
+  "EN-COD1535012-NDIM-ALL",
+  "EN-COD9011073-NDIM-ALL",
+  "EN-QM7X-6746-TOR-1-6",
+  "EN-QM7X-4499-TOR-1-5",
+  "EN-QM7X-4189-TOR-2-6",
+  "EN-QM7X-4529-TOR-4-6",
+  "EN-QM7X-4529-TOR-3-7",
+  "EN-QM7X-4515-TOR-3-7",
+  "EN-QM7X-4214-TOR-1-5",
+  "EN-QM7X-4219-TOR-1-5",
+  "EN-QM7X-6335-TOR-1-5",
+  "EN-QM7X-6810-TOR-4-6",
+  "EN-QM7X-4213-TOR-3-7",
+  "EN-QM7X-4225-TOR-2-6",
+  "EN-QM7X-4132-TOR-1-5",
+  "EN-QM7X-4064-TOR-1-5",
+  "EN-QM7X-6324-TOR-1-6",
+  "EN-QM7X-4440-TOR-1-5",
+  "EN-QM7X-4457-TOR-1-7",
+  "EN-QM7X-4656-TOR-1-5",
+  "EN-QM7X-4512-TOR-1-5",
+  "EN-QM7X-6341-TOR-3-7",
+  "EN-QM7X-4214-TOR-1-6",
+  "EN-QM7X-4216-TOR-1-5",
+  "EN-QM7X-4447-TOR-1-7",
+  "EN-QM7X-4059-TOR-2-7",
+  "EN-QM7X-6725-TOR-1-5",
+  "EN-QM7X-4213-TOR-4-6",
+  "EN-QM7X-4021-TOR-3-7",
+  "EN-QM7X-4528-TOR-4-7",
+  "EN-QM7X-4656-TOR-5-6",
+  "EN-QM7X-4193-TOR-2-6",
+  "EN-QM7X-6810-TOR-4-7",
+  "EN-QM7X-4183-TOR-3-7",
+  "EN-QM7X-6336-TOR-3-7",
+  "EN-QM7X-6335-TOR-1-6",
+  "EN-QM7X-4439-TOR-2-6",
+  "EN-QM7X-4444-TOR-1-5",
+  "EN-QM7X-4440-TOR-2-6",
+  "EN-QM7X-4447-TOR-1-6",
+  "EN-QM7X-4056-TOR-1-7",
+  "EN-QM7X-6745-TOR-1-7",
+  "EN-QM7X-4516-TOR-1-7",
+  "EN-QM7X-6745-TOR-2-7",
+  "EN-QM7X-4225-TOR-1-7",
+  "EN-QM7X-6246-TOR-3-7",
+  "EN-QM7X-6810-TOR-3-6",
+  "EN-QM7X-4056-TOR-2-6",
+  "EN-QM7X-4439-TOR-1-5",
+  "EN-QM7X-4515-TOR-4-6",
+  "EN-QM7X-4189-TOR-2-7",
+  "EN-QM7X-6725-TOR-1-6",
+  "EN-QM7X6806-CONF-Geom-m6806-i1-c3-opt-max_dipole",
+  "EN-QM7X6412-CONF-Geom-m6412-i1-c5-opt-max_dipole",
+  "EN-QM7X4030-CONF-Geom-m4030-i1-c3-opt-max_dipole",
+  "EN-QM7X7112-CONF-Geom-m7112-i1-c2-opt-max_dipole",
+  "EN-QM7X7157-CONF-Geom-m7157-i1-c4-opt-max_dipole",
+  "EN-COD9016374-LINK-Sr-9",
+  "EN-COD1010151-LINK-Cr-19",
+  "EN-COD9007536-LINK-Fe-5",
+  "EN-COD1526905-LINK-Ru-9",
+  "EN-COD1526905-LINK-Sr-11",
+  "EN-COD9016374-LINK-Fe-5",
+  "EN-COD1530081-LINK-Mn-5",
+  "EN-COD9007536-PANG-F-Fe-1-MAX",
+  "EN-COD9016374-PANG-Sr-As-9-MIN",
+  "EN-COD1530081-PANG-F-Mn-1-MIN",
+  "EN-COD9007536-PANG-F-Fe-1-MIN",
+  "EN-COD9016374-PANG-As-Fe-1-MAX",
+  "EN-COD1526905-PANG-O-Ru-3-MIN",
+  "EN-COD9007536-PANG-Fe-F-5-MIN",
+  "EN-COD1530081-PANG-Mn-F-5-MIN",
+  "EN-COD9016374-PANG-Fe-As-5-MIN",
+  "EN-COD1526905-PANG-O-Ru-3-MAX",
+  "EN-COD1526905-PANG-Sr-O-11-MAX",
+  "EN-COD1526905-PANG-Sr-O-11-MIN",
+  "EN-COD9007536-COORD-F-F",
+  "EN-COD1526905-COORD-Ru-Ru",
+  "EN-COD9016374-COORD-As-Fe",
+  "EN-COD2016173-LINK-B-1",
+  "EN-COD9008997-LINK-B-1",
+  "EN-COD4123005-LINK-Fe-7",
+  "EN-COD1539310-LINK-Nb-1",
+  "EN-COD4123005-LINK-Ba-5",
+  "EN-COD9008084-LINK-Cr-1",
+  "EN-COD1010062-LINK-Pb-3",
+  "EN-COD9000139-LINK-Fe-1",
+  "EN-COD1000026-PANG-B-B-1-MAX",
+  "EN-COD1538281-PANG-Nb-Nb-1-MIN",
+  "EN-COD1000026-PANG-B-B-1-MIN",
+  "EN-COD1537803-PANG-N-Nb-2-MAX",
+  "EN-COD9008084-PANG-Cr-O-1-MAX",
+  "EN-COD1524803-PANG-Ge-Fe-5-MIN",
+  "EN-COD1538281-PANG-Nb-Nb-2-MIN",
+  "EN-COD9000139-PANG-Fe-O-1-MIN",
+  "EN-COD1539310-PANG-Nb-Se-1-MAX",
+  "EN-COD4123005-PANG-Fe-As-7-MAX",
+  "EN-COD4123005-PANG-As-Fe-1-MAX",
+  "EN-COD4100395-PANG-O-Cu-34-MAX",
+  "EN-COD9008084-PANG-O-Cr-13-MAX",
+  "EN-COD9000139-PANG-O-Fe-13-MIN",
+  "EN-COD1524803-PANG-Fe-Ge-1-MAX",
+  "EN-COD1524803-PANG-Ge-Fe-5-MAX",
+  "EN-COD4100395-PANG-Cl-Cu-1-MIN",
+  "EN-COD1008541-PANG-La-O-5-MAX",
+  "EN-COD1538281-PANG-Sn-Nb-7-MIN",
+  "EN-COD4123005-PANG-Fe-As-7-MIN",
+  "EN-COD9008997-PANG-B-N-1-MIN",
+  "EN-COD1538281-PANG-Sn-Nb-7-MAX",
+  "EN-COD1524803-PANG-Fe-Ge-1-MIN",
+  "EN-COD4100395-PANG-Zn-O-52-MAX",
+  "EN-COD9008084-PANG-O-Cr-13-MIN",
+  "EN-COD1000026-STACK-Mg",
+  "EN-COD2016173-STACK-B",
+  "EN-COD9008084-STACK-Cr",
+  "EN-COD2016173-NDIM-ALL",
+  "EN-COD9008084-NDIM-ALL",
+  "EN-COD1000026-NDIM-SUB-B",
+  "EN-COD1011148-LINK-Cu-1",
+  "EN-COD1527502-EPI-110",
+  "EN-COD4326299-XD-CRYSTAL-Mo",
+  "EN-COD4107570-LINK-Fe-3",
+  "EN-COD2311621-PEAK-Cr",
+  "EN-COD2311621-PEAK-Cu",
+  "EN-COD2311621-PEAK-Co",
+  "EN-COD2311621-PEAK-Mo",
+  "EN-COD2011913-PEAK-Cu",
+  "EN-COD1504389-PEAK-Mo",
+  "EN-COD7233775-PEAK-Mo",
+  "EN-COD4316509-PEAK-Co",
+  "EN-COD2226727-PEAK-Co",
+  "EN-COD2226727-PEAK-Cu",
+  "EN-COD1530610-PEAK-Co",
+  "EN-COD7233775-PEAK-Cu",
+  "EN-COD4344215-PEAK-Co",
+  "EN-COD2106540-PEAK-Mo",
+  "EN-COD4344215-PEAK-Cu",
+  "EN-COD2106540-PEAK-Cr",
+  "EN-COD7233775-PEAK-Co",
+  "EN-COD1504389-PEAK-Cu",
+  "EN-COD1504389-PEAK-Cr",
+  "EN-COD4316509-PEAK-Cr",
+  "EN-COD2312417-PEAK-Cr",
+  "EN-COD1503581-PEAK-Co",
+  "EN-COD7243051-PEAK-Mo",
+  "EN-COD7243051-PEAK-Cu",
+  "EN-COD1503581-PEAK-Cu",
+  "EN-COD7243051-PEAK-Cr",
+  "EN-COD1503581-PEAK-Cr",
+  "EN-COD1503581-PEAK-Mo",
+  "EN-COD7243051-PEAK-Co",
+  "EN-COD9004141-CLV-0",
+  "EN-5OQZ-SS-13",
+  "EN-5OQZ-SS-1",
+  "EN-5OQZ-SS-5",
+  "EN-COD9008564-POLY-9011577-CN-C",
+  "EN-COD1544731-POLY-4112882-CN-Si",
+  "EN-COD1544731-POLY-5000035-CN-Si",
+  "EN-COD1540676-POLY-1544731-CN-Si",
+  "EN-COD1547350-POLY-2100187-CN-Ca",
+  "EN-COD1536825-POLY-7234259-CN-Ga",
+  "EN-6FHQ-SS-1927",
+  "EN-6FHQ-SS-1969",
+  "EN-6FHQ-SS-1939",
+  "EN-6FHQ-SS-1948",
+  "EN-COD1008755-POLY-9003985-CN-Al",
+  "EN-1SWD-SS-95",
+  "EN-1WBK-SS-46",
+  "EN-4RVX-SS-6",
+  "EN-9BKX-GUIN-09",
+  "EN-9BKX-GUIN-05",
+  "EN-9BKX-GUIN-12",
+  "EN-1HJP-SB-56-54",
+  "EN-1HJP-SB-127-123",
+  "EN-1HJP-SB-106-104",
+  "EN-1HJP-SB-74-77",
+  "EN-1HJP-EXT",
+  "EN-9L8E-SB-51-34",
+  "EN-7SNE-SB-11-13",
+  "EN-7SNE-SB-61-57",
+  "EN-1VPI-SB-118-115",
+  "EN-1VPI-SB-131-36",
+  "EN-7SNE-SB-109-117",
+  "EN-1XTC-SB-9-11",
+  "EN-7SNE-SB-61-58",
+  "EN-1XTC-SB-43-46",
+  "EN-1VPI-SB-97-93",
+  "EN-7K5W-EXT",
+  "EN-5W79-SB-397-493",
+  "EN-1IN6-SB-291-113",
+  "EN-1IN6-SB-31-34",
+  "EN-1IN7-SB-202-190",
+  "EN-5W79-SB-435-416",
+  "EN-2PYO-EXT",
+  "EN-1EQZ-EXT",
+  "EN-1AOI-EXT",
+  "EN-1HJP-TOR-40-PHI",
+  "EN-1HJP-TOR-22-PSI",
+  "EN-1NF4-EXT",
+  "EN-9X0K-EXT",
+  "EN-6CHX-SB-119-123",
+  "EN-COD1526905-EXT",
+  "EN-COD9007536-EXT",
+  "EN-COD9011577-EXT",
+  "EN-COD1010151-EXT",
+  "EN-COD9016374-EXT",
+  "EN-COD1526905-PEAK-Cr",
+  "EN-COD1530081-PEAK-Cu",
+  "EN-COD1010151-PEAK-Cu",
+  "EN-COD1526905-PEAK-Co",
+  "EN-COD1526905-PEAK-Cu",
+  "EN-COD1530081-EPI-001",
+  "EN-COD1530081-EPI-101",
+  "EN-COD1530081-EPI-110",
+  "EN-COD1530081-EPI-010",
+  "EN-COD9007536-EPI-010",
+  "EN-COD9016374-EPI-110",
+  "EN-COD9016374-EPI-001",
+  "EN-COD9016374-EPI-101",
+  "EN-COD9007536-EPI-111",
+  "EN-COD9007536-EPI-001",
+  "EN-COD1011330-ICAL-K",
+  "EN-COD1011330-ICAL-Na",
+  "EN-COD2105478-ICAL-Na",
+  "EN-COD2105478-ICAL-Ag",
+  "EN-COD1537865-ICAL-Na",
+  "EN-COD4124624-ICAL-Cu",
+  "EN-COD9012191-ICAL-Cu",
+  "EN-COD9007590-ICAL-Mg",
+  "EN-COD9011965-ICAL-Ag",
+  "EN-COD9012064-ICAL-Mg",
+  "EN-COD9007815-ICAL-Cu",
+  "EN-COD2310945-ICAL-K",
+  "EN-COD2310945-ICAL-Na",
+  "EN-COD9009148-ICAL-K",
+  "EN-COD9012192-ICAL-Na",
+  "EN-7DQO-GUIN-12",
+  "EN-7DQO-GUIN-09",
+  "EN-7DQO-GUIN-05",
+  "EN-6JOB-GUIN-09",
+  "EN-6JOB-GUIN-12",
+  "EN-6JOB-GUIN-05",
+  "EN-COD2100187-EPI-011",
+  "EN-COD2100187-EPI-101",
+  "EN-COD2100187-EPI-100",
+  "EN-COD2100187-EPI-110",
+  "EN-COD1552371-NDIM-ALL",
+  "EN-COD4115045-NDIM-ALL",
+  "EN-COD7241895-NDIM-ALL",
+  "EN-COD7157735-NDIM-ALL",
+  "EN-COD7101243-NDIM-ALL",
+  "EN-COD7241894-NDIM-ALL",
+  "EN-COD2106540-NDIM-ALL",
+  "EN-COD4344215-NDIM-ALL",
+  "EN-COD7233775-NDIM-ALL",
+  "EN-COD4316509-NDIM-ALL",
+  "EN-COD2103883-NDIM-ALL",
+  "EN-COD7033936-NDIM-ALL",
+  "EN-COD1529926-NDIM-SUB-C-N",
+  "EN-COD1521678-NDIM-ALL",
+  "EN-COD2103865-NDIM-ALL",
+  "EN-COD1527502-NDIM-SUB-Cu-F",
+  "EN-SAMPL9-WP6-RG",
+  "EN-COD1552371-PANG-C-C-11-MIN",
+  "EN-COD1552371-PANG-C-C-13-MAX",
+  "EN-12E8-QDES-70",
+  "EN-12E8-QDES-30",
+  "EN-12E8-QDES-50",
+  "EN-1HHK-QDES-30",
+  "EN-1HHK-QDES-70",
+  "EN-1HHK-QDES-50",
+  "EN-1HJP-DS-180-198",
+  "EN-1HJP-DS-13-16",
+  "EN-2PYO-QDES-30"
+ ]
+}

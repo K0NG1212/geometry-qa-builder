@@ -29,11 +29,11 @@
   }
  },
  "summary": {
-  "types_defined": 69,
-  "types_with_running_code": 62,
+  "types_defined": 70,
+  "types_with_running_code": 63,
   "status": {
    "implemented": 2,
-   "pilot": 60,
+   "pilot": 61,
    "blocked": 2,
    "existing_legacy": 3,
    "planned": 1,
@@ -53,14 +53,14 @@
     "rebuild_needed": 1
    },
    "design": {
-    "pilot": 20,
+    "pilot": 21,
     "blocked": 1
    }
   },
-  "development_instances": 2091,
+  "development_instances": 2295,
   "instance_failures": 1,
-  "independent_pass": 2091,
-  "independent_checked": 2091,
+  "independent_pass": 2295,
+  "independent_checked": 2295,
   "legacy_candidates": 80,
   "legacy_decisions": {
    "retain": 42,
@@ -69,7 +69,7 @@
   },
   "note": "“支持的题型”与“已生成实例”分开计数；全部实例待人工审核，未计入题库配额。"
  },
- "family_run": "s10-family-pilot-v04-pixel-subset",
+ "family_run": "s11-family-pilot-v05",
  "rows": [
   {
    "id": "global_extent",
@@ -495,10 +495,12 @@
     "EN-1ONJ-TOR-20-PSI",
     "EN-1HJP-TOR-56-PSI",
     "EN-1HJP-TOR-78-PSI",
-    "EN-3NDS-TOR-33-PHI"
+    "EN-3NDS-TOR-33-PHI",
+    "EN-1HJP-TOR-40-PHI",
+    "EN-1HJP-TOR-22-PSI"
    ],
-   "instance_count": 60,
-   "independent_pass": 60,
+   "instance_count": 62,
+   "independent_pass": 62,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1"
@@ -816,10 +818,12 @@
     "EN-COD1544263-COORD-V-Al",
     "EN-COD1544263-COORD-Er-Al",
     "EN-COD1544263-COORD-V-V",
-    "EN-COD1543138-COORD-V-V"
+    "EN-COD1543138-COORD-V-V",
+    "EN-COD9007536-COORD-F-F",
+    "EN-COD9016374-COORD-As-Fe"
    ],
-   "instance_count": 108,
-   "independent_pass": 108,
+   "instance_count": 110,
+   "independent_pass": 110,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1",
@@ -907,10 +911,11 @@
     "EN-COD1529037-PANG-Y-O-137-MIN",
     "EN-COD9004137-PANG-O-Ti-1-MAX",
     "EN-COD9004137-PANG-Ti-O-17-MAX",
-    "EN-COD4127359-PANG-Pb-I-17-MIN"
+    "EN-COD4127359-PANG-Pb-I-17-MIN",
+    "EN-COD7243051-PANG-C-C-31-MIN"
    ],
-   "instance_count": 21,
-   "independent_pass": 21,
+   "instance_count": 22,
+   "independent_pass": 22,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1"
@@ -1117,10 +1122,11 @@
     "EN-COD4127359-CLV-0",
     "EN-COD9004137-CLV-2",
     "EN-COD4127358-CLV-0",
-    "EN-COD5000035-CLV-0"
+    "EN-COD5000035-CLV-0",
+    "EN-COD9004141-CLV-0"
    ],
-   "instance_count": 92,
-   "independent_pass": 92,
+   "instance_count": 93,
+   "independent_pass": 93,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1",
@@ -1430,10 +1436,15 @@
     "EN-COD9007815-ICAL-Na",
     "EN-COD9009148-ICAL-Na",
     "EN-COD9009148-ICAL-Cu",
-    "EN-COD9009148-ICAL-Ag"
+    "EN-COD9009148-ICAL-Ag",
+    "EN-COD1537865-ICAL-Na",
+    "EN-COD9007590-ICAL-Mg",
+    "EN-COD9012064-ICAL-Mg",
+    "EN-COD2310945-ICAL-K",
+    "EN-COD9009148-ICAL-K"
    ],
-   "instance_count": 34,
-   "independent_pass": 34,
+   "instance_count": 39,
+   "independent_pass": 39,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1",
@@ -1454,9 +1465,10 @@
     "physics"
    ],
    "input_scale": "晶胞边长",
-   "reasoning_scale": "晶胞边长（密度比）；第一配位层（配位数）",
+   "reasoning_scale": "两张晶胞中较长的边（密度比）；两相全部中心原子与其第一配位层顶点的最大间距（配位数）",
    "scale_cells": [
-    "0.1-1"
+    "0.1-1",
+    "1-10"
    ],
    "scale_limits": "只读完全占位的 CIF；每表 ≤ 600 个原子；不含 H；两个都是扩展固体（第一配位层键网络 ≥ 2 维，富勒烯不收）。",
    "inputs": "两张常规晶胞全部原子分数坐标表（六参数表头，只写成分与表号，不写相名）。",
@@ -1517,10 +1529,17 @@
     "EN-COD1008755-POLY-1010924-DENS",
     "EN-COD1008755-POLY-9003985-DENS",
     "EN-COD9014297-POLY-9014501-DENS",
-    "EN-COD1200018-POLY-9008564-DENS"
+    "EN-COD1200018-POLY-9008564-DENS",
+    "EN-COD9008564-POLY-9011577-CN-C",
+    "EN-COD1544731-POLY-4112882-CN-Si",
+    "EN-COD1544731-POLY-5000035-CN-Si",
+    "EN-COD1540676-POLY-1544731-CN-Si",
+    "EN-COD1547350-POLY-2100187-CN-Ca",
+    "EN-COD1536825-POLY-7234259-CN-Ga",
+    "EN-COD1008755-POLY-9003985-CN-Al"
    ],
-   "instance_count": 20,
-   "independent_pass": 20,
+   "instance_count": 27,
+   "independent_pass": 27,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1",
@@ -1661,10 +1680,20 @@
     "EN-COD9008863-EPI-101",
     "EN-COD9008517-EPI-111",
     "EN-COD9013412-EPI-110",
-    "EN-COD9013412-EPI-010"
+    "EN-COD9013412-EPI-010",
+    "EN-COD1527502-EPI-110",
+    "EN-COD1530081-EPI-110",
+    "EN-COD1530081-EPI-010",
+    "EN-COD9007536-EPI-010",
+    "EN-COD9016374-EPI-110",
+    "EN-COD9016374-EPI-101",
+    "EN-COD9007536-EPI-111",
+    "EN-COD2100187-EPI-011",
+    "EN-COD2100187-EPI-100",
+    "EN-COD2100187-EPI-110"
    ],
-   "instance_count": 84,
-   "independent_pass": 84,
+   "instance_count": 94,
+   "independent_pass": 94,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1",
@@ -1821,10 +1850,31 @@
     "EN-COD1000053-NDIM-ALL",
     "EN-COD9008506-NDIM-ALL",
     "EN-COD1011242-NDIM-ALL",
-    "EN-COD7129847-NDIM-ALL"
+    "EN-COD7129847-NDIM-ALL",
+    "EN-COD1535012-NDIM-ALL",
+    "EN-COD9011073-NDIM-ALL",
+    "EN-COD2016173-NDIM-ALL",
+    "EN-COD9008084-NDIM-ALL",
+    "EN-COD1000026-NDIM-SUB-B",
+    "EN-COD1552371-NDIM-ALL",
+    "EN-COD4115045-NDIM-ALL",
+    "EN-COD7241895-NDIM-ALL",
+    "EN-COD7157735-NDIM-ALL",
+    "EN-COD7101243-NDIM-ALL",
+    "EN-COD7241894-NDIM-ALL",
+    "EN-COD2106540-NDIM-ALL",
+    "EN-COD4344215-NDIM-ALL",
+    "EN-COD7233775-NDIM-ALL",
+    "EN-COD4316509-NDIM-ALL",
+    "EN-COD2103883-NDIM-ALL",
+    "EN-COD7033936-NDIM-ALL",
+    "EN-COD1529926-NDIM-SUB-C-N",
+    "EN-COD1521678-NDIM-ALL",
+    "EN-COD2103865-NDIM-ALL",
+    "EN-COD1527502-NDIM-SUB-Cu-F"
    ],
-   "instance_count": 95,
-   "independent_pass": 95,
+   "instance_count": 116,
+   "independent_pass": 116,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1",
@@ -1846,9 +1896,10 @@
     "chemistry"
    ],
    "input_scale": "晶胞边长",
-   "reasoning_scale": "第一配位层与相邻多面体（几 Å）",
+   "reasoning_scale": "中心多面体与全部相连多面体（含周期像）的顶点最大间距（S10 实例 0.75–2.14 nm）",
    "scale_cells": [
-    "0.1-1"
+    "0.1-1",
+    "1-10"
    ],
    "scale_limits": "只读完全占位的 CIF；晶胞 ≤ 120 个原子；不含 H；配体须是阴离子（金属间化合物不收）。",
    "inputs": "一张常规晶胞全部原子分数坐标表（六参数表头）；题面给出中心原子的行号与多面体规则。",
@@ -1883,11 +1934,67 @@
     "polyhedral_linkage"
    ],
    "independent_checker": "checkers/linkage.py:polyhedral_linkage",
-   "instance_ids": [],
-   "instance_count": 0,
-   "independent_pass": 0,
+   "instance_ids": [
+    "EN-COD2310687-LINK-Ti-17",
+    "EN-COD2310687-LINK-Sr-13",
+    "EN-COD2100187-LINK-Ca-5",
+    "EN-COD4127358-LINK-Pb-17",
+    "EN-COD4127358-LINK-Cs-1",
+    "EN-COD4127359-LINK-Pb-17",
+    "EN-COD9013412-LINK-Zn-3",
+    "EN-COD7108304-LINK-Si-49",
+    "EN-COD1507756-LINK-Ba-1",
+    "EN-COD1507756-LINK-Ti-5",
+    "EN-COD7234259-LINK-Ga-1",
+    "EN-COD9007060-LINK-Ca-1",
+    "EN-COD9008789-LINK-Cs-2",
+    "EN-COD9001578-LINK-Si-9",
+    "EN-COD1000053-LINK-Mg-1",
+    "EN-COD5000035-LINK-Si-7",
+    "EN-COD1508503-LINK-Al-1",
+    "EN-COD1508503-LINK-La-7",
+    "EN-COD4112882-LINK-Si-49",
+    "EN-COD9003985-LINK-Al-1",
+    "EN-COD2300112-LINK-Zn-3",
+    "EN-COD9000802-LINK-Si-33",
+    "EN-COD1544731-LINK-Si-5",
+    "EN-COD1100043-LINK-Zn-5",
+    "EN-COD1547350-LINK-Ca-7",
+    "EN-COD9004137-LINK-Ti-17",
+    "EN-COD9014501-LINK-Mg-5",
+    "EN-COD9001573-LINK-Mg-1",
+    "EN-COD1000022-LINK-Ti-17",
+    "EN-COD9014501-LINK-Mg-1",
+    "EN-COD7206075-LINK-Ti-9",
+    "EN-COD2300612-LINK-Zr-5",
+    "EN-COD1008755-LINK-Al-2",
+    "EN-COD1008755-LINK-Al-3",
+    "EN-COD1008755-LINK-Al-4",
+    "EN-COD9016374-LINK-Sr-9",
+    "EN-COD1010151-LINK-Cr-19",
+    "EN-COD9007536-LINK-Fe-5",
+    "EN-COD1526905-LINK-Ru-9",
+    "EN-COD1526905-LINK-Sr-11",
+    "EN-COD9016374-LINK-Fe-5",
+    "EN-COD1530081-LINK-Mn-5",
+    "EN-COD2016173-LINK-B-1",
+    "EN-COD9008997-LINK-B-1",
+    "EN-COD4123005-LINK-Fe-7",
+    "EN-COD1539310-LINK-Nb-1",
+    "EN-COD4123005-LINK-Ba-5",
+    "EN-COD9008084-LINK-Cr-1",
+    "EN-COD1010062-LINK-Pb-3",
+    "EN-COD9000139-LINK-Fe-1",
+    "EN-COD1011148-LINK-Cu-1",
+    "EN-COD4107570-LINK-Fe-3"
+   ],
+   "instance_count": 52,
+   "independent_pass": 52,
    "instance_failures": 0,
-   "instance_reasoning_cells": [],
+   "instance_reasoning_cells": [
+    "0.1-1",
+    "1-10"
+   ],
    "legacy_decisions": {},
    "legacy_choice_v01": 0
   },
@@ -1971,10 +2078,12 @@
     "EN-COD9007060-STACK-Ca",
     "EN-COD1508503-STACK-Al",
     "EN-COD2300112-STACK-O",
-    "EN-COD1547350-STACK-C"
+    "EN-COD1547350-STACK-C",
+    "EN-COD2016173-STACK-B",
+    "EN-COD9008084-STACK-Cr"
    ],
-   "instance_count": 32,
-   "independent_pass": 32,
+   "instance_count": 34,
+   "independent_pass": 34,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1",
@@ -2094,6 +2203,10 @@
     "EN-6KS6-EXT",
     "EN-6GH5-EXT",
     "EN-9PIM-EXT",
+    "EN-7K5W-EXT",
+    "EN-2PYO-EXT",
+    "EN-1NF4-EXT",
+    "EN-9X0K-EXT",
     "FA-ASM-RG-1AON",
     "FA-ASM-RG-1KX5",
     "FA-ASM-RG-1A34",
@@ -2108,8 +2221,8 @@
     "FA-ASM-RG-2FT1",
     "EN-6NCL-RG-P13"
    ],
-   "instance_count": 68,
-   "independent_pass": 68,
+   "instance_count": 72,
+   "independent_pass": 72,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "1-10",
@@ -2441,10 +2554,17 @@
     "EN-5GOU-QDES-70",
     "EN-5GOU-QDES-30",
     "EN-1Q3S-QDES-70",
-    "EN-6KS6-QDES-50"
+    "EN-6KS6-QDES-50",
+    "EN-12E8-QDES-70",
+    "EN-12E8-QDES-30",
+    "EN-12E8-QDES-50",
+    "EN-1HHK-QDES-30",
+    "EN-1HHK-QDES-70",
+    "EN-1HHK-QDES-50",
+    "EN-2PYO-QDES-30"
    ],
-   "instance_count": 84,
-   "independent_pass": 84,
+   "instance_count": 91,
+   "independent_pass": 91,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "1-10",
@@ -3145,10 +3265,12 @@
     "EN-6M9B-SS-85",
     "EN-1SWD-SS-20",
     "EN-6M9B-SS-115",
-    "EN-6M9B-SS-36"
+    "EN-6M9B-SS-36",
+    "EN-6FHQ-SS-1948",
+    "EN-1SWD-SS-95"
    ],
-   "instance_count": 88,
-   "independent_pass": 88,
+   "instance_count": 90,
+   "independent_pass": 90,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1"
@@ -3552,10 +3674,11 @@
     "EN-COD9013970-XD-ANODE-Cu",
     "EN-COD1008628-XD-ANODE-Cu",
     "EN-COD1008628-XD-WAVE-35",
-    "EN-COD4326299-XD-WAVE-35"
+    "EN-COD4326299-XD-WAVE-35",
+    "EN-COD4326299-XD-CRYSTAL-Mo"
    ],
-   "instance_count": 107,
-   "independent_pass": 107,
+   "instance_count": 108,
+   "independent_pass": 108,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1",
@@ -3724,10 +3847,12 @@
     "EN-6FHQ-DS-1950-1972",
     "EN-4RVX-DS-22-83",
     "EN-4RVX-DS-14-65",
-    "EN-1WBK-DS-62-75"
+    "EN-1WBK-DS-62-75",
+    "EN-1HJP-DS-180-198",
+    "EN-1HJP-DS-13-16"
    ],
-   "instance_count": 115,
-   "independent_pass": 115,
+   "instance_count": 117,
+   "independent_pass": 117,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1"
@@ -3994,10 +4119,30 @@
     "EN-7RPU-SB-46-38",
     "EN-6K0L-SB-518-4",
     "EN-7RPU-SB-146-145",
-    "EN-4UXU-SB-140-210"
+    "EN-4UXU-SB-140-210",
+    "EN-1HJP-SB-56-54",
+    "EN-1HJP-SB-127-123",
+    "EN-1HJP-SB-106-104",
+    "EN-1HJP-SB-74-77",
+    "EN-9L8E-SB-51-34",
+    "EN-7SNE-SB-11-13",
+    "EN-7SNE-SB-61-57",
+    "EN-1VPI-SB-118-115",
+    "EN-1VPI-SB-131-36",
+    "EN-7SNE-SB-109-117",
+    "EN-1XTC-SB-9-11",
+    "EN-7SNE-SB-61-58",
+    "EN-1XTC-SB-43-46",
+    "EN-1VPI-SB-97-93",
+    "EN-5W79-SB-397-493",
+    "EN-1IN6-SB-291-113",
+    "EN-1IN6-SB-31-34",
+    "EN-1IN7-SB-202-190",
+    "EN-5W79-SB-435-416",
+    "EN-6CHX-SB-119-123"
    ],
-   "instance_count": 49,
-   "independent_pass": 49,
+   "instance_count": 69,
+   "independent_pass": 69,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1",
@@ -4059,6 +4204,114 @@
    "independent_pass": 0,
    "instance_failures": 0,
    "instance_reasoning_cells": [],
+   "legacy_decisions": {},
+   "legacy_choice_v01": 0
+  },
+  {
+   "id": "bond_rotation_design",
+   "name": "单键旋转设计",
+   "ability": "design",
+   "status": "pilot",
+   "priority": 2,
+   "concept": "给一个 QM7-X 分子的优化几何、两个相隔 ≥ 4 根键的重原子 A、B 和接触目标 T（2.8–4.0 Å）：只绕一根键做刚性扭转（键长、键角与其余二面角不变，不计位阻），从 4 根候选键里选出唯一能把 A–B 拉近到 T 以内的那根。可旋转 = 不在环内且至少一端是 sp3 碳（题面写明）。",
+   "domains": [
+    "chemistry"
+   ],
+   "input_scale": "分子最大原子间距",
+   "reasoning_scale": "A–B 当前距离（0.33–1 nm）",
+   "scale_cells": [
+    "0.1-1"
+   ],
+   "scale_limits": "只用 QM7-X 中性分子（≤ 7 个重原子）；A、B 为有化学名的重原子，相隔 ≥ 4 根键；选项只含环键、按规则可旋转的单键和无歧义的无环 C=C/C=N/N=N 双键，共轭单键与酰胺 C–N 不出现在选项里。",
+   "inputs": "分子 XYZ（QM7-X DFTB3+MBD 优化几何，原样）；题面给出 A、B 的行号与化学名、目标 T、可旋转规则。",
+   "physical_conditions": "单一构象；刚性扭转模型，不计位阻、扭转能垒与构象能量。",
+   "output_forms": [
+    "choice"
+   ],
+   "source_basis": "QM7-X（Hoja et al., Sci. Data 8, 43 (2021)，CC BY 4.0）；本地分片 5000/7000/8000（S7 下载，md5 已核）",
+   "answer_method": "对每根候选键：判是否可旋转（不在环内、至少一端 sp3 碳）；删去该键看 A、B 是否分处两侧；A 或 B 在轴上则距离不变；否则 B 绕轴转一圈，A–B 最近距离 = √(Δh² + (r_A − r_B)²)（h 为沿轴投影，r 为到轴距离）。答案最近距离 ≤ T − 0.3 Å；其余可旋转键（含不变的）≥ T + 0.3 Å；当前 |AB| ≥ T + 0.5 Å；至少另有一根位于 A、B 之间的可旋转键（几何判断必需）。规格见 templates/family-specs/bond_rotation_design.md。",
+   "distractor_mechanisms": [
+    "insufficient_rotation",
+    "axis_bond",
+    "ring_bond",
+    "double_bond",
+    "off_path_bond"
+   ],
+   "four_choice_validation": "四根不同的重原子键，恰好一根可达目标；必含一根「在 A、B 之间、可旋转但够不着」的键；至少两个错误选项来自可信度 ≥ 2 的误读；同一分子的选项组不重复（防 U1）。",
+   "legacy_families": [],
+   "legacy_qa": [],
+   "code": [
+    "task_families/torsion_design.py",
+    "checkers/torsion_design.py",
+    "enumerators.py"
+   ],
+   "tests": [
+    "tests/test_torsion_design.py"
+   ],
+   "builder_modules": "无（族引擎新族，2026-11-15）。",
+   "gap": "全在化学 · 设计（叶子 C2b 构象与能量景观）：121 道、58 个 QM7-X 分子（其中 40 个为本族新登记），每分子 ≤ 4 道；单族格内上限 50。",
+   "engine_families": [
+    "bond_rotation_design"
+   ],
+   "independent_checker": "checkers/torsion_design.py:bond_rotation_design",
+   "instance_ids": [
+    "EN-QM7X-6746-TOR-1-6",
+    "EN-QM7X-4499-TOR-1-5",
+    "EN-QM7X-4189-TOR-2-6",
+    "EN-QM7X-4529-TOR-4-6",
+    "EN-QM7X-4529-TOR-3-7",
+    "EN-QM7X-4515-TOR-3-7",
+    "EN-QM7X-4214-TOR-1-5",
+    "EN-QM7X-4219-TOR-1-5",
+    "EN-QM7X-6335-TOR-1-5",
+    "EN-QM7X-6810-TOR-4-6",
+    "EN-QM7X-4213-TOR-3-7",
+    "EN-QM7X-4225-TOR-2-6",
+    "EN-QM7X-4132-TOR-1-5",
+    "EN-QM7X-4064-TOR-1-5",
+    "EN-QM7X-6324-TOR-1-6",
+    "EN-QM7X-4440-TOR-1-5",
+    "EN-QM7X-4457-TOR-1-7",
+    "EN-QM7X-4656-TOR-1-5",
+    "EN-QM7X-4512-TOR-1-5",
+    "EN-QM7X-6341-TOR-3-7",
+    "EN-QM7X-4214-TOR-1-6",
+    "EN-QM7X-4216-TOR-1-5",
+    "EN-QM7X-4447-TOR-1-7",
+    "EN-QM7X-4059-TOR-2-7",
+    "EN-QM7X-6725-TOR-1-5",
+    "EN-QM7X-4213-TOR-4-6",
+    "EN-QM7X-4021-TOR-3-7",
+    "EN-QM7X-4528-TOR-4-7",
+    "EN-QM7X-4656-TOR-5-6",
+    "EN-QM7X-4193-TOR-2-6",
+    "EN-QM7X-6810-TOR-4-7",
+    "EN-QM7X-4183-TOR-3-7",
+    "EN-QM7X-6336-TOR-3-7",
+    "EN-QM7X-6335-TOR-1-6",
+    "EN-QM7X-4439-TOR-2-6",
+    "EN-QM7X-4444-TOR-1-5",
+    "EN-QM7X-4440-TOR-2-6",
+    "EN-QM7X-4447-TOR-1-6",
+    "EN-QM7X-4056-TOR-1-7",
+    "EN-QM7X-6745-TOR-1-7",
+    "EN-QM7X-4516-TOR-1-7",
+    "EN-QM7X-6745-TOR-2-7",
+    "EN-QM7X-4225-TOR-1-7",
+    "EN-QM7X-6246-TOR-3-7",
+    "EN-QM7X-6810-TOR-3-6",
+    "EN-QM7X-4056-TOR-2-6",
+    "EN-QM7X-4439-TOR-1-5",
+    "EN-QM7X-4515-TOR-4-6",
+    "EN-QM7X-4189-TOR-2-7",
+    "EN-QM7X-6725-TOR-1-6"
+   ],
+   "instance_count": 50,
+   "independent_pass": 50,
+   "instance_failures": 0,
+   "instance_reasoning_cells": [
+    "0.1-1"
+   ],
    "legacy_decisions": {},
    "legacy_choice_v01": 0
   },
@@ -5050,10 +5303,15 @@
     "EN-COD9013412-EXT",
     "EN-COD9006486-EXT",
     "EN-COD1522909-EXT",
-    "EN-COD9009147-EXT"
+    "EN-COD9009147-EXT",
+    "EN-COD1526905-EXT",
+    "EN-COD9007536-EXT",
+    "EN-COD9011577-EXT",
+    "EN-COD1010151-EXT",
+    "EN-COD9016374-EXT"
    ],
-   "instance_count": 109,
-   "independent_pass": 109,
+   "instance_count": 114,
+   "independent_pass": 114,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1",
@@ -5236,10 +5494,19 @@
     "EN-COD1541795-PEAK-Mo",
     "EN-COD1200018-PEAK-Co",
     "EN-COD1541795-PEAK-Cr",
-    "EN-COD1200018-PEAK-Cr"
+    "EN-COD1200018-PEAK-Cr",
+    "EN-COD2011913-PEAK-Cu",
+    "EN-COD7233775-PEAK-Mo",
+    "EN-COD2226727-PEAK-Cu",
+    "EN-COD4344215-PEAK-Co",
+    "EN-COD4344215-PEAK-Cu",
+    "EN-COD2312417-PEAK-Cr",
+    "EN-COD7243051-PEAK-Mo",
+    "EN-COD1503581-PEAK-Mo",
+    "EN-COD1526905-PEAK-Cu"
    ],
-   "instance_count": 110,
-   "independent_pass": 110,
+   "instance_count": 119,
+   "independent_pass": 119,
    "instance_failures": 0,
    "instance_reasoning_cells": [
     "0.1-1",

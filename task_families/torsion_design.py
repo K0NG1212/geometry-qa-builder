@@ -15,6 +15,7 @@ low-link) and a numerical rotation scan instead of the closed form used here.
 """
 import itertools
 import math
+import re
 
 from . import chem_names, kit
 
@@ -29,7 +30,7 @@ QUESTION = ('{CONTEXT} You want to bring atom A ({A}) to within {T} \xc5 of atom
             'molecule about exactly one bond: every bond length, every bond angle and every other torsion angle stay as '
             'in the supplied geometry, any rotation angle from 0 to 360\xb0 is allowed, and steric clashes are ignored. '
             'Treat a bond as rotatable only when it is not part of any ring and at least one of its two atoms is an sp3 '
-            'carbon (a carbon atom with four bonded neighbours); bonded atoms follow the covalent-radius rule. Exactly '
+            'carbon (a carbon atom with four bonded neighbours); bonded atoms follow the covalent-radius criterion. Exactly '
             'one of the four candidate bonds can achieve the goal. Which bond should you rotate?')
 LIMITS = ('刚性扭转模型：只绕一根键转，键长、键角与其余二面角不变；不计位阻、扭转能垒与构象能量；'
           '「可旋转」按题面规则（不在环内、至少一端是 sp3 碳），共轭单键与酰胺 C–N 一律不出现在选项里。')
@@ -239,6 +240,10 @@ def build(spec, root, seed):
     path = root / 'docs' / spec['asset']
     raw = path.read_bytes()
     text = raw.decode('utf-8-sig')
+    # Only the comment is anonymized; source hashes retain the original asset bytes.
+    visible_lines = text.splitlines(keepends=True)
+    visible_lines[1] = re.sub(r', conformer Geom-[^,\r\n]+', '', visible_lines[1])
+    visible_text = ''.join(visible_lines)
     elements, points = kit.parse_xyz(text)
     g = Graph(elements, points, spec.get('charge', 0))
     a, b = [r - 1 for r in spec['ends']]
@@ -268,7 +273,7 @@ def build(spec, root, seed):
                  reach_max_A=None if not p[4]['reach'] else round(p[4]['reach'][1], 4)) for p in order]
     d0 = w['d0']
     return dict(question=question, scope=spec['scope'],
-                inputs=[dict(name=path.name, format='xyz', unit='angstrom', text=text)],
+                inputs=[dict(name=path.name, format='xyz', unit='angstrom', text=visible_text)],
                 numeric=None, options=options, correct_label=key, option_audit=audit, excluded_candidates=[], rank=None,
                 checks=dict(A=names[0], B=names[1], target_A=target, current_AB_A=round(d0, 4), margin_A=MARGIN,
                             path_bonds=len(g.path(a, b)) - 1, bonds=rows, limits=LIMITS),

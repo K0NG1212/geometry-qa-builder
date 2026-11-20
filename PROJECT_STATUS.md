@@ -1,5 +1,123 @@
 # 当前交接状态
 
+## S11：本批补题与收尾（2026-11-17；Codex，GPT-6.1 Sol，精确服务模型名 unknown）
+
+- **当前状态**：S11 DONE；修复后的授权r2单次全量测试仅余原批准的答案位置基线失败；handoff②–⑤通过，①范围例外已逐路径解释，待指挥会话审查合入。基线 `1aebb75`，分支 s11；不做 Git 写操作、不下载、不操作共享审核树。
+- **题库**：2091 → 2295，新增 204；旧题不退役，新题保持 `pending_human_audit`。最终运行 `s11-family-pilot-v05`。
+
+| 领域 × 能力 | 本批前 | 本批后 |
+|---|---:|---:|
+| physics perception | 135 | 161 |
+| physics inference | 187 | 193 |
+| physics design | 171 | 182 |
+| chemistry perception | 200 | 217 |
+| chemistry inference | 159 | 167 |
+| chemistry design | 138 | 189 |
+| materials perception | 123 | 159 |
+| materials inference | 162 | 172 |
+| materials design | 198 | 202 |
+| biology perception | 177 | 203 |
+| biology inference | 209 | 209 |
+| biology design | 232 | 241 |
+
+- **像素 × 能力小格**：160 → 169 /243；三类能力都有题的像素 41 → 47 /81。选题日志是预测，以上为成题后的实际尺度。
+- **新增按族**：assembly_extent +4；backbone_torsion +2；bond_rotation_design +50；cleavage_plane +1；coordination_shell +2；diffraction_design +1；disulfide_design +2；epitaxy_match +10；extent_choice_v2 +1；first_diffraction_peak +9；intercalation_choice +5；kinematic_extinction +5；network_dimensionality +21；polyhedral_linkage +52；polyhedron_angle +1；polymorph_comparison +7；salt_bridge +20；scattering_q_design +7；secondary_structure +2；stacking_sequence +2。
+- **选题例外**：选中阶段空小格例外 47、薄像素例外 17；全部仍受来源与族×来源上限约束。详细名单及预测见 `templates/batch-selection-2026-11-17-s11.json`；最终结果按实际尺度检查。
+- **结论配额**：{}。
+- **有容量但不足10的像素**：P4 10-100：4题，容量估计3；C6 0.1-1：8题，容量估计49；M7 1-10：2题，容量估计2；M8 1-10：4题，容量估计1；B3 10-100：9题，容量估计19；B7 10-100：8题，容量估计18；B8 1-10：8题，容量估计2716；B9 10-100：6题，容量估计14。来源、族×来源、可达答案位置和唯一性仍约束新增；未填满如实保留，具体候选挡下原因见选题批次及本机日志。
+
+**放回登记71条逐项结果**（62条推理尺度修复及9条Guinier；未选中与生成失败分别记录；BNP166未放回）：
+
+| 实例 | 结果 |
+|---|---|
+| EN-6JOB-GUIN-05 | 选中后失败/剪除：[{'batch': 's11-prune-v01', 'reason': 'Target answer rank not reachable with plausible distractors'}] |
+| EN-6JOB-GUIN-09 | 选中后失败/剪除：[{'batch': 's11-prune-v01-stabilize', 'reason': 'Target answer rank not reachable with plausible distractors'}] |
+| EN-6JOB-GUIN-12 | 选中后失败/剪除：[{'batch': 's11-prune-v01-stabilize', 'reason': 'Target answer rank not reachable with plausible distractors'}] |
+| EN-7DQO-GUIN-05 | 选中后失败/剪除：[{'batch': 's11-prune-v01-stabilize', 'reason': 'Target answer rank not reachable with plausible distractors'}] |
+| EN-7DQO-GUIN-09 | 选中后失败/剪除：[{'batch': 's11-prune-v01', 'reason': 'Target answer rank not reachable with plausible distractors'}] |
+| EN-7DQO-GUIN-12 | 选中后失败/剪除：[{'batch': 's11-prune-v01', 'reason': 'Target answer rank not reachable with plausible distractors'}] |
+| EN-9BKX-GUIN-05 | 选中后失败/剪除：[{'batch': 's11-prune-v01', 'reason': 'Target answer rank not reachable with plausible distractors'}] |
+| EN-9BKX-GUIN-09 | 选中后失败/剪除：[{'batch': 's11-prune-v01', 'reason': 'Target answer rank not reachable with plausible distractors'}] |
+| EN-9BKX-GUIN-12 | 选中后失败/剪除：[{'batch': 's11-prune-v01-stabilize', 'reason': 'Target answer rank not reachable with plausible distractors'}] |
+| EN-COD9012192-LINK-W-7 | 本轮未选中（规则/上限挡下） |
+| EN-COD9009147-LINK-Mo-1 | 本轮未选中（规则/上限挡下） |
+| EN-COD2310945-LINK-Mo-1 | 本轮未选中（规则/上限挡下） |
+| EN-COD1011330-LINK-Sn-3 | 本轮未选中（规则/上限挡下） |
+| EN-COD1537865-LINK-Ti-3 | 本轮未选中（规则/上限挡下） |
+| EN-COD1010151-LINK-Cr-19 | 生成成功并入库 |
+| EN-COD9012191-LINK-W-5 | 本轮未选中（规则/上限挡下） |
+| EN-COD2310356-LINK-Mo-1 | 本轮未选中（规则/上限挡下） |
+| EN-COD9016374-LINK-Sr-9 | 生成成功并入库 |
+| EN-COD9007590-LINK-Sb-1 | 本轮未选中（规则/上限挡下） |
+| EN-COD9011965-LINK-Bi-1 | 本轮未选中（规则/上限挡下） |
+| EN-COD9008997-LINK-B-1 | 生成成功并入库 |
+| EN-COD1539310-LINK-Nb-1 | 生成成功并入库 |
+| EN-COD1011148-LINK-Cu-1 | 生成成功并入库 |
+| EN-COD9007536-LINK-Fe-5 | 生成成功并入库 |
+| EN-COD1526905-LINK-Ru-9 | 生成成功并入库 |
+| EN-COD1010062-LINK-Pb-3 | 生成成功并入库 |
+| EN-COD1526905-LINK-Sr-11 | 生成成功并入库 |
+| EN-COD9012064-LINK-Bi-1 | 本轮未选中（规则/上限挡下） |
+| EN-COD9016374-LINK-Fe-5 | 生成成功并入库 |
+| EN-COD9000139-LINK-Fe-1 | 生成成功并入库 |
+| EN-COD1530081-LINK-Mn-5 | 生成成功并入库 |
+| EN-COD9013412-LINK-Zn-3 | 生成成功并入库 |
+| EN-COD7234259-LINK-Ga-1 | 生成成功并入库 |
+| EN-COD1507756-LINK-Ba-1 | 生成成功并入库 |
+| EN-COD9004137-LINK-Ti-17 | 生成成功并入库 |
+| EN-COD1507756-LINK-Ti-5 | 生成成功并入库 |
+| EN-COD7108304-LINK-Si-49 | 生成成功并入库 |
+| EN-COD4127358-LINK-Pb-17 | 生成成功并入库 |
+| EN-COD4127358-LINK-Cs-1 | 生成成功并入库 |
+| EN-COD4127359-LINK-Pb-17 | 生成成功并入库 |
+| EN-COD2310687-LINK-Ti-17 | 生成成功并入库 |
+| EN-COD9007060-LINK-Ca-1 | 生成成功并入库 |
+| EN-COD2310687-LINK-Sr-13 | 生成成功并入库 |
+| EN-COD4112882-LINK-Si-49 | 生成成功并入库 |
+| EN-COD1000053-LINK-Mg-1 | 生成成功并入库 |
+| EN-COD5000035-LINK-Si-7 | 生成成功并入库 |
+| EN-COD1508503-LINK-Al-1 | 生成成功并入库 |
+| EN-COD1508503-LINK-La-7 | 生成成功并入库 |
+| EN-COD1547350-LINK-Ca-7 | 生成成功并入库 |
+| EN-COD9001578-LINK-Si-9 | 生成成功并入库 |
+| EN-COD2100187-LINK-Ca-5 | 生成成功并入库 |
+| EN-COD2300112-LINK-Zn-3 | 生成成功并入库 |
+| EN-COD1544731-LINK-Si-5 | 生成成功并入库 |
+| EN-COD9008789-LINK-Cs-2 | 生成成功并入库 |
+| EN-COD9003985-LINK-Al-1 | 生成成功并入库 |
+| EN-COD9001573-LINK-Mg-1 | 生成成功并入库 |
+| EN-COD9000802-LINK-Si-33 | 生成成功并入库 |
+| EN-COD1100043-LINK-Zn-5 | 生成成功并入库 |
+| EN-COD9014501-LINK-Mg-5 | 生成成功并入库 |
+| EN-COD1000022-LINK-Ti-17 | 生成成功并入库 |
+| EN-COD7206075-LINK-Ti-9 | 生成成功并入库 |
+| EN-COD9014501-LINK-Mg-1 | 生成成功并入库 |
+| EN-COD1008755-LINK-Al-2 | 生成成功并入库 |
+| EN-COD1540676-POLY-1544731-CN-Si | 生成成功并入库 |
+| EN-COD1544731-POLY-4112882-CN-Si | 生成成功并入库 |
+| EN-COD1547350-POLY-2100187-CN-Ca | 生成成功并入库 |
+| EN-COD1544731-POLY-5000035-CN-Si | 生成成功并入库 |
+| EN-COD9008564-POLY-9011577-CN-C | 生成成功并入库 |
+| EN-COD1536825-POLY-7234259-CN-Ga | 生成成功并入库 |
+| EN-COD1008755-POLY-9003985-CN-Al | 生成成功并入库 |
+| EN-COD1200018-POLY-9008564-CN-C | 本轮未选中（规则/上限挡下） |
+
+- **FDP位置修复（2026-11-19授权）**：v02原始139道；控制器尚未持久化的13道新增A/C剪枝另记s11-balance-v02-pending；新增授权7道B单列s11-balance-fdp。剪后A42/B22/C43/D12,n119,最大偏离17.75≤17.85；7道各晶体仍有同族题，像素/小格清空0。旧题不动，v02既有目标经官方pin工具固定后重新生成复核。全族逐个检查，基线两族偏位保留。详细实例和覆盖证据在本机runs/s11-balance-fdp-proof.json。
+- **入库前闸门**：有意义像素失败0；U1近似重复0；附件名泄露0；全部族按 `max(4,0.15*n)` 逐个检查。assembly_extent仅允许新增A/C/D，capsid_architecture仅允许B/D；两族原偏位保留。全部新答案经代码与独立检查器复算；不冒称专家抽审或难度验证。
+- **容量**：{"proposals": 103660, "sampled": 33587, "accepted": 27594, "checker_pass": 27594, "checker_checked": 27594, "estimated_admissible": 86077, "positions": {"A": 6694, "B": 6993, "C": 7306, "D": 6601}, "position_balance_ok": false}；PublishedCapacityTests已通过；测试仅按2026-11-18授权移除named_bond_distance过期例外，其他断言与容差不变。
+- **handoff**：① 不通过（9 处）  改动都在白名单里; ② 通过  旧题逐字节不变  — s10-family-pilot-v04-pixel-subset → s11-family-pilot-v05：逐字节相同 7085 项，退役 0 项; ③ 通过  独立复核全过  — 2295 个实例，重新跑了 2295 个; ④ 通过  计数咬合  — 清单、运行、工作台、目录、入库表、容量文件、差距分析; ⑤ 通过  行尾没被翻  — 504 个改动的文件; ; 不能合并：9 处 FAIL。
+- **structures**：{'INFO': 2}。
+- **links**：links found 23774: internal 17749 (broken 0), fragment resolved by the page itself 7, external 6018。
+- **qa**：{'ran': 2295, 'reproduced': 2295, 'failed': []}; folders 2295。
+- **full-tests**：Ran 973 tests in 91 modules, wall 7368s; failures 1。
+- **check_handoff五条**：① FAIL9/WARN0；② FAIL0/WARN0；③ FAIL0/WARN0；④ FAIL0/WARN0；⑤ FAIL0/WARN0。③ 2295 个实例，重新跑了 2295 个。基线为未改变的HEAD `1aebb75`；预期清单见本机 `runs/s11-expected-changes.json`，原报告保留。
+- **许可缓存**：无inputs，49张未改动证据卡及原出版方声明按字节核对后复用历史缓存；本批只重算题库用量，不声称重读全文。16张待改写卡及原许可待决事项保留；无下载。
+- **遗留与下一步**：两族基线答案位置偏位、B6是否收0.1–1nm、L3审核与评测pipeline另行处理；本批完成后停止扩题。任何新增失败见进度文件及原始日志；未提交、推送或发布。
+
+- **许可审计数值**：来源37；clear 30、recheck 6；发布物 {'upstream_coordinates': 2253, 'our_text': 42}；合计2295。本次修复仅移除学生可见构象编号和rule关键词；原子坐标与素材原始哈希不变，生成器/检查器绑定变更如实留待复审，未伪造审核。授权修复重跑的完整原日志为s11-full-tests-par-r2.log。
+- **本地界面复核**：安装版Chrome实际DOM检查通过：4个新族工作台、4选项/评分、附件HTTP200、目录筛选/重置及390px手机无横向溢出；截图已保存，未声称逐图人工视觉审核。本批已停止扩题，待指挥会话审查。
+
+
 ## S10：撤下不可信与重复结构、下线已知问题题并补题（2026-11-14 批次；Codex，GPT-6.1 Sol，精确服务模型名 unknown）
 
 - **当前状态**：本批收尾已完成；单次16进程并行全量原记录含6个失败条目，5项已定向修复验证，剩余1项为用户确认保留的两族基线偏位。基线 `0b41e33`；仅在 s10 工作区操作，未做 Git 写操作或下载。

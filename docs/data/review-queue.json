@@ -1,23 +1,23 @@
 {
  "kind": "review_queue",
- "date": "2026-11-16",
+ "date": "2026-11-20",
  "summary": {
   "scope": "selection",
   "units_all_active": 71,
-  "units": 37,
-  "families": 37,
+  "units": 38,
+  "families": 38,
   "legacy_units": 0,
   "L1": {
-   "pending": 29,
-   "approved": 8,
+   "pending": 28,
+   "approved": 9,
    "revise": 0,
-   "stale": 0
+   "stale": 1
   },
   "L2": {
-   "pending": 29,
-   "approved": 8,
+   "pending": 28,
+   "approved": 9,
    "revise": 0,
-   "stale": 0
+   "stale": 1
   },
   "instances": 133,
   "forms": {
@@ -439,7 +439,7 @@
      "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
      "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
      "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc",
-     "checkers/torsion_design.py": "d718e365f6b343505928474ecde6ebbf28d770b2a12f3a9653375f11d4c88dee"
+     "checkers/torsion_design.py": "5ef922999b05e8f0c6a638d7182d8eb83a32b4bc2577c16e539bfe8b569f3ce5"
     }
    },
    "L1": "pending",
@@ -573,6 +573,162 @@
         "label": "D",
         "rule": "opposite_sign",
         "reason": "符号约定取反：相当于把镜像手性当成原构象。"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "unit": "bond_rotation_design",
+   "kind": "family",
+   "ability": "design",
+   "registry_id": "bond_rotation_design",
+   "generator": "task_families/torsion_design.py",
+   "checker": "checkers/torsion_design.py",
+   "checker_function": "bond_rotation_design",
+   "bindings": {
+    "L1": {
+     "registry_row": "13f0fe4ee1b3ce689e7902ec2348deca2b141bbf91e4b8775e5922194b848661",
+     "task_families/chem_names.py": "bf6f4f74001993743086869c424d71bb711977348fdca607fd59ec3fbd37e28b",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+     "task_families/torsion_design.py": "44b264e7735eb312c001b1ce197988cfb09936842b46fe8548024ca7d2b04db7"
+    },
+    "L2": {
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/torsion_design.py": "5ef922999b05e8f0c6a638d7182d8eb83a32b4bc2577c16e539bfe8b569f3ce5"
+    }
+   },
+   "L1": "stale",
+   "L2": "stale",
+   "instances": 1,
+   "L1_record": {
+    "reviewer": "agent panel: unknown (Kimi Work agent), gpt-6.1-sol",
+    "date": "2026-11-16",
+    "decision": "approved"
+   },
+   "L2_record": {
+    "reviewer": "agent panel: unknown (Kimi Work agent), gpt-6.1-sol",
+    "date": "2026-11-16",
+    "decision": "approved"
+   },
+   "card": {
+    "template": {
+     "name": "单键旋转设计",
+     "concept": "给一个 QM7-X 分子的优化几何、两个相隔 ≥ 4 根键的重原子 A、B 和接触目标 T（2.8–4.0 Å）：只绕一根键做刚性扭转（键长、键角与其余二面角不变，不计位阻），从 4 根候选键里选出唯一能把 A–B 拉近到 T 以内的那根。可旋转 = 不在环内且至少一端是 sp3 碳（题面写明）。",
+     "inputs": "分子 XYZ（QM7-X DFTB3+MBD 优化几何，原样）；题面给出 A、B 的行号与化学名、目标 T、可旋转规则。",
+     "physical_conditions": "单一构象；刚性扭转模型，不计位阻、扭转能垒与构象能量。",
+     "reasoning_scale": "A–B 当前距离（0.33–1 nm）",
+     "scale_limits": "只用 QM7-X 中性分子（≤ 7 个重原子）；A、B 为有化学名的重原子，相隔 ≥ 4 根键；选项只含环键、按规则可旋转的单键和无歧义的无环 C=C/C=N/N=N 双键，共轭单键与酰胺 C–N 不出现在选项里。",
+     "source_basis": "QM7-X（Hoja et al., Sci. Data 8, 43 (2021)，CC BY 4.0）；本地分片 5000/7000/8000（S7 下载，md5 已核）",
+     "answer_method": "对每根候选键：判是否可旋转（不在环内、至少一端 sp3 碳）；删去该键看 A、B 是否分处两侧；A 或 B 在轴上则距离不变；否则 B 绕轴转一圈，A–B 最近距离 = √(Δh² + (r_A − r_B)²)（h 为沿轴投影，r 为到轴距离）。答案最近距离 ≤ T − 0.3 Å；其余可旋转键（含不变的）≥ T + 0.3 Å；当前 |AB| ≥ T + 0.5 Å；至少另有一根位于 A、B 之间的可旋转键（几何判断必需）。规格见 templates/family-specs/bond_rotation_design.md。",
+     "distractor_mechanisms": [
+      "insufficient_rotation",
+      "axis_bond",
+      "ring_bond",
+      "double_bond",
+      "off_path_bond"
+     ],
+     "four_choice_validation": "四根不同的重原子键，恰好一根可达目标；必含一根「在 A、B 之间、可旋转但够不着」的键；至少两个错误选项来自可信度 ≥ 2 的误读；同一分子的选项组不重复（防 U1）。",
+     "principle": "绕单键的刚性扭转：一侧原子绕键轴转动，轴上原子不动；可旋转性由成环与键级决定（构象分析基础）。",
+     "validation": "独立检查器 checkers/torsion_design.py 用不同方法（Tarjan 求桥判环键、Rodrigues 转角数值扫描求最近距离）；与生成器同一作者（claude-opus-5-5，同一会话），未由另一模型重写。探针（--no-publish，2026-11-15）：121/121 一致。",
+     "limits": "刚性扭转模型：只绕一根键转，不计位阻、扭转能垒与构象能量；「可旋转」按题面规则；单一构象（DFTB3+MBD 优化几何）。",
+     "template_review": "待审（L1/L2 由跨厂商审查组判）。"
+    },
+    "samples": [
+     {
+      "instance": "EN-QM7X-6810-TOR-4-6",
+      "question": "The supplied XYZ is the DFTB3+MBD-optimized geometry of QM7-X molecule 6810 (C4H7NO2, 14 atoms, angstrom); rows are counted from 1 after the two header lines. You want to bring atom A (N4, the secondary amine nitrogen (NH) in the 3-membered ring) to within 2.8 Å of atom B (C6, the carbonyl carbon (C=O)) by rotating one part of the molecule about exactly one bond: every bond length, every bond angle and every other torsion angle stay as in the supplied geometry, any rotation angle from 0 to 360° is allowed, and steric clashes are ignored. Treat a bond as rotatable only when it is not part of any ring and at least one of its two atoms is an sp3 carbon (a carbon atom with four bonded neighbours); bonded atoms follow the covalent-radius criterion. Exactly one of the four candidate bonds can achieve the goal. Which bond should you rotate?",
+      "options": [
+       {
+        "label": "A",
+        "value": "C1–O5"
+       },
+       {
+        "label": "B",
+        "value": "C3–N4"
+       },
+       {
+        "label": "C",
+        "value": "C2–C3"
+       },
+       {
+        "label": "D",
+        "value": "C1–C2"
+       }
+      ],
+      "inputs": [
+       "QM7X-6810.xyz"
+      ],
+      "correct_label": "A",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "correct",
+        "reason": "可旋转、位于 A 与 B 之间，绕它转动时 A–B 最近可到 2.24 Å ≤ 2.8 Å（当前 4.16 Å）。"
+       },
+       {
+        "label": "B",
+        "rule": "ring_bond",
+        "reason": "这根键在环内，按题面规则不可旋转：忽略成环约束会误选。"
+       },
+       {
+        "label": "C",
+        "rule": "ring_bond",
+        "reason": "这根键在环内，按题面规则不可旋转：忽略成环约束会误选。"
+       },
+       {
+        "label": "D",
+        "rule": "insufficient_rotation",
+        "reason": "在 A 与 B 之间、可旋转，但绕它转动时 A–B 最近只能到 4.06 Å（目标 2.8 Å）：只看「在路径上」、没算几何会误选。"
+       }
+      ]
+     },
+     {
+      "instance": "EN-QM7X-4021-TOR-3-7",
+      "question": "The supplied XYZ is the DFTB3+MBD-optimized geometry of QM7-X molecule 4021 (C6H12O, 19 atoms, angstrom); rows are counted from 1 after the two header lines. You want to bring atom A (O3, the ether oxygen (C–O–C)) to within 3.2 Å of atom B (C7, the alkene carbon (C=C)) by rotating one part of the molecule about exactly one bond: every bond length, every bond angle and every other torsion angle stay as in the supplied geometry, any rotation angle from 0 to 360° is allowed, and steric clashes are ignored. Treat a bond as rotatable only when it is not part of any ring and at least one of its two atoms is an sp3 carbon (a carbon atom with four bonded neighbours); bonded atoms follow the covalent-radius criterion. Exactly one of the four candidate bonds can achieve the goal. Which bond should you rotate?",
+      "options": [
+       {
+        "label": "A",
+        "value": "O3–C4"
+       },
+       {
+        "label": "B",
+        "value": "C5–C6"
+       },
+       {
+        "label": "C",
+        "value": "C4–C5"
+       },
+       {
+        "label": "D",
+        "value": "C2–O3"
+       }
+      ],
+      "inputs": [
+       "QM7X-4021.xyz"
+      ],
+      "correct_label": "B",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "axis_bond",
+        "reason": "连着 O3（该原子在转轴上），绕它转动 A–B 距离恒为 4.23 Å：以为「转紧挨着的那根键」就能挪动它会误选。"
+       },
+       {
+        "label": "B",
+        "rule": "correct",
+        "reason": "可旋转、位于 A 与 B 之间，绕它转动时 A–B 最近可到 2.78 Å ≤ 3.2 Å（当前 4.23 Å）。"
+       },
+       {
+        "label": "C",
+        "rule": "insufficient_rotation",
+        "reason": "在 A 与 B 之间、可旋转，但绕它转动时 A–B 最近只能到 3.56 Å（目标 3.2 Å）：只看「在路径上」、没算几何会误选。"
+       },
+       {
+        "label": "D",
+        "rule": "off_path_bond",
+        "reason": "可旋转，但 A 与 B 在它同一侧，转动时 A–B 距离恒为 4.23 Å：不看拓扑、随便转一根键会误选。"
        }
       ]
      }
@@ -945,7 +1101,7 @@
      "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
      "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
      "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc",
-     "checkers/torsion_design.py": "d718e365f6b343505928474ecde6ebbf28d770b2a12f3a9653375f11d4c88dee"
+     "checkers/torsion_design.py": "5ef922999b05e8f0c6a638d7182d8eb83a32b4bc2577c16e539bfe8b569f3ce5"
     }
    },
    "L1": "pending",
@@ -1965,54 +2121,54 @@
       ]
      },
      {
-      "instance": "EN-COD5910147-EPI-101",
-      "question": "Table 1 lists every atom of one conventional cell of the film crystal β-tridymite (SiO2) (O2 Si, COD 5910147); tables 2–5 list every atom of one conventional cell of four candidate substrate crystals (cell parameters in the first line of each table). The film is to be grown with its (1 0 1) plane on the substrate surface. Each option names a substrate table and the plane of that substrate used as the surface (Miller indices of its conventional cell). For each crystal use its true translational periodicity: every lattice translation of the structure, including centring translations. The surface mesh of a plane is its two-dimensional lattice of translations, in reduced form (the two shortest non-parallel translations in the plane; mesh angle taken between 60° and 90°). A film mesh and a substrate mesh are compatible only if their mesh angles differ by at most 2°; their mismatch is then the larger of |s₁ − f₁|/f₁ and |s₂ − f₂|/f₂, where f₁ ≤ f₂ and s₁ ≤ s₂ are the two mesh lengths of film and substrate. Meshes are compared one to one (no supercells), and the film may be rotated within the plane. Which substrate surface gives the smallest mismatch?",
+      "instance": "EN-COD9007536-EPI-010",
+      "question": "Table 1 lists every atom of one conventional cell of the film crystal FeF2 (F2 Fe, COD 9007536); tables 2–5 list every atom of one conventional cell of four candidate substrate crystals (cell parameters in the first line of each table). The film is to be grown with its (0 1 0) plane on the substrate surface. Each option names a substrate table and the plane of that substrate used as the surface (Miller indices of its conventional cell). For each crystal use its true translational periodicity: every lattice translation of the structure, including centring translations. The surface mesh of a plane is its two-dimensional lattice of translations, in reduced form (the two shortest non-parallel translations in the plane; mesh angle taken between 60° and 90°). A film mesh and a substrate mesh are compatible only if their mesh angles differ by at most 2°; their mismatch is then the larger of |s₁ − f₁|/f₁ and |s₂ − f₂|/f₂, where f₁ ≤ f₂ and s₁ ≤ s₂ are the two mesh lengths of film and substrate. Meshes are compared one to one (no supercells), and the film may be rotated within the plane. Which substrate surface gives the smallest mismatch?",
       "options": [
        {
         "label": "A",
-        "value": "Table 4: Hematite (Fe2O3) (Fe2 O3, COD 9000139), (0 0 1)"
+        "value": "Table 3: FeGe (Fe Ge, COD 1524803), (0 0 1)"
        },
        {
         "label": "B",
-        "value": "Table 3: MgZn2 (Mg Zn2, COD 5910078), (0 1 1)"
+        "value": "Table 5: Periclase (Mg O, COD 9006483), (0 1 1)"
        },
        {
         "label": "C",
-        "value": "Table 5: silicon (Si, COD 9008565), (0 1 1)"
+        "value": "Table 4: MnF2 (F2 Mn, COD 1530081), (0 1 0)"
        },
        {
         "label": "D",
-        "value": "Table 2: aragonite (CaCO3, COD 2100187), (0 1 1)"
+        "value": "Table 2: Tenorite (CuO) (Cu O, COD 1011148), (0 0 1)"
        }
       ],
       "inputs": [
-       "EN-COD5910147-EPI-101-film.txt",
-       "EN-COD5910147-EPI-101-substrate-2.txt",
-       "EN-COD5910147-EPI-101-substrate-3.txt",
-       "EN-COD5910147-EPI-101-substrate-4.txt",
-       "EN-COD5910147-EPI-101-substrate-5.txt"
+       "EN-COD9007536-EPI-010-film.txt",
+       "EN-COD9007536-EPI-010-substrate-2.txt",
+       "EN-COD9007536-EPI-010-substrate-3.txt",
+       "EN-COD9007536-EPI-010-substrate-4.txt",
+       "EN-COD9007536-EPI-010-substrate-5.txt"
       ],
-      "correct_label": "B",
+      "correct_label": "C",
       "audit": [
        {
         "label": "A",
         "rule": "bulk_lattice_parameter",
-        "reason": "不看晶面，直接比体相晶格常数 a时它最好（0.16%）。"
+        "reason": "不看晶面，直接比体相晶格常数 a时它最好（0.12%）。"
        },
        {
         "label": "B",
-        "rule": "correct",
-        "reason": "真实平移格网格 5.1500 / 9.9213 Å、74.96°，失配 2.95%，最小。"
+        "rule": "runner_up",
+        "reason": "失配 5.31%，比答案大。"
        },
        {
         "label": "C",
-        "rule": "d_spacing_match",
-        "reason": "拿晶面间距 d 当面内周期来比时它最好（0.23%）。"
+        "rule": "correct",
+        "reason": "真实平移格网格 3.3043 / 4.8509 Å、90.00°，失配 3.33%，最小。"
        },
        {
         "label": "D",
-        "rule": "ignore_mesh_angle",
-        "reason": "只比两条边长，不管网格角是否相容时它最好（1.93%）。"
+        "rule": "conventional_cell_mesh",
+        "reason": "忘了带心平移，用常规晶胞的面内格子算网格时它最好（3.03%）。"
        }
       ]
      }
@@ -2356,7 +2512,7 @@
      "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
      "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
      "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc",
-     "checkers/torsion_design.py": "d718e365f6b343505928474ecde6ebbf28d770b2a12f3a9653375f11d4c88dee"
+     "checkers/torsion_design.py": "5ef922999b05e8f0c6a638d7182d8eb83a32b4bc2577c16e539bfe8b569f3ce5"
     }
    },
    "L1": "pending",
@@ -2705,7 +2861,7 @@
      "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
      "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
      "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc",
-     "checkers/torsion_design.py": "d718e365f6b343505928474ecde6ebbf28d770b2a12f3a9653375f11d4c88dee"
+     "checkers/torsion_design.py": "5ef922999b05e8f0c6a638d7182d8eb83a32b4bc2577c16e539bfe8b569f3ce5"
     }
    },
    "L1": "pending",
@@ -3840,7 +3996,7 @@
      "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
      "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
      "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc",
-     "checkers/torsion_design.py": "d718e365f6b343505928474ecde6ebbf28d770b2a12f3a9653375f11d4c88dee"
+     "checkers/torsion_design.py": "5ef922999b05e8f0c6a638d7182d8eb83a32b4bc2577c16e539bfe8b569f3ce5"
     }
    },
    "L1": "pending",
@@ -4017,7 +4173,7 @@
      "checkers/substitution.py": "8e5d2d17ee9dd602a56d7b091906fc0b3c63830734a4f3e92cb37d6c06175042",
      "checkers/superlattice.py": "c03a5a7bd5ced3e525f1c4d5b2c9a27971d3bc5af7a4c95115a13984f6e24fee",
      "checkers/thin_paper.py": "b8286f932ee9d7012aff609e0c549523b97f0a72dd9c97b0cae7ad1cb4c132bc",
-     "checkers/torsion_design.py": "d718e365f6b343505928474ecde6ebbf28d770b2a12f3a9653375f11d4c88dee"
+     "checkers/torsion_design.py": "5ef922999b05e8f0c6a638d7182d8eb83a32b4bc2577c16e539bfe8b569f3ce5"
     }
    },
    "L1": "pending",
@@ -4470,6 +4626,167 @@
         "label": "D",
         "rule": "other_dimension",
         "reason": "补位：不是任何登记误读的结果。"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "unit": "polyhedral_linkage",
+   "kind": "family",
+   "ability": "perception",
+   "registry_id": "polyhedral_linkage",
+   "generator": "task_families/linkage.py",
+   "checker": "checkers/linkage.py",
+   "checker_function": "polyhedral_linkage",
+   "bindings": {
+    "L1": {
+     "registry_row": "408d16dcfe355460a9b1fa1d1349990dc8e5f72f466563f6b8f5162abf77de27",
+     "task_families/cell.py": "1ae8bb9a2c738c07aeba0848fb380193bfbdcdb9c5a23857ca38d60912b925cb",
+     "task_families/epitaxy.py": "03b6c3b94e84d582dc2ad2ee47430ec1d7a1e47ed44ca15464f94a9dd680e62e",
+     "task_families/extinction.py": "f9721343ded2f4de07dfaf787d4b59f4322cbaf782248414430677ddfad71e1f",
+     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
+     "task_families/linkage.py": "6d0476af6fa2e5ec63c33ddd4327f312cb41365a5c9d380749145759a785e815",
+     "task_families/polyhedra.py": "7cb8a8b635cad76abab11c66b4f2b6008fd3b7c66f404b7284c55914553d8013"
+    },
+    "L2": {
+     "checkers/cells.py": "32f8883449688764b630f784426bc067c5b23b09e54bbd1d4b6693e0f06fe285",
+     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
+     "checkers/linkage.py": "cbc0b1f6d440e30ff306d38f9a9a1e9e4f553eff245e9530afac555ebb38ce51"
+    }
+   },
+   "L1": "approved",
+   "L2": "approved",
+   "instances": 1,
+   "L1_record": {
+    "reviewer": "agent panel: unknown (Kimi Work agent), gpt-6.1-sol",
+    "date": "2026-11-16",
+    "decision": "approved"
+   },
+   "L2_record": {
+    "reviewer": "agent panel: unknown (Kimi Work agent), gpt-6.1-sol",
+    "date": "2026-11-14",
+    "decision": "approved"
+   },
+   "card": {
+    "template": {
+     "name": "配位多面体连接方式",
+     "concept": "在无限周期晶体里，数一个指定阳离子的配位多面体与同种阳离子相邻多面体之间各有多少个共角、共边、共面（共用 1、2、≥ 3 个顶点）。多面体按 F1 的第一配位层规则。如金红石 TiO₆ 8 共角 + 2 共边，刚玉 AlO₆ 9 + 3 + 1 共面，钙钛矿 TiO₆ 6 共角。",
+     "inputs": "一张常规晶胞全部原子分数坐标表（六参数表头）；题面给出中心原子的行号与多面体规则。",
+     "physical_conditions": "理想晶胞坐标、完全占位；几何第一配位层。",
+     "reasoning_scale": "中心多面体与全部相连多面体（含周期像）的顶点最大间距（S10 实例 0.75–2.14 nm）",
+     "scale_limits": "只读完全占位的 CIF；晶胞 ≤ 120 个原子；不含 H；配体须是阴离子（金属间化合物不收）。",
+     "source_basis": "COD",
+     "answer_method": "每个 X 原子的多面体 = ≤ 1.2·d₁ 的全部 P 原子周期像（(1.15, 1.30)·d₁ 区间无原子）；与中心共用顶点的其他 X 多面体按共用顶点数 1、2、≥ 3 分为共角、共边、共面。同型晶体只留一道。规格见 templates/family-specs/polyhedral_linkage.md。",
+     "distractor_mechanisms": [
+      "no_periodic_images",
+      "edge_as_two_corners",
+      "second_shell",
+      "face_as_edges",
+      "shared_vertices_as_corners",
+      "corners_edges_swapped"
+     ],
+     "four_choice_validation": "四个不同的计数组合，恰好一个按定义算出；至少两个错误选项来自可信度 ≥ 2 的误读。",
+     "principle": "配位多面体的共角、共边、共面连接（Pauling 第三规则的几何基础）。",
+     "validation": "独立检查器 checkers/linkage.py 由另一个模型（sonnet）只按规格写成。探针 probe-polyhedral_linkage-v01：82/82 一致。",
+     "limits": "多面体按几何规则，不按键价；只数同种阳离子之间的连接。",
+     "template_review": "待审（L1 由跨厂商审查组判）。"
+    },
+    "samples": [
+     {
+      "instance": "EN-COD9008997-LINK-B-1",
+      "question": "The table lists every atom of one conventional cell of h-BN (B N, COD 9008997) (cell parameters in the first line of the table). Treat the crystal as infinite and periodic. For every B atom, its coordination polyhedron has as vertices all N atoms (periodic images included) within 1.2 times that atom's shortest B–N distance. Consider the B atom in row 1 of the table. Two B polyhedra are linked when they share at least one vertex (the same N atom, same periodic image): through a corner if they share exactly one vertex, an edge if exactly two, a face if three or more. Count the other B polyhedra (periodic images of the same B atom included) linked to the polyhedron of this atom through a corner, through an edge and through a face. Which counts are right?",
+      "options": [
+       {
+        "label": "A",
+        "value": "12 through a corner, 0 through an edge, 6 through a face"
+       },
+       {
+        "label": "B",
+        "value": "0 through a corner, 6 through an edge, 0 through a face"
+       },
+       {
+        "label": "C",
+        "value": "0 through a corner, 0 through an edge, 0 through a face"
+       },
+       {
+        "label": "D",
+        "value": "6 through a corner, 0 through an edge, 0 through a face"
+       }
+      ],
+      "inputs": [
+       "EN-COD9008997-LINK-B-1-cell.txt"
+      ],
+      "correct_label": "D",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "second_shell",
+        "reason": "把第二配位层也算进多面体，得 12 through a corner, 0 through an edge, 6 through a face。"
+       },
+       {
+        "label": "B",
+        "rule": "corners_edges_swapped",
+        "reason": "把共角数和共边数对调，得 0 through a corner, 6 through an edge, 0 through a face。"
+       },
+       {
+        "label": "C",
+        "rule": "no_periodic_images",
+        "reason": "没考虑周期像，只用表里的原子，得 0 through a corner, 0 through an edge, 0 through a face。"
+       },
+       {
+        "label": "D",
+        "rule": "correct",
+        "reason": "按题面规则（含周期像）：6 through a corner, 0 through an edge, 0 through a face。"
+       }
+      ]
+     },
+     {
+      "instance": "EN-COD1000022-LINK-Ti-17",
+      "question": "The table lists every atom of one conventional cell of Perovskite (CaTiO3) (Ca O3 Ti, COD 1000022) (cell parameters in the first line of the table). Treat the crystal as infinite and periodic. For every Ti atom, its coordination polyhedron has as vertices all O atoms (periodic images included) within 1.2 times that atom's shortest Ti–O distance. Consider the Ti atom in row 17 of the table. Two Ti polyhedra are linked when they share at least one vertex (the same O atom, same periodic image): through a corner if they share exactly one vertex, an edge if exactly two, a face if three or more. Count the other Ti polyhedra (periodic images of the same Ti atom included) linked to the polyhedron of this atom through a corner, through an edge and through a face. Which counts are right?",
+      "options": [
+       {
+        "label": "A",
+        "value": "6 through a corner, 0 through an edge, 0 through a face"
+       },
+       {
+        "label": "B",
+        "value": "1 through a corner, 0 through an edge, 0 through a face"
+       },
+       {
+        "label": "C",
+        "value": "0 through a corner, 6 through an edge, 0 through a face"
+       },
+       {
+        "label": "D",
+        "value": "4 through a corner, 6 through an edge, 0 through a face"
+       }
+      ],
+      "inputs": [
+       "EN-COD1000022-LINK-Ti-17-cell.txt"
+      ],
+      "correct_label": "A",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "correct",
+        "reason": "按题面规则（含周期像）：6 through a corner, 0 through an edge, 0 through a face。"
+       },
+       {
+        "label": "B",
+        "rule": "no_periodic_images",
+        "reason": "没考虑周期像，只用表里的原子，得 1 through a corner, 0 through an edge, 0 through a face。"
+       },
+       {
+        "label": "C",
+        "rule": "corners_edges_swapped",
+        "reason": "把共角数和共边数对调，得 0 through a corner, 6 through an edge, 0 through a face。"
+       },
+       {
+        "label": "D",
+        "rule": "second_shell",
+        "reason": "把第二配位层也算进多面体，得 4 through a corner, 6 through an edge, 0 through a face。"
        }
       ]
      }
@@ -5019,6 +5336,54 @@
     },
     "samples": [
      {
+      "instance": "EN-1XTC-SB-9-11",
+      "question": "The excerpt contains the ATOM records of the 8 residues involved, from chain A of PDB entry 1XTC (CHOLERA TOXIN (X-RAY DIFFRACTION, 2.40 Å)), copied unchanged (angstrom). A salt bridge is a pair of an acidic residue (Asp or Glu) and a basic residue (Lys or Arg) in which at least one side-chain carboxylate oxygen (Asp OD1 or OD2, Glu OE1 or OE2) lies within 4.0 Å of at least one side-chain nitrogen (Lys NZ, Arg NE, NH1 or NH2). Exactly one of the four candidate pairs forms a salt bridge. Which pair is it?",
+      "options": [
+       {
+        "label": "A",
+        "value": "Glu15–Lys17"
+       },
+       {
+        "label": "B",
+        "value": "Glu137–Arg129"
+       },
+       {
+        "label": "C",
+        "value": "Asp32–Arg33"
+       },
+       {
+        "label": "D",
+        "value": "Asp9–Arg11"
+       }
+      ],
+      "inputs": [
+       "1XTC-A-design-excerpt.pdb"
+      ],
+      "correct_label": "D",
+      "audit": [
+       {
+        "label": "A",
+        "rule": "backbone_atoms",
+        "reason": "把主链原子也算进来：任一 O 到任一 N 最短 3.39 Å ≤ 4.0 Å，但侧链 O–N 最短 13.95 Å。"
+       },
+       {
+        "label": "B",
+        "rule": "no_contact",
+        "reason": "侧链 O–N 最短 12.69 Å，远超 4.0 Å。"
+       },
+       {
+        "label": "C",
+        "rule": "calpha_closer",
+        "reason": "只看 Cα 远近：Cα–Cα 3.82 Å 比答案的 5.73 Å 还近，但侧链 O–N 最短 9.44 Å。"
+       },
+       {
+        "label": "D",
+        "rule": "correct",
+        "reason": "侧链 O–N 最短 2.96 Å ≤ 4.0 Å（Cα–Cα 5.73 Å）。"
+       }
+      ]
+     },
+     {
       "instance": "EN-3L8W-SB-222-233",
       "question": "The excerpt contains the ATOM records of the 8 residues involved, from chain A of PDB entry 3L8W (Urate oxidase from aspergillus flavus complexed with xanthin (X-RAY DIFFRACTION, 1.00 Å)), copied unchanged (angstrom). A salt bridge is a pair of an acidic residue (Asp or Glu) and a basic residue (Lys or Arg) in which at least one side-chain carboxylate oxygen (Asp OD1 or OD2, Glu OE1 or OE2) lies within 4.0 Å of at least one side-chain nitrogen (Lys NZ, Arg NE, NH1 or NH2). Exactly one of the four candidate pairs forms a salt bridge. Which pair is it?",
       "options": [
@@ -5063,54 +5428,6 @@
         "label": "D",
         "rule": "no_contact",
         "reason": "侧链 O–N 最短 23.36 Å，远超 4.0 Å。"
-       }
-      ]
-     },
-     {
-      "instance": "EN-6K0L-SB-504-571",
-      "question": "The excerpt contains the ATOM records of the 8 residues involved, from chain A of PDB entry 6K0L (The crystal structure of simian CD163 SRCR5 (X-RAY DIFFRACTION, 1.58 Å)), copied unchanged (angstrom). A salt bridge is a pair of an acidic residue (Asp or Glu) and a basic residue (Lys or Arg) in which at least one side-chain carboxylate oxygen (Asp OD1 or OD2, Glu OE1 or OE2) lies within 4.0 Å of at least one side-chain nitrogen (Lys NZ, Arg NE, NH1 or NH2). Exactly one of the four candidate pairs forms a salt bridge. Which pair is it?",
-      "options": [
-       {
-        "label": "A",
-        "value": "Glu535–Arg490"
-       },
-       {
-        "label": "B",
-        "value": "Glu544–Arg562"
-       },
-       {
-        "label": "C",
-        "value": "Glu2–Arg4"
-       },
-       {
-        "label": "D",
-        "value": "Asp504–Arg571"
-       }
-      ],
-      "inputs": [
-       "6K0L-A-design-excerpt.pdb"
-      ],
-      "correct_label": "D",
-      "audit": [
-       {
-        "label": "A",
-        "rule": "backbone_atoms",
-        "reason": "把主链原子也算进来：任一 O 到任一 N 最短 3.57 Å ≤ 4.0 Å，但侧链 O–N 最短 8.45 Å。"
-       },
-       {
-        "label": "B",
-        "rule": "loose_cutoff",
-        "reason": "截断放宽到 5.0 Å：侧链 O–N 最短 4.41 Å。"
-       },
-       {
-        "label": "C",
-        "rule": "calpha_closer",
-        "reason": "只看 Cα 远近：Cα–Cα 5.38 Å 比答案的 5.61 Å 还近，但侧链 O–N 最短 10.50 Å。"
-       },
-       {
-        "label": "D",
-        "rule": "correct",
-        "reason": "侧链 O–N 最短 2.78 Å ≤ 4.0 Å（Cα–Cα 5.61 Å）。"
        }
       ]
      }
@@ -5451,7 +5768,7 @@
    },
    "L1": "approved",
    "L2": "approved",
-   "instances": 2,
+   "instances": 1,
    "L1_record": {
     "reviewer": "agent panel: unknown (Kimi Work agent), gpt-6.1-sol",
     "date": "2026-11-14",
@@ -5486,54 +5803,6 @@
      "template_review": "待审（L1 由跨厂商审查组判）。"
     },
     "samples": [
-     {
-      "instance": "EN-COD5910078-STACK-Mg",
-      "question": "The table lists every atom of one conventional cell of MgZn2 (COD 5910078) (cell parameters in the first line of the table). Treat the crystal as infinite and periodic, and consider only the Mg atoms. Along the c axis they form flat layers. Give every layer a letter by its position within the layer plane: layers at the same position get the same letter, and A, B and C are the three positions of a close-packed triangular net. Which sequence describes how the Mg layers are stacked along this direction?",
-      "options": [
-       {
-        "label": "A",
-        "value": "…AAAA…"
-       },
-       {
-        "label": "B",
-        "value": "…AABBAABB…"
-       },
-       {
-        "label": "C",
-        "value": "…ABAB…"
-       },
-       {
-        "label": "D",
-        "value": "…AABBCCAABBCC…"
-       }
-      ],
-      "inputs": [
-       "EN-COD5910078-STACK-Mg-cell.txt"
-      ],
-      "correct_label": "B",
-      "audit": [
-       {
-        "label": "A",
-        "rule": "single_layer",
-        "reason": "只看一层，以为每层都一样，得 …AAAA…。"
-       },
-       {
-        "label": "B",
-        "rule": "correct",
-        "reason": "按题面规则逐层定字母，最短重复单元 AABB。"
-       },
-       {
-        "label": "C",
-        "rule": "pairs_merged",
-        "reason": "把位置相同的相邻两层当成一层（或反过来把每层数成两层），得 …ABAB…。"
-       },
-       {
-        "label": "D",
-        "rule": "two_three_layer_confused",
-        "reason": "把 2H 和 3R（hcp 和 fcc）混为一谈，得 …AABBCCAABBCC…。"
-       }
-      ]
-     },
      {
       "instance": "EN-COD9009147-STACK-Te",
       "question": "The table lists every atom of one conventional cell of MoTe2 (COD 9009147) (cell parameters in the first line of the table). Treat the crystal as infinite and periodic, and consider only the Te atoms. Along the c axis they form flat layers. Give every layer a letter by its position within the layer plane: layers at the same position get the same letter, and A, B and C are the three positions of a close-packed triangular net. Which sequence describes how the Te layers are stacked along this direction?",
@@ -5581,157 +5850,52 @@
         "reason": "只看一层，以为每层都一样，得 …AAAA…。"
        }
       ]
-     }
-    ]
-   }
-  },
-  {
-   "unit": "stereo_design_selection",
-   "kind": "family",
-   "ability": "design",
-   "registry_id": "stereo_design_selection",
-   "generator": "task_families/stereo.py",
-   "checker": "checkers/stereo.py",
-   "checker_function": "stereo_design_selection",
-   "bindings": {
-    "L1": {
-     "registry_row": "0f2de24667ddcb91f9927776a89a21e8e4b0efe706d479a085ebc7977545f112",
-     "task_families/kit.py": "888d1d3f29c1f4ea2b753f6814dc12d1bed497b206784cc7015d9c2f20bbc6ac",
-     "task_families/stereo.py": "6b3b6af008d12b295cd89020110e1259d4941ec02424273e8f5f758e8401c370"
-    },
-    "L2": {
-     "checkers/common.py": "fbc9f4eb287114ac4720d27edc1ea40e25f80da0e1cff6bdee06fbdca2b73aed",
-     "checkers/stereo.py": "70f02daf0cae0c92a6c79fc118cc08334330e93287e688931a653bd927489625"
-    }
-   },
-   "L1": "pending",
-   "L2": "pending",
-   "instances": 1,
-   "L1_record": null,
-   "L2_record": null,
-   "card": {
-    "template": {
-     "name": "立体构型设计选择",
-     "concept": "给定 S0 与目标（能量降低 ≥1 kcal/mol），只允许改变构型（立体中心手性或双键顺反），从四个候选中选唯一满足者；陷阱：镜像（构型变但能量不变）、只改构象（能量更低但不允许）、构造异构体（键连不同）。",
-     "inputs": "S0 与四个候选 XYZ（均刚性旋转；构造异构体原子顺序不同）；性质证据在审核侧。",
-     "physical_conditions": "同 stereo_property_inference。",
-     "reasoning_scale": "立体中心与整分子",
-     "scale_limits": "候选须满足约束且互不等价（排除镜像/构象重复）。",
-     "source_basis": "QM7-X 立体异构体与构象（CC BY 4.0），15 个分子的全部优化构象",
-     "answer_method": "逐项判定与 S0 的关系（是否只改构型）+ 能量证据（数据集值；镜像按反演对称等于 S0）。",
-     "distractor_mechanisms": [
-      "mirror_image_no_energy_change",
-      "conformation_only_change",
-      "constitution_changed"
-     ],
-     "four_choice_validation": "恰好一项同时满足约束与目标；独立检查器复核每一项。",
-     "principle": "设计 = 推断的逆问题。",
-     "validation": "独立检查器重算关系与能量差。",
-     "limits": "计算证据只对所述理论水平成立。",
-     "template_review": "本轮新建，待人工审核。"
-    },
-    "samples": [
+     },
      {
-      "instance": "EN-QM7X6035-SDES-6043",
-      "question": "S0 is one conformer of a C4H9N1O2 molecule. You may change it only by changing the configuration of its stereo elements (the handedness of stereocentres or the cis/trans arrangement at double bonds): same atoms, same bonds; a change of conformation alone does not count. Goal: a structure whose PBE0+MBD energy (single point at the supplied geometry) is at least 0.0434 eV (1 kcal/mol) lower than that of S0. Candidates A–D have been rigidly rotated and their atom order may differ from S0. Which candidate satisfies both the allowed modification and the goal?",
+      "instance": "EN-COD1000053-STACK-Mg",
+      "question": "The table lists every atom of one conventional cell of MgO (COD 1000053) (cell parameters in the first line of the table). Treat the crystal as infinite and periodic, and consider only the Mg atoms. Along the [1 1 1] direction of the cubic cell they form flat layers. Give every layer a letter by its position within the layer plane: layers at the same position get the same letter, and A, B and C are the three positions of a close-packed triangular net. Which sequence describes how the Mg layers are stacked along this direction?",
       "options": [
        {
         "label": "A",
-        "value": "candidate_A.xyz"
+        "value": "…AABBCCAABBCC…"
        },
        {
         "label": "B",
-        "value": "candidate_B.xyz"
+        "value": "…ABAB…"
        },
        {
         "label": "C",
-        "value": "candidate_C.xyz"
+        "value": "…AAAA…"
        },
        {
         "label": "D",
-        "value": "candidate_D.xyz"
+        "value": "…ABCABC…"
        }
       ],
       "inputs": [
-       "S0.xyz",
-       "candidate_A.xyz",
-       "candidate_B.xyz",
-       "candidate_C.xyz",
-       "candidate_D.xyz"
+       "EN-COD1000053-STACK-Mg-cell.txt"
       ],
       "correct_label": "D",
       "audit": [
        {
         "label": "A",
-        "rule": "mirror of Geom-m6035-i2-c3-opt",
-        "reason": "S0 无手性中心，镜像仍是同一化合物（仅构象镜像），未改变构型且能量相同。"
+        "rule": "pairs_merged",
+        "reason": "把位置相同的相邻两层当成一层（或反过来把每层数成两层），得 …AABBCCAABBCC…。"
        },
        {
         "label": "B",
-        "rule": "Geom-m6043-i2-c1-opt",
-        "reason": "分子式相同但键连不同（构造异构体），违反“键连不变”。"
+        "rule": "two_three_layer_confused",
+        "reason": "把 2H 和 3R（hcp 和 fcc）混为一谈，得 …ABAB…。"
        },
        {
         "label": "C",
-        "rule": "Geom-m6035-i2-c2-opt",
-        "reason": "能量更低（-0.1616 eV）但只是同一构型的另一构象，不属于允许的修改。"
+        "rule": "single_layer",
+        "reason": "只看一层，以为每层都一样，得 …AAAA…。"
        },
        {
         "label": "D",
-        "rule": "Geom-m6035-i1-c1-opt",
-        "reason": "只改变构型（非对映体），能量低 0.0676 eV，满足目标。"
-       }
-      ]
-     },
-     {
-      "instance": "EN-QM7X4052-SDES-4062",
-      "question": "S0 is one conformer of a C5H10O2 molecule. You may change it only by changing the configuration of its stereo elements (the handedness of stereocentres or the cis/trans arrangement at double bonds): same atoms, same bonds; a change of conformation alone does not count. Goal: a structure whose PBE0+MBD energy (single point at the supplied geometry) is at least 0.0434 eV (1 kcal/mol) lower than that of S0. Candidates A–D have been rigidly rotated and their atom order may differ from S0. Which candidate satisfies both the allowed modification and the goal?",
-      "options": [
-       {
-        "label": "A",
-        "value": "candidate_A.xyz"
-       },
-       {
-        "label": "B",
-        "value": "candidate_B.xyz"
-       },
-       {
-        "label": "C",
-        "value": "candidate_C.xyz"
-       },
-       {
-        "label": "D",
-        "value": "candidate_D.xyz"
-       }
-      ],
-      "inputs": [
-       "S0.xyz",
-       "candidate_A.xyz",
-       "candidate_B.xyz",
-       "candidate_C.xyz",
-       "candidate_D.xyz"
-      ],
-      "correct_label": "A",
-      "audit": [
-       {
-        "label": "A",
-        "rule": "Geom-m4052-i1-c9-opt",
-        "reason": "只改变构型（非对映体），能量低 0.3105 eV，满足目标。"
-       },
-       {
-        "label": "B",
-        "rule": "Geom-m4052-i2-c1-opt",
-        "reason": "能量更低（-0.2078 eV）但只是同一构型的另一构象，不属于允许的修改。"
-       },
-       {
-        "label": "C",
-        "rule": "Geom-m4062-i1-c5-opt",
-        "reason": "分子式相同但键连不同（构造异构体），违反“键连不变”。"
-       },
-       {
-        "label": "D",
-        "rule": "mirror of Geom-m4052-i2-c9-opt",
-        "reason": "S0 无手性中心，镜像仍是同一化合物（仅构象镜像），未改变构型且能量相同。"
+        "rule": "correct",
+        "reason": "按题面规则逐层定字母，最短重复单元 ABC。"
        }
       ]
      }
@@ -6176,6 +6340,18 @@
    ]
   },
   {
+   "stratum": "bond_rotation_design | qm7x | chemistry 0.1-1",
+   "unit": "bond_rotation_design",
+   "source": "qm7x",
+   "cell": "chemistry 0.1-1",
+   "size": 1,
+   "sample": 1,
+   "rule": "first batch: all",
+   "ids": [
+    "CND091"
+   ]
+  },
+  {
    "stratum": "capsid_architecture | pdb-bio-nm | biology 10-100",
    "unit": "capsid_architecture",
    "source": "pdb-bio-nm",
@@ -6367,7 +6543,7 @@
    "sample": 1,
    "rule": "first batch: all",
    "ids": [
-    "MND168"
+    "MND377"
    ]
   },
   {
@@ -6961,6 +7137,18 @@
    ]
   },
   {
+   "stratum": "polyhedral_linkage | cod-materials-cell | materials 0.1-1",
+   "unit": "polyhedral_linkage",
+   "source": "cod-materials-cell",
+   "cell": "materials 0.1-1",
+   "size": 1,
+   "sample": 1,
+   "rule": "first batch: all",
+   "ids": [
+    "MNP374"
+   ]
+  },
+  {
    "stratum": "polyhedron_angle | cod-materials-cell | materials 0.1-1",
    "unit": "polyhedron_angle",
    "source": "cod-materials-cell",
@@ -7017,7 +7205,7 @@
    "sample": 1,
    "rule": "first batch: all",
    "ids": [
-    "BNP190"
+    "BNP223"
    ]
   },
   {
@@ -7123,18 +7311,6 @@
    ]
   },
   {
-   "stratum": "stacking_sequence | cod-materials-cell | materials 0.1-1",
-   "unit": "stacking_sequence",
-   "source": "cod-materials-cell",
-   "cell": "materials 0.1-1",
-   "size": 1,
-   "sample": 1,
-   "rule": "first batch: all",
-   "ids": [
-    "MNP315"
-   ]
-  },
-  {
    "stratum": "stacking_sequence | cod-materials-cell | materials 1-10",
    "unit": "stacking_sequence",
    "source": "cod-materials-cell",
@@ -7144,18 +7320,6 @@
    "rule": "first batch: all",
    "ids": [
     "MNP256"
-   ]
-  },
-  {
-   "stratum": "stereo_design_selection | qm7x | chemistry 0.1-1",
-   "unit": "stereo_design_selection",
-   "source": "qm7x",
-   "cell": "chemistry 0.1-1",
-   "size": 1,
-   "sample": 1,
-   "rule": "first batch: all",
-   "ids": [
-    "CND061"
    ]
   },
   {
@@ -7293,10 +7457,8 @@
   "BND151": "L0",
   "BND164": "L0",
   "CND049": "L0",
-  "CND061": "L0",
   "MND123": "L1+L2",
   "MND133": "L1+L2",
-  "MND168": "L1+L2",
   "CNI083": "L0",
   "BNI202": "L0",
   "BNI219": "L0",
@@ -7306,9 +7468,7 @@
   "BND246": "L0",
   "MNP256": "L1+L2",
   "MNP284": "L1+L2",
-  "MNP315": "L1+L2",
   "BNP173": "L1+L2",
-  "BNP190": "L1+L2",
   "BNP195": "L1+L2",
   "QND092": "L0",
   "QND093": "L0",
@@ -7316,7 +7476,11 @@
   "CND080": "L0",
   "CNI093": "L0",
   "CNI099": "L0",
-  "MNI412": "L0"
+  "MNI412": "L0",
+  "CND091": "L0",
+  "MNP374": "L1+L2",
+  "BNP223": "L1+L2",
+  "MND377": "L1+L2"
  },
  "forms": {
   "MNP013": {
@@ -7755,10 +7919,6 @@
    "form": "family",
    "instance": "EN-467D-FD-75-2-9"
   },
-  "CND061": {
-   "form": "family",
-   "instance": "EN-QM7X6035-SDES-6043"
-  },
   "MND123": {
    "form": "family",
    "instance": "EN-COD1008628-SUB-Fe-1-Q3"
@@ -7766,10 +7926,6 @@
   "MND133": {
    "form": "family",
    "instance": "EN-COD4123005-EPI-010"
-  },
-  "MND168": {
-   "form": "family",
-   "instance": "EN-COD5910147-EPI-101"
   },
   "CNI083": {
    "form": "family",
@@ -7807,17 +7963,9 @@
    "form": "family",
    "instance": "EN-COD2310356-PANG-Te-Mo-5-MIN"
   },
-  "MNP315": {
-   "form": "family",
-   "instance": "EN-COD5910078-STACK-Mg"
-  },
   "BNP173": {
    "form": "family",
    "instance": "EN-3L8W-SB-222-233"
-  },
-  "BNP190": {
-   "form": "family",
-   "instance": "EN-6K0L-SB-504-571"
   },
   "BNP195": {
    "form": "family",
@@ -7850,6 +7998,22 @@
   "MNI412": {
    "form": "family",
    "instance": "EN-COD1524640-PEAK-Cu"
+  },
+  "CND091": {
+   "form": "family",
+   "instance": "EN-QM7X-6810-TOR-4-6"
+  },
+  "MNP374": {
+   "form": "family",
+   "instance": "EN-COD9008997-LINK-B-1"
+  },
+  "BNP223": {
+   "form": "family",
+   "instance": "EN-1XTC-SB-9-11"
+  },
+  "MND377": {
+   "form": "family",
+   "instance": "EN-COD9007536-EPI-010"
   }
  },
  "note": "Tooling only: no L1/L2/L3 review has been run yet. Records are written by tools/review.py with a named human reviewer. Scope: the 160 selection (proposal pending the professor); reserve questions are reviewed later."
