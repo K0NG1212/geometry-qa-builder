@@ -1,5 +1,15 @@
 # 当前交接状态
 
+## 第 13 次组会（2026-11-24；指挥会话 Claude Code，claude-opus-5-5）
+
+- **结论**：
+  - 原版（2295 道）保留，另开分支基于现有来源出难题，题量翻倍；
+  - 出题依据改为跨模型错题分析，分三组：免费模型、带 harness 的系统、限制 harness 的一组；
+  - 不看 token 用量；
+  - MedChemBench 下次组会用作者视角做 slides。
+- **当天已做**：DeepSeek v4.1 Flash 的评测结果已传到 HF 私有数据集 `_evaluation_results/2026-11-23-deepseek-v4.1-flash/`，题目没改。
+- 详见 [HANDOFF_2026-11-24.md](HANDOFF_2026-11-24.md)。
+
 ## 首次真实模型评测（2026-11-23；指挥会话 Claude Code，claude-opus-5-5）
 
 - **题库未变**：2295。导师侧 v3 已复核；替换题 46 道采用 v3、475 道保留原题；正式导入未做。
