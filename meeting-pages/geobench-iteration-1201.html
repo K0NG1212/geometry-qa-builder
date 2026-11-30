@@ -57,7 +57,7 @@ th{font-weight:500;color:var(--ink-3);font-size:12.5px;white-space:nowrap}
 td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;white-space:nowrap;font-weight:500}
 .ok{background:var(--ok-bg);color:var(--ok-fg)} .no{background:var(--no-bg);color:var(--no-fg)} .mid{background:var(--mid-bg);color:var(--mid-fg)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .card .tag{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
 .card p{font-size:14px;color:var(--ink-2)}
@@ -90,6 +90,7 @@ footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;ga
 <section>
   <div class="sec-no">01</div>
   <h2>导师这条线：各版本的成绩</h2>
+  <p>11-24 组会以后有两条并行的难题线：导师自己从 v3 出发迭代出 hard 版 v6.x（现为 v6.4，2,510 题，HF <span class="mono">geobench-hard-v6-11-29</span>）；我们在难题分支上出了约 400 道试点题，并做了信息阶梯实验（HF <span class="mono">geobench-hard</span>）。本节是导师这条线，第 04 节是我们这条线。</p>
   <figure>
     <div class="fig-title">各版本上的正确率（零工具，严格分）</div>
     <div class="legend"><span><i style="background:var(--ds)"></i>DeepSeek v4.1 Flash（不开思考）</span><span><i style="background:var(--fr)"></i>前沿模型（Astra 或 Opus 5.5，见标注）</span></div>
@@ -219,7 +220,7 @@ footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;ga
       <tr><td>Kilo Code</td><td>Nemotron 3 Ultra（65k 输出）</td><td class="n">200 次/小时/IP</td><td>免 key；模型池常变，提示可能被记录</td></tr>
     </tbody>
   </table></div>
-  <p class="note">数据泄漏风险：多家免费接口声明可能记录或用提示训练。难题集一旦发出去就可能进训练数据。建议免费接口只跑公开部分，或只跑已经决定公开的版本。</p>
+  <p class="note">数据泄漏风险：多家免费接口声明可能记录或用提示训练，难题集一旦发出去就可能进训练数据。11-30 导师定的做法：先用火山方舟的 DeepSeek，百炼的 Qwen 额度 12-02 恢复后再用；免费接口暂缓。</p>
 </section>
 
 <footer>
@@ -262,7 +263,8 @@ footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;ga
         var w=Math.max(x(b.v)-x(0),2);
         var g=el("g",{});
         g.appendChild(el("rect",{x:x(0),y:by-3,width:W-L-R,height:barH+6,fill:"transparent"}));
-        g.appendChild(el("path",{d:"M"+x(0)+","+by+"h"+(w-3)+"q3,0 3,3v"+(barH-6)+"q0,3 -3,3h-"+(w-3)+"z",fill:b.color}));
+        if(w<6)g.appendChild(el("rect",{x:x(0),y:by,width:w,height:barH,fill:b.color}));
+        else g.appendChild(el("path",{d:"M"+x(0)+","+by+"h"+(w-3)+"q3,0 3,3v"+(barH-6)+"q0,3 -3,3h-"+(w-3)+"z",fill:b.color}));
         g.appendChild(el("text",{x:x(0)+w+5,y:by+barH-2,class:"num"},b.text));
         bindTip(g,b.tip);svg.appendChild(g);});
       if(r.right)svg.appendChild(el("text",{x:W,y:y+h/2+4,"text-anchor":"end",class:"num",style:"fill:var(--ink-3)"},r.right));
@@ -303,6 +305,6 @@ footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;ga
     {label:"L2 序列+二级结构",sub:"20 组",bars:[{v:30,color:FR,text:"6/20",tip:"Astra medium：6/20，比只给序列几乎没帮助"}]},
     {label:"L1 只给序列",sub:"20 组",bars:[{v:25,color:FR,text:"5/20",tip:"Astra medium：5/20，等于随机水平"},{v:100,color:OR,text:"20/20",tip:"ESMFold 只凭序列：20/20，证明题可答"}]},
     {label:"L1 high 推理",sub:"前 10 组",bars:[{v:30,color:FR,text:"3/10",tip:"Astra high：3/10；同 10 题 medium 2/10"}]}
-  ],{left:150,right:60,chance:25});
+  ],{left:150,right:60,chance:25,rowGap:28});
 })();
 </script>
