@@ -22,6 +22,7 @@
 | 11-25/26 | 微信 | 转来 OpenAI 雷达图（GPT vs 专用模型）；用 GPT Astra 跑旧题正确率 95% 以上，"这些做出来 significance 不大"；**目标改为出能难倒 Astra 的题**；用火山方舟跑 DeepSeek（模型名 ark-code-latest） |
 | 11-27 | 微信 | 把难题整理到新 repo（已建 HF `geobench-reviewer/geobench-hard`）；追问"怎么佐证题可答" |
 | **11-28 晚** | 微信 | 见下方详述 |
+| 11-30 | 微信 | 免费接口有泄漏风险，"先用 ark 那个 deepseek"；12-02 百炼额度恢复后可用 Qwen；免费模型能跑就跑，算是获得一点信息。组会网页已做：[meeting-pages/](meeting-pages/)（artifact 私有链接见 PROJECT 会话记录；`python meeting-pages/build_site.py` 生成可本地或 GitHub Pages 托管的单文件） |
 
 ### 11-28 晚的指示（详）
 1. **维持两个版本**：
