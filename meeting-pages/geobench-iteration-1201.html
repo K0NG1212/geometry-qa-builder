@@ -8,6 +8,7 @@
   --bg:#f7f8fa; --panel:#ffffff; --ink:#14161a; --ink-2:#4b505a; --ink-3:#7a808b;
   --rule:#dfe2e8; --grid:#eceef2;
   --ds:#2a78d6; --fr:#eb6834; --or:#1baf7a; --chance:#9aa0aa;
+  --v3:#eda100; --v6:#e87ba4; --us:#008300;
   --ok-bg:#e6f4ec; --ok-fg:#1d6b3f; --no-bg:#f6e8e6; --no-fg:#9b3328; --mid-bg:#fbf2dc; --mid-fg:#85600b;
   --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --f-disp:"Space Grotesk","Noto Sans SC","Microsoft YaHei",sans-serif;
@@ -16,13 +17,13 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#15171b; --panel:#1d2025; --ink:#eef0f3; --ink-2:#b8bdc6; --ink-3:#8a909a;
   --rule:#30343b; --grid:#272a30;
-  --ds:#3987e5; --fr:#d95926; --or:#199e70; --chance:#6f7681;
+  --ds:#3987e5; --fr:#d95926; --or:#199e70; --chance:#6f7681; --v3:#c98500; --v6:#d55181; --us:#0ca30c;
   --ok-bg:#183626; --ok-fg:#8fd6aa; --no-bg:#3a1f1c; --no-fg:#f0a196; --mid-bg:#352c14; --mid-fg:#e8c56f;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#15171b; --panel:#1d2025; --ink:#eef0f3; --ink-2:#b8bdc6; --ink-3:#8a909a;
   --rule:#30343b; --grid:#272a30;
-  --ds:#3987e5; --fr:#d95926; --or:#199e70; --chance:#6f7681;
+  --ds:#3987e5; --fr:#d95926; --or:#199e70; --chance:#6f7681; --v3:#c98500; --v6:#d55181; --us:#0ca30c;
   --ok-bg:#183626; --ok-fg:#8fd6aa; --no-bg:#3a1f1c; --no-fg:#f0a196; --mid-bg:#352c14; --mid-fg:#e8c56f;
   color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.7}
@@ -64,9 +65,15 @@ td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:now
 ol,ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;max-width:70ch}
 .note{font-size:13px;color:var(--ink-3)}
 .mono{font-family:var(--f-mono);font-size:.92em}
-#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.45;padding:6px 9px;border-radius:6px;max-width:280px;z-index:20;opacity:0;transition:opacity .08s}
+#tip{white-space:pre-line;position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.45;padding:6px 9px;border-radius:6px;max-width:280px;z-index:20;opacity:0;transition:opacity .08s}
 [data-tip]{cursor:default}
 [data-tip]:focus{outline:2px solid var(--ds);outline-offset:1px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:13px;padding:3px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);color:var(--ink-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:focus-visible{outline:2px solid var(--ds);outline-offset:1px}
+#c-cov svg{min-width:640px}
+#c-cov .slot{transition:opacity .12s}
 footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--rule);padding-top:16px}
 @media (prefers-reduced-motion:reduce){#tip{transition:none}}
 </style>
@@ -188,8 +195,27 @@ footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;ga
 
 <section>
   <div class="sec-no">06</div>
-  <h2>大地图上还空着的地方</h2>
-  <p>初版 v3 有 65 个题族，覆盖的对象种类很广；v6.4 用 7 个题族，集中在少数几个数据源上。按"领域 × 尺度"看，v6.4 在生物 0.1–1 nm 和生物 100–1000 nm 两格都是 0 题。按对象看，下面这些在 v3 里有、在 v6.4 里还没有难题版本：</p>
+  <h2>大地图：各版本覆盖到哪里</h2>
+  <p>坐标系沿用 Research Atlas 的子领域像素图：纵轴是四个领域下的 32 个一级子领域，横轴是四个尺度，共 128 格，其中初版判定有物理意义的 81 格。每格里三个小方块依次是 v3 初版、导师 v6.4、我们难题分支的题数。</p>
+  <div class="thesis">
+    <div><b>65 / 81</b><span>v3 初版覆盖的有意义格子</span></div>
+    <div><b>18</b><span>v6.4 覆盖的格子；其中 6 格是 v3 空着的，另有 53 格只有 v3 有题</span></div>
+    <div><b>3</b><span>我们难题分支：1 格已出题（蛋白单链），2 格在做</span></div>
+    <div><b>10</b><span>三个版本都还没有题的有意义格子</span></div>
+  </div>
+  <figure>
+    <div class="fig-title">子领域 × 尺度覆盖图（悬停看每格明细）</div>
+    <div class="seg" role="group" aria-label="突出显示的版本">
+      <button type="button" data-v="all" aria-pressed="true">全部</button>
+      <button type="button" data-v="v3" aria-pressed="false">v3 初版</button>
+      <button type="button" data-v="v6" aria-pressed="false">导师 v6.4</button>
+      <button type="button" data-v="us" aria-pressed="false">我们的难题分支</button>
+    </div>
+    <div class="legend"><span><i style="background:var(--v3)"></i>v3 初版（2,295 题）</span><span><i style="background:var(--v6)"></i>导师 v6.4（2,510 题）</span><span><i style="background:var(--us)"></i>我们已出的难题（158 题）</span><span><i style="background:transparent;border:1.5px dashed var(--us);width:8px;height:8px"></i>我们在做</span><span><i style="background:var(--grid);border:1px solid var(--rule)"></i>初版判为无物理意义的格子</span></div>
+    <div class="chart" id="c-cov"></div>
+    <figcaption>v3 的位置取自 Atlas 的 subdomain-map.json（自动归类，草案 0.2.5）。v6.4 自带的领域标签与初版分法不同，这里按对象重新归到 32 个子领域，尺度沿用 v6.4 自标：H1→B2，H2 能垒类→C5、其余→C2，H3 二维单层→P3、其余→M2，H4→P7，H5→C6，H6 按对象分到 B8、C2、C8、M6、M2、P5、P4，H7→P4。H1 和我们的蛋白题都是多种单链蛋白，统一记在 B2。v6.4 的 H7 有 141 题落在初版判为无意义的 P4 100–1000 nm 格。</figcaption>
+  </figure>
+  <p>v6.4 新开的 6 格是：软物质 1–10 和 10–100 nm（H4）、反应与催化 1–10 nm 和高分子 100–1000 nm（H2、H5）、胶体 10–100 nm 和纳米组装 10–100 nm（H6）。按对象看，下面这些在 v3 里有、在 v6.4 里还没有难题版本：</p>
   <div class="tbl"><table>
     <thead><tr><th>领域</th><th>v3 有、v6.4 没有的对象</th><th>做成难题的思路（答案取输入里没有的权威标签）</th></tr></thead>
     <tbody>
@@ -240,7 +266,7 @@ footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;ga
 </section>
 
 <footer>
-  <span>数据来源：导师仓库 HF <span class="mono">geobench-reviewer/geobench-hard-v6-11-29</span>（README、docs、evaluations、items_index.csv）；我们的仓库 HF <span class="mono">geobench-reviewer/geobench-hard</span>（批次记录、实测原始结果、COST_LEDGER）。</span>
+  <span>数据来源：本地 Research Atlas 的 <span class="mono">docs/data/subdomain-map.json</span>（v3 子领域归类）；导师仓库 HF <span class="mono">geobench-reviewer/geobench-hard-v6-11-29</span>（README、docs、evaluations、items_index.csv）；我们的仓库 HF <span class="mono">geobench-reviewer/geobench-hard</span>（批次记录、实测原始结果、COST_LEDGER）。</span>
   <span>Astra 累计花费约 24.68 美元（按 $10/百万输入、$50/百万输出估算）。整理：指挥会话 Claude Code（claude-opus-5-5），2026-11-30。</span>
 </footer>
 </div>
@@ -322,5 +348,56 @@ footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;ga
     {label:"L1 只给序列",sub:"20 组",bars:[{v:25,color:FR,text:"5/20",tip:"Astra medium：5/20，等于随机水平"},{v:100,color:OR,text:"20/20",tip:"ESMFold 只凭序列：20/20，证明题可答"}]},
     {label:"L1 high 推理",sub:"前 10 组",bars:[{v:30,color:FR,text:"3/10",tip:"Astra high：3/10；同 10 题 medium 2/10"}]}
   ],{left:150,right:60,chance:25,rowGap:28});
+  var COV={"scales":["0.1-1","1-10","10-100","100-1000"],"tree":[{"id":"physics","name":"物理（原\"量子\"）","l1":[["P1","超导"],["P2","磁性"],["P3","二维材料与莫尔物理"],["P4","纳米与介观物理"],["P5","原子与分子物理"],["P6","光子学"],["P7","软物质与生物物理"]]},{"id":"chemistry","name":"化学","l1":[["C1","有机化学"],["C2","物理与量子化学"],["C3","无机与配位化学"],["C4","超分子化学"],["C5","反应与催化"],["C6","高分子化学"],["C7","化学生物学与 DNA 纳米技术"],["C8","液晶与胶体化学"]]},{"id":"materials","name":"材料","l1":[["M1","金属与合金"],["M2","陶瓷与氧化物"],["M3","半导体"],["M4","多孔与框架材料"],["M5","有机与高分子材料"],["M6","纳米材料与组装"],["M7","表面与界面"],["M8","生物与仿生材料"]]},{"id":"biology","name":"生物","l1":[["B1","酶"],["B2","小型与调控蛋白"],["B3","转运与储存蛋白"],["B4","膜蛋白"],["B5","毒素"],["B6","病毒蛋白与衣壳"],["B7","核酸与核蛋白"],["B8","大分子机器"],["B9","免疫与识别"]]}],"cells":{"P1|0.1-1":{"m":1,"v3":59,"v6":{},"us":0,"usd":[],"usw":[]},"P1|1-10":{"m":1,"v3":25,"v6":{},"us":0,"usd":[],"usw":[]},"P1|10-100":{"m":1,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"P1|100-1000":{"m":1,"v3":4,"v6":{},"us":0,"usd":[],"usw":[]},"P2|0.1-1":{"m":1,"v3":79,"v6":{},"us":0,"usd":[],"usw":[]},"P2|1-10":{"m":1,"v3":25,"v6":{},"us":0,"usd":[],"usw":[]},"P2|10-100":{"m":1,"v3":1,"v6":{},"us":0,"usd":[],"usw":[]},"P2|100-1000":{"m":1,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"P3|0.1-1":{"m":1,"v3":131,"v6":{},"us":0,"usd":[],"usw":[]},"P3|1-10":{"m":1,"v3":70,"v6":{"H3 JARVIS 晶体":23},"us":0,"usd":[],"usw":[]},"P3|10-100":{"m":1,"v3":6,"v6":{},"us":0,"usd":[],"usw":[]},"P3|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"P4|0.1-1":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"P4|1-10":{"m":1,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"P4|10-100":{"m":1,"v3":4,"v6":{"H6 三维视觉":70,"H7 偶极纳米管":78},"us":0,"usd":[],"usw":[]},"P4|100-1000":{"m":0,"v3":0,"v6":{"H7 偶极纳米管":141},"us":0,"usd":[],"usw":[]},"P5|0.1-1":{"m":1,"v3":106,"v6":{"H6 三维视觉":55},"us":0,"usd":[],"usw":[]},"P5|1-10":{"m":1,"v3":25,"v6":{"H6 三维视觉":55},"us":0,"usd":[],"usw":[]},"P5|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"P5|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"P6|0.1-1":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"P6|1-10":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"P6|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"P6|100-1000":{"m":1,"v3":1,"v6":{},"us":0,"usd":[],"usw":[]},"P7|0.1-1":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"P7|1-10":{"m":1,"v3":0,"v6":{"H4 60 珠 Debye":150},"us":0,"usd":[],"usw":[]},"P7|10-100":{"m":1,"v3":0,"v6":{"H4 60 珠 Debye":55},"us":0,"usd":[],"usw":[]},"P7|100-1000":{"m":1,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C1|0.1-1":{"m":1,"v3":122,"v6":{},"us":0,"usd":[],"usw":[]},"C1|1-10":{"m":1,"v3":13,"v6":{},"us":0,"usd":[],"usw":[]},"C1|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C1|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C2|0.1-1":{"m":1,"v3":125,"v6":{"H2 GMTKN55":180,"H6 三维视觉":60},"us":0,"usd":[],"usw":[]},"C2|1-10":{"m":1,"v3":14,"v6":{"H2 GMTKN55":81,"H6 三维视觉":80},"us":0,"usd":[],"usw":[]},"C2|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C2|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C3|0.1-1":{"m":1,"v3":18,"v6":{},"us":0,"usd":[],"usw":["晶体配位阶梯：6 组，待复核"]},"C3|1-10":{"m":1,"v3":32,"v6":{},"us":0,"usd":[],"usw":[]},"C3|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C3|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C4|0.1-1":{"m":1,"v3":85,"v6":{},"us":0,"usd":[],"usw":[]},"C4|1-10":{"m":1,"v3":21,"v6":{},"us":0,"usd":[],"usw":[]},"C4|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C4|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C5|0.1-1":{"m":1,"v3":11,"v6":{"H2 GMTKN55":59},"us":0,"usd":[],"usw":[]},"C5|1-10":{"m":1,"v3":0,"v6":{"H2 GMTKN55":8},"us":0,"usd":[],"usw":[]},"C5|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C5|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C6|0.1-1":{"m":1,"v3":8,"v6":{},"us":0,"usd":[],"usw":[]},"C6|1-10":{"m":1,"v3":23,"v6":{"H5 聚合物":21},"us":0,"usd":[],"usw":[]},"C6|10-100":{"m":1,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C6|100-1000":{"m":1,"v3":0,"v6":{"H5 聚合物":274},"us":0,"usd":[],"usw":[]},"C7|0.1-1":{"m":1,"v3":16,"v6":{},"us":0,"usd":[],"usw":["配体亲和力排序（BindingDB）：试点 ≤20 组"]},"C7|1-10":{"m":1,"v3":66,"v6":{},"us":0,"usd":[],"usw":[]},"C7|10-100":{"m":1,"v3":16,"v6":{},"us":0,"usd":[],"usw":[]},"C7|100-1000":{"m":1,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C8|0.1-1":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C8|1-10":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"C8|10-100":{"m":1,"v3":0,"v6":{"H6 三维视觉":50},"us":0,"usd":[],"usw":[]},"C8|100-1000":{"m":1,"v3":3,"v6":{},"us":0,"usd":[],"usw":[]},"M1|0.1-1":{"m":1,"v3":46,"v6":{},"us":0,"usd":[],"usw":[]},"M1|1-10":{"m":1,"v3":12,"v6":{},"us":0,"usd":[],"usw":[]},"M1|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M1|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M2|0.1-1":{"m":1,"v3":227,"v6":{"H3 JARVIS 晶体":249,"H6 三维视觉":45},"us":0,"usd":[],"usw":[]},"M2|1-10":{"m":1,"v3":39,"v6":{"H3 JARVIS 晶体":118,"H6 三维视觉":45},"us":0,"usd":[],"usw":[]},"M2|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M2|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M3|0.1-1":{"m":1,"v3":61,"v6":{},"us":0,"usd":[],"usw":[]},"M3|1-10":{"m":1,"v3":11,"v6":{},"us":0,"usd":[],"usw":[]},"M3|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M3|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M4|0.1-1":{"m":1,"v3":12,"v6":{},"us":0,"usd":[],"usw":[]},"M4|1-10":{"m":1,"v3":35,"v6":{},"us":0,"usd":[],"usw":[]},"M4|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M4|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M5|0.1-1":{"m":1,"v3":38,"v6":{},"us":0,"usd":[],"usw":[]},"M5|1-10":{"m":1,"v3":18,"v6":{},"us":0,"usd":[],"usw":[]},"M5|10-100":{"m":1,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M5|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M6|0.1-1":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M6|1-10":{"m":1,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M6|10-100":{"m":1,"v3":0,"v6":{"H6 三维视觉":103},"us":0,"usd":[],"usw":[]},"M6|100-1000":{"m":1,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M7|0.1-1":{"m":1,"v3":13,"v6":{},"us":0,"usd":[],"usw":[]},"M7|1-10":{"m":1,"v3":2,"v6":{},"us":0,"usd":[],"usw":[]},"M7|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M7|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M8|0.1-1":{"m":1,"v3":15,"v6":{},"us":0,"usd":[],"usw":[]},"M8|1-10":{"m":1,"v3":4,"v6":{},"us":0,"usd":[],"usw":[]},"M8|10-100":{"m":1,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"M8|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"B1|0.1-1":{"m":1,"v3":27,"v6":{},"us":0,"usd":[],"usw":[]},"B1|1-10":{"m":1,"v3":32,"v6":{},"us":0,"usd":[],"usw":[]},"B1|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"B1|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"B2|0.1-1":{"m":1,"v3":48,"v6":{},"us":0,"usd":[],"usw":[]},"B2|1-10":{"m":1,"v3":65,"v6":{"H1 蛋白三维":320},"us":158,"usd":[["蛋白信息阶梯试点（L1/L2/L3）",60],["序列推接触 W5",20],["蛋白排序阶梯 01 包（26 组×3 级）",78]],"usw":["蛋白排序阶梯扩量：目标约 200 组 600 题"]},"B2|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"B2|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"B3|0.1-1":{"m":1,"v3":14,"v6":{},"us":0,"usd":[],"usw":[]},"B3|1-10":{"m":1,"v3":15,"v6":{},"us":0,"usd":[],"usw":[]},"B3|10-100":{"m":1,"v3":9,"v6":{},"us":0,"usd":[],"usw":[]},"B3|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"B4|0.1-1":{"m":1,"v3":48,"v6":{},"us":0,"usd":[],"usw":[]},"B4|1-10":{"m":1,"v3":29,"v6":{},"us":0,"usd":[],"usw":[]},"B4|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"B4|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"B5|0.1-1":{"m":1,"v3":36,"v6":{},"us":0,"usd":[],"usw":[]},"B5|1-10":{"m":1,"v3":25,"v6":{},"us":0,"usd":[],"usw":[]},"B5|10-100":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"B5|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"B6|0.1-1":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"B6|1-10":{"m":1,"v3":10,"v6":{},"us":0,"usd":[],"usw":[]},"B6|10-100":{"m":1,"v3":68,"v6":{},"us":0,"usd":[],"usw":[]},"B6|100-1000":{"m":1,"v3":27,"v6":{},"us":0,"usd":[],"usw":[]},"B7|0.1-1":{"m":1,"v3":10,"v6":{},"us":0,"usd":[],"usw":[]},"B7|1-10":{"m":1,"v3":20,"v6":{},"us":0,"usd":[],"usw":[]},"B7|10-100":{"m":1,"v3":8,"v6":{},"us":0,"usd":[],"usw":[]},"B7|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"B8|0.1-1":{"m":1,"v3":62,"v6":{},"us":0,"usd":[],"usw":[]},"B8|1-10":{"m":1,"v3":8,"v6":{},"us":0,"usd":[],"usw":[]},"B8|10-100":{"m":1,"v3":53,"v6":{"H6 三维视觉":190},"us":0,"usd":[],"usw":[]},"B8|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]},"B9|0.1-1":{"m":1,"v3":15,"v6":{},"us":0,"usd":[],"usw":[]},"B9|1-10":{"m":1,"v3":18,"v6":{},"us":0,"usd":[],"usw":[]},"B9|10-100":{"m":1,"v3":6,"v6":{},"us":0,"usd":[],"usw":[]},"B9|100-1000":{"m":0,"v3":0,"v6":{},"us":0,"usd":[],"usw":[]}}};
+
+  /* Coverage matrix: 32 level-1 subdomains x 4 scales; three fixed-position slots per cell (v3, v6.4, ours). */
+  (function(){
+    var W=760,L=196,top=30,rowH=24,headH=30,colW=(W-L)/4,sz=10;
+    var SL={"0.1-1":"0.1–1 nm","1-10":"1–10 nm","10-100":"10–100 nm","100-1000":"100–1000 nm"};
+    var nRows=0;COV.tree.forEach(function(t){nRows+=t.l1.length;});
+    var H=top+COV.tree.length*headH+nRows*rowH+6;
+    var svg=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"各版本在子领域乘尺度坐标上的覆盖"});
+    COV.scales.forEach(function(sc,i){svg.appendChild(el("text",{x:L+colW*i+8,y:16,class:"lab",style:"font-size:12.5px"},SL[sc]));});
+    var slots=[];
+    function sum(o){var n=0;for(var k in o)n+=o[k];return n;}
+    var y=top;
+    COV.tree.forEach(function(t){
+      svg.appendChild(el("text",{x:0,y:y+headH-10,style:"font-weight:700;font-size:13px;fill:var(--ink)"},t.name));
+      svg.appendChild(el("line",{x1:0,x2:W,y1:y+headH-4,y2:y+headH-4,stroke:"var(--rule)","stroke-width":1}));
+      y+=headH;
+      t.l1.forEach(function(l){
+        svg.appendChild(el("text",{x:0,y:y+rowH/2+4,class:"num",style:"fill:var(--ink-3)"},l[0]));
+        svg.appendChild(el("text",{x:28,y:y+rowH/2+4,style:"font-size:12.5px;fill:var(--ink)"},l[1]));
+        COV.scales.forEach(function(sc,i){
+          var c=COV.cells[l[0]+"|"+sc],cx=L+colW*i,g=el("g",{});
+          g.appendChild(el("rect",{x:cx+2,y:y+2,width:colW-4,height:rowH-4,rx:3,fill:c.m?"transparent":"var(--grid)",stroke:c.m?"var(--grid)":"none"}));
+          var v6=sum(c.v6),show=c.m||v6>0;
+          if(show){
+            var vals=[["v3",c.v3,"var(--v3)",false],["v6",v6,"var(--v6)",false],["us",c.us,"var(--us)",c.usw.length>0]];
+            vals.forEach(function(v,j){
+              var sx=cx+8+j*44,sy=y+(rowH-sz)/2,s=el("g",{class:"slot","data-v":v[0]});
+              if(v[1]>0)s.appendChild(el("rect",{x:sx,y:sy,width:sz,height:sz,rx:2,fill:v[2]}));
+              else if(v[3])s.appendChild(el("rect",{x:sx+.75,y:sy+.75,width:sz-1.5,height:sz-1.5,rx:2,fill:"none",stroke:v[2],"stroke-width":1.5,"stroke-dasharray":"2.5 1.5"}));
+              else s.appendChild(el("rect",{x:sx+.5,y:sy+.5,width:sz-1,height:sz-1,rx:2,fill:"none",stroke:"var(--rule)"}));
+              var lab=v[1]>0?(v[1]+(v[3]?"+":"")):(v[3]?"在做":"");
+              if(lab)s.appendChild(el("text",{x:sx+sz+3,y:sy+sz-1,class:"num",style:"font-size:10.5px"},lab));
+              slots.push(s);g.appendChild(s);});
+          }
+          var tipT=l[0]+" "+l[1]+" · "+SL[sc]+(c.m?"":"（初版判为无物理意义）")+"\nv3 初版："+(c.v3?c.v3+" 题":"—");
+          tipT+="\nv6.4："+(v6?Object.keys(c.v6).map(function(k){return k+" "+c.v6[k];}).join("；"):"—");
+          tipT+="\n我们："+(c.usd.length||c.usw.length?c.usd.map(function(d){return d[0]+" "+d[1];}).concat(c.usw.map(function(w){return "在做："+w;})).join("；"):"—");
+          bindTip(g,tipT);svg.appendChild(g);
+        });
+        y+=rowH;
+      });
+    });
+    document.getElementById("c-cov").appendChild(svg);
+    var btns=document.querySelectorAll('.seg button');
+    Array.prototype.forEach.call(btns,function(b){b.addEventListener("click",function(){
+      var v=b.getAttribute("data-v");
+      Array.prototype.forEach.call(btns,function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+      slots.forEach(function(s){s.style.opacity=(v==="all"||s.getAttribute("data-v")===v)?1:.15;});
+    });});
+  })();
 })();
 </script>
