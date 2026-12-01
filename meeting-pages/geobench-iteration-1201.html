@@ -120,6 +120,38 @@ footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;ga
     <li><b>32k 下开思考反而更低</b>：文字题从不开思考的 5.6% 降到 1.6%，截断从 43.8% 升到 92.8%；但答完的题里，开思考的正确率翻倍（10.2% → 22.6%）。论文报告时截断率要和正确率一起给。</li>
   </ul>
   <p class="note">来源：HF <span class="mono">geobench-reviewer/geobench-hard-v6.4-nov-30</span> README（模型 deepseek-v4.1-flash-economy，温度 0，4,801 次调用无 API 错误，输出约 1.15 亿 token）。</p>
+  <h3>初版 v3 的能力分析（同一次全量，2,291 题）</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>按能力 / 领域</th><th class="n">题数</th><th>严格正确率</th><th>32k 截断</th><th>只看答完的题</th></tr></thead>
+    <tbody>
+      <tr><td>感知 Perception</td><td class="n">739</td><td class="n">88.0%</td><td class="n">10.6%</td><td class="n">98.3%</td></tr>
+      <tr><td>设计 Design</td><td class="n">814</td><td class="n">74.1%</td><td class="n">23.1%</td><td class="n">96.3%</td></tr>
+      <tr><td>推断 Inference</td><td class="n">738</td><td class="n">61.2%</td><td class="n">36.4%</td><td class="n">96.4%</td></tr>
+      <tr><td>生物</td><td class="n">707</td><td class="n">78.8%</td><td class="n">19.0%</td><td class="n">97.2%</td></tr>
+      <tr><td>材料</td><td class="n">1,034</td><td class="n">78.5%</td><td class="n">19.8%</td><td class="n">97.9%</td></tr>
+      <tr><td>化学</td><td class="n">270</td><td class="n">65.2%</td><td class="n">29.3%</td><td class="n">92.1%</td></tr>
+      <tr><td>量子</td><td class="n">280</td><td class="n">57.1%</td><td class="n">41.8%</td><td class="n">98.2%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <thead><tr><th>v3 里正确率最低的题族</th><th class="n">题数</th><th>严格正确率</th><th>截断</th><th>答完的里对了</th></tr></thead>
+    <tbody>
+      <tr><td>转动光谱谱线 rotational_line</td><td class="n">58</td><td class="n">0%</td><td class="n">58</td><td class="n">—</td></tr>
+      <tr><td>同位素设计 isotopologue_design</td><td class="n">60</td><td class="n">0%</td><td class="n">60</td><td class="n">—</td></tr>
+      <tr><td>Debye 散射强度 debye_intensity</td><td class="n">8</td><td class="n">0%</td><td class="n">8</td><td class="n">—</td></tr>
+      <tr><td>散射 q 设计 scattering_q_design</td><td class="n">91</td><td class="n">7.7%</td><td class="n">75</td><td class="n">7/16</td></tr>
+      <tr><td>Guinier 强度 guinier_intensity</td><td class="n">12</td><td class="n">8.3%</td><td class="n">10</td><td class="n">1/2</td></tr>
+      <tr><td>解理面 cleavage_plane</td><td class="n">93</td><td class="n">19.4%</td><td class="n">75</td><td class="n">18/18</td></tr>
+      <tr><td>二级结构 secondary_structure</td><td class="n">90</td><td class="n">43.3%</td><td class="n">47</td><td class="n">39/43</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>三种能力的差距全来自截断</b>：表面上感知 88% &gt; 设计 74% &gt; 推断 61%，但只看答完的题都在 96–98%。推断类题手算量更大，更容易写不完 32k，并不是更不懂。</li>
+    <li><b>量子最低（57%）也是同一个原因</b>：转动光谱和同位素设计要算转动惯量，118 题全部截断，0 题答完；量子题答完的 98% 都对。</li>
+    <li><b>真正"答完却答错"的只有 51 题（2.2%）</b>，集中在散射 q 设计（9）、立体性质推断（6）、二级结构（4）、组装体 Rg（4）。46 个题族里 15 个全对，21 个 ≥ 95%。</li>
+    <li><b>和 v6.4 的联系</b>：v3 最难的几族（散射、Debye、转动光谱）都属于难度来源①"计算量大"，与 v6.4 的 H1、H4、H7 同类。允许写代码时这一类很可能被解出，所以论文里①类题要单独报告。</li>
+  </ul>
+  <p class="note">来源：同上仓库 <span class="mono">geobench-v3-initial/by_question.csv</span>（逐题表）与 README 第 3 节；"只看答完的题"一列由逐题表按 <span class="mono">truncated = 0</span> 重算。</p>
   <div class="tbl"><table>
     <thead><tr><th>阶段</th><th>做了什么</th><th>学到什么</th></tr></thead>
     <tbody>
