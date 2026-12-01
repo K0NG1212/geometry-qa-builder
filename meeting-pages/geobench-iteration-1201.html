@@ -152,6 +152,47 @@ footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;ga
     <li><b>和 v6.4 的联系</b>：v3 最难的几族（散射、Debye、转动光谱）都属于难度来源①"计算量大"，与 v6.4 的 H1、H4、H7 同类。允许写代码时这一类很可能被解出，所以论文里①类题要单独报告。</li>
   </ul>
   <p class="note">来源：同上仓库 <span class="mono">geobench-v3-initial/by_question.csv</span>（逐题表）与 README 第 3 节；"只看答完的题"一列由逐题表按 <span class="mono">truncated = 0</span> 重算。</p>
+  <h3>hard 版 v6.4 的能力分析（同一次全量，2,510 题）</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>按题族</th><th>难度来源</th><th class="n">题数</th><th>正确率</th><th>32k 截断</th><th>答完的里对了</th></tr></thead>
+    <tbody>
+      <tr><td>H1 蛋白三维（Kabsch、Writhe、RCO）</td><td>① 计算量</td><td class="n">320</td><td class="n">0%</td><td class="n">99.7%</td><td class="n">0/1</td></tr>
+      <tr><td>H4 60 珠 Debye 散射设计</td><td>① 计算量</td><td class="n">205</td><td class="n">0%</td><td class="n">100%</td><td class="n">—</td></tr>
+      <tr><td>H7 偶极纳米管</td><td>① 计算量</td><td class="n">219</td><td class="n">0.9%</td><td class="n">99.1%</td><td class="n">2/2</td></tr>
+      <tr><td>H2 GMTKN55（CCSD(T) 能量）</td><td>② 真值不在输入</td><td class="n">328</td><td class="n">1.8%</td><td class="n">94.5%</td><td class="n">6/15（40%）</td></tr>
+      <tr><td>H3 JARVIS 晶体（DFT 体模量、带隙）</td><td>② 真值不在输入</td><td class="n">390</td><td class="n">2.1%</td><td class="n">87.7%</td><td class="n">8/48（17%）</td></tr>
+      <tr><td>H5 聚合物（实验渗透率、Tg、MD）</td><td>② 真值不在输入</td><td class="n">295</td><td class="n">4.1%</td><td class="n">80.3%</td><td class="n">12/58（21%）</td></tr>
+      <tr><td>H6 三维视觉（看图）</td><td>③ 视觉</td><td class="n">753</td><td class="n">23.5%</td><td class="n">55.5%</td><td class="n">177/335（53%）</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <thead><tr><th>按能力</th><th class="n">题数</th><th>正确率</th><th>32k 截断</th><th>答完的里对了</th><th>对照：v3 同能力</th></tr></thead>
+    <tbody>
+      <tr><td>感知（全是 H6 看图题）</td><td class="n">753</td><td class="n">23.5%</td><td class="n">55.5%</td><td class="n">52.8%</td><td class="n">88.0%（答完 98.3%）</td></tr>
+      <tr><td>设计（主选 + 次选）</td><td class="n">786</td><td class="n">2.4%</td><td class="n">88.7%</td><td class="n">21.8%（19/87）</td><td class="n">74.1%（答完 96.3%）</td></tr>
+      <tr><td>推断（完整排序）</td><td class="n">971</td><td class="n">0.9%</td><td class="n">96.1%</td><td class="n">24.3%（9/37）</td><td class="n">61.2%（答完 96.4%）</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <thead><tr><th>H6 看图题：最易与最难的子族</th><th class="n">题数</th><th>正确率</th><th>截断</th></tr></thead>
+    <tbody>
+      <tr><td>生物 同状态跨视角匹配</td><td class="n">35</td><td class="n">88.6%</td><td class="n">0%</td></tr>
+      <tr><td>生物 斜投影（欧拉角）</td><td class="n">71</td><td class="n">40.8%</td><td class="n">31%</td></tr>
+      <tr><td>材料 晶体斜投影</td><td class="n">90</td><td class="n">26.7%</td><td class="n">44%</td></tr>
+      <tr><td>化学 超分子纤维切片</td><td class="n">50</td><td class="n">16.0%</td><td class="n">78%</td></tr>
+      <tr><td>材料 介孔切片</td><td class="n">80</td><td class="n">11.2%</td><td class="n">64%</td></tr>
+      <tr><td>量子 电子密度斜切片</td><td class="n">110</td><td class="n">10.9%</td><td class="n">71%</td></tr>
+      <tr><td>生物 倾斜切片</td><td class="n">65</td><td class="n">9.2%</td><td class="n">69%</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>①类题测不出"会不会"</b>：H1、H4、H7 共 744 题，DeepSeek 只答完 3 题。这几族对它的难度全是"算不完"，和 v3 最难的散射、转动光谱同一类；允许写代码时结果可能完全不同。</li>
+    <li><b>②类题才看得出真难</b>：H2、H3、H5 答完的 121 题里只对 26 题（21%），完整排序的平均 Kendall τ 约 0.66，能排对大致顺序，但排不全。v3 答完的题对 97%，这才是两版真正的差距。</li>
+    <li><b>能力排序和 v3 一样，但幅度完全不同</b>：感知 &gt; 设计 &gt; 推断，推断题 96% 截断。v3 答完的三种能力都在 96–98%；v6.4 答完的只有 22–53%。</li>
+    <li><b>看图题内部差别大</b>：跨视角匹配 88.6% 且不截断，偏易，建议剔除或加难；各领域的斜切片题都在 9–16%，是 H6 里真正难的部分（与导师用 Opus 得到的 v6.5 加难优先级一致）。</li>
+    <li><b>按尺度看</b>，文字题在 10–100 nm 的 133 题全部截断；100–1000 nm（主要是 H5、H7）反而最高，2.9%。</li>
+  </ul>
+  <p class="note">来源：HF <span class="mono">geobench-hard-v6.4-nov-30</span> 的 <span class="mono">geobench-hard-v6.4/by_question.csv</span> 与 README 第 4 节；"答完的里对了"按 正确 /（正确 + 错误）计，不含 3 道拒答，与 README 口径一致。难度来源分类是我们的归纳（见 §03）。</p>
   <div class="tbl"><table>
     <thead><tr><th>阶段</th><th>做了什么</th><th>学到什么</th></tr></thead>
     <tbody>
