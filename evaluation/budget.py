@@ -28,6 +28,7 @@ CHARS_PER_TOKEN_FALLBACK = 1.9
 # A prompt is not the whole request: the chat wrapper, the system message and the reply all take room.
 # The fit test leaves this much of the window free.
 RESERVE_TOKENS = 1024
+DEFAULT_OUTPUT_TOKENS = 32768
 
 
 def load_models(path=MODELS):
@@ -67,7 +68,7 @@ def fit(sizes, spec):
     window = spec.get('context_tokens')
     if not window:
         return list(sizes), [], None
-    room = window - spec.get('max_output_tokens', 0) - RESERVE_TOKENS
+    room = window - spec.get('max_output_tokens', DEFAULT_OUTPUT_TOKENS) - RESERVE_TOKENS
     return [s for s in sizes if s['tokens'] <= room], [s for s in sizes if s['tokens'] > room], room
 
 
@@ -78,7 +79,7 @@ def estimate(sizes, spec, reply_tokens=None):
     makes the figure an upper bound rather than a hopeful one.
     """
     shown, dropped, room = fit(sizes, spec)
-    reply = spec.get('max_output_tokens', 0) if reply_tokens is None else reply_tokens
+    reply = spec.get('max_output_tokens', DEFAULT_OUTPUT_TOKENS) if reply_tokens is None else reply_tokens
     input_tokens = sum(s['tokens'] for s in shown)
     output_tokens = reply * len(shown)
     rate_in = spec.get('usd_per_million_input')

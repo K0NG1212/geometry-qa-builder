@@ -25,6 +25,8 @@ import time
 import urllib.error
 import urllib.request
 
+from .budget import DEFAULT_OUTPUT_TOKENS
+
 RETRY_STATUS = (408, 409, 429, 500, 502, 503, 504)
 SYSTEM = ('You are answering questions about molecular and nanoscale geometry. '
           'Follow the answer format exactly.')
@@ -47,6 +49,15 @@ def urllib_transport(url, headers, body, timeout):
         return problem.code, problem.read()
     except Exception as problem:                        # DNS, TLS, timeout, reset
         return 0, str(problem).encode('utf-8')
+
+
+class ModelReply(str):
+    """String-compatible answer with metadata tied to this response, not a shared last call."""
+
+    def __new__(cls, text, finish_reason):
+        obj = super().__new__(cls, text)
+        obj.finish_reason = finish_reason
+        return obj
 
 
 class HTTPModel:
@@ -89,7 +100,7 @@ class HTTPModel:
             model=self.requested,
             messages=[dict(role='system', content=SYSTEM), dict(role='user', content=prompt)],
             temperature=self.temperature,
-            max_tokens=self.spec.get('max_output_tokens', 512)), ensure_ascii=False).encode('utf-8')
+            max_tokens=self.spec.get('max_output_tokens', DEFAULT_OUTPUT_TOKENS)), ensure_ascii=False).encode('utf-8')
 
     def answer(self, question, prompt):
         headers = {'Authorization': 'Bearer ' + self.key(), 'Content-Type': 'application/json'}
@@ -103,9 +114,12 @@ class HTTPModel:
             status, raw = self.transport(url, headers, body, self.timeout)
             if status == 200:
                 text, usage, named = self.read(raw)
-                if text is not None:
-                    self.account(question, attempts, started, usage, named)
-                    return text
+                finish_reason = self.read_finish_reason(raw)
+                # A length-limited reasoning-only response is an answered truncation,
+                # not a transport error to retry and exclude from the denominator.
+                if text is not None or finish_reason == 'length':
+                    self.account(question, attempts, started, usage, named, finish_reason)
+                    return ModelReply(text if text is not None else '', finish_reason)
                 last = 'HTTP 200 但回包里没有文本'
             else:
                 last = 'HTTP %s %s' % (status, self.short(raw))
@@ -132,7 +146,20 @@ class HTTPModel:
         usage = payload.get('usage') or {}
         return text, usage, payload.get('model')
 
-    def account(self, question, attempts, started, usage, named):
+    @staticmethod
+    def read_finish_reason(raw):
+        try:
+            payload = json.loads(raw.decode('utf-8', 'replace'))
+        except ValueError:
+            return None
+        choices = payload.get('choices') or []
+        return choices[0].get('finish_reason') if choices else None
+
+    def cache_identity(self):
+        """Request configuration only; no environment values or Authorization header."""
+        return dict(endpoint=self.spec['endpoint'], request=json.loads(self.request_body('')))
+
+    def account(self, question, attempts, started, usage, named, finish_reason=None):
         with self.lock:
             if named:
                 self.name, self.named_itself = named, True
@@ -141,7 +168,8 @@ class HTTPModel:
             self.log.append(dict(id=question.id, status='ok', attempts=attempts,
                                  seconds=round(time.time() - started, 2),
                                  input_tokens=usage.get('prompt_tokens'),
-                                 output_tokens=usage.get('completion_tokens')))
+                                 output_tokens=usage.get('completion_tokens'),
+                                 finish_reason=finish_reason))
         if self.pause:
             time.sleep(self.pause)
 

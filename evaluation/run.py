@@ -22,7 +22,8 @@ def run(provider='seeded', form='choice', setting='coords', ids=None, root=ROOT,
     results, replies = [], {}
     for question in questions:
         reply = answerer.answer(question, question.prompt(setting))
-        results.append(scoring.grade(question, key[question.id], reply))
+        results.append(scoring.grade(question, key[question.id], reply,
+                                     finish_reason=getattr(reply, 'finish_reason', None)))
         if keep_replies:
             replies[question.id] = reply
     bank = json.loads((root / 'docs/data/family-workbench.json').read_text(encoding='utf-8'))

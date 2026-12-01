@@ -75,8 +75,19 @@ class Session:
         self.path = path
         self.workers = workers
         self.lock = threading.Lock()
-        self.stamps = {q.id: stamp(q.prompt(setting)) for q in questions}
+        # Old caches lack termination metadata and can contain 512-token answers.
+        # Version/configuration are part of the hash, so they cannot be reused as
+        # evidence for the new protocol. Existing cache files remain append-only.
+        protocol = None
+        if answerer.is_model:
+            identity = getattr(answerer, 'cache_identity', lambda: {})()
+            protocol = dict(response_protocol=2, configuration=identity)
+        self.stamps = {q.id: stamp(q.prompt(setting) if protocol is None else
+                                  json.dumps([protocol, q.prompt(setting)], sort_keys=True))
+                       for q in questions}
         self.done = read_cache(path, self.stamps)
+        if answerer.is_model:
+            self.done = {iid: row for iid, row in self.done.items() if 'finish_reason' in row}
         self.resumed = len(self.done)                   # answers that were already on disk
 
     def record(self, row):
@@ -93,15 +104,16 @@ class Session:
             reply = self.answerer.answer(question, question.prompt(self.setting))
         except remote.CallFailed as failure:
             self.record(dict(id=question.id, prompt=self.stamps[question.id], reply=None,
-                             error=str(failure)))
+                             error=str(failure), finish_reason=None))
             return
-        self.record(dict(id=question.id, prompt=self.stamps[question.id], reply=reply, error=None))
+        self.record(dict(id=question.id, prompt=self.stamps[question.id], reply=reply, error=None,
+                         finish_reason=getattr(reply, 'finish_reason', None)))
 
     def run(self, oversize=()):
         for row in oversize:
             if row['id'] not in self.done:
                 self.record(dict(id=row['id'], prompt=self.stamps[row['id']], reply=None,
-                                 oversize=row['tokens']))
+                                 oversize=row['tokens'], finish_reason=None))
         todo = [q for q in self.questions if q.id not in self.done]
         if self.workers > 1 and todo:
             with ThreadPoolExecutor(max_workers=self.workers) as pool:
@@ -118,7 +130,8 @@ class Session:
                                      '提示词 %d token，超过该模型的上下文窗口，未发送' % row['oversize'])
         if row.get('error'):
             return scoring.not_asked(question, 'error', row['error'])
-        return scoring.grade(question, self.key[question.id], row['reply'])
+        return scoring.grade(question, self.key[question.id], row['reply'],
+                             finish_reason=row.get('finish_reason'))
 
 
 def sample(questions, size):
@@ -252,7 +265,7 @@ def markdown(record, group='domain'):
                       ' | '.join(cells), row['oversize'], row['error']))
     if record.get('is_a_sample'):
         out.insert(1, '**这是 %d / %d 道的样本，不是全库成绩。**' % (record['questions'], record['whole_exam']))
-    out += ['', '分母是「实际问到的题」：超过上下文窗口没发出去的（超窗）与调用失败的（失败）不算错，'
+    out += ['', '分母是「实际问到的题」：length截断一律计零且留在分母；超过上下文窗口没发出去的（超窗）与调用失败的（失败）不算错，'
                 '也不进分母；格子里的 <sub>a/b</sub> 表示该列只问到了 a 道（共 b 道）。'
                 '基线是不看题目作答的下限，四选一本身就送四分之一。']
     return '\n'.join(out)
