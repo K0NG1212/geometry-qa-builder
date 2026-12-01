@@ -24,7 +24,7 @@
 | **11-28 晚** | 微信 | 见下方详述 |
 | 11-30 | 微信 | 免费接口有泄漏风险，"先用 ark 那个 deepseek"；12-02 百炼额度恢复后可用 Qwen；免费模型能跑就跑，算是获得一点信息。组会网页已做：[meeting-pages/](meeting-pages/)（artifact 私有链接见 PROJECT 会话记录；`python meeting-pages/build_site.py` 生成可本地或 GitHub Pages 托管的单文件） |
 | **12-01** | 第 14 次组会 | 见下方详述（蛋白结构预测：大模型 vs 2022/2024/2026 专用模型的阶梯；任务必须讲清楚；网页面向 reviewer；两版本命名；topic 级分析；协作准备） |
-| 12-01 会后 | 微信 | 转来 ChatGPT 设计方案：用 QA 作接口公平比较大模型与领域模型（领域模型预测结构后用固定程序算出同一答案）；难度按领域模型在每道 QA 上的对错分档；要点见 `D:\GeoBench-reviewdvisor-notes6-12-01-chatgpt-design.md` |
+| 12-01 会后 | 微信 | 转来 ChatGPT 设计方案：用 QA 作接口公平比较大模型与领域模型（领域模型预测结构后用固定程序算出同一答案）；难度按领域模型在每道 QA 上的对错分档；要点见 `D:\GeoBench-review\advisor-notes\2026-12-01-chatgpt-design.md` |
 
 ### 11-28 晚的指示（详）
 1. **维持两个版本**：
@@ -113,7 +113,7 @@
 7. ~~**11-30 按新流程开工**~~（蛋白排序 02 包 200 组 / 600 题已交付，Kimi Q37 复核通过；配体亲和力 0 组；残基 pKa 不做）。
 8. **蛋白结构预测阶梯（12-01 新主线）**：ESMFold(2022) / AlphaFold3(2024) / 2026 模型 vs Astra、Opus；约 100 个蛋白，每档约 20 个。按导师转来的 ChatGPT 方案（QA 作接口），先等 Kimi Q39 调研和 Q40 核实。注意：02 包选题时要求 ESMFold 必须答对，所以全是 ESMFold 能做的题，不能直接用于分档。
 9. **任务一句话定义**：写一页纸讲清输入（序列）、输出（结构或可判分的结构问题）、评分指标、分档口径；用户能讲给导师听后再开工选蛋白。
-10. **topic 级分析**（12-01 已派 Codex，brief：`D:\GeoBench-review\codex-tasksP1rief-codex-1201.md` 第一件）：初版和 v6.4 所有 topic 逐一列出哪些已能解、哪些解不了，两版对比（DeepSeek 全量逐题表已在 HF geobench-hard-v6.4-nov-30）。
+10. **topic 级分析**（12-01 已派 Codex，brief：`D:\GeoBench-review\codex-tasks\1201\brief-codex-1201.md` 第一件）：初版和 v6.4 所有 topic 逐一列出哪些已能解、哪些解不了，两版对比（DeepSeek 全量逐题表已在 HF geobench-hard-v6.4-nov-30）。
 11. **网页改写给 reviewer**（已派 Codex 第二件；发布前要用户同意）：从项目动机讲起，去掉"读 vs 造"、L1/L2/L3、oracle 等内部说法；版本只叫"初版"和"v6.4"。
 12. **GitHub Pages 恢复**：12-01 仓库已转公开，迭代全景已放 docs/iteration/；用户还需把 Pages 文件夹改成 /docs 并保存。
 13. **协作准备**（已派 Codex 第三件：英文上手说明 + 不花钱的冒烟测试）：整理成合作方用 Codex 读说明即可装好、跑通的状态（月底投稿，合作方提供 Astra/Opus 资源）。
