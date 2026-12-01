@@ -87,7 +87,7 @@ footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;ga
 
 <section>
   <div class="thesis">
-    <div><b>87% → 5.6%</b><span>DeepSeek v4.1 Flash：v3 初版 → v6.4（32k 上限，截断算错）</span></div>
+    <div><b>74.4% → 1.6%</b><span>DeepSeek v4.1 Flash 开思考、32k：v3 初版 → v6.4 文字题（导师 11-30 全量；只看答完的题 97.1% → 22.6%）</span></div>
     <div><b>96.9% → 46%</b><span>前沿模型：v3 上 Astra 抽测 → v6.4 上 Opus 5.5 medium 抽测 138 题</span></div>
     <div><b>5/5 → 5/20</b><span>我们的蛋白阶梯：同一批蛋白，给坐标 Astra 全对；只给序列降到随机水平</span></div>
   </div>
@@ -100,10 +100,26 @@ footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;ga
   <p>11-24 组会以后有两条并行的难题线：导师自己从 v3 出发迭代出 hard 版 v6.x（现为 v6.4，2,510 题，HF <span class="mono">geobench-hard-v6-11-29</span>）；我们在难题分支上出了约 400 道试点题，并做了信息阶梯实验（HF <span class="mono">geobench-hard</span>）。本节是导师这条线，第 04 节是我们这条线。</p>
   <figure>
     <div class="fig-title">各版本上的正确率（零工具，严格分）</div>
-    <div class="legend"><span><i style="background:var(--ds)"></i>DeepSeek v4.1 Flash（不开思考）</span><span><i style="background:var(--fr)"></i>前沿模型（Astra 或 Opus 5.5，见标注）</span></div>
+    <div class="legend"><span><i style="background:var(--ds)"></i>DeepSeek v4.1 Flash（v3 为开思考；v6.x 默认不开思考，v6.4 两种都有，悬停看设置）</span><span><i style="background:var(--fr)"></i>前沿模型（Astra 或 Opus 5.5，见标注）</span></div>
     <div class="chart" id="c-versions"></div>
     <figcaption>各点的题目范围和样本量不同（悬停可看），只能看趋势，不能直接相减。v6.1 只有 6 道校准题。来源：导师仓库 <span class="mono">evaluations/summary_all_versions.csv</span>。</figcaption>
   </figure>
+  <h3>导师 11-30 全量重跑：同一口径比较 v3 和 v6.4</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>DeepSeek v4.1 Flash，开思考，32k，零工具，含视觉</th><th>总正确率</th><th>只看 32k 内答完的题</th><th>32k 截断</th></tr></thead>
+    <tbody>
+      <tr><td>v3 初版（2,291 题）</td><td class="n">74.4%</td><td class="n">97.1%（1,705/1,756）</td><td class="n">23.4%</td></tr>
+      <tr><td>v6.4 全部（2,510 题）</td><td class="n">8.2%</td><td class="n">44.7%（205/459）</td><td class="n">81.6%</td></tr>
+      <tr><td>　v6.4 文字 H1–H5、H7（1,757 题）</td><td class="n">1.6%</td><td class="n">22.6%（28/124）</td><td class="n">92.8%</td></tr>
+      <tr><td>　v6.4 视觉 H6（753 题）</td><td class="n">23.5%</td><td class="n">52.8%（177/335）</td><td class="n">55.5%</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>v3 的错几乎全是截断</b>：答完的题 97.1% 都对，局部几何计算对这个模型已经解决。</li>
+    <li><b>v6.4 上截断占主导</b>：文字题九成以上在 32k 内答不完；答完的那部分也只对 22.6%，所以不只是"写不完"。</li>
+    <li><b>32k 下开思考反而更低</b>：文字题从不开思考的 5.6% 降到 1.6%，截断从 43.8% 升到 92.8%；但答完的题里，开思考的正确率翻倍（10.2% → 22.6%）。论文报告时截断率要和正确率一起给。</li>
+  </ul>
+  <p class="note">来源：HF <span class="mono">geobench-reviewer/geobench-hard-v6.4-nov-30</span> README（模型 deepseek-v4.1-flash-economy，温度 0，4,801 次调用无 API 错误，输出约 1.15 亿 token）。</p>
   <div class="tbl"><table>
     <thead><tr><th>阶段</th><th>做了什么</th><th>学到什么</th></tr></thead>
     <tbody>
@@ -113,7 +129,7 @@ footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;ga
       <tr><td>v6.0</td><td>239 道核心难题 + 40 道配对读题对照</td><td>读题 Astra、Opus 都 3/3；核心难题 3/15、5/15</td></tr>
       <tr><td>v6.1</td><td>用 Astra 6.2 xhigh 校准</td><td>高推理强度能找到 medium 找不到的捷径；收紧后 0/6</td></tr>
       <tr><td>v6.2 → v6.3</td><td>扩成中英双语 2,500 题；重做能力标签；修组成捷径</td><td>新模板必须先实测；弱模型做不出不代表前沿模型做不出</td></tr>
-      <tr><td>v6.4</td><td>2,510 题，98% 给显式三维；纯序列题降为 40 道对照</td><td>DeepSeek 5.6%；Opus 抽测 46%</td></tr>
+      <tr><td>v6.4</td><td>2,510 题，98% 给显式三维；纯序列题降为 40 道对照</td><td>DeepSeek 开思考 1.6%（文字）/ 8.2%（全部）；Opus 抽测 46%</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -330,7 +346,7 @@ footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;ga
 
   hbars("c-versions",[
     {label:"v3 初版",sub:"2,295 题",bars:[
-      {v:87.0,color:DS,text:"87.0%",tip:"DeepSeek：1,802/2,071 文字题，严格分"},
+      {v:74.4,color:DS,text:"74.4%",tip:"DeepSeek 开思考、32k：1,705/2,291，严格分（导师 11-30 全量）；11-23 开思考、64k、去掉量子 220 题时为 87.0%"},
       {v:96.9,color:FR,text:"96.9%  Astra",tip:"Astra 6 / 6.2 medium：48 题抽测（两个模型合计 93/96）"}]},
     {label:"v6.0 原型",sub:"21 题核心样本",bars:[
       {v:42.9,color:FR,text:"42.9%  Astra",tip:"Astra 6 medium：9/21（核心难题 3/15，配对读题 3/3）"},
@@ -344,7 +360,8 @@ footer{font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;ga
       {v:5.46,color:DS,text:"5.5%",tip:"DeepSeek：78/1,428 全部文字题"},
       {v:17.65,color:FR,text:"17.6%  Opus",tip:"Opus 5.5 medium：24/136（只测 H1–H4）"}]},
     {label:"v6.4",sub:"2,510 题",bars:[
-      {v:5.58,color:DS,text:"5.6%",tip:"DeepSeek：98/1,757 全部文字题（截断 770）"},
+      {v:5.58,color:DS,text:"5.6%",tip:"DeepSeek 不开思考、32k：98/1,757 全部文字题（截断 770）"},
+      {v:1.59,color:DS,text:"1.6%  开思考",tip:"DeepSeek 开思考、32k：28/1,757 文字题，截断 1,630（92.8%）；导师 11-30 全量"},
       {v:46.38,color:FR,text:"46.4%  Opus",tip:"Opus 5.5 medium：64/138 七族抽测；其中 H1–H5 为 25/92 = 27.2%"}]}
   ],{left:120,right:110});
 
